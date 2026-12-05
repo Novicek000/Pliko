@@ -20,6 +20,13 @@ adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulat
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee -a emulator.log
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 
+log "== Virtual SD card for StorageTest"
+# Turning the virtual disk on resets storage and kills apps, so do it before the tests start.
+adb shell sm set-virtual-disk true
+for i in $(seq 1 60); do adb shell sm list-volumes public | grep -q " mounted " && break; sleep 2; done
+adb shell sm list-volumes all | tee -a emulator.log
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
+
 log "== Instrumented UI tests"
 adb logcat -c
 adb shell am instrument -w -r $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1

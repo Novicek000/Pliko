@@ -14,7 +14,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import app.pliko.core.storage.FileSystem
 import app.pliko.core.storage.PublicVolume
 import app.pliko.core.storage.VolumeTools
-import org.junit.AfterClass
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.BeforeClass
@@ -51,15 +50,10 @@ class StorageTest {
         @BeforeClass
         fun setUp() {
             TestPrep.skipStartup()
-            TestPrep.shell("sm set-virtual-disk true")
-            waitVolume { it.mounted }
+            // ci/emulator.sh turns the virtual disk on before the tests (doing it here kills the app).
+            assumeTrue("virtual SD card", waitVolume(30_000) { it.mounted } != null)
         }
 
-        @JvmStatic
-        @AfterClass
-        fun tearDown() {
-            TestPrep.shell("sm set-virtual-disk false")
-        }
     }
 
     @get:Rule

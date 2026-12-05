@@ -226,10 +226,20 @@ class NewFeaturesTest {
         val tile = "${context.packageName}/app.pliko.server.WebAccessTileService"
         TestPrep.shell("cmd statusbar add-tile $tile")
         SystemClock.sleep(1500)
-        TestPrep.shell("cmd statusbar click-tile $tile")
-        waitFor("tile turned web access off", 15_000) { !container.localServers.state.value.webRunning }
-        TestPrep.shell("cmd statusbar click-tile $tile")
-        waitFor("tile turned web access on", 15_000) { container.localServers.state.value.webRunning }
+        fun clickUntil(what: String, want: Boolean) {
+            // The tile may not be bound yet right after adding it: click again if nothing happened.
+            repeat(4) {
+                TestPrep.shell("cmd statusbar click-tile $tile")
+                val end = SystemClock.uptimeMillis() + 8_000
+                while (SystemClock.uptimeMillis() < end) {
+                    if (container.localServers.state.value.webRunning == want) return
+                    SystemClock.sleep(250)
+                }
+            }
+            waitFor(what, 1_000) { container.localServers.state.value.webRunning == want }
+        }
+        clickUntil("tile turned web access off", false)
+        clickUntil("tile turned web access on", true)
         TestPrep.shell("cmd statusbar expand-settings")
         SystemClock.sleep(1500)
         screenshot("43-quick-settings-tile")
