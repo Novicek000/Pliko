@@ -71,8 +71,8 @@ android {
         resources {
             excludes += listOf(
                 "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.md",
-                "META-INF/versions/9/OSGI-INF/MANIFEST.MF", "META-INF/INDEX.LIST", "META-INF/io.netty.versions.properties",
-                "META-INF/versions/*/module-info.class", "module-info.class", "META-INF/maven/**",
+                "META-INF/versions/**", "OSGI-INF/**", "META-INF/INDEX.LIST", "META-INF/io.netty.versions.properties",
+                "module-info.class", "META-INF/maven/**", "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA",
             )
         }
     }
