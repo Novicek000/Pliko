@@ -18,14 +18,14 @@ enum class AdminMode {
 /** Formatting and ejecting removable volumes through root or Shizuku. */
 class VolumeAdmin(private val container: AppContainer) {
     fun mode(): AdminMode = when {
-        container.settings.current.rootEnabled && container.sources.root.available() -> AdminMode.ROOT
+        container.settings.current.rootEnabled && app.pliko.root.RootShell.available() -> AdminMode.ROOT
         container.shizuku.ready() && container.shizuku.service() != null -> AdminMode.SHIZUKU
         else -> AdminMode.NONE
     }
 
     /** Runs [script] with the rights of [mode]; returns (exit code, output). */
     fun exec(mode: AdminMode, script: String, timeoutSec: Long = 600): Pair<Int, String> = when (mode) {
-        AdminMode.ROOT -> container.sources.root.run("( $script\n) 2>&1", timeoutSec)
+        AdminMode.ROOT -> app.pliko.root.RootShell.run("( $script\n) 2>&1", timeoutSec)
         AdminMode.SHIZUKU -> {
             val raw = container.shizuku.service()?.exec(script) ?: error("Shizuku")
             raw.substringBefore('\n').toIntOrNull()?.let { it to raw.substringAfter('\n') } ?: (-1 to raw)
