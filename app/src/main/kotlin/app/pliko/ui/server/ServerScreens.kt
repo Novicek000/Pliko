@@ -44,7 +44,7 @@ import kotlinx.coroutines.withContext
 private fun copy(context: Context, text: String) {
     val cm = context.getSystemService(ClipboardManager::class.java)
     cm.setPrimaryClip(ClipData.newPlainText("Pliko", text))
-    if (Build.VERSION.SDK_INT < 33) Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+    if (Build.VERSION.SDK_INT < 33) app.pliko.util.MainToast.makeText(context, R.string.copied, android.widget.Toast.LENGTH_SHORT).show()
 }
 
 @Composable
@@ -115,7 +115,7 @@ fun WebAccessScreen() {
             SecondaryButton(stringResource(R.string.save), {
                 val p = port.toIntOrNull()?.takeIf { it in 1024..65535 }
                 if (p == null) {
-                    Toast.makeText(context, R.string.port_invalid, Toast.LENGTH_SHORT).show()
+                    app.pliko.util.MainToast.makeText(context, R.string.port_invalid, android.widget.Toast.LENGTH_SHORT).show()
                 } else scope.launch { container.settings.setPorts(p, settings.ftpPort, settings.davPort) }
             })
         }
@@ -183,11 +183,11 @@ fun NetworkDriveScreen() {
                 val f = ftpPort.toIntOrNull()?.takeIf { it in 1024..65535 }
                 val d = davPort.toIntOrNull()?.takeIf { it in 1024..65535 }
                 if (f == null || d == null || f == d || user.isBlank()) {
-                    Toast.makeText(context, R.string.port_invalid, Toast.LENGTH_SHORT).show()
+                    app.pliko.util.MainToast.makeText(context, R.string.port_invalid, android.widget.Toast.LENGTH_SHORT).show()
                 } else scope.launch {
                     container.settings.setPorts(settings.webPort, f, d)
                     container.settings.setServerOptions(settings.ftpEnabled, settings.davEnabled, user, settings.serverReadOnly)
-                    Toast.makeText(context, R.string.saved, Toast.LENGTH_SHORT).show()
+                    app.pliko.util.MainToast.makeText(context, R.string.saved, android.widget.Toast.LENGTH_SHORT).show()
                 }
             })
             SecondaryButton(stringResource(R.string.network_drive_new_password), { container.localServers.newServerPassword() })

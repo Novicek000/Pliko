@@ -43,10 +43,10 @@ fun UpdateDialog(release: GithubRelease, onDismiss: () -> Unit) {
 
     fun start() {
         val apk = release.apk ?: run {
-            Toast.makeText(context, R.string.update_no_apk, Toast.LENGTH_LONG).show(); return
+            app.pliko.util.MainToast.makeText(context, R.string.update_no_apk, android.widget.Toast.LENGTH_LONG).show(); return
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
-            Toast.makeText(context, R.string.update_allow_install, Toast.LENGTH_LONG).show()
+            app.pliko.util.MainToast.makeText(context, R.string.update_allow_install, android.widget.Toast.LENGTH_LONG).show()
             context.startActivity(
                 Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -62,7 +62,7 @@ fun UpdateDialog(release: GithubRelease, onDismiss: () -> Unit) {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Toast.makeText(context, context.getString(R.string.op_failed, e.message ?: ""), Toast.LENGTH_LONG).show()
+                app.pliko.util.MainToast.makeText(context, context.getString(R.string.op_failed, e.message ?: ""), android.widget.Toast.LENGTH_LONG).show()
                 progress = null
             }
         }

@@ -90,7 +90,7 @@ fun TrashScreen() {
             val failed = withContext(Dispatchers.IO) { targets.count { runCatching { action(it) }.isFailure } }
             busy = false
             selected.clear()
-            Toast.makeText(context, if (failed == 0) context.getString(done) else context.getString(R.string.op_failed, failed.toString()), Toast.LENGTH_SHORT).show()
+            app.pliko.util.MainToast.makeText(context, if (failed == 0) context.getString(done) else context.getString(R.string.op_failed, failed.toString()), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 

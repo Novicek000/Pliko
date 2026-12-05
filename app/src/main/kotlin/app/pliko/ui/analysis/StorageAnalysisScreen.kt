@@ -293,7 +293,7 @@ fun StorageAnalysisScreen() {
                         val gone = paths.toSet()
                         state.duplicates = state.duplicates?.map { g -> g.copy(files = g.files.filterNot { it.path in gone }) }?.filter { it.files.size > 1 }
                         state.dupSelected.clear()
-                        Toast.makeText(context, if (failed == 0) context.getString(R.string.analysis_dup_deleted, paths.size) else context.getString(R.string.op_failed, failed.toString()), Toast.LENGTH_SHORT).show()
+                        app.pliko.util.MainToast.makeText(context, if (failed == 0) context.getString(R.string.analysis_dup_deleted, paths.size) else context.getString(R.string.op_failed, failed.toString()), android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }) { Text(stringResource(R.string.delete), color = Color(0xFFE5383B)) }
             },

@@ -69,7 +69,7 @@ fun SwitchListRow(title: String, checked: Boolean, subtitle: String? = null, div
                 checked = checked,
                 onCheckedChange = if (enabled) onChange else null,
                 enabled = enabled,
-                colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
+                colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White, disabledCheckedTrackColor = Pliko.colors.accent.copy(alpha = 0.4f), disabledCheckedThumbColor = Color.White),
             )
         },
         showDivider = divider,

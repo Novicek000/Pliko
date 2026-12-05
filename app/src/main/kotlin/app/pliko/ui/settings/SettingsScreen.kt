@@ -204,7 +204,7 @@ fun SettingsScreen() {
                                         val ok = withContext(Dispatchers.IO) { RootShell.available(force = true) }
                                         checkingRoot = false
                                         if (ok) container.settings.setRootEnabled(true)
-                                        else Toast.makeText(context, R.string.root_unavailable, Toast.LENGTH_LONG).show()
+                                        else app.pliko.util.MainToast.makeText(context, R.string.root_unavailable, android.widget.Toast.LENGTH_LONG).show()
                                     }
                                 }
                             },
@@ -240,8 +240,8 @@ fun SettingsScreen() {
                         scope.launch {
                             when (val r = container.updates.check()) {
                                 is UpdateResult.Available -> release = r.release
-                                UpdateResult.UpToDate -> Toast.makeText(context, R.string.update_latest, Toast.LENGTH_SHORT).show()
-                                is UpdateResult.Error -> Toast.makeText(context, context.getString(R.string.update_error) + " (" + r.message + ")", Toast.LENGTH_LONG).show()
+                                UpdateResult.UpToDate -> app.pliko.util.MainToast.makeText(context, R.string.update_latest, android.widget.Toast.LENGTH_SHORT).show()
+                                is UpdateResult.Error -> app.pliko.util.MainToast.makeText(context, context.getString(R.string.update_error) + " (" + r.message + ")", android.widget.Toast.LENGTH_LONG).show()
                             }
                             checking = false
                         }

@@ -105,7 +105,7 @@ fun BrowserScreen(screen: Screen.Browser) {
     val initialSource = app.pliko.ui.rememberRetained("source") { java.util.Optional.ofNullable(registry.get(screen.sourceId)) }.orElse(null)
     if (initialSource == null) {
         LaunchedEffect(Unit) {
-            Toast.makeText(context, R.string.location_unavailable, Toast.LENGTH_SHORT).show()
+            app.pliko.util.MainToast.makeText(context, R.string.location_unavailable, android.widget.Toast.LENGTH_SHORT).show()
             navigator.pop()
         }
         return
@@ -159,7 +159,7 @@ fun BrowserScreen(screen: Screen.Browser) {
     fun pickLocation(pane: PaneState, loc: Location) {
         val src = registry.get(loc.sourceId)
         if (src == null) {
-            Toast.makeText(context, R.string.location_unavailable, Toast.LENGTH_SHORT).show()
+            app.pliko.util.MainToast.makeText(context, R.string.location_unavailable, android.widget.Toast.LENGTH_SHORT).show()
             return
         }
         pane.setLocation(src, loc.rootPath, loc.label, loc.startPath)
@@ -395,7 +395,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.move_to_vault)) }, onClick = {
                                     more = false
                                     if (!container.vault.isSetUp) {
-                                        Toast.makeText(context, R.string.vault_setup_first, Toast.LENGTH_LONG).show()
+                                        app.pliko.util.MainToast.makeText(context, R.string.vault_setup_first, android.widget.Toast.LENGTH_LONG).show()
                                         navigator.push(Screen.Vault)
                                     } else {
                                         dialog = BrowserDialog.ToVault(selected)
@@ -499,7 +499,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 active.clearSelection()
                 scope.launch {
                     container.tags.addFiles(tag.id, d.items.map { it.path })
-                    Toast.makeText(context, context.getString(R.string.tag_added, app.pliko.ui.tags.tagDisplayName(context, tag)), Toast.LENGTH_SHORT).show()
+                    app.pliko.util.MainToast.makeText(context, context.getString(R.string.tag_added, app.pliko.ui.tags.tagDisplayName(context, tag)), android.widget.Toast.LENGTH_SHORT).show()
                 }
             },
             onCreate = { dialog = BrowserDialog.NewTag(d.items) },
@@ -517,7 +517,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 scope.launch {
                     container.tags.create(name)
                     container.tags.tags.value.lastOrNull()?.let { container.tags.addFiles(it.id, d.items.map { e -> e.path }) }
-                    Toast.makeText(context, context.getString(R.string.tag_added, name.trim()), Toast.LENGTH_SHORT).show()
+                    app.pliko.util.MainToast.makeText(context, context.getString(R.string.tag_added, name.trim()), android.widget.Toast.LENGTH_SHORT).show()
                 }
             },
             onDismiss = { dialog = null },

@@ -135,21 +135,21 @@ fun CloudScreen() {
             try {
                 val serverOk = withContext(Dispatchers.IO) { container.localServers.ensureOAuthServer() }
                 if (!serverOk) {
-                    Toast.makeText(context, R.string.cloud_port_busy, Toast.LENGTH_LONG).show()
+                    app.pliko.util.MainToast.makeText(context, R.string.cloud_port_busy, android.widget.Toast.LENGTH_LONG).show()
                     return@launch
                 }
                 val future = container.localServers.loopbackHandler.awaitOAuth(pkce.state)
                 runCatching {
                     CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(context, Uri.parse(OAuth.authorizationUrl(cfg, pkce)))
                 }.onFailure {
-                    Toast.makeText(context, R.string.no_browser, Toast.LENGTH_LONG).show()
+                    app.pliko.util.MainToast.makeText(context, R.string.no_browser, android.widget.Toast.LENGTH_LONG).show()
                     container.localServers.loopbackHandler.cancelOAuth(pkce.state)
                     return@launch
                 }
                 val params = withContext(Dispatchers.IO) { runCatching { future.get(15, TimeUnit.MINUTES) }.getOrNull() } ?: return@launch
                 val code = params["code"]
                 if (code == null) {
-                    Toast.makeText(context, context.getString(R.string.cloud_signin_failed, params["error_description"] ?: params["error"] ?: ""), Toast.LENGTH_LONG).show()
+                    app.pliko.util.MainToast.makeText(context, context.getString(R.string.cloud_signin_failed, params["error_description"] ?: params["error"] ?: ""), android.widget.Toast.LENGTH_LONG).show()
                     return@launch
                 }
                 val result = withContext(Dispatchers.IO) {
@@ -167,9 +167,9 @@ fun CloudScreen() {
                 result.fold(
                     { acc ->
                         container.clouds.save(acc)
-                        Toast.makeText(context, context.getString(R.string.cloud_added, acc.name), Toast.LENGTH_SHORT).show()
+                        app.pliko.util.MainToast.makeText(context, context.getString(R.string.cloud_added, acc.name), android.widget.Toast.LENGTH_SHORT).show()
                     },
-                    { e -> Toast.makeText(context, context.getString(R.string.cloud_signin_failed, e.message ?: ""), Toast.LENGTH_LONG).show() },
+                    { e -> app.pliko.util.MainToast.makeText(context, context.getString(R.string.cloud_signin_failed, e.message ?: ""), android.widget.Toast.LENGTH_LONG).show() },
                 )
             } finally {
                 signingIn = null

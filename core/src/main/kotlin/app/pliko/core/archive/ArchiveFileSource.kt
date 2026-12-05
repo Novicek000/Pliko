@@ -7,8 +7,29 @@ import app.pliko.core.fs.PathUtils
 import java.io.InputStream
 import java.io.OutputStream
 
-/** Read-only view of an archive so it can be browsed like a folder. */
-class ArchiveFileSource(override val id: String, val reader: ArchiveReader) : FileSource {
+/**
+ * Read-only view of an archive so it can be browsed like a folder. [reopen] opens the same archive
+ * with a password, for archives whose listing is readable but whose contents are encrypted.
+ */
+class ArchiveFileSource(
+    override val id: String,
+    initialReader: ArchiveReader,
+    private val reopen: ((String) -> ArchiveReader)? = null,
+) : FileSource {
+    @Volatile
+    var reader: ArchiveReader = initialReader
+        private set
+
+    val canAskPassword: Boolean get() = reopen != null
+
+    /** Switches to a reader that uses [password]; the listing stays the same. */
+    fun usePassword(password: String) {
+        val next = (reopen ?: throw FileSourceException("Cannot reopen archive")).invoke(password)
+        val old = reader
+        reader = next
+        runCatching { old.close() }
+    }
+
     private val entries: Map<String, FileEntry>
     private val children: Map<String, List<FileEntry>>
     val itemsByPath: Map<String, ArchiveItem>
@@ -17,7 +38,7 @@ class ArchiveFileSource(override val id: String, val reader: ArchiveReader) : Fi
         val all = LinkedHashMap<String, FileEntry>()
         all["/"] = FileEntry("/", "/", true, 0, 0)
         val items = HashMap<String, ArchiveItem>()
-        for (item in reader.items) {
+        for (item in initialReader.items) {
             if (item.path == "/") continue
             items[item.path] = item
             all[item.path] = FileEntry(item.name, item.path, item.isDirectory, item.size.coerceAtLeast(0), item.lastModified)

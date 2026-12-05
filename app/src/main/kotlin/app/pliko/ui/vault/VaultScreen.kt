@@ -212,7 +212,7 @@ private fun VaultUnlock() {
         val activity = context as? FragmentActivity ?: return
         val cipher = vault.decryptCipher() ?: return
         biometricPrompt(activity, title, cancel, cipher) { c ->
-            if (!vault.unlockWithBiometric(c)) Toast.makeText(context, R.string.vault_bio_failed, Toast.LENGTH_SHORT).show()
+            if (!vault.unlockWithBiometric(c)) app.pliko.util.MainToast.makeText(context, R.string.vault_bio_failed, android.widget.Toast.LENGTH_SHORT).show()
         }
     }
     LaunchedEffect(Unit) { if (bio) tryBiometric() }
@@ -282,7 +282,7 @@ private fun VaultContent() {
             }
             progress = null
             vault.refresh()
-            Toast.makeText(context, if (failed == 0) context.getString(R.string.vault_added_copies) else context.getString(R.string.op_failed, failed.toString()), Toast.LENGTH_LONG).show()
+            app.pliko.util.MainToast.makeText(context, if (failed == 0) context.getString(R.string.vault_added_copies) else context.getString(R.string.op_failed, failed.toString()), android.widget.Toast.LENGTH_LONG).show()
         }
     }
 
@@ -301,7 +301,7 @@ private fun VaultContent() {
             }
             progress = null
             if (file != null) FileIntents.openFile(context, file, item.name)
-            else Toast.makeText(context, R.string.vault_open_failed, Toast.LENGTH_SHORT).show()
+            else app.pliko.util.MainToast.makeText(context, R.string.vault_open_failed, android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -334,7 +334,7 @@ private fun VaultContent() {
             progress = null
             selected.clear()
             vault.refresh()
-            Toast.makeText(context, if (failed == 0) context.getString(R.string.vault_moved_out) else context.getString(R.string.op_failed, failed.toString()), Toast.LENGTH_SHORT).show()
+            app.pliko.util.MainToast.makeText(context, if (failed == 0) context.getString(R.string.vault_moved_out) else context.getString(R.string.op_failed, failed.toString()), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -369,7 +369,7 @@ private fun VaultContent() {
                                     if (activity != null && cipher != null) {
                                         biometricPrompt(activity, title, cancel, cipher) { c ->
                                             vault.enableBiometric(c)
-                                            Toast.makeText(context, R.string.vault_fingerprint_enabled, Toast.LENGTH_SHORT).show()
+                                            app.pliko.util.MainToast.makeText(context, R.string.vault_fingerprint_enabled, android.widget.Toast.LENGTH_SHORT).show()
                                         }
                                     }
                                 },
@@ -485,7 +485,7 @@ private fun ChangePasswordDialog(onDismiss: () -> Unit) {
                 scope.launch {
                     val ok = withContext(Dispatchers.Default) { container.vault.vault.changePassword(old.toCharArray(), new.toCharArray()) }
                     if (ok) {
-                        Toast.makeText(context, R.string.vault_password_changed, Toast.LENGTH_SHORT).show()
+                        app.pliko.util.MainToast.makeText(context, R.string.vault_password_changed, android.widget.Toast.LENGTH_SHORT).show()
                         onDismiss()
                     } else error = true
                 }

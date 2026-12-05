@@ -220,7 +220,7 @@ fun ServerEditScreen(screen: Screen.ServerEdit) {
         SecondaryButton(
             if (testing) stringResource(R.string.server_testing) else stringResource(R.string.server_test),
             onClick = {
-                val cfg = build() ?: run { Toast.makeText(context, R.string.server_host_missing, Toast.LENGTH_SHORT).show(); return@SecondaryButton }
+                val cfg = build() ?: run { app.pliko.util.MainToast.makeText(context, R.string.server_host_missing, android.widget.Toast.LENGTH_SHORT).show(); return@SecondaryButton }
                 testing = true
                 testResult = null
                 scope.launch {
@@ -240,7 +240,7 @@ fun ServerEditScreen(screen: Screen.ServerEdit) {
             enabled = !testing,
         )
         PrimaryButton(stringResource(R.string.save), {
-            val cfg = build() ?: run { Toast.makeText(context, R.string.server_host_missing, Toast.LENGTH_SHORT).show(); return@PrimaryButton }
+            val cfg = build() ?: run { app.pliko.util.MainToast.makeText(context, R.string.server_host_missing, android.widget.Toast.LENGTH_SHORT).show(); return@PrimaryButton }
             container.servers.save(cfg)
             container.sources.invalidate(cfg.sourceId)
             navigator.pop()

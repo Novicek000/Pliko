@@ -124,7 +124,7 @@ private fun App(settings: Settings, pendingView: androidx.compose.runtime.Mutabl
             pendingView.value = null
             val file = withContext(Dispatchers.IO) { ViewIntents.localFile(context, uri) }
             if (file == null) {
-                Toast.makeText(context, R.string.archive_error_open, Toast.LENGTH_LONG).show()
+                app.pliko.util.MainToast.makeText(context, R.string.archive_error_open, android.widget.Toast.LENGTH_LONG).show()
             } else {
                 val dir = file.parentFile?.absolutePath ?: "/"
                 navigator.push(Screen.Browser(dir, file.parentFile?.name ?: "/", autoOpen = file.absolutePath))

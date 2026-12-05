@@ -57,7 +57,7 @@ class BrowserController(
 
     private fun toast(@StringRes res: Int, vararg args: Any) {
         val text = context.getString(res, *args)
-        mainHandler.post { Toast.makeText(context, text, Toast.LENGTH_SHORT).show() }
+        mainHandler.post { app.pliko.util.MainToast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show() }
     }
 
     fun cancel() {
@@ -209,7 +209,7 @@ class BrowserController(
         job = scope.launch(Dispatchers.Main.immediate) {
             operation = OperationUi(R.string.downloading, 0f, entry.name)
             try {
-                val file = withContext(Dispatchers.IO) {
+                val file = withArchivePassword(source) { withContext(Dispatchers.IO) {
                     val dir = java.io.File(context.cacheDir, "open/" + Integer.toHexString((source.id + entry.path).hashCode()))
                     dir.mkdirs()
                     val target = java.io.File(dir, entry.name)
@@ -229,7 +229,7 @@ class BrowserController(
                         }
                     }
                     target
-                }
+                } } ?: return@launch
                 operation = null
                 onReady(file)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -275,7 +275,10 @@ class BrowserController(
                     val reader = result.getOrNull()
                     if (reader != null) {
                         val id = container.sources.newArchiveId()
-                        container.sources.registerArchive(app.pliko.core.archive.ArchiveFileSource(id, reader))
+                        container.sources.registerArchive(
+                            app.pliko.core.archive.ArchiveFileSource(id, reader) { pw -> app.pliko.core.archive.Archives.open(file, entry.name, pw) },
+                        )
+                        archiveNames[id] = entry.name
                         archivePasswords[id] = password
                         onOpened(id)
                         return@launch
@@ -294,6 +297,27 @@ class BrowserController(
     }
 
     private val archivePasswords = HashMap<String, String?>()
+    private val archiveNames = HashMap<String, String>()
+
+    /**
+     * Runs [block]; when an archive's contents turn out to be encrypted, asks for the password,
+     * reopens the archive with it and tries again. Returns null when the user cancels.
+     */
+    private suspend fun <T> withArchivePassword(source: FileSource, block: suspend () -> T): T? {
+        var wrong = false
+        while (true) {
+            try {
+                return block()
+            } catch (e: app.pliko.core.fs.PasswordRequiredException) {
+                val archive = source as? app.pliko.core.archive.ArchiveFileSource
+                if (archive == null || !archive.canAskPassword) throw e
+                val pw = askPassword(archiveNames[archive.id] ?: archive.id, wrong) ?: return null
+                withContext(Dispatchers.IO) { archive.usePassword(pw) }
+                archivePasswords[archive.id] = pw
+                wrong = true
+            }
+        }
+    }
 
     /** Extracts [selection] (archive paths, null = all) of an opened archive into [targetDir] of [target]. */
     fun extract(archiveSourceId: String, selection: List<String>?, target: FileSource, targetDir: String, onDone: () -> Unit) {
@@ -302,7 +326,7 @@ class BrowserController(
             var remembered: ConflictChoice? = null
             operation = OperationUi(R.string.extracting, 0f, "")
             try {
-                val result = withContext(Dispatchers.IO) {
+                val result = withArchivePassword(archive) { withContext(Dispatchers.IO) {
                     if (target.stat(targetDir) == null) target.createDirectory(targetDir)
                     app.pliko.core.archive.ArchiveTools.extract(
                         archive.reader, selection, target, targetDir,
@@ -320,7 +344,7 @@ class BrowserController(
                             operation = OperationUi(R.string.extracting, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
                         },
                     )
-                }
+                } } ?: return@launch
                 if (result.failed.isEmpty()) toast(R.string.done_extract) else toast(R.string.op_failed, result.failed.joinToString { it.first })
             } catch (e: app.pliko.core.fs.PasswordRequiredException) {
                 toast(R.string.archive_wrong_password)

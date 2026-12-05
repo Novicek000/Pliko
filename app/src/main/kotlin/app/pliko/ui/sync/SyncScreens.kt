@@ -207,7 +207,7 @@ fun SyncEditScreen(screen: Screen.SyncEdit) {
                 subtitle = describe(form.local) ?: stringResource(R.string.sync_choose),
                 onClick = {
                     navigator.pickFolder(pickLocal) { loc ->
-                        if (loc.sourceId != "local") Toast.makeText(context, R.string.sync_local_only, Toast.LENGTH_LONG).show()
+                        if (loc.sourceId != "local") app.pliko.util.MainToast.makeText(context, R.string.sync_local_only, android.widget.Toast.LENGTH_LONG).show()
                         else form.local = loc
                     }
                 },
@@ -219,7 +219,7 @@ fun SyncEditScreen(screen: Screen.SyncEdit) {
                 onClick = {
                     navigator.pickFolder(pickRemote) { loc ->
                         if (!(loc.sourceId.startsWith("net:") || loc.sourceId.startsWith("cloud:"))) {
-                            Toast.makeText(context, R.string.sync_remote_only, Toast.LENGTH_LONG).show()
+                            app.pliko.util.MainToast.makeText(context, R.string.sync_remote_only, android.widget.Toast.LENGTH_LONG).show()
                         } else {
                             form.remote = loc
                             if (form.name.isBlank()) form.name = loc.startPath.trimEnd('/').substringAfterLast('/').ifBlank { loc.label }

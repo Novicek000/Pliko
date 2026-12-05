@@ -203,7 +203,7 @@ fun FilesTab() {
                     onClick = {
                         if (settings.rootEnabled) navigator.push(Screen.Browser("/", rootLabel, sourceId = "root"))
                         else {
-                            Toast.makeText(context, R.string.root_enable_first, Toast.LENGTH_LONG).show()
+                            app.pliko.util.MainToast.makeText(context, R.string.root_enable_first, android.widget.Toast.LENGTH_LONG).show()
                             navigator.push(Screen.Settings)
                         }
                     },
