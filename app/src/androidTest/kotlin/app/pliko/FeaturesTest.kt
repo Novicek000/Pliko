@@ -383,7 +383,8 @@ class FeaturesTest {
     @Test
     fun systemFilesBrowse() {
         openFromHome("System")
-        SystemClock.sleep(3000)
+        waitText("system", 20_000)
+        waitText("vendor")
         screenshot("38-system")
         assertFalse(rule.onAllNodesWithText("Ta lokalizacja jest niedostępna").fetchSemanticsNodes().isNotEmpty())
     }

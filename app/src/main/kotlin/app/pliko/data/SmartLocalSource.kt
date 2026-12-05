@@ -32,7 +32,14 @@ class SmartLocalSource(
     private fun pick(path: String): FileSource =
         if (isRestricted(path) && useShizuku() && shizukuReady()) shizuku else local
 
-    override fun list(path: String): List<FileEntry> = pick(path).list(path)
+    override fun list(path: String): List<FileEntry> {
+        val p = app.pliko.core.fs.PathUtils.normalize(path)
+        if (p != "/") return pick(path).list(path)
+        // Apps may not list "/" itself, but most top-level folders are still reachable.
+        val real = runCatching { pick(path).list(path) }.getOrDefault(emptyList())
+        if (real.isNotEmpty()) return real
+        return ROOT_DIRS.mapNotNull { name -> runCatching { pick("/$name").stat("/$name") }.getOrNull() }
+    }
     override fun stat(path: String): FileEntry? = pick(path).stat(path)
     override fun openInput(path: String): InputStream = pick(path).openInput(path)
     override fun openInput(path: String, offset: Long): InputStream = pick(path).openInput(path, offset)
@@ -51,4 +58,11 @@ class SmartLocalSource(
 
     /** True when [path] needs Shizuku but it is not usable (UI shows a hint). */
     fun needsShizuku(path: String): Boolean = isRestricted(path) && !(useShizuku() && shizukuReady())
+
+    private companion object {
+        val ROOT_DIRS = listOf(
+            "apex", "cache", "config", "data", "dev", "etc", "mnt", "odm", "oem", "proc", "product",
+            "sdcard", "storage", "sys", "system", "system_ext", "vendor",
+        )
+    }
 }
