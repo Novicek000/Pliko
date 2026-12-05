@@ -111,49 +111,46 @@ class StorageTest {
         screenshot("54-volume-screen")
     }
 
+    /** Runs a script like Pliko does (root or shell) and returns (exit code, output). */
+    private fun execAs(su: Boolean): (String) -> Pair<Int, String> = { script ->
+        val file = File("/sdcard/Download/pliko-cmd.sh")
+        file.writeText("( $script\n) 2>&1\necho __EXIT:$?\n")
+        val out = TestPrep.shell((if (su) "su 0 " else "") + "sh ${file.absolutePath}")
+        val code = out.lines().lastOrNull { it.startsWith("__EXIT:") }?.removePrefix("__EXIT:")?.trim()?.toIntOrNull() ?: -1
+        code to out.lines().filterNot { it.startsWith("__EXIT:") }.joinToString("\n")
+    }
+
+    private fun mountedCard(): PublicVolume {
+        waitVolume(10_000) { it.mounted }?.let { return it }
+        publicVolumes().forEach { TestPrep.shell("sm mount ${it.id}") }
+        return waitVolume(30_000) { it.mounted } ?: error("no SD card: " + TestPrep.shell("sm list-volumes all"))
+    }
+
     @Test
     fun b_formatAsRootWithChosenFileSystem() {
         assumeTrue("su available", TestPrep.shell("su 0 id").contains("uid=0"))
-        for (fs in listOf(FileSystem.EXFAT, FileSystem.FAT32)) {
-            val volume = waitVolume { it.mounted } ?: error("no virtual disk: " + TestPrep.shell("sm list-volumes all"))
-            val tool = fs.tool.firstNotNullOfOrNull { t -> TestPrep.shell("su 0 which $t").lines().firstOrNull { it.startsWith("/") }?.trim() }
-            if (tool == null) continue
-            val script = File("/sdcard/Download/pliko-format.sh")
-            script.writeText(VolumeTools.formatScript(volume, fs, tool, "PLIKO TEST"))
-            val out = TestPrep.shell("su 0 sh ${script.absolutePath}")
-            var after = waitVolume(30_000) { it.id == volume.id && it.mounted }
-            if (after == null) {
-                // Leave the card usable for the next tests, then report.
-                val state = TestPrep.shell("sm list-volumes all")
-                TestPrep.shell("sm mount ${volume.id}")
-                waitVolume(30_000) { it.id == volume.id && it.mounted }
-                error("${fs.label}: not mounted after format. Output: $out / $state")
-            }
-            assertTrue("${fs.label} remount failed: $out / ${TestPrep.shell("sm list-volumes all")}", after != null)
+        val root = execAs(su = true)
+        val formatter = app.pliko.core.storage.VolumeFormatter(root)
+        var tested = 0
+        for (fs in listOf(FileSystem.FAT32, FileSystem.EXFAT)) {
+            val tool = fs.tool.firstNotNullOfOrNull { t -> root(VolumeTools.findToolScript(fs)).second.lines().firstOrNull { it.startsWith("/") }?.trim() } ?: continue
+            val volume = mountedCard()
+            val after = runCatching { formatter.format(volume, fs, tool, "PLIKO TEST") }
+                .getOrElse { e -> mountedCard(); throw AssertionError("${fs.label}: ${e.message} / ${TestPrep.shell("sm list-volumes all")}", e) }
             val type = mountType(after)
-            assertTrue("${fs.label}: mounted as $type ($out)", type == (if (fs == FileSystem.FAT32) "vfat" else "exfat") || type == "fuseblk" || type == null)
+            assertTrue("${fs.label}: mounted as $type", type == null || type == (if (fs == FileSystem.FAT32) "vfat" else "exfat"))
+            tested++
         }
-        File("/sdcard/Download/pliko-format.sh").delete()
+        assertTrue("no formatting tool found", tested > 0)
     }
 
     @Test
     fun c_formatLikeShizuku() {
-        val volume = waitVolume { it.mounted } ?: run {
-            publicVolumes().forEach { TestPrep.shell("sm mount ${it.id}") }
-            waitVolume { it.mounted }
-        } ?: error("no SD card: " + TestPrep.shell("sm list-volumes all"))
-        val marker = File("/storage/${volume.uuid}/marker.txt")
-        runCatching { marker.writeText("x") }
+        val volume = mountedCard()
+        runCatching { File("/storage/${volume.uuid}/marker.txt").writeText("x") }
         // The same commands Pliko sends through Shizuku, run with shell rights.
-        TestPrep.shell("sm unmount ${volume.id}")
-        val out = TestPrep.shell("sm format ${volume.id}")
-        var after: PublicVolume? = null
-        for (i in 1..8) {
-            TestPrep.shell("sm mount ${volume.id}")
-            after = waitVolume(5_000) { it.id == volume.id && it.mounted }
-            if (after != null) break
-        }
-        assertTrue("shell format failed: $out / ${TestPrep.shell("sm list-volumes all")}", after != null)
-        assertTrue(!File("/storage/${after!!.uuid}/marker.txt").exists())
+        val after = app.pliko.core.storage.VolumeFormatter(execAs(su = false)).format(volume, null, null, "")
+        assertTrue(!File("/storage/${after.uuid}/marker.txt").exists())
+        File("/sdcard/Download/pliko-cmd.sh").delete()
     }
 }

@@ -55,10 +55,8 @@ class VolumeAdmin(private val container: AppContainer) {
 
     /** Formats [volume]. [fs] null = the system's automatic choice (Shizuku and root). */
     fun format(mode: AdminMode, volume: PublicVolume, fs: FileSystem?, tool: String?, label: String): Result<Unit> = runCatching {
-        val script = if (fs == null || tool == null) VolumeTools.systemFormatScript(volume)
-        else VolumeTools.formatScript(volume, fs, tool, label)
-        val (code, out) = exec(mode, script)
-        if (code != 0) error(out.lines().lastOrNull { it.isNotBlank() } ?: "exit $code")
+        app.pliko.core.storage.VolumeFormatter({ exec(mode, it) }).format(volume, fs, tool, label)
+        Unit
     }
 
     fun eject(mode: AdminMode, volume: PublicVolume): Result<Unit> = runCatching {
