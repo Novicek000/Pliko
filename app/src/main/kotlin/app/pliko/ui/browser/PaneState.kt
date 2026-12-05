@@ -59,7 +59,7 @@ class PaneState(
     fun refresh() {
         loadJob?.cancel()
         val target = path
-        loadJob = scope.launch {
+        loadJob = scope.launch(Dispatchers.Main.immediate) {
             loading = true
             val result = withContext(Dispatchers.IO) { runCatching { source.list(target) } }
             if (target != path) return@launch
@@ -122,7 +122,7 @@ class PaneState(
             return
         }
         val base = path
-        searchJob = scope.launch {
+        searchJob = scope.launch(Dispatchers.Main.immediate) {
             searching = true
             val found = mutableListOf<FileEntry>()
             withContext(Dispatchers.IO) {

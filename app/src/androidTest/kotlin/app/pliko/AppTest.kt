@@ -20,6 +20,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
@@ -50,14 +51,21 @@ class AppTest {
         fun setUp() {
             val pkg = InstrumentationRegistry.getInstrumentation().targetContext.packageName
             shell("appops set $pkg MANAGE_EXTERNAL_STORAGE allow")
-            shell("rm -rf $TEST_DIR")
-            shell("mkdir -p $TEST_DIR/Folder")
             shell("mkdir -p ${shotsDir.absolutePath}")
+            resetFixtures()
+        }
+
+        fun resetFixtures() {
+            File(TEST_DIR).deleteRecursively()
+            File(TEST_DIR, "Folder").mkdirs()
             File(TEST_DIR, "plik1.txt").writeText("Hello Pliko")
             File(TEST_DIR, "notatki.md").writeText("# Pliko")
             File(TEST_DIR, "Folder/w_srodku.txt").writeText("x")
         }
     }
+
+    @Before
+    fun fixtures() = resetFixtures()
 
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()

@@ -62,7 +62,7 @@ class BrowserController(
         onDone: () -> Unit,
     ) {
         if (items.isEmpty()) return
-        job = scope.launch {
+        job = scope.launch(Dispatchers.Main.immediate) {
             var remembered: ConflictChoice? = null
             val title = if (move) R.string.moving else R.string.copying
             operation = OperationUi(title, 0f, items.first().name)
@@ -115,7 +115,7 @@ class BrowserController(
     }
 
     fun delete(items: List<FileEntry>, source: FileSource, onDone: () -> Unit) {
-        job = scope.launch {
+        job = scope.launch(Dispatchers.Main.immediate) {
             operation = OperationUi(R.string.deleting, null, items.firstOrNull()?.name ?: "")
             try {
                 val result = withContext(Dispatchers.IO) { container.fileOperations.delete(source, items) }
@@ -139,7 +139,7 @@ class BrowserController(
         }
 
     fun createFolder(source: FileSource, dir: String, name: String, onDone: () -> Unit) {
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             val r = withContext(Dispatchers.IO) { runCatching { source.createDirectory(PathUtils.join(dir, name.trim())) } }
             r.onFailure { toast(R.string.op_failed, it.message ?: "") }
             onDone()
@@ -147,7 +147,7 @@ class BrowserController(
     }
 
     fun rename(source: FileSource, entry: FileEntry, newName: String, onDone: () -> Unit) {
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             val r = withContext(Dispatchers.IO) { runCatching { source.rename(entry.path, newName.trim()) } }
             r.onSuccess { if (source.id == "local") container.tags.pathChanged(entry.path, it.path) }
             r.onFailure { toast(R.string.op_failed, it.message ?: "") }
