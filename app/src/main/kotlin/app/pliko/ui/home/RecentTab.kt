@@ -120,7 +120,7 @@ fun RecentTab() {
                     item(key = "g:$day:$index") {
                         RecentCard(g,
                             onFolder = { navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, g.folderPath)) },
-                            onFile = { FileIntents.open(context, it.entry) },
+                            onFile = { FileIntents.openLocal(context, navigator, it.entry) },
                         )
                     }
                 }

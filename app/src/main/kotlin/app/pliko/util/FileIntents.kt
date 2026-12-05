@@ -26,6 +26,12 @@ object FileIntents {
     fun uriFor(context: Context, file: File): Uri =
         FileProvider.getUriForFile(context, "${context.packageName}.files", file)
 
+    /** Opens a local file: text files in Pliko's editor, everything else with another app. */
+    fun openLocal(context: Context, navigator: app.pliko.ui.Navigator, entry: FileEntry) {
+        if (app.pliko.core.text.TextFiles.isText(entry.name)) navigator.push(app.pliko.ui.Screen.TextEditor("local", entry.path, entry.name))
+        else open(context, entry)
+    }
+
     fun open(context: Context, entry: FileEntry, chooser: Boolean = false) {
         val uri = runCatching { uriFor(context, File(entry.path)) }.getOrElse {
             Toast.makeText(context, R.string.no_app_to_open, Toast.LENGTH_SHORT).show(); return

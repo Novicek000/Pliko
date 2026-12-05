@@ -46,6 +46,12 @@ import java.net.URL
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class FeaturesTest {
+    companion object {
+        @JvmStatic
+        @org.junit.BeforeClass
+        fun prepare() = TestPrep.skipStartup()
+    }
+
     private val root = "/sdcard"
     private val testDir = "$root/AAA_PlikoTest"
     private val shotsDir = File("$root/Download/pliko-ci")

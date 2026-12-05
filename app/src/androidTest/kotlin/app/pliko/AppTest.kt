@@ -51,6 +51,7 @@ class AppTest {
         fun setUp() {
             val pkg = InstrumentationRegistry.getInstrumentation().targetContext.packageName
             shell("appops set $pkg MANAGE_EXTERNAL_STORAGE allow")
+            TestPrep.skipStartup()
             shell("mkdir -p ${shotsDir.absolutePath}")
             resetFixtures()
         }

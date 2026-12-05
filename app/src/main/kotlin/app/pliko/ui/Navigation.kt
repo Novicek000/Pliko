@@ -44,6 +44,8 @@ sealed interface Screen {
     data class SyncEdit(val id: String?) : Screen
     data object StorageAnalysis : Screen
     data class FolderPicker(val title: String, val requestId: Long) : Screen
+    data class TextEditor(val sourceId: String, val path: String, val name: String) : Screen
+    data object WhatsNew : Screen
 }
 
 /** Where an opened archive came from. */

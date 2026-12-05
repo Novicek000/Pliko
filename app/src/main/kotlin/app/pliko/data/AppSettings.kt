@@ -38,6 +38,11 @@ data class Settings(
     val googleClientId: String = "",
     val googleClientSecret: String = "",
     val oneDriveClientId: String = "",
+    val webCustomPassword: String = "",
+    val onboardingDone: Boolean = false,
+    val introEveryLaunch: Boolean = false,
+    val lastSeenVersion: String? = null,
+    val transferNotifications: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
@@ -69,6 +74,11 @@ class AppSettings(private val context: Context) {
         val googleId = stringPreferencesKey("key_google_id")
         val googleSecret = stringPreferencesKey("key_google_secret")
         val oneDrive = stringPreferencesKey("key_onedrive")
+        val webPassword = stringPreferencesKey("web_password")
+        val onboarding = booleanPreferencesKey("onboarding_done")
+        val introAlways = booleanPreferencesKey("intro_every_launch")
+        val lastSeen = stringPreferencesKey("last_seen_version")
+        val transferNotif = booleanPreferencesKey("transfer_notifications")
     }
 
     val flow: Flow<Settings> = context.dataStore.data.map { p ->
@@ -98,6 +108,11 @@ class AppSettings(private val context: Context) {
             googleClientId = p[Keys.googleId] ?: "",
             googleClientSecret = p[Keys.googleSecret] ?: "",
             oneDriveClientId = p[Keys.oneDrive] ?: "",
+            webCustomPassword = p[Keys.webPassword] ?: "",
+            onboardingDone = p[Keys.onboarding] ?: false,
+            introEveryLaunch = p[Keys.introAlways] ?: false,
+            lastSeenVersion = p[Keys.lastSeen],
+            transferNotifications = p[Keys.transferNotif] ?: true,
         )
     }
 
@@ -132,6 +147,12 @@ class AppSettings(private val context: Context) {
         it[Keys.googleSecret] = googleSecret.trim()
         it[Keys.oneDrive] = oneDrive.trim()
     }
+
+    suspend fun setWebCustomPassword(v: String) = context.dataStore.edit { it[Keys.webPassword] = v }
+    suspend fun setOnboardingDone(v: Boolean) = context.dataStore.edit { it[Keys.onboarding] = v }
+    suspend fun setIntroEveryLaunch(v: Boolean) = context.dataStore.edit { it[Keys.introAlways] = v }
+    suspend fun setLastSeenVersion(v: String) = context.dataStore.edit { it[Keys.lastSeen] = v }
+    suspend fun setTransferNotifications(v: Boolean) = context.dataStore.edit { it[Keys.transferNotif] = v }
 
     /** Synchronous snapshot for code that runs outside coroutines (file sources). */
     @Volatile var current: Settings = Settings()

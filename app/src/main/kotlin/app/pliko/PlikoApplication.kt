@@ -36,6 +36,7 @@ class PlikoApplication : Application(), ImageLoaderFactory {
         super.onCreate()
         container = AppContainer(this)
         app.pliko.util.Format.init(this)
+        app.pliko.util.AppVisibility.install(this)
         container.start()
     }
 

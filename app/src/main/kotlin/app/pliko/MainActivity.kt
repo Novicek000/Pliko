@@ -46,6 +46,7 @@ import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import app.pliko.ui.Navigator
 import app.pliko.ui.Screen
 import app.pliko.ui.browser.BrowserScreen
@@ -62,6 +63,8 @@ import app.pliko.ui.update.UpdateDialog
 class MainActivity : FragmentActivity() {
     /** An archive handed to us with "Open with" (VIEW intent), waiting to be opened. */
     private val pendingView = mutableStateOf<Uri?>(null)
+    /** A screen requested by a notification or the Quick Settings tile. */
+    private val pendingScreen = mutableStateOf<Screen?>(null)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -70,6 +73,11 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun takeViewIntent(intent: Intent?) {
+        when {
+            intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_WEB -> pendingScreen.value = Screen.WebAccess
+            intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_DRIVE -> pendingScreen.value = Screen.NetworkDrive
+            intent?.action == "android.service.quicksettings.action.QS_TILE_PREFERENCES" -> pendingScreen.value = Screen.WebAccess
+        }
         val data = intent?.data ?: return
         if (intent.action == Intent.ACTION_VIEW && data.scheme != "pliko") pendingView.value = data
     }
@@ -77,6 +85,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) takeViewIntent(intent)
+        val freshStart = savedInstanceState == null
         val container = (application as PlikoApplication).container
         setContent {
             val settings by container.settings.flow.collectAsState(initial = null)
@@ -89,14 +98,78 @@ class MainActivity : FragmentActivity() {
                     enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                     onDispose {}
                 }
-                App(s, pendingView)
+                Startup(s, freshStart) { App(s, pendingView, pendingScreen) }
             }
+        }
+    }
+
+    companion object {
+        const val EXTRA_SCREEN = "app.pliko.SCREEN"
+        const val SCREEN_WEB = "web_access"
+        const val SCREEN_DRIVE = "network_drive"
+    }
+}
+
+private enum class Phase { INTRO, ONBOARDING, WHATS_NEW, APP }
+
+/**
+ * Intro animation (first start, or every start when enabled in Settings), first setup
+ * (file access, notifications) and "What's new" after an update, then the app.
+ */
+@androidx.compose.runtime.Composable
+private fun Startup(settings: Settings, freshStart: Boolean, content: @androidx.compose.runtime.Composable () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val container = (context.applicationContext as PlikoApplication).container
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // Decided once, from the settings as they were at start.
+    val plan = rememberSaveable {
+        val existingUser = settings.lastSeenVersion != null || hasStorageAccess(context)
+        val notes = if (settings.lastSeenVersion == null && (settings.onboardingDone || !existingUser)) emptyList<String>()
+        else app.pliko.ui.intro.ReleaseNotesRepository.sinceLastSeen(context, settings.lastSeenVersion).map { it.version }
+        ArrayList(listOf(
+            (!settings.onboardingDone || (settings.introEveryLaunch && freshStart)).toString(),
+            (!settings.onboardingDone).toString(),
+        ) + notes)
+    }
+    val showIntro = plan[0].toBoolean()
+    val needsOnboarding = plan[1].toBoolean()
+    val notes = remember { plan.drop(2).mapNotNull { app.pliko.ui.intro.ReleaseNotesRepository.load(context, it) } }
+    LaunchedEffect(Unit) {
+        // Nothing to announce: remember this version right away.
+        if (notes.isEmpty() && settings.lastSeenVersion != BuildConfig.VERSION_NAME) container.settings.setLastSeenVersion(BuildConfig.VERSION_NAME)
+    }
+    fun next(after: Phase): Phase = when {
+        after < Phase.ONBOARDING && needsOnboarding -> Phase.ONBOARDING
+        after < Phase.WHATS_NEW && notes.isNotEmpty() -> Phase.WHATS_NEW
+        else -> Phase.APP
+    }
+    var phase by rememberSaveable { mutableStateOf(if (showIntro) Phase.INTRO else next(Phase.INTRO)) }
+    AnimatedContent(
+        targetState = phase,
+        transitionSpec = { fadeIn(androidx.compose.animation.core.tween(250)) togetherWith fadeOut(androidx.compose.animation.core.tween(200)) },
+        label = "startup",
+    ) { p ->
+        when (p) {
+            Phase.INTRO -> app.pliko.ui.intro.IntroScreen { phase = next(Phase.INTRO) }
+            Phase.ONBOARDING -> app.pliko.ui.intro.OnboardingScreen {
+                scope.launch { container.settings.setOnboardingDone(true) }
+                phase = next(Phase.ONBOARDING)
+            }
+            Phase.WHATS_NEW -> app.pliko.ui.intro.WhatsNewScreen(notes) {
+                scope.launch { container.settings.setLastSeenVersion(BuildConfig.VERSION_NAME) }
+                phase = Phase.APP
+            }
+            Phase.APP -> content()
         }
     }
 }
 
 @androidx.compose.runtime.Composable
-private fun App(settings: Settings, pendingView: androidx.compose.runtime.MutableState<Uri?>) {
+private fun App(
+    settings: Settings,
+    pendingView: androidx.compose.runtime.MutableState<Uri?>,
+    pendingScreen: androidx.compose.runtime.MutableState<Screen?>,
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     var granted by remember { mutableStateOf(hasStorageAccess(context)) }
@@ -118,6 +191,12 @@ private fun App(settings: Settings, pendingView: androidx.compose.runtime.Mutabl
     val navigator = remember { Navigator() }
     CompositionLocalProvider(LocalNavigator provides navigator) {
         BackHandler(enabled = navigator.stack.size > 1) { navigator.pop() }
+        val requested = pendingScreen.value
+        LaunchedEffect(requested) {
+            val target = requested ?: return@LaunchedEffect
+            pendingScreen.value = null
+            if (navigator.current != target) navigator.push(target)
+        }
         val viewUri = pendingView.value
         LaunchedEffect(viewUri) {
             val uri = viewUri ?: return@LaunchedEffect
@@ -155,6 +234,11 @@ private fun App(settings: Settings, pendingView: androidx.compose.runtime.Mutabl
                     is Screen.SyncEdit -> SyncEditScreen(screen)
                     Screen.StorageAnalysis -> StorageAnalysisScreen()
                     is Screen.FolderPicker -> FolderPickerScreen(screen)
+                    is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
+                    Screen.WhatsNew -> {
+                        val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
+                        app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }
+                    }
                 }
             }
         }

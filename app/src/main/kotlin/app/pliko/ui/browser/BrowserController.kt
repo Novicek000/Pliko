@@ -44,8 +44,15 @@ class BrowserController(
     private val scope: CoroutineScope,
 ) {
     var clipboard by mutableStateOf<Clipboard?>(null)
-    var operation by mutableStateOf<OperationUi?>(null)
-        private set
+    private var operationState by mutableStateOf<OperationUi?>(null)
+    var operation: OperationUi?
+        get() = operationState
+        private set(value) {
+            operationState = value
+            // Mirror progress into the notification (TransferService).
+            if (value != null) app.pliko.transfer.Transfers.update(context.applicationContext, context.getString(value.title), value.currentName, value.fraction) { cancel() }
+            else app.pliko.transfer.Transfers.finish()
+        }
     var conflict by mutableStateOf<ConflictRequest?>(null)
         private set
     var passwordRequest by mutableStateOf<PasswordRequest?>(null)
@@ -57,6 +64,7 @@ class BrowserController(
 
     private fun toast(@StringRes res: Int, vararg args: Any) {
         val text = context.getString(res, *args)
+        app.pliko.transfer.Transfers.message(text)
         mainHandler.post { app.pliko.util.MainToast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show() }
     }
 

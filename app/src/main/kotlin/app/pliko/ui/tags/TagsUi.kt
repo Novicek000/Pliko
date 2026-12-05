@@ -134,7 +134,7 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
                     Box {
                         Column(Modifier.fillMaxWidth().combinedClickable(
                             onClick = {
-                                if (e.isDirectory) navigator.push(Screen.Browser(e.path, e.name)) else FileIntents.open(context, e)
+                                if (e.isDirectory) navigator.push(Screen.Browser(e.path, e.name)) else FileIntents.openLocal(context, navigator, e)
                             },
                             onLongClick = { menuFor = e },
                         )) {

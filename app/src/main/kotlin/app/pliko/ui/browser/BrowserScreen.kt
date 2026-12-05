@@ -235,6 +235,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 pane.navigateTo(entry.path)
             }
             opensAsArchive(entry.name) -> openArchive(src, entry)
+            app.pliko.core.text.TextFiles.isText(entry.name) -> navigator.push(Screen.TextEditor(src.id, entry.path, entry.name))
             else -> controller.openFile(src, entry)
         }
     }

@@ -170,6 +170,12 @@ fun SettingsScreen() {
                     }
                 }
             }
+            Spacer(Modifier.height(12.dp))
+            CardGroup {
+                SwitchRow(stringResource(R.string.intro_every_launch), s.introEveryLaunch, subtitle = stringResource(R.string.intro_every_launch_desc)) { v ->
+                    scope.launch { container.settings.setIntroEveryLaunch(v) }
+                }
+            }
 
             SectionHeader(stringResource(R.string.advanced_access))
             val shizukuState by container.shizuku.state.collectAsState()
@@ -234,7 +240,10 @@ fun SettingsScreen() {
             CardGroup {
                 SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }
                 ListRow(stringResource(R.string.recently_deleted), { navigator.push(Screen.Trash) }, showDivider = true)
-                ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) })
+                ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) }, showDivider = true)
+                SwitchRow(stringResource(R.string.transfer_notifications), s.transferNotifications, subtitle = stringResource(R.string.transfer_notifications_desc)) { v ->
+                    scope.launch { container.settings.setTransferNotifications(v) }
+                }
             }
 
             SectionHeader(stringResource(R.string.updates))
@@ -262,6 +271,7 @@ fun SettingsScreen() {
             Spacer(Modifier.height(12.dp))
             CardGroup {
                 ListRow(stringResource(R.string.version), {}, subtitle = BuildConfig.VERSION_NAME, trailing = null, showDivider = true, enabled = true)
+                ListRow(stringResource(R.string.whats_new), { navigator.push(Screen.WhatsNew) }, showDivider = true)
                 ListRow(stringResource(R.string.open_github), onClick = {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${BuildConfig.GITHUB_REPO}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }, subtitle = stringResource(R.string.about_text))
@@ -273,9 +283,10 @@ fun SettingsScreen() {
 }
 
 @Composable
-private fun SwitchRow(title: String, checked: Boolean, divider: Boolean = false, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(title: String, checked: Boolean, divider: Boolean = false, subtitle: String? = null, onChange: (Boolean) -> Unit) {
     ListRow(
         title = title,
+        subtitle = subtitle,
         onClick = { onChange(!checked) },
         trailing = {
             Switch(

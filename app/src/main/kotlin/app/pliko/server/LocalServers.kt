@@ -105,7 +105,7 @@ class LocalServers(private val context: Context, private val container: AppConta
     @Synchronized
     fun startWeb(): Boolean {
         if (web?.isRunning == true) return true
-        val pw = (1..6).map { random.nextInt(10) }.joinToString("")
+        val pw = container.settings.current.webCustomPassword.ifBlank { (1..6).map { random.nextInt(10) }.joinToString("") }
         return try {
             val server = HttpServer(container.settings.current.webPort, null, WebAccessHandler(container.localSource, roots(), pw))
             server.start()
@@ -161,6 +161,7 @@ class LocalServers(private val context: Context, private val container: AppConta
     private fun update(f: (ServersState) -> ServersState) {
         val next = f(_state.value).copy(ip = wifiAddress())
         _state.value = next
+        WebAccessTileService.refresh(context)
         val intent = Intent(context, ServerService::class.java)
         if (next.anyRunning) {
             runCatching { ContextCompat.startForegroundService(context, intent) }

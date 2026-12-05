@@ -124,3 +124,30 @@ dependencies {
     androidTestImplementation(libs.compose.ui.test.junit4)
     debugImplementation(libs.compose.ui.test.manifest)
 }
+
+// docs/changelog/*.md → assets/changelog/ for the "What's new" screen shown after an update.
+abstract class ChangelogAssetsTask : DefaultTask() {
+    @get:InputDirectory
+    abstract val source: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = output.get().asFile.resolve("changelog")
+        out.deleteRecursively()
+        out.mkdirs()
+        source.get().asFile.listFiles { f -> f.name.endsWith(".md") }?.forEach { it.copyTo(out.resolve(it.name), overwrite = true) }
+    }
+}
+
+val changelogAssets = tasks.register<ChangelogAssetsTask>("changelogAssets") {
+    source.set(rootProject.layout.projectDirectory.dir("docs/changelog"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(changelogAssets, ChangelogAssetsTask::output)
+    }
+}

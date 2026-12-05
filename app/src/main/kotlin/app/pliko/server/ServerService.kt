@@ -27,38 +27,29 @@ class ServerService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val servers = (application as PlikoApplication).container.localServers
-        if (intent?.action == ACTION_STOP) {
-            servers.stopAll()
-            stopSelf()
-            return START_NOT_STICKY
+        when (intent?.action) {
+            ACTION_STOP -> { servers.stopAll(); stopSelf(); return START_NOT_STICKY }
+            ACTION_STOP_WEB -> { servers.stopWeb(); return START_NOT_STICKY }
+            ACTION_STOP_DRIVE -> { servers.stopDrive(); return START_NOT_STICKY }
         }
         val state = servers.state.value
+        val nm = getSystemService(NotificationManager::class.java)
         if (!state.anyRunning) {
+            nm.cancel(NOTIFICATION_SECOND)
             stopSelf()
             return START_NOT_STICKY
         }
         ensureChannel(this)
-        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        val stop = PendingIntent.getService(this, 1, Intent(this, ServerService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
-        val ip = state.ip ?: "–"
-        val lines = buildList {
-            if (state.webRunning) add("Web Access: http://$ip:${(application as PlikoApplication).container.settings.current.webPort}")
-            if (state.davRunning) add("WebDAV: http://$ip:${(application as PlikoApplication).container.settings.current.davPort}")
-            if (state.ftpRunning) add("FTP: ftp://$ip:${(application as PlikoApplication).container.settings.current.ftpPort}")
-        }
-        val notification: Notification = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.server_notification_title))
-            .setContentText(lines.joinToString(" · "))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
-            .setOngoing(true)
-            .setContentIntent(open)
-            .addAction(0, getString(R.string.stop), stop)
-            .build()
+        val driveRunning = state.davRunning || state.ftpRunning
+        val web = if (state.webRunning) webNotification(state) else null
+        val drive = if (driveRunning) driveNotification(state) else null
+        // One notification keeps the service in the foreground, the other one is a normal ongoing one.
+        val main = web ?: drive!!
         ServiceCompat.startForeground(
-            this, 1, notification,
+            this, NOTIFICATION_MAIN, main,
             if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,
         )
+        if (web != null && drive != null) runCatching { nm.notify(NOTIFICATION_SECOND, drive) } else nm.cancel(NOTIFICATION_SECOND)
         if (wifiLock == null) {
             val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
             @Suppress("DEPRECATION")
@@ -69,7 +60,55 @@ class ServerService : Service() {
         return START_NOT_STICKY
     }
 
+    private fun open(screen: String): PendingIntent = PendingIntent.getActivity(
+        this, screen.hashCode(),
+        Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_SCREEN, screen).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    private fun action(action: String, code: Int): PendingIntent =
+        PendingIntent.getService(this, code, Intent(this, ServerService::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE)
+
+    private fun webNotification(state: ServersState): Notification {
+        val settings = (application as PlikoApplication).container.settings.current
+        val address = state.ip?.let { "http://$it:${settings.webPort}" } ?: getString(R.string.no_wifi)
+        val text = getString(R.string.notif_web_text, address, state.webPassword)
+        return NotificationCompat.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(getString(R.string.notif_web_title))
+            .setContentText(text.replace("\n", " · "))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setOngoing(true)
+            .setSilent(true)
+            .setContentIntent(open(MainActivity.SCREEN_WEB))
+            .addAction(0, getString(R.string.notif_turn_off), action(ACTION_STOP_WEB, 2))
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .build()
+    }
+
+    private fun driveNotification(state: ServersState): Notification {
+        val settings = (application as PlikoApplication).container.settings.current
+        val ip = state.ip ?: "–"
+        val lines = buildList {
+            if (state.davRunning) add("WebDAV: http://$ip:${settings.davPort}/")
+            if (state.ftpRunning) add("FTP: ftp://$ip:${settings.ftpPort}/")
+            add(getString(R.string.notif_drive_login, settings.serverUser, state.serverPassword))
+        }
+        return NotificationCompat.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(getString(R.string.notif_drive_title))
+            .setContentText(lines.first())
+            .setStyle(NotificationCompat.BigTextStyle().bigText(lines.joinToString("\n")))
+            .setOngoing(true)
+            .setSilent(true)
+            .setContentIntent(open(MainActivity.SCREEN_DRIVE))
+            .addAction(0, getString(R.string.notif_turn_off), action(ACTION_STOP_DRIVE, 3))
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .build()
+    }
+
     override fun onDestroy() {
+        getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_SECOND)
         runCatching { wifiLock?.release() }
         runCatching { wakeLock?.release() }
         super.onDestroy()
@@ -78,6 +117,10 @@ class ServerService : Service() {
     companion object {
         const val CHANNEL = "servers"
         const val ACTION_STOP = "app.pliko.STOP_SERVERS"
+        const val ACTION_STOP_WEB = "app.pliko.STOP_WEB"
+        const val ACTION_STOP_DRIVE = "app.pliko.STOP_DRIVE"
+        const val NOTIFICATION_MAIN = 1
+        const val NOTIFICATION_SECOND = 2
 
         fun ensureChannel(context: Context) {
             val nm = context.getSystemService(NotificationManager::class.java)

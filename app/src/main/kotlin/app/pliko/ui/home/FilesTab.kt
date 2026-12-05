@@ -196,19 +196,16 @@ fun FilesTab() {
                     onClick = { navigator.push(Screen.Browser("/", systemLabel)) },
                     leading = { IconTile(Icons.Default.Memory, CategoryColors.system) }, showDivider = true,
                 )
-                val rootLabel = stringResource(R.string.system_root)
-                ListRow(
-                    title = rootLabel,
-                    subtitle = stringResource(R.string.system_root_desc) + if (settings.rootEnabled) "" else " · " + stringResource(R.string.root_off),
-                    onClick = {
-                        if (settings.rootEnabled) navigator.push(Screen.Browser("/", rootLabel, sourceId = "root"))
-                        else {
-                            app.pliko.util.MainToast.makeText(context, R.string.root_enable_first, android.widget.Toast.LENGTH_LONG).show()
-                            navigator.push(Screen.Settings)
-                        }
-                    },
-                    leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
-                )
+                // "System (Root)" appears only after root is allowed in Settings.
+                if (settings.rootEnabled) {
+                    val rootLabel = stringResource(R.string.system_root)
+                    ListRow(
+                        title = rootLabel,
+                        subtitle = stringResource(R.string.system_root_desc),
+                        onClick = { navigator.push(Screen.Browser("/", rootLabel, sourceId = "root")) },
+                        leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
+                    )
+                }
                 ListRow(
                     title = stringResource(R.string.web_access), subtitle = stringResource(R.string.web_access_desc),
                     onClick = { navigator.push(Screen.WebAccess) }, leading = { IconTile(Icons.Default.Language, CategoryColors.web) },

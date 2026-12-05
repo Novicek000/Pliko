@@ -82,6 +82,8 @@ fun WebAccessScreen() {
     val settings by container.settings.flow.collectAsState(initial = container.settings.current)
     val askNotifications = rememberNotificationAsk()
     var port by remember(settings.webPort) { mutableStateOf(settings.webPort.toString()) }
+    var customPassword by remember(settings.webCustomPassword) { mutableStateOf(settings.webCustomPassword.isNotEmpty()) }
+    var password by remember(settings.webCustomPassword) { mutableStateOf(settings.webCustomPassword) }
     var busy by remember { mutableStateOf(false) }
 
     SubScreen(stringResource(R.string.web_access)) {
@@ -108,16 +110,53 @@ fun WebAccessScreen() {
                 }
                 CopyRow(stringResource(R.string.password), state.webPassword, divider = false)
             }
-            HelpText(stringResource(R.string.web_access_running_help))
+            HelpText(stringResource(if (settings.webCustomPassword.isNotEmpty()) R.string.web_access_running_help_custom else R.string.web_access_running_help))
         } else {
             SectionHeader(stringResource(R.string.options))
+            CardGroup {
+                SwitchListRow(stringResource(R.string.web_custom_password), customPassword, subtitle = stringResource(R.string.web_custom_password_desc)) { v ->
+                    customPassword = v
+                    if (!v) scope.launch { container.settings.setWebCustomPassword("") }
+                }
+            }
+            if (customPassword) {
+                FormField(password, { password = it.filter { c -> !c.isWhitespace() }.take(32) }, stringResource(R.string.password), supporting = stringResource(R.string.web_password_rules))
+            }
             FormField(port, { port = it.filter(Char::isDigit).take(5) }, stringResource(R.string.server_port), number = true)
             SecondaryButton(stringResource(R.string.save), {
                 val p = port.toIntOrNull()?.takeIf { it in 1024..65535 }
-                if (p == null) {
-                    app.pliko.util.MainToast.makeText(context, R.string.port_invalid, android.widget.Toast.LENGTH_SHORT).show()
-                } else scope.launch { container.settings.setPorts(p, settings.ftpPort, settings.davPort) }
+                when {
+                    p == null -> app.pliko.util.MainToast.makeText(context, R.string.port_invalid, android.widget.Toast.LENGTH_SHORT).show()
+                    customPassword && password.length < 4 -> app.pliko.util.MainToast.makeText(context, R.string.web_password_rules, android.widget.Toast.LENGTH_SHORT).show()
+                    else -> scope.launch {
+                        container.settings.setPorts(p, settings.ftpPort, settings.davPort)
+                        container.settings.setWebCustomPassword(if (customPassword) password else "")
+                        app.pliko.util.MainToast.makeText(context, R.string.saved, android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }
             })
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            SectionHeader(stringResource(R.string.web_tile))
+            HelpText(stringResource(R.string.web_tile_help))
+            SecondaryButton(stringResource(R.string.web_tile_add), {
+                val sbm = context.getSystemService(android.app.StatusBarManager::class.java)
+                runCatching {
+                    sbm.requestAddTileService(
+                        android.content.ComponentName(context, app.pliko.server.WebAccessTileService::class.java),
+                        context.getString(R.string.web_access),
+                        android.graphics.drawable.Icon.createWithResource(context, R.drawable.ic_tile_web),
+                        context.mainExecutor,
+                    ) { result ->
+                        if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+                            app.pliko.util.MainToast.makeText(context, R.string.web_tile_already, android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            })
+        } else {
+            SectionHeader(stringResource(R.string.web_tile))
+            HelpText(stringResource(R.string.web_tile_help))
         }
         Spacer(Modifier.height(24.dp))
     }

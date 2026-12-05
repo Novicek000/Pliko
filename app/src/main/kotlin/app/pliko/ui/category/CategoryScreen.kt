@@ -81,14 +81,14 @@ fun CategoryScreen(screen: Screen.CategoryList) {
                 modifier = Modifier.fillMaxSize().navigationBarsPadding(),
             ) {
                 items(list, key = { it.path }) { e ->
-                    Column(Modifier.padding(2.dp).aspectRatio(1f).clickable { FileIntents.open(context, e) }) {
+                    Column(Modifier.padding(2.dp).aspectRatio(1f).clickable { FileIntents.openLocal(context, navigator, e) }) {
                         FileIcon(e, 120.dp, Modifier.fillMaxSize())
                     }
                 }
             }
             else -> LazyColumn(Modifier.fillMaxSize().navigationBarsPadding()) {
                 items(list, key = { it.path }) { e ->
-                    Column(Modifier.fillMaxWidth().clickable { FileIntents.open(context, e) }) {
+                    Column(Modifier.fillMaxWidth().clickable { FileIntents.openLocal(context, navigator, e) }) {
                         Row(Modifier.padding(start = 24.dp, end = 16.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                             FileIcon(e, 52.dp)
                             Spacer(Modifier.width(20.dp))
