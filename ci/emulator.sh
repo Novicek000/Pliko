@@ -11,6 +11,9 @@ adb wait-for-device
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+# Hide "Pixel Launcher isn't responding" dialogs of the slow CI emulator
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 
 log "== Install"
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulator.log
