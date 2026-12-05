@@ -43,6 +43,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -178,6 +182,19 @@ fun SettingsScreen() {
                 }
             }
 
+            SectionHeader(stringResource(R.string.anim_section))
+            CardGroup {
+                SwitchRow(stringResource(R.string.anim_enabled), s.animationsEnabled, divider = s.animationsEnabled) { v ->
+                    scope.launch { container.settings.setAnimationsEnabled(v) }
+                }
+                if (s.animationsEnabled) AnimationSettings(s) { style, speed ->
+                    scope.launch {
+                        if (style != null) container.settings.setAnimationStyle(style)
+                        if (speed != null) container.settings.setAnimationSpeed(speed)
+                    }
+                }
+            }
+
             SectionHeader(stringResource(R.string.advanced_access))
             val shizukuState by container.shizuku.state.collectAsState()
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { container.shizuku.refresh() }
@@ -301,6 +318,98 @@ fun SettingsScreen() {
         }
     }
     release?.let { UpdateDialog(it) { release = null } }
+}
+
+private fun animationName(style: app.pliko.data.AnimationStyle) = when (style) {
+    app.pliko.data.AnimationStyle.FLOW -> R.string.anim_flow
+    app.pliko.data.AnimationStyle.SLIDE -> R.string.anim_slide
+    app.pliko.data.AnimationStyle.ZOOM -> R.string.anim_zoom
+    app.pliko.data.AnimationStyle.LIFT -> R.string.anim_lift
+    app.pliko.data.AnimationStyle.CLASSIC -> R.string.anim_classic
+}
+
+private fun animationDesc(style: app.pliko.data.AnimationStyle) = when (style) {
+    app.pliko.data.AnimationStyle.FLOW -> R.string.anim_flow_desc
+    app.pliko.data.AnimationStyle.SLIDE -> R.string.anim_slide_desc
+    app.pliko.data.AnimationStyle.ZOOM -> R.string.anim_zoom_desc
+    app.pliko.data.AnimationStyle.LIFT -> R.string.anim_lift_desc
+    app.pliko.data.AnimationStyle.CLASSIC -> R.string.anim_classic_desc
+}
+
+/** Style chips, a live preview that replays on every change, and the speed slider. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun AnimationSettings(s: app.pliko.data.Settings, onChange: (app.pliko.data.AnimationStyle?, Float?) -> Unit) {
+    val colors = Pliko.colors
+    var speed by remember(s.animationSpeed) { mutableStateOf(s.animationSpeed) }
+    val motion = app.pliko.ui.theme.Motion(s.animationStyle, speed, true)
+    var replay by remember { mutableStateOf(0) }
+    val t = remember { androidx.compose.animation.core.Animatable(1f) }
+    var forward by remember { mutableStateOf(true) }
+    LaunchedEffect(s.animationStyle, s.animationSpeed, replay) {
+        forward = !forward
+        t.snapTo(0f)
+        t.animateTo(1f, androidx.compose.animation.core.tween(motion.folderDuration(), easing = app.pliko.ui.theme.Motion.Emphasized))
+    }
+    Column(Modifier.padding(20.dp)) {
+        Text(stringResource(R.string.anim_style), color = colors.text, style = MaterialTheme.typography.bodyLarge)
+        Spacer(Modifier.height(10.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            app.pliko.data.AnimationStyle.entries.forEach { style ->
+                val sel = s.animationStyle == style
+                Text(
+                    stringResource(animationName(style)),
+                    color = if (sel) colors.onAccent else colors.text,
+                    maxLines = 1, softWrap = false,
+                    modifier = Modifier.clip(CircleShape)
+                        .background(if (sel) colors.accent else colors.search)
+                        .clickable { if (sel) replay++ else onChange(style, null) }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(animationDesc(s.animationStyle)), color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(12.dp))
+        // Preview: a mini folder list; tap to play again.
+        Box(
+            Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(14.dp)).background(colors.background)
+                .clickable { replay++ }.testTag("anim_preview"),
+        ) {
+            Column(
+                Modifier.fillMaxSize().padding(12.dp).graphicsLayer {
+                    with(motion) { folderEnter(t.value, forward, size.width, size.height) }
+                },
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                repeat(3) { i ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(22.dp).clip(RoundedCornerShape(5.dp)).background(if (i == 0) colors.accent else colors.accent.copy(alpha = 0.45f)))
+                        Spacer(Modifier.width(10.dp))
+                        Box(Modifier.height(10.dp).fillMaxWidth(if (i == 1) 0.45f else 0.65f).clip(CircleShape).background(colors.textSecondary.copy(alpha = 0.35f)))
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.anim_speed), color = colors.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.anim_speed_value, java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols(java.util.Locale("pl"))).format(speed)), color = colors.accent, style = MaterialTheme.typography.bodyMedium)
+        }
+        Slider(
+            value = speed,
+            onValueChange = { speed = (it * 4).let { v -> kotlin.math.round(v) } / 4f },
+            onValueChangeFinished = { onChange(null, speed) },
+            valueRange = 0.5f..2f,
+            steps = 5,
+            colors = SliderDefaults.colors(thumbColor = colors.accent, activeTrackColor = colors.accent),
+            modifier = Modifier.testTag("anim_speed"),
+        )
+        Row(Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.anim_slower), color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.anim_faster), color = colors.textSecondary, style = MaterialTheme.typography.bodySmall)
+        }
+    }
 }
 
 @Composable

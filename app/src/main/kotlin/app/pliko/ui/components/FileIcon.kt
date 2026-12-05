@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -33,6 +35,16 @@ import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
 import java.io.File
 
+/**
+ * Greyed-out version of a colour for hidden files and folders: mostly grey, with a hint of the
+ * original hue so a blue or orange accent still shows through.
+ */
+fun Color.muted(): Color {
+    val grey = 0.299f * red + 0.587f * green + 0.114f * blue
+    val g = Color(grey, grey, grey, alpha)
+    return lerp(this, g, 0.6f).let { lerp(it, Color(0xFF9AA0A6), 0.15f) }
+}
+
 @Composable
 fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) {
     val kind = FileTypes.kindOf(entry)
@@ -43,7 +55,7 @@ fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) 
                 "documents" -> { { SmallBadge(Icons.Default.Description, CategoryColors.documents, size) } }
                 else -> null
             }
-            FolderGlyph(Pliko.colors.accent, modifier.size(size), badge)
+            FolderGlyph(if (entry.isHidden) Pliko.colors.accent.muted() else Pliko.colors.accent, modifier.size(size), badge)
         }
         FileKind.IMAGE, FileKind.VIDEO -> {
             val context = LocalContext.current
@@ -51,12 +63,13 @@ fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) 
                 model = ImageRequest.Builder(context).data(File(entry.path)).size(256).crossfade(true).build(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = modifier.size(size).clip(RoundedCornerShape(size * 0.18f)),
-                loading = { KindTile(kind, size) },
-                error = { KindTile(kind, size) },
+                modifier = modifier.size(size).clip(RoundedCornerShape(size * 0.18f))
+                    .then(if (entry.isHidden) Modifier.graphicsLayer { alpha = 0.5f } else Modifier),
+                loading = { KindTile(kind, size, muted = entry.isHidden) },
+                error = { KindTile(kind, size, muted = entry.isHidden) },
             )
         }
-        else -> KindTile(kind, size, modifier)
+        else -> KindTile(kind, size, modifier, muted = entry.isHidden)
     }
 }
 
@@ -71,7 +84,7 @@ private fun SmallBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, co
 }
 
 @Composable
-fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier) {
+fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier, muted: Boolean = false) {
     val (icon, color) = when (kind) {
         FileKind.IMAGE -> Icons.Default.Image to CategoryColors.photos
         FileKind.VIDEO -> Icons.Default.Movie to CategoryColors.videos
@@ -83,6 +96,6 @@ fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier) {
         else -> Icons.AutoMirrored.Filled.InsertDriveFile to Color(0xFF8E8E93)
     }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        IconTile(icon, color, size = size * 0.8f, iconSize = size * 0.46f)
+        IconTile(icon, if (muted) color.muted() else color, size = size * 0.8f, iconSize = size * 0.46f)
     }
 }

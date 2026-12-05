@@ -53,6 +53,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
@@ -102,7 +109,8 @@ private class EditorState {
     var loaded by mutableStateOf<Loaded>(Loaded.Loading)
     var value by mutableStateOf(TextFieldValue(""))
     var saved by mutableStateOf("")
-    var editing by mutableStateOf(true)
+    /** Files open in view mode; "Edytuj" switches to editing. */
+    var editing by mutableStateOf(false)
     var preview by mutableStateOf(false)
     var wrap by mutableStateOf(true)
     var fontSize by mutableStateOf(15)
@@ -151,7 +159,7 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
             state.value = TextFieldValue(result.decoded.text)
             state.saved = result.decoded.text
             state.preview = TextFiles.isMarkdown(screen.name)
-            state.editing = !state.preview
+            state.editing = false
         }
         state.loaded = result
     }
@@ -234,11 +242,16 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                 Column(Modifier.weight(1f).padding(start = 8.dp)) {
                     Text((if (dirty) "• " else "") + screen.name, color = Pliko.colors.text, fontSize = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     ok?.let {
-                        Text(
-                            it.decoded.charset.displayName() + " · " + (if (it.decoded.lineSeparator == "\r\n") "CRLF" else "LF") +
-                                if (readOnly) " · " + stringResource(R.string.editor_read_only) else "",
-                            color = Pliko.colors.textSecondary, fontSize = 12.sp, maxLines = 1,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                            val editingNow = !readOnly && state.editing && !state.preview
+                            ModeChip(editingNow)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                it.decoded.charset.displayName() + " · " + (if (it.decoded.lineSeparator == "\r\n") "CRLF" else "LF") +
+                                    if (readOnly) " · " + stringResource(R.string.editor_read_only) else "",
+                                color = Pliko.colors.textSecondary, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
                 if (ok != null) {
@@ -288,54 +301,90 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
         val textStyle = TextStyle(
             color = Pliko.colors.text,
             fontSize = state.fontSize.sp,
-            lineHeight = (state.fontSize * 1.45f).sp,
+            lineHeight = (state.fontSize * 1.5f).sp,
             fontFamily = if (mono) FontFamily.Monospace else FontFamily.Default,
         )
-        Box(Modifier.weight(1f).fillMaxWidth().imePadding().navigationBarsPadding()) {
-            when (val l = state.loaded) {
-                Loaded.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
-                is Loaded.Error -> Text(
-                    stringResource(R.string.editor_open_failed, l.message),
-                    color = Pliko.colors.textSecondary, modifier = Modifier.align(Alignment.Center).padding(32.dp),
-                )
-                is Loaded.Ok -> Column(Modifier.fillMaxSize()) {
-                    if (l.big) {
-                        Text(
-                            stringResource(if (l.truncated) R.string.editor_truncated else R.string.editor_too_big),
-                            color = Pliko.colors.textSecondary, fontSize = 13.sp,
-                            modifier = Modifier.fillMaxWidth().background(Pliko.colors.card).padding(horizontal = 20.dp, vertical = 8.dp),
-                        )
-                    }
-                    when {
-                        state.preview -> MarkdownView(state.value.text, Modifier.fillMaxSize())
-                        l.big -> LargeTextView(state.value.text, textStyle, state.wrap)
-                        else -> {
-                            val horizontal = rememberScrollState()
-                            val vertical = rememberScrollState()
-                            Box(
-                                Modifier.fillMaxSize().verticalScroll(vertical)
-                                    .let { if (state.wrap) it else it.horizontalScroll(horizontal) },
-                            ) {
-                                BasicTextField(
-                                    value = state.value,
-                                    onValueChange = { v ->
-                                        if (v.text != state.value.text) {
-                                            state.undo.addLast(state.value)
-                                            if (state.undo.size > 200) state.undo.removeFirst()
-                                        }
-                                        state.value = v
-                                    },
-                                    readOnly = readOnly || !state.editing,
-                                    textStyle = textStyle,
-                                    cursorBrush = SolidColor(Pliko.colors.accent),
-                                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
-                                    modifier = (if (state.wrap) Modifier.fillMaxWidth() else Modifier.widthIn(min = 400.dp))
-                                        .padding(horizontal = 16.dp, vertical = 12.dp)
-                                        .testTag("editor_text"),
-                                )
+        val editingNow = ok != null && !readOnly && state.editing && !state.preview
+        val frame by androidx.compose.animation.animateColorAsState(
+            if (editingNow) Pliko.colors.accent else Pliko.colors.divider, label = "frame",
+        )
+        Box(
+            Modifier.weight(1f).fillMaxWidth().imePadding().navigationBarsPadding()
+                .padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 10.dp),
+        ) {
+            // The text sits on a rounded "sheet" with its own surface colour, so it no longer melts into the background.
+            Box(
+                Modifier.fillMaxSize().clip(RoundedCornerShape(20.dp)).background(Pliko.colors.card)
+                    .border(if (editingNow) 2.dp else 1.dp, frame, RoundedCornerShape(20.dp)),
+            ) {
+                when (val l = state.loaded) {
+                    Loaded.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
+                    is Loaded.Error -> Text(
+                        stringResource(R.string.editor_open_failed, l.message),
+                        color = Pliko.colors.textSecondary, modifier = Modifier.align(Alignment.Center).padding(32.dp),
+                    )
+                    is Loaded.Ok -> Column(Modifier.fillMaxSize()) {
+                        if (l.big) {
+                            Text(
+                                stringResource(if (l.truncated) R.string.editor_truncated else R.string.editor_too_big),
+                                color = Pliko.colors.textSecondary, fontSize = 13.sp,
+                                modifier = Modifier.fillMaxWidth().background(Pliko.colors.accent.copy(alpha = 0.08f)).padding(horizontal = 20.dp, vertical = 8.dp),
+                            )
+                        }
+                        when {
+                            state.preview -> MarkdownView(state.value.text, Modifier.fillMaxSize())
+                            l.big -> LargeTextView(state.value.text, textStyle, state.wrap)
+                            else -> {
+                                val horizontal = rememberScrollState()
+                                val vertical = rememberScrollState()
+                                var layout by remember { mutableStateOf<androidx.compose.ui.text.TextLayoutResult?>(null) }
+                                val lineStarts = remember(state.value.text) {
+                                    val t = state.value.text
+                                    buildList { add(0); t.forEachIndexed { i, c -> if (c == '\n') add(i + 1) } }
+                                }
+                                val numbers = lineStarts.size <= MAX_NUMBERED_LINES
+                                Row(Modifier.fillMaxSize().verticalScroll(vertical)) {
+                                    if (numbers) LineGutter(lineStarts, layout, state.fontSize)
+                                    Box(Modifier.weight(1f).let { if (state.wrap) it else it.horizontalScroll(horizontal) }) {
+                                        BasicTextField(
+                                            value = state.value,
+                                            onValueChange = { v ->
+                                                if (v.text != state.value.text) {
+                                                    state.undo.addLast(state.value)
+                                                    if (state.undo.size > 200) state.undo.removeFirst()
+                                                }
+                                                state.value = v
+                                            },
+                                            readOnly = !editingNow,
+                                            textStyle = textStyle,
+                                            cursorBrush = SolidColor(Pliko.colors.accent),
+                                            onTextLayout = { layout = it },
+                                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+                                            modifier = (if (state.wrap) Modifier.fillMaxWidth() else Modifier.widthIn(min = 400.dp))
+                                                .padding(start = if (numbers) 10.dp else 18.dp, end = 16.dp, top = 14.dp, bottom = 80.dp)
+                                                .testTag("editor_text"),
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
+                }
+                // View mode first: a clear button switches to editing.
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = ok != null && !readOnly && !editingNow && !dirty,
+                    enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.8f),
+                    exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.8f),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                ) {
+                    androidx.compose.material3.ExtendedFloatingActionButton(
+                        onClick = { state.preview = false; state.editing = true },
+                        containerColor = Pliko.colors.accent,
+                        contentColor = Pliko.colors.onAccent,
+                        icon = { Icon(Icons.Default.Edit, null) },
+                        text = { Text(stringResource(R.string.editor_edit)) },
+                        modifier = Modifier.testTag("editor_edit_fab"),
+                    )
                 }
             }
         }
@@ -361,6 +410,61 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     }
 }
 
+private const val MAX_NUMBERED_LINES = 3000
+
+/** "Podgląd" / "Edycja" pill in the title bar, so the current mode is always visible. */
+@Composable
+private fun ModeChip(editing: Boolean) {
+    val colors = Pliko.colors
+    Row(
+        Modifier.clip(CircleShape).background(if (editing) colors.accent else colors.accent.copy(alpha = 0.12f))
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            if (editing) Icons.Default.Edit else Icons.Default.Visibility, null,
+            tint = if (editing) colors.onAccent else colors.accent, modifier = Modifier.size(12.dp),
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(
+            stringResource(if (editing) R.string.editor_mode_edit else R.string.editor_mode_view),
+            color = if (editing) colors.onAccent else colors.accent, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1,
+        )
+    }
+}
+
+/** Line numbers next to the text, aligned with wrapped lines using the text layout. */
+@Composable
+private fun LineGutter(lineStarts: List<Int>, layout: androidx.compose.ui.text.TextLayoutResult?, fontSize: Int) {
+    val colors = Pliko.colors
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val digits = lineStarts.size.toString().length
+    val width = (digits * fontSize * 0.62f + 22f).dp
+    val height = layout?.let { with(density) { it.size.height.toDp() } } ?: 0.dp
+    Box(
+        Modifier.width(width).background(colors.accent.copy(alpha = 0.05f))
+            .padding(top = 14.dp, bottom = 80.dp).height(height),
+    ) {
+        if (layout != null) {
+            val textLength = layout.layoutInput.text.length
+            lineStarts.forEachIndexed { i, start ->
+                val line = layout.getLineForOffset(start.coerceAtMost(textLength))
+                val top = layout.getLineTop(line).toInt()
+                Text(
+                    (i + 1).toString(),
+                    color = colors.textSecondary.copy(alpha = 0.55f),
+                    fontSize = (fontSize * 0.82f).sp,
+                    lineHeight = (fontSize * 1.5f).sp,
+                    fontFamily = FontFamily.Monospace,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                    modifier = Modifier.fillMaxWidth().padding(end = 8.dp)
+                        .offset { androidx.compose.ui.unit.IntOffset(0, top) },
+                )
+            }
+        }
+    }
+}
+
 /** Read-only view for big files: one lazy row per line, so it stays fast. */
 @Composable
 private fun LargeTextView(text: String, style: TextStyle, wrap: Boolean) {
@@ -371,7 +475,15 @@ private fun LargeTextView(text: String, style: TextStyle, wrap: Boolean) {
             Modifier.fillMaxSize().let { if (wrap) it else it.horizontalScroll(horizontal) }
                 .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            itemsIndexed(lines) { _, line -> Text(line, style = style, softWrap = wrap) }
+            itemsIndexed(lines) { i, line ->
+                Row {
+                    Text(
+                        (i + 1).toString(), style = style.copy(color = Pliko.colors.textSecondary.copy(alpha = 0.6f), fontFamily = FontFamily.Monospace),
+                        modifier = Modifier.widthIn(min = 44.dp).padding(end = 10.dp),
+                    )
+                    Text(line, style = style, softWrap = wrap)
+                }
+            }
         }
     }
 }

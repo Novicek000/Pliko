@@ -192,7 +192,8 @@ private fun App(
         return
     }
     val navigator = remember { Navigator() }
-    CompositionLocalProvider(LocalNavigator provides navigator) {
+    val motion = app.pliko.ui.theme.Motion(settings.animationStyle, settings.animationSpeed, settings.animationsEnabled)
+    CompositionLocalProvider(LocalNavigator provides navigator, app.pliko.ui.theme.LocalMotion provides motion) {
         BackHandler(enabled = navigator.stack.size > 1) { navigator.pop() }
         LaunchedEffect(Unit) {
             container.storageMonitor.attached.collect { name ->
@@ -219,7 +220,7 @@ private fun App(
         }
         AnimatedContent(
             targetState = navigator.stack.lastIndex to navigator.current,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            transitionSpec = { motion.screen(forward = targetState.first >= initialState.first) },
             contentKey = { it.first to it.second },
             label = "screen",
         ) { (depth, screen) ->

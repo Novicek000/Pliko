@@ -1,5 +1,7 @@
 package app.pliko.ui.browser
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -51,6 +53,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -65,7 +69,10 @@ import app.pliko.core.fs.SortField
 import app.pliko.core.fs.SortOrder
 import app.pliko.ui.components.EmptyState
 import app.pliko.ui.components.FileIcon
+import app.pliko.ui.theme.LocalMotion
+import app.pliko.ui.theme.Motion
 import app.pliko.ui.theme.Pliko
+import kotlinx.coroutines.flow.first
 import app.pliko.util.Format
 
 @Composable
@@ -199,7 +206,25 @@ fun PaneContent(
         onActivate()
         pane.toggle(e)
     }
-    Box(modifier.fillMaxSize()) {
+    // Folder change animation (style and speed from Settings).
+    val motion = LocalMotion.current
+    var shownPath by remember(pane) { mutableStateOf(pane.path) }
+    var forward by remember(pane) { mutableStateOf(true) }
+    val enter = remember(pane) { Animatable(1f) }
+    LaunchedEffect(pane, pane.path) {
+        if (pane.path == shownPath) return@LaunchedEffect
+        forward = PathUtils.isSameOrDescendant(shownPath, pane.path)
+        shownPath = pane.path
+        if (!motion.enabled) { enter.snapTo(1f); return@LaunchedEffect }
+        enter.snapTo(0f)
+        snapshotFlow { pane.loading }.first { !it }
+        enter.animateTo(1f, tween(motion.folderDuration(), easing = Motion.Emphasized))
+    }
+    Box(
+        modifier.fillMaxSize().clipToBounds().graphicsLayer {
+            if (!pane.loading && enter.value < 1f) with(motion) { folderEnter(enter.value, forward, size.width, size.height) }
+        },
+    ) {
         when {
             pane.searchQuery != null && pane.searching && items.isEmpty() ->
                 CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
@@ -262,7 +287,7 @@ private fun ListItemRow(
             FileIcon(e, 52.dp)
             Spacer(Modifier.width(20.dp))
             Column(Modifier.weight(1f)) {
-                Text(e.name, color = colors.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(e.name, color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     if (showPath) (e.parentPath ?: "") else Format.subtitle(context, e),
                     color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -308,7 +333,7 @@ private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClic
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(e.name, color = colors.text, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
+        Text(e.name, color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
         Text(
             if (e.isDirectory) (if (e.childCount >= 0) Format.items(context, e.childCount) else "") else Format.size(e.size),
             color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1,

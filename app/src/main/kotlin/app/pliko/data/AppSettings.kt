@@ -15,6 +15,9 @@ private val Context.dataStore by preferencesDataStore(name = "settings")
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** Screen and folder transition styles. FLOW is the default; CLASSIC is the plain fade of earlier versions. */
+enum class AnimationStyle { FLOW, SLIDE, ZOOM, LIFT, CLASSIC }
+
 data class Settings(
     val showHidden: Boolean = false,
     val showSafeShortcut: Boolean = true,
@@ -43,6 +46,10 @@ data class Settings(
     val introEveryLaunch: Boolean = false,
     val lastSeenVersion: String? = null,
     val transferNotifications: Boolean = true,
+    val animationsEnabled: Boolean = true,
+    val animationStyle: AnimationStyle = AnimationStyle.FLOW,
+    /** 0.5 = twice as slow, 2.0 = twice as fast. */
+    val animationSpeed: Float = 1f,
 ) {
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
@@ -79,6 +86,9 @@ class AppSettings(private val context: Context) {
         val introAlways = booleanPreferencesKey("intro_every_launch")
         val lastSeen = stringPreferencesKey("last_seen_version")
         val transferNotif = booleanPreferencesKey("transfer_notifications")
+        val animOn = booleanPreferencesKey("animations_enabled")
+        val animStyle = stringPreferencesKey("animation_style")
+        val animSpeed = androidx.datastore.preferences.core.floatPreferencesKey("animation_speed")
     }
 
     val flow: Flow<Settings> = context.dataStore.data.map { p ->
@@ -113,9 +123,15 @@ class AppSettings(private val context: Context) {
             introEveryLaunch = p[Keys.introAlways] ?: false,
             lastSeenVersion = p[Keys.lastSeen],
             transferNotifications = p[Keys.transferNotif] ?: true,
+            animationsEnabled = p[Keys.animOn] ?: true,
+            animationStyle = p[Keys.animStyle]?.let { runCatching { AnimationStyle.valueOf(it) }.getOrNull() } ?: AnimationStyle.FLOW,
+            animationSpeed = (p[Keys.animSpeed] ?: 1f).coerceIn(0.5f, 2f),
         )
     }
 
+    suspend fun setAnimationsEnabled(v: Boolean) = context.dataStore.edit { it[Keys.animOn] = v }
+    suspend fun setAnimationStyle(v: AnimationStyle) = context.dataStore.edit { it[Keys.animStyle] = v.name }
+    suspend fun setAnimationSpeed(v: Float) = context.dataStore.edit { it[Keys.animSpeed] = v.coerceIn(0.5f, 2f) }
     suspend fun setShowHidden(v: Boolean) = context.dataStore.edit { it[Keys.showHidden] = v }
     suspend fun setShowSafeShortcut(v: Boolean) = context.dataStore.edit { it[Keys.showSafe] = v }
     suspend fun setAccent(argb: Int) = context.dataStore.edit { it[Keys.accent] = argb }

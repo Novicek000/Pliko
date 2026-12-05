@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.pliko.transfer.Transfers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -69,6 +70,10 @@ class NewFeaturesTest {
         runBlocking {
             container.settings.setWebCustomPassword("")
             container.settings.setRootEnabled(false)
+            container.settings.setShowHidden(false)
+            container.settings.setAnimationsEnabled(true)
+            container.settings.setAnimationStyle(app.pliko.data.AnimationStyle.FLOW)
+            container.settings.setAnimationSpeed(1f)
         }
     }
 
@@ -138,6 +143,11 @@ class NewFeaturesTest {
         openTestFolder()
         text("plik1.txt").performClick()
         waitText("Hello Pliko")
+        // Opens in view mode first.
+        waitText("Podgląd")
+        screenshot("40-editor-view")
+        rule.onNodeWithTag("editor_edit_fab").performClick()
+        waitText("Edycja")
         screenshot("40-editor")
         rule.onNodeWithTag("editor_text").performTextReplacement("Hello Pliko\nNowa linia")
         waitFor("save button") { rule.onAllNodesWithContentDescription("Zapisz").fetchSemanticsNodes().isNotEmpty() }
@@ -163,6 +173,8 @@ class NewFeaturesTest {
         rule.onAllNodesWithContentDescription("Następny").onFirst().performClick()
         screenshot("41-editor-search")
         rule.onAllNodesWithContentDescription("Zamknij").onFirst().performClick()
+        rule.onNodeWithTag("editor_edit_fab").performClick()
+        waitText("Edycja")
         rule.onNodeWithTag("editor_text").performTextReplacement("#!/bin/sh\necho Łódź\n")
         rule.onAllNodesWithContentDescription("Zapisz").onFirst().performClick()
         waitFor("saved in cp1250 with CRLF") {
@@ -296,5 +308,39 @@ class NewFeaturesTest {
         waitFor("manual clear removed older files") { !tenMinutes.exists() }
         assertTrue(fresh.exists())
         fresh.delete()
+    }
+
+    @Test
+    fun animationSettingsAndHiddenFiles() {
+        File(testDir, ".ukryty_folder").mkdirs()
+        File(testDir, ".ukryty.txt").writeText("x")
+        home()
+        rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
+        waitText("Ustawienia")
+        text("Ustawienia").performClick()
+        waitText("Styl animacji")
+        text("Styl animacji").performScrollTo()
+        waitText("Płynne wsunięcie", substring = true)
+        text("Zoom").performClick()
+        waitFor("style saved") { runBlocking { container.settings.flow.first().animationStyle } == app.pliko.data.AnimationStyle.ZOOM }
+        waitText("Nowy ekran wyrasta", substring = true)
+        rule.onNodeWithTag("anim_preview").performScrollTo()
+        screenshot("60-animation-settings")
+        text("Classic").performClick()
+        waitFor("classic saved") { runBlocking { container.settings.flow.first().animationStyle } == app.pliko.data.AnimationStyle.CLASSIC }
+        runBlocking {
+            container.settings.setAnimationStyle(app.pliko.data.AnimationStyle.SLIDE)
+            container.settings.setShowHidden(true)
+        }
+        // Back home and into the test folder with hidden files shown (greyed out).
+        rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()
+        openTestFolder()
+        waitText(".ukryty_folder")
+        waitText(".ukryty.txt")
+        screenshot("61-hidden-files")
+        // Animations off: folders still open.
+        runBlocking { container.settings.setAnimationsEnabled(false) }
+        text(".ukryty_folder").performClick()
+        waitText("Brak plików")
     }
 }
