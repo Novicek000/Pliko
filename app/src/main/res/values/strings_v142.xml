@@ -8,8 +8,8 @@
     <string name="anim_zoom">Zoom</string>
     <string name="anim_lift">Lift</string>
     <string name="anim_classic">Classic</string>
-    <string name="anim_flow_desc">Płynne wsunięcie z lekkim przybliżeniem (domyślna).</string>
-    <string name="anim_slide_desc">Cała strona przesuwa się w bok, jak kartki.</string>
+    <string name="anim_flow_desc">Płynne wsunięcie z lekkim przybliżeniem.</string>
+    <string name="anim_slide_desc">Cała strona przesuwa się w bok, jak kartki (domyślna).</string>
     <string name="anim_zoom_desc">Nowy ekran wyrasta ze środka, poprzedni się oddala.</string>
     <string name="anim_lift_desc">Ekran delikatnie unosi się od dołu.</string>
     <string name="anim_classic_desc">Proste przenikanie, jak w poprzednich wersjach.</string>

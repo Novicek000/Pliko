@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.GraphicsLayerScope
 import app.pliko.data.AnimationStyle
 
 /** The user's animation choice: style, speed (1 = normal, 2 = twice as fast) and an off switch. */
-data class Motion(val style: AnimationStyle = AnimationStyle.FLOW, val speed: Float = 1f, val enabled: Boolean = true) {
+data class Motion(val style: AnimationStyle = AnimationStyle.SLIDE, val speed: Float = 1f, val enabled: Boolean = true) {
     /** [base] milliseconds adjusted to the chosen speed. */
     fun ms(base: Int): Int = if (!enabled) 0 else (base / speed.coerceIn(0.5f, 2f)).toInt()
 

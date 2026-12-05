@@ -3,6 +3,15 @@ package app.pliko
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -58,5 +67,31 @@ class UpdateScreenTest {
         rule.onNodeWithText("Później").performClick()
         rule.waitForIdle()
         assertTrue(closed)
+    }
+
+    @Test
+    fun cometProgressAnimates() {
+        var p by androidx.compose.runtime.mutableStateOf(0.2f)
+        rule.setContent {
+            PlikoTheme(Color(0xFF2F7BF6), ThemeMode.DARK) {
+                androidx.compose.foundation.layout.Box(
+                    androidx.compose.ui.Modifier.fillMaxSize().background(app.pliko.ui.theme.Pliko.colors.background),
+                    contentAlignment = androidx.compose.ui.Alignment.Center,
+                ) {
+                    app.pliko.ui.update.CometProgress(
+                        p, Color(0xFF2F7BF6), Color(0xFF2F7BF6).copy(alpha = 0.14f),
+                        androidx.compose.ui.Modifier.fillMaxWidth().padding(24.dp).height(26.dp).testTag("comet"),
+                    )
+                }
+            }
+        }
+        rule.onNodeWithTag("comet").assertIsDisplayed()
+        p = 0.64f
+        SystemClock.sleep(1200)
+        rule.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.let { bmp ->
+            val dir = File("/sdcard/Download/pliko-ci").apply { mkdirs() }
+            FileOutputStream(File(dir, "update_comet.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
+        }
     }
 }

@@ -15,7 +15,7 @@ private val Context.dataStore by preferencesDataStore(name = "settings")
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-/** Screen and folder transition styles. FLOW is the default; CLASSIC is the plain fade of earlier versions. */
+/** Screen and folder transition styles. SLIDE is the default; CLASSIC is the plain fade of earlier versions. */
 enum class AnimationStyle { FLOW, SLIDE, ZOOM, LIFT, CLASSIC }
 
 data class Settings(
@@ -47,7 +47,7 @@ data class Settings(
     val lastSeenVersion: String? = null,
     val transferNotifications: Boolean = true,
     val animationsEnabled: Boolean = true,
-    val animationStyle: AnimationStyle = AnimationStyle.FLOW,
+    val animationStyle: AnimationStyle = AnimationStyle.SLIDE,
     /** 0.5 = twice as slow, 2.0 = twice as fast. */
     val animationSpeed: Float = 1f,
 ) {
@@ -124,7 +124,7 @@ class AppSettings(private val context: Context) {
             lastSeenVersion = p[Keys.lastSeen],
             transferNotifications = p[Keys.transferNotif] ?: true,
             animationsEnabled = p[Keys.animOn] ?: true,
-            animationStyle = p[Keys.animStyle]?.let { runCatching { AnimationStyle.valueOf(it) }.getOrNull() } ?: AnimationStyle.FLOW,
+            animationStyle = p[Keys.animStyle]?.let { runCatching { AnimationStyle.valueOf(it) }.getOrNull() } ?: AnimationStyle.SLIDE,
             animationSpeed = (p[Keys.animSpeed] ?: 1f).coerceIn(0.5f, 2f),
         )
     }

@@ -72,7 +72,7 @@ class NewFeaturesTest {
             container.settings.setRootEnabled(false)
             container.settings.setShowHidden(false)
             container.settings.setAnimationsEnabled(true)
-            container.settings.setAnimationStyle(app.pliko.data.AnimationStyle.FLOW)
+            container.settings.setAnimationStyle(app.pliko.data.AnimationStyle.SLIDE)
             container.settings.setAnimationSpeed(1f)
         }
     }
@@ -320,7 +320,7 @@ class NewFeaturesTest {
         text("Ustawienia").performClick()
         waitText("Styl animacji")
         text("Styl animacji").performScrollTo()
-        waitText("Płynne wsunięcie", substring = true)
+        waitText("Cała strona przesuwa się", substring = true)
         text("Zoom").performClick()
         waitFor("style saved") { runBlocking { container.settings.flow.first().animationStyle } == app.pliko.data.AnimationStyle.ZOOM }
         waitText("Nowy ekran wyrasta", substring = true)

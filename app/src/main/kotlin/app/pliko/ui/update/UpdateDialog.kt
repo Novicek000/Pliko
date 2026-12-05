@@ -36,7 +36,6 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -50,7 +49,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -211,25 +209,30 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
                 item { Spacer(Modifier.height(16.dp)) }
             }
             Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 22.dp, vertical = 10.dp)) {
-                AnimatedContent(progress, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "update") { p ->
-                    if (p == null) {
+                // Keyed on "downloading or not" only, so the percentage changing doesn't cross-fade (blink) the whole row.
+                AnimatedContent(progress != null, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "update") { downloading ->
+                    if (!downloading) {
                         Button(
                             onClick = { start() },
                             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent),
                             modifier = Modifier.fillMaxWidth().height(52.dp),
                         ) { Text(stringResource(R.string.update_download), fontSize = 16.sp) }
                     } else {
+                        val p = progress ?: 100
+                        val shownPct by androidx.compose.animation.core.animateIntAsState(p, androidx.compose.animation.core.tween(400), label = "pct")
                         Column(
-                            Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(26.dp))
-                                .background(colors.card).padding(horizontal = 18.dp),
-                            verticalArrangement = Arrangement.Center,
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
+                                .background(colors.card).padding(horizontal = 18.dp, vertical = 10.dp)
+                                .testTag("update_progress"),
                         ) {
-                            Text(stringResource(R.string.update_downloading, p), color = colors.text, fontSize = 14.sp)
-                            Spacer(Modifier.height(6.dp))
-                            LinearProgressIndicator(
-                                progress = { p / 100f }, color = colors.accent, trackColor = colors.accent.copy(alpha = 0.15f),
-                                strokeCap = StrokeCap.Round, modifier = Modifier.fillMaxWidth(),
-                            )
+                            Row(verticalAlignment = Alignment.Bottom) {
+                                Text(stringResource(R.string.update_downloading_label), color = colors.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                                Text(
+                                    "$shownPct%", color = colors.accent, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
+                                    style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+                                )
+                            }
+                            CometProgress(p / 100f, colors.accent, colors.accent.copy(alpha = 0.14f), Modifier.fillMaxWidth().height(26.dp))
                         }
                     }
                 }
