@@ -446,14 +446,20 @@ class BrowserController(
     }
 
     /** Returns an error string resource, or null when the name is fine. */
-    fun validateName(name: String, dir: String, source: FileSource, original: String? = null): Int? =
+    fun validateName(name: String, dir: String, source: FileSource, original: String? = null, known: List<FileEntry> = emptyList()): Int? =
         when (FileNames.validate(name)) {
             FileNames.Problem.EMPTY -> R.string.name_empty
             FileNames.Problem.ILLEGAL_CHAR, FileNames.Problem.DOT_ONLY -> R.string.name_illegal
             FileNames.Problem.TOO_LONG -> R.string.name_too_long
             null -> if (name.trim() != original && name.trim().lowercase() != original?.lowercase() &&
-                source.exists(PathUtils.join(dir, name.trim()))) R.string.name_exists else null
+                nameTaken(name.trim(), dir, source, known)) R.string.name_exists else null
         }
+
+    // Called while typing (main thread): only local storage is asked directly, other sources
+    // (network, cloud, root shell) are checked against the listing already on screen.
+    private fun nameTaken(name: String, dir: String, source: FileSource, known: List<FileEntry>): Boolean =
+        if (source.id == "local" && !container.localSource.isRestricted(dir)) source.exists(PathUtils.join(dir, name))
+        else known.any { it.name.equals(name, ignoreCase = true) }
 
     fun createFolder(source: FileSource, dir: String, name: String, onDone: () -> Unit) {
         scope.launch(Dispatchers.Main.immediate) {

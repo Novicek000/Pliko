@@ -469,7 +469,7 @@ fun BrowserScreen(screen: Screen.Browser) {
             label = stringResource(R.string.folder_name),
             initial = "",
             isDirectory = true,
-            validate = { controller.validateName(it, active.path, src) },
+            validate = { controller.validateName(it, active.path, src, known = active.entries) },
             onConfirm = { name -> dialog = null; controller.createFolder(src, active.path, name) { active.refresh() } },
             onDismiss = { dialog = null },
         )
@@ -478,7 +478,7 @@ fun BrowserScreen(screen: Screen.Browser) {
             label = stringResource(if (d.entry.isDirectory) R.string.folder_name else R.string.file_name),
             initial = d.entry.name,
             isDirectory = d.entry.isDirectory,
-            validate = { controller.validateName(it, d.entry.parentPath ?: "/", src, d.entry.name) },
+            validate = { controller.validateName(it, d.entry.parentPath ?: "/", src, d.entry.name, known = active.entries) },
             onConfirm = { name ->
                 dialog = null
                 active.clearSelection()
