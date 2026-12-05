@@ -53,7 +53,7 @@ fun NameDialog(
     var value by remember { mutableStateOf(TextFieldValue(initial, TextRange(0, selectEnd))) }
     val error = if (value.text == initial && initial.isNotEmpty()) null else validate(value.text)
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    LaunchedEffect(Unit) { requestFocusSafely(focus) }
     val canConfirm = error == null && value.text.isNotBlank() && value.text != initial
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -195,4 +195,15 @@ fun TagPickerDialog(tags: List<Tag>, onPick: (Tag) -> Unit, onCreate: () -> Unit
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/**
+ * Dialog content is attached a frame or two after composition, so a plain
+ * requestFocus() in LaunchedEffect can throw. Retry for a short while instead.
+ */
+suspend fun requestFocusSafely(focus: FocusRequester) {
+    repeat(20) {
+        if (runCatching { focus.requestFocus() }.isSuccess) return
+        kotlinx.coroutines.delay(25)
+    }
 }
