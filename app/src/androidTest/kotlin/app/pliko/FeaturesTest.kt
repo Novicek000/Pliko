@@ -411,6 +411,8 @@ class FeaturesTest {
     fun systemFilesBrowse() {
         openFromHome("System")
         waitText("system", 20_000)
+        // The list can be longer than the screen: scroll to the last folder.
+        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("vendor"))
         waitText("vendor")
         screenshot("38-system")
         assertFalse(rule.onAllNodesWithText("Ta lokalizacja jest niedostępna").fetchSemanticsNodes().isNotEmpty())
