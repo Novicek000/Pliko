@@ -1,39 +1,51 @@
 #!/usr/bin/env bash
-# Runs inside the emulator job. Everything goes to emulator.log for annotations.
+# Runs inside the emulator job. All output also goes to emulator.log.
 set -u
-exec > >(tee emulator.log) 2>&1
 PKG=app.pliko.debug
 status=0
+log() { echo "$@" | tee -a emulator.log; }
+: > emulator.log
+mkdir -p screenshots
 
 adb wait-for-device
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
-echo "== Instrumented UI tests"
-./gradlew --no-daemon :app:connectedDebugAndroidTest || status=1
+log "== Install"
+adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulator.log
+adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee -a emulator.log
+adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 
-echo "== Pull screenshots"
-mkdir -p screenshots
-adb pull /sdcard/Download/pliko-ci/. screenshots/ || true
-ls -la screenshots || true
+log "== Instrumented UI tests"
+adb logcat -c
+adb shell am instrument -w -r $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
+cat instrument.log >> emulator.log
+grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
+if ! grep -q "^OK (" instrument.log; then
+  log "INSTRUMENTATION FAILED"
+  status=1
+fi
+adb logcat -d -b crash > crash1.log || true
+if grep -q "$PKG" crash1.log; then log "FATAL EXCEPTION during UI tests:"; cat crash1.log >> emulator.log; status=1; fi
 
-echo "== Monkey stress test (random taps, looking for crashes)"
-adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+log "== Pull screenshots"
+adb pull /sdcard/Download/pliko-ci/. screenshots/ >/dev/null 2>&1 || true
+ls screenshots | tee -a emulator.log
+
+log "== Monkey stress test"
+adb shell pm clear $PKG >/dev/null 2>&1 || true
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 adb logcat -c
 adb shell monkey -p $PKG --pct-syskeys 0 --pct-appswitch 0 --throttle 80 --ignore-security-exceptions -s 42 -v 3000 > monkey.log 2>&1
-cat monkey.log | tail -40
+tail -15 monkey.log | tee -a emulator.log
 if grep -q "// CRASH" monkey.log; then
-  echo "Monkey found a crash"
-  sed -n '/\/\/ CRASH/,/^\/\/ $/p' monkey.log
+  log "Monkey found a crash"
+  sed -n '/\/\/ CRASH/,/^\/\/ $/p' monkey.log | head -80 >> emulator.log
   status=1
 fi
-adb logcat -d -b crash > crash.log || true
-if grep -q "$PKG" crash.log; then
-  echo "FATAL EXCEPTION found in logcat:"
-  cat crash.log
-  status=1
-fi
-adb shell screencap -p /sdcard/after-monkey.png && adb pull /sdcard/after-monkey.png screenshots/99-after-monkey.png || true
+adb logcat -d -b crash > crash2.log || true
+if grep -q "$PKG" crash2.log; then log "FATAL EXCEPTION during monkey:"; cat crash2.log >> emulator.log; status=1; fi
+adb shell screencap -p /sdcard/after-monkey.png && adb pull /sdcard/after-monkey.png screenshots/99-after-monkey.png >/dev/null 2>&1 || true
+log "== Done, status $status"
 exit $status

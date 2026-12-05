@@ -80,15 +80,15 @@ jobs:
           script: bash ci/emulator.sh
       - name: Annotate failures
         if: failure()
-        run: python3 ci/annotate.py emulator.log app/build/outputs/androidTest-results
+        run: python3 ci/annotate.py emulator.log
       - name: Publish screenshots to ci-screenshots branch
         if: always()
         run: |
-          if [ -d screenshots ] && ls screenshots/*.png >/dev/null 2>&1; then
+          if [ -f emulator.log ]; then
             git config user.name "pliko-ci"
             git config user.email "pliko-ci@users.noreply.github.com"
-            mkdir -p /tmp/shots && cp screenshots/*.png /tmp/shots/
-            cp emulator.log /tmp/shots/ 2>/dev/null || true
+            mkdir -p /tmp/shots && cp screenshots/*.png /tmp/shots/ 2>/dev/null || true
+            cp emulator.log /tmp/shots/
             git fetch origin ci-screenshots || true
             git checkout --orphan ci-screenshots-new
             git rm -rf . >/dev/null

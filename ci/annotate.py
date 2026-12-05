@@ -41,6 +41,8 @@ def main():
             emit(m.group(1).strip()[:3000])
         for m in re.finditer(r'(FATAL EXCEPTION.*?)(?=\n\S|\Z)', text, re.S):
             emit('Crash: ' + m.group(1)[:3000])
+        for m in re.finditer(r'^INSTRUMENTATION_STATUS: stack=(.*?)(?=^INSTRUMENTATION_STATUS_CODE)', text, re.M | re.S):
+            emit('UI test failed: ' + m.group(1)[:3000])
         for m in re.finditer(r'^// CRASH: .*?(?=^// \S|\Z)', text, re.M | re.S):
             emit('Monkey crash: ' + m.group(0)[:3000])
     for d in sys.argv[2:]:
