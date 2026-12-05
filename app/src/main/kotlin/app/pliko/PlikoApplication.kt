@@ -1,6 +1,7 @@
 package app.pliko
 
 import app.pliko.sync.SyncScheduler
+import app.pliko.cache.AppCache
 import android.app.Application
 import coil.ImageLoader
 import coil.ImageLoaderFactory
@@ -78,5 +79,6 @@ class AppContainer(private val app: Application) {
         sources.vaultSource = { vault.sourceIfUnlocked() }
         scope.launch(Dispatchers.IO) { runCatching { trash.purgeExpired() } }
         SyncScheduler.reschedule(app, syncJobs.items.value)
+        runCatching { AppCache.schedule(app) }
     }
 }

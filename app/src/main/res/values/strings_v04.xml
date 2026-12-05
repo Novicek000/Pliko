@@ -62,4 +62,9 @@
     <string name="whats_new_title">Co nowego</string>
     <string name="whats_new_version">Wersja %1$s</string>
     <string name="whats_new_close">Zaczynamy</string>
+
+    <!-- Cache -->
+    <string name="cache_clear">Wyczyść pamięć podręczną</string>
+    <string name="cache_auto_desc">Stare pliki tymczasowe usuwają się same raz dziennie, gdy telefon jest nieużywany</string>
+    <string name="cache_cleared">Zwolniono %1$s</string>
 </resources>

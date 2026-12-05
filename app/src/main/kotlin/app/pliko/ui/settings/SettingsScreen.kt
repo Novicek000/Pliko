@@ -34,6 +34,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -241,9 +242,29 @@ fun SettingsScreen() {
                 SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }
                 ListRow(stringResource(R.string.recently_deleted), { navigator.push(Screen.Trash) }, showDivider = true)
                 ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) }, showDivider = true)
-                SwitchRow(stringResource(R.string.transfer_notifications), s.transferNotifications, subtitle = stringResource(R.string.transfer_notifications_desc)) { v ->
+                SwitchRow(stringResource(R.string.transfer_notifications), s.transferNotifications, divider = true, subtitle = stringResource(R.string.transfer_notifications_desc)) { v ->
                     scope.launch { container.settings.setTransferNotifications(v) }
                 }
+                var cacheSize by remember { mutableStateOf<Long?>(null) }
+                var clearing by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    cacheSize = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.pliko.cache.AppCache.size(context) }
+                }
+                ListRow(
+                    title = stringResource(R.string.cache_clear),
+                    subtitle = (cacheSize?.let { app.pliko.util.Format.size(it) + " · " } ?: "") + stringResource(R.string.cache_auto_desc),
+                    onClick = {
+                        if (clearing) return@ListRow
+                        clearing = true
+                        scope.launch {
+                            val r = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { app.pliko.cache.AppCache.clearAll(context) }
+                            cacheSize = r.remainingBytes
+                            clearing = false
+                            app.pliko.util.MainToast.makeText(context, context.getString(R.string.cache_cleared, app.pliko.util.Format.size(r.freedBytes)), android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    trailing = null,
+                )
             }
 
             SectionHeader(stringResource(R.string.updates))

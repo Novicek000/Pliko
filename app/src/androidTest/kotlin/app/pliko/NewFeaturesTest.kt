@@ -264,4 +264,26 @@ class NewFeaturesTest {
         text("Zaczynamy").performClick()
         waitText("Animacja przy uruchamianiu")
     }
+
+    @Test
+    fun cacheCleanupScheduledAndClears() {
+        val infos = androidx.work.WorkManager.getInstance(context).getWorkInfosForUniqueWork("cache-clean").get()
+        assertTrue(infos.toString(), infos.any { it.state == androidx.work.WorkInfo.State.ENQUEUED })
+        val old = File(context.cacheDir, "open/test/old.txt").apply { parentFile!!.mkdirs(); writeText("x"); setLastModified(System.currentTimeMillis() - 5L * 24 * 3600 * 1000) }
+        val fresh = File(context.cacheDir, "open/test/fresh.txt").apply { writeText("y") }
+        app.pliko.cache.AppCache.clean(context)
+        assertTrue(!old.exists() && fresh.exists())
+        home()
+        rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
+        waitText("Ustawienia")
+        text("Ustawienia").performClick()
+        waitText("Wyczyść pamięć podręczną")
+        text("Wyczyść pamięć podręczną").performScrollTo()
+        screenshot("51-cache-settings")
+        // Files used in the last minutes survive a manual clear.
+        text("Wyczyść pamięć podręczną").performClick()
+        waitText("Zwolniono", substring = true)
+        assertTrue(fresh.exists())
+        fresh.delete()
+    }
 }
