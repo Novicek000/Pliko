@@ -28,6 +28,7 @@ import app.pliko.vault.VaultManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
@@ -61,6 +62,9 @@ class AppContainer(private val app: Application) {
         ShizukuFileSource(shizuku),
         useShizuku = { settings.current.useShizuku },
         shizukuReady = { shizuku.ready() },
+        rootStorage = app.pliko.root.RootStorageSource(),
+        useRoot = { settings.current.rootEnabled && app.pliko.root.RootShell.available() },
+        rootKnownReady = { settings.current.rootEnabled && app.pliko.root.RootShell.known == true },
     )
     val http = OkHttpClient()
     val servers = ServerStore(app)
@@ -80,6 +84,10 @@ class AppContainer(private val app: Application) {
 
     fun start() {
         scope.launch { settings.flow.collect { settings.current = it } }
+        // Ask su once in the background, so Android/data via root needs no wait on the UI thread later.
+        scope.launch(Dispatchers.IO) {
+            if (settings.flow.first().rootEnabled) runCatching { app.pliko.root.RootShell.available() }
+        }
         runCatching { shizuku.start() }
         sources.vaultSource = { vault.sourceIfUnlocked() }
         scope.launch(Dispatchers.IO) { runCatching { trash.purgeExpired() } }

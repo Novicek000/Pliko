@@ -20,6 +20,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
@@ -225,6 +234,10 @@ private fun App(
             }
         }
         AnimatedContent(
+            // In landscape the navigation bar / camera cutout sit at the sides: keep content clear of them.
+            modifier = Modifier.fillMaxSize().background(app.pliko.ui.theme.Pliko.colors.background).windowInsetsPadding(
+                WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(WindowInsetsSides.Horizontal),
+            ),
             targetState = navigator.stack.lastIndex to navigator.current,
             transitionSpec = {
                 if (navigator.crossFadeNext) {
@@ -244,26 +257,26 @@ private fun App(
                     is Screen.Browser -> BrowserScreen(screen)
                     is Screen.CategoryList -> CategoryScreen(screen)
                     is Screen.TagFiles -> TagFilesScreen(screen)
-                    Screen.Settings -> SettingsScreen()
-                    Screen.Network -> NetworkScreen()
-                    is Screen.ServerEdit -> ServerEditScreen(screen)
-                    Screen.Cloud -> CloudScreen()
-                    Screen.CloudKeys -> CloudKeysScreen()
-                    Screen.Trash -> TrashScreen()
-                    Screen.Vault -> VaultScreen()
-                    Screen.WebAccess -> WebAccessScreen()
-                    Screen.NetworkDrive -> NetworkDriveScreen()
-                    Screen.Sync -> SyncScreen()
-                    is Screen.SyncEdit -> SyncEditScreen(screen)
-                    Screen.StorageAnalysis -> StorageAnalysisScreen()
-                    is Screen.FolderPicker -> FolderPickerScreen(screen)
+                    Screen.Settings -> app.pliko.ui.components.ReadableWidth { SettingsScreen() }
+                    Screen.Network -> app.pliko.ui.components.ReadableWidth { NetworkScreen() }
+                    is Screen.ServerEdit -> app.pliko.ui.components.ReadableWidth { ServerEditScreen(screen) }
+                    Screen.Cloud -> app.pliko.ui.components.ReadableWidth { CloudScreen() }
+                    Screen.CloudKeys -> app.pliko.ui.components.ReadableWidth { CloudKeysScreen() }
+                    Screen.Trash -> app.pliko.ui.components.ReadableWidth { TrashScreen() }
+                    Screen.Vault -> app.pliko.ui.components.ReadableWidth { VaultScreen() }
+                    Screen.WebAccess -> app.pliko.ui.components.ReadableWidth { WebAccessScreen() }
+                    Screen.NetworkDrive -> app.pliko.ui.components.ReadableWidth { NetworkDriveScreen() }
+                    Screen.Sync -> app.pliko.ui.components.ReadableWidth { SyncScreen() }
+                    is Screen.SyncEdit -> app.pliko.ui.components.ReadableWidth { SyncEditScreen(screen) }
+                    Screen.StorageAnalysis -> app.pliko.ui.components.ReadableWidth { StorageAnalysisScreen() }
+                    is Screen.FolderPicker -> app.pliko.ui.components.ReadableWidth { FolderPickerScreen(screen) }
                     is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
-                    is Screen.Volume -> app.pliko.ui.storage.VolumeScreen(screen)
-                    is Screen.PhotoCleaner -> app.pliko.ui.photos.PhotoCleanerScreen(screen.videos)
+                    is Screen.Volume -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.storage.VolumeScreen(screen) }
+                    is Screen.PhotoCleaner -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.photos.PhotoCleanerScreen(screen.videos) }
                     Screen.Game -> app.pliko.ui.game.FileInvadersScreen()
                     Screen.WhatsNew -> {
                         val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
-                        app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }
+                        app.pliko.ui.components.ReadableWidth(680.dp) { app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() } }
                     }
                 }
             }

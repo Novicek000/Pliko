@@ -61,6 +61,11 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.pliko.R
+import app.pliko.ui.components.Adaptive
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.widthIn
 import app.pliko.ui.permission.hasStorageAccess
 import app.pliko.ui.theme.Pliko
 
@@ -169,16 +174,21 @@ fun OnboardingScreen(demo: Boolean = false, onDone: () -> Unit) {
 
 @Composable
 private fun StepPage(icon: ImageVector, title: String, text: String, button: String, onButton: () -> Unit, skip: (() -> Unit)?) {
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+    val landscape = Adaptive.landscape()
+    val iconBox: @Composable (Dp) -> Unit = { size ->
         Box(
-            Modifier.size(112.dp).clip(RoundedCornerShape(32.dp)).background(Pliko.colors.accent.copy(alpha = 0.12f)),
+            Modifier.size(size).clip(RoundedCornerShape(size * 2 / 7)).background(Pliko.colors.accent.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
-        ) { Icon(icon, null, tint = Pliko.colors.accent, modifier = Modifier.size(56.dp)) }
-        Spacer(Modifier.height(28.dp))
-        Text(title, color = Pliko.colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(12.dp))
-        Text(text, color = Pliko.colors.textSecondary, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(36.dp))
+        ) { Icon(icon, null, tint = Pliko.colors.accent, modifier = Modifier.size(size / 2)) }
+    }
+    val texts: @Composable (TextAlign, Alignment.Horizontal) -> Unit = { align, horizontal ->
+        Column(horizontalAlignment = horizontal) {
+            Text(title, color = Pliko.colors.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, textAlign = align)
+            Spacer(Modifier.height(12.dp))
+            Text(text, color = Pliko.colors.textSecondary, fontSize = 16.sp, lineHeight = 23.sp, textAlign = align)
+        }
+    }
+    val buttons: @Composable () -> Unit = {
         Button(
             onClick = onButton,
             colors = ButtonDefaults.buttonColors(containerColor = Pliko.colors.accent, contentColor = Pliko.colors.onAccent),
@@ -186,9 +196,36 @@ private fun StepPage(icon: ImageVector, title: String, text: String, button: Str
         ) { Text(button, fontSize = 16.sp) }
         if (skip != null) {
             TextButton(onClick = skip, modifier = Modifier.padding(top = 6.dp)) { Text(stringResource(R.string.onboarding_not_now), color = Pliko.colors.textSecondary) }
-        } else {
+        } else if (!landscape) {
             Spacer(Modifier.height(54.dp))
         }
     }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        if (landscape) {
+            // Icon on the left, text and buttons on the right, so nothing is cut off on a low screen.
+            Row(
+                Modifier.widthIn(max = 760.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                iconBox(96.dp)
+                Spacer(Modifier.width(32.dp))
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.fillMaxWidth()) { texts(TextAlign.Start, Alignment.Start) }
+                    Spacer(Modifier.height(24.dp))
+                    buttons()
+                }
+            }
+        } else {
+            Column(
+                Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                iconBox(112.dp)
+                Spacer(Modifier.height(28.dp))
+                texts(TextAlign.Center, Alignment.CenterHorizontally)
+                Spacer(Modifier.height(36.dp))
+                buttons()
+            }
+        }
+    }
 }
-

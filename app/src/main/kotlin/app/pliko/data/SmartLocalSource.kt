@@ -10,13 +10,18 @@ import java.io.OutputStream
 
 /**
  * The normal "local" source. Paths inside Android/data and Android/obb (blocked for apps since
- * Android 11) are routed through Shizuku when the user turned that on.
+ * Android 11) are routed through root when root is enabled and granted, otherwise through
+ * Shizuku when the user turned that on.
  */
 class SmartLocalSource(
     private val local: LocalFileSource,
     private val shizuku: ShizukuFileSource,
     private val useShizuku: () -> Boolean,
     private val shizukuReady: () -> Boolean,
+    private val rootStorage: FileSource? = null,
+    private val useRoot: () -> Boolean = { false },
+    /** Like [useRoot] but never blocks (for the UI thread). */
+    private val rootKnownReady: () -> Boolean = { false },
 ) : FileSource {
     override val id: String = "local"
 
@@ -29,8 +34,12 @@ class SmartLocalSource(
         return (next == "data" || next == "obb") && segments.firstOrNull() in setOf("storage", "sdcard", "mnt")
     }
 
-    private fun pick(path: String): FileSource =
-        if (isRestricted(path) && useShizuku() && shizukuReady()) shizuku else local
+    private fun pick(path: String): FileSource = when {
+        !isRestricted(path) -> local
+        rootStorage != null && useRoot() -> rootStorage
+        useShizuku() && shizukuReady() -> shizuku
+        else -> local
+    }
 
     override fun list(path: String): List<FileEntry> {
         val p = app.pliko.core.fs.PathUtils.normalize(path)
@@ -57,7 +66,7 @@ class SmartLocalSource(
     }
 
     /** True when [path] needs Shizuku but it is not usable (UI shows a hint). */
-    fun needsShizuku(path: String): Boolean = isRestricted(path) && !(useShizuku() && shizukuReady())
+    fun needsShizuku(path: String): Boolean = isRestricted(path) && !(useShizuku() && shizukuReady()) && !(rootStorage != null && rootKnownReady())
 
     private companion object {
         val ROOT_DIRS = listOf(

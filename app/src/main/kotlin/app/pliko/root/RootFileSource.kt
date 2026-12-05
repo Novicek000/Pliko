@@ -15,6 +15,9 @@ object RootShell {
 
     fun quote(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
+    /** Last known answer of [available], without asking (null = not checked yet). */
+    val known: Boolean? get() = cached
+
     /** True when `su` works (asks the root manager the first time). */
     fun available(force: Boolean = false): Boolean {
         if (!force) cached?.let { return it }

@@ -32,6 +32,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -45,20 +49,57 @@ import app.pliko.ui.theme.Pliko
 fun HomeScreen() {
     val navigator = LocalNavigator.current
     val tab = navigator.homeTab
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background)) {
-        Box(Modifier.weight(1f).statusBarsPadding()) {
-            when (tab) {
-                0 -> FilesTab()
-                1 -> RecentTab()
-                else -> TagsTab()
+    val tabs: @Composable () -> Unit = {
+        when (tab) {
+            0 -> FilesTab()
+            1 -> RecentTab()
+            else -> TagsTab()
+        }
+    }
+    if (app.pliko.ui.components.Adaptive.landscape() || app.pliko.ui.components.Adaptive.wide()) {
+        // Landscape and tablets: tabs in a side rail, content centred at a readable width.
+        androidx.compose.foundation.layout.Row(Modifier.fillMaxSize().background(Pliko.colors.background)) {
+            androidx.compose.material3.NavigationRail(
+                containerColor = Pliko.colors.background,
+                modifier = Modifier.statusBarsPadding().testTag("home_rail"),
+            ) {
+                Spacer(Modifier.weight(1f))
+                RailItem(tab == 0, Icons.Filled.Folder, Icons.Outlined.Folder, stringResource(R.string.tab_files)) { navigator.homeTab = 0 }
+                RailItem(tab == 1, Icons.Filled.Schedule, Icons.Outlined.Schedule, stringResource(R.string.tab_recent)) { navigator.homeTab = 1 }
+                RailItem(tab == 2, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, stringResource(R.string.tab_tags)) { navigator.homeTab = 2 }
+                Spacer(Modifier.weight(1f))
+            }
+            Box(Modifier.weight(1f).fillMaxHeight().statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
+                Box(Modifier.widthIn(max = 840.dp).fillMaxWidth().fillMaxHeight()) { tabs() }
             }
         }
+        return
+    }
+    Column(Modifier.fillMaxSize().background(Pliko.colors.background)) {
+        Box(Modifier.weight(1f).statusBarsPadding()) { tabs() }
         NavigationBar(containerColor = Pliko.colors.background, tonalElevation = 0.dp) {
             TabItem(tab == 0, Icons.Filled.Folder, Icons.Outlined.Folder, stringResource(R.string.tab_files)) { navigator.homeTab = 0 }
             TabItem(tab == 1, Icons.Filled.Schedule, Icons.Outlined.Schedule, stringResource(R.string.tab_recent)) { navigator.homeTab = 1 }
             TabItem(tab == 2, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, stringResource(R.string.tab_tags)) { navigator.homeTab = 2 }
         }
     }
+}
+
+@Composable
+private fun RailItem(selected: Boolean, selectedIcon: ImageVector, icon: ImageVector, label: String, onClick: () -> Unit) {
+    androidx.compose.material3.NavigationRailItem(
+        selected = selected,
+        onClick = onClick,
+        icon = { Icon(if (selected) selectedIcon else icon, label) },
+        label = { Text(label) },
+        colors = androidx.compose.material3.NavigationRailItemDefaults.colors(
+            selectedIconColor = Pliko.colors.text,
+            selectedTextColor = Pliko.colors.text,
+            unselectedIconColor = Pliko.colors.textSecondary,
+            unselectedTextColor = Pliko.colors.textSecondary,
+            indicatorColor = Pliko.colors.accent.copy(alpha = 0.14f),
+        ),
+    )
 }
 
 @Composable

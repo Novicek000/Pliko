@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -242,10 +243,11 @@ fun BrowserScreen(screen: Screen.Browser) {
         }
     }
 
+    val splitSideBySide = androidx.compose.ui.platform.LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
     androidx.activity.compose.PredictiveBackHandler { progress ->
         var touchY = -1f
         try {
-            progress.collect { e -> touchY = e.touchY }
+            progress.collect { e -> touchY = if (splitSideBySide) e.touchX else e.touchY }
             // A back swipe acts on the pane it was made over (top or bottom); the back button on the active one.
             if (split && touchY > 0f && panesHeight > 0f) {
                 val dividerY = panesTop + panesHeight * splitFraction
@@ -369,78 +371,99 @@ fun BrowserScreen(screen: Screen.Browser) {
         }
 
         // ---------- Panes ----------
-        Column(
-            Modifier.weight(1f).onGloballyPositioned { c ->
-                panesTop = c.positionInWindow().y
-                panesHeight = c.size.height.toFloat()
-            },
-        ) {
-            panes.forEachIndexed { index, pane ->
-                if (index > 0) SplitDivider(
-                    nearEdge = splitFraction > 0.88f || splitFraction < 0.12f,
-                    onDrag = { delta ->
-                        if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.04f, 0.96f)
-                    },
-                    onDragEnd = { finishSplitDrag() },
-                )
-                val weight = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
-                Column(
-                    Modifier.weight(weight).graphicsLayer {
-                        // The pane about to close fades and shrinks a little as the bar nears its edge.
-                        if (split) {
-                            val closing = if (index == 1) ((splitFraction - 0.72f) / 0.18f) else ((0.28f - splitFraction) / 0.18f)
-                            val p = closing.coerceIn(0f, 1f)
-                            alpha = 1f - 0.55f * p
-                            val sc = 1f - 0.05f * p
-                            scaleX = sc; scaleY = sc
-                        }
-                    }.pointerInput(index) {
-                        // Any touch inside a pane makes it the active one (back, menu and actions follow it).
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                            activate(index)
-                        }
-                    },
-                ) {
-                    if (pane.isPicker) {
-                        LocationsList(
-                            onPick = { activeIndex = index; pickLocation(pane, it) },
-                            header = {
-                                Text(
-                                    stringResource(R.string.choose_location),
-                                    color = Pliko.colors.textSecondary,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 4.dp),
-                                )
-                            },
-                            modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
-                        )
-                    } else {
-                        PaneHeader(
-                            pane = pane,
-                            active = index == activeIndex,
-                            showActiveMarker = split,
-                            onSortChange = { scope.launch { container.settings.setSort(it) } },
-                            onActivate = { activeIndex = index },
-                            onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
-                        )
-                        val src = pane.source
-                        if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
-                            ShizukuHint { navigator.push(Screen.Settings) }
-                        }
-                        PaneContent(
-                            pane = pane,
-                            grid = settings.gridView,
-                            onOpen = { open(it, pane) },
-                            onActivate = {
-                                if (activeIndex != index) {
-                                    panes[activeIndex].clearSelection()
-                                    activeIndex = index
-                                }
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
+        // Side by side when the screen is wider than tall (landscape, tablets), stacked otherwise;
+        // rotating the device switches between the two.
+        val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+        val sideBySide = configuration.screenWidthDp > configuration.screenHeightDp
+        val paneBody: @Composable (Int, PaneState, Modifier) -> Unit = { index, pane, mod ->
+            Column(
+                mod.graphicsLayer {
+                    // The pane about to close fades and shrinks a little as the bar nears its edge.
+                    if (split) {
+                        val closing = if (index == 1) ((splitFraction - 0.72f) / 0.18f) else ((0.28f - splitFraction) / 0.18f)
+                        val p = closing.coerceIn(0f, 1f)
+                        alpha = 1f - 0.55f * p
+                        val sc = 1f - 0.05f * p
+                        scaleX = sc; scaleY = sc
                     }
+                }.pointerInput(index) {
+                    // Any touch inside a pane makes it the active one (back, menu and actions follow it).
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        activate(index)
+                    }
+                },
+            ) {
+            if (pane.isPicker) {
+                LocationsList(
+                    onPick = { activeIndex = index; pickLocation(pane, it) },
+                    header = {
+                        Text(
+                            stringResource(R.string.choose_location),
+                            color = Pliko.colors.textSecondary,
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 4.dp),
+                        )
+                    },
+                    modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
+                )
+            } else {
+                PaneHeader(
+                    pane = pane,
+                    active = index == activeIndex,
+                    showActiveMarker = split,
+                    onSortChange = { scope.launch { container.settings.setSort(it) } },
+                    onActivate = { activeIndex = index },
+                    onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
+                )
+                val src = pane.source
+                if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
+                    ShizukuHint { navigator.push(Screen.Settings) }
+                }
+                PaneContent(
+                    pane = pane,
+                    grid = settings.gridView,
+                    onOpen = { open(it, pane) },
+                    onActivate = {
+                        if (activeIndex != index) {
+                            panes[activeIndex].clearSelection()
+                            activeIndex = index
+                        }
+                    },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            }
+        }
+        val divider: @Composable () -> Unit = {
+            SplitDivider(
+                vertical = sideBySide,
+                nearEdge = splitFraction > 0.88f || splitFraction < 0.12f,
+                onDrag = { delta ->
+                    if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.04f, 0.96f)
+                },
+                onDragEnd = { finishSplitDrag() },
+            )
+        }
+        fun weightOf(index: Int) = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
+        val measure = Modifier.onGloballyPositioned { c ->
+            // Along the split axis: start and length of the pane area.
+            panesTop = if (sideBySide) c.positionInWindow().x else c.positionInWindow().y
+            panesHeight = if (sideBySide) c.size.width.toFloat() else c.size.height.toFloat()
+        }
+        if (sideBySide) {
+            Row(Modifier.weight(1f).then(measure)) {
+                panes.forEachIndexed { index, pane ->
+                    if (index > 0) divider()
+                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxHeight())
+                }
+            }
+        } else {
+            Column(Modifier.weight(1f).then(measure)) {
+                panes.forEachIndexed { index, pane ->
+                    if (index > 0) divider()
+                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxWidth())
                 }
             }
         }
@@ -833,7 +856,7 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
  * While dragged the handle widens and takes the accent colour; past the closing point it pulses and gives a tick.
  */
 @Composable
-private fun SplitDivider(nearEdge: Boolean, onDrag: (Float) -> Unit, onDragEnd: () -> Unit) {
+private fun SplitDivider(vertical: Boolean, nearEdge: Boolean, onDrag: (Float) -> Unit, onDragEnd: () -> Unit) {
     val colors = Pliko.colors
     var dragging by remember { mutableStateOf(false) }
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -854,17 +877,19 @@ private fun SplitDivider(nearEdge: Boolean, onDrag: (Float) -> Unit, onDragEnd: 
     val state = androidx.compose.foundation.gestures.rememberDraggableState(onDrag)
     Box(
         Modifier
-            .fillMaxWidth()
-            .height(22.dp)
+            .let { if (vertical) it.fillMaxHeight().width(22.dp) else it.fillMaxWidth().height(22.dp) }
             .background(barColor)
             .testTag("split_divider")
             .draggable(
-                state, androidx.compose.foundation.gestures.Orientation.Vertical,
+                state, if (vertical) androidx.compose.foundation.gestures.Orientation.Horizontal else androidx.compose.foundation.gestures.Orientation.Vertical,
                 onDragStarted = { dragging = true },
                 onDragStopped = { dragging = false; onDragEnd() },
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.width(handleWidth).height(handleHeight).background(handleColor, androidx.compose.foundation.shape.RoundedCornerShape(3.dp)))
+        Box(
+            Modifier.let { if (vertical) it.width(handleHeight).height(handleWidth) else it.width(handleWidth).height(handleHeight) }
+                .background(handleColor, androidx.compose.foundation.shape.RoundedCornerShape(3.dp)),
+        )
     }
 }

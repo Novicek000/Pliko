@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -142,7 +143,8 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         BackHandler { cancelOrClose() }
-        Column(Modifier.fillMaxSize().background(colors.background).testTag("update_screen")) {
+        Box(Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.widthIn(max = 680.dp).fillMaxSize().testTag("update_screen")) {
             Box(
                 Modifier.fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(colors.accent.copy(alpha = 0.22f), colors.background)))
@@ -240,6 +242,7 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
                     Text(stringResource(if (progress == null) R.string.update_later else R.string.cancel), color = colors.textSecondary, fontSize = 15.sp)
                 }
             }
+        }
         }
     }
 }

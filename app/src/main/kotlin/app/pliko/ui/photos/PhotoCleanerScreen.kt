@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -205,7 +206,28 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, videos: Boolean, onDe
             progress = { index.toFloat() / photos.size }, color = Pliko.colors.accent, trackColor = Pliko.colors.divider,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(4.dp).clip(CircleShape),
         )
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) {
+        val landscape = app.pliko.ui.components.Adaptive.landscape()
+        val buttons: @Composable (Boolean) -> Unit = { vertical ->
+            val content: @Composable () -> Unit = {
+                RoundButton(Icons.Default.Close, stringResource(R.string.cleaner_delete), DeleteRed, 68.dp) {
+                    if (photos.getOrNull(index) != null) flinger.value?.invoke(true) ?: onDecide(true)
+                }
+                RoundButton(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.editor_undo), Pliko.colors.textSecondary, 50.dp, enabled = canUndo) { onUndo() }
+                RoundButton(Icons.Default.Favorite, stringResource(R.string.cleaner_keep), KeepGreen, 68.dp) {
+                    if (photos.getOrNull(index) != null) flinger.value?.invoke(false) ?: onDecide(false)
+                }
+            }
+            if (vertical) Column(
+                Modifier.fillMaxHeight().padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.SpaceEvenly, horizontalAlignment = Alignment.CenterHorizontally,
+            ) { content() } else Row(
+                Modifier.fillMaxWidth().padding(vertical = 18.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
+            ) { content() }
+        }
+        // Landscape: the card on the left, the buttons in a column on the right.
+        Row(Modifier.weight(1f).fillMaxWidth()) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxHeight().padding(if (landscape) 12.dp else 20.dp), contentAlignment = Alignment.Center) {
             val widthPx = with(LocalDensity.current) { maxWidth.toPx() }
             val offset = remember(index) { Animatable(0f) }
             val vertical = remember(index) { Animatable(0f) }
@@ -262,6 +284,8 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, videos: Boolean, onDe
                 }
             }
         }
+        if (landscape) buttons(true)
+        }
         photos.getOrNull(index)?.let { photo ->
             Text(
                 photo.name + " · " + Format.size(photo.size),
@@ -274,18 +298,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, videos: Boolean, onDe
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 24.dp, vertical = 2.dp),
             )
         }
-        Row(
-            Modifier.fillMaxWidth().padding(vertical = 18.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RoundButton(Icons.Default.Close, stringResource(R.string.cleaner_delete), DeleteRed, 68.dp) {
-                if (photos.getOrNull(index) != null) flinger.value?.invoke(true) ?: onDecide(true)
-            }
-            RoundButton(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.editor_undo), Pliko.colors.textSecondary, 50.dp, enabled = canUndo) { onUndo() }
-            RoundButton(Icons.Default.Favorite, stringResource(R.string.cleaner_keep), KeepGreen, 68.dp) {
-                if (photos.getOrNull(index) != null) flinger.value?.invoke(false) ?: onDecide(false)
-            }
-        }
+        if (!landscape) buttons(false) else Spacer(Modifier.height(10.dp))
     }
 }
 

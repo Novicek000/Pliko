@@ -153,7 +153,7 @@
     <string name="shizuku">Shizuku</string>
     <string name="shizuku_desc">Dostęp do Android/data i Android/obb</string>
     <string name="root_access">Root</string>
-    <string name="root_desc">Pełny dostęp do plików systemowych</string>
+    <string name="root_desc">Pełny dostęp do plików systemowych oraz Android/data i Android/obb (także edycja)</string>
     <string name="updates">Aktualizacje</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
     <string name="auto_check_updates">Sprawdzaj automatycznie przy uruchomieniu</string>

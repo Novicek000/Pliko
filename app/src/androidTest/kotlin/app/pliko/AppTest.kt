@@ -1,5 +1,6 @@
 package app.pliko
 
+import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -235,6 +236,34 @@ class AppTest {
         rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription("Wstecz").fetchSemanticsNodes().isEmpty() }
         waitText("Pamięć urządzenia")
         screenshot("08d-split-to-home")
+    }
+
+    @Test
+    fun landscapeSplitIsSideBySide() {
+        fun orient(o: Int) {
+            rule.runOnUiThread { rule.activity.requestedOrientation = o }
+            rule.waitForIdle()
+        }
+        fun dividerIsVertical(): Boolean? = rule.onAllNodesWithTag("split_divider").fetchSemanticsNodes()
+            .firstOrNull()?.boundsInRoot?.let { it.height > it.width }
+        try {
+            orient(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
+            rule.waitUntil(10_000) { rule.onAllNodesWithTag("home_rail").fetchSemanticsNodes().isNotEmpty() }
+            screenshot("09a-landscape-home")
+            openTestFolder()
+            screenshot("09b-landscape-folder")
+            openMenuItem("Podziel widok")
+            waitText("Dodaj serwer")
+            // Side by side in landscape: the bar between the panes stands upright.
+            rule.waitUntil(10_000) { dividerIsVertical() == true }
+            screenshot("09c-landscape-split")
+            // Turning the phone back puts the panes on top of each other.
+            orient(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)
+            rule.waitUntil(10_000) { dividerIsVertical() == false }
+            screenshot("09d-portrait-split")
+        } finally {
+            orient(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)
+        }
     }
 
     @Test
