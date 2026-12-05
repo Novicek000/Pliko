@@ -241,6 +241,7 @@ private fun App(
                     is Screen.FolderPicker -> FolderPickerScreen(screen)
                     is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
                     is Screen.Volume -> app.pliko.ui.storage.VolumeScreen(screen)
+                    Screen.PhotoCleaner -> app.pliko.ui.photos.PhotoCleanerScreen()
                     Screen.WhatsNew -> {
                         val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
                         app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }

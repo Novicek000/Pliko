@@ -20,10 +20,14 @@ adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulat
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee -a emulator.log
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 
-log "== Virtual SD card for StorageTest"
-# Turning the virtual disk on resets storage and kills apps, so do it before the tests start.
-adb shell sm set-virtual-disk true
-for i in $(seq 1 60); do adb shell sm list-volumes public | grep -q " mounted " && break; sleep 2; done
+log "== SD card for StorageTest"
+# The emulator gets an SD card image (sdcard-path-or-size in ci.yml); wait until Android mounts it.
+for i in $(seq 1 30); do adb shell sm list-volumes public | grep -q " mounted " && break; sleep 2; done
+if ! adb shell sm list-volumes public | grep -q " mounted "; then
+  # Fallback: vold's virtual disk. Turning it on resets storage, so do it before the tests.
+  adb shell sm set-virtual-disk true
+  for i in $(seq 1 60); do adb shell sm list-volumes public | grep -q " mounted " && break; sleep 2; done
+fi
 adb shell sm list-volumes all | tee -a emulator.log
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 

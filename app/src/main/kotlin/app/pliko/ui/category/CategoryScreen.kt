@@ -24,6 +24,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.Swipe
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,7 +56,9 @@ fun CategoryScreen(screen: Screen.CategoryList) {
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
     var files by remember { mutableStateOf<List<FileEntry>?>(null) }
-    LaunchedEffect(screen.category) { files = container.media.files(screen.category) }
+    var reload by remember { mutableStateOf(0) }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { reload++ }
+    LaunchedEffect(screen.category, reload) { files = container.media.files(screen.category) }
     val title = stringResource(
         when (screen.category) {
             Category.PHOTOS -> R.string.cat_photos
@@ -68,7 +71,15 @@ fun CategoryScreen(screen: Screen.CategoryList) {
     )
     val grid = screen.category == Category.PHOTOS || screen.category == Category.VIDEOS
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title)
+        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions = {
+            if (screen.category == Category.PHOTOS && !files.isNullOrEmpty()) {
+                androidx.compose.material3.TextButton(onClick = { navigator.push(Screen.PhotoCleaner) }) {
+                    androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.Swipe, null, tint = Pliko.colors.accent)
+                    androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 6.dp))
+                    Text(stringResource(R.string.cleaner_title), color = Pliko.colors.accent)
+                }
+            }
+        })
         val list = files
         when {
             list == null -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {

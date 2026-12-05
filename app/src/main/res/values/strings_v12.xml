@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleaner_title">Usuń zdjęcia</string>
+    <string name="cleaner_review_title">Do usunięcia</string>
+    <string name="cleaner_progress">%1$d z %2$d · do usunięcia: %3$d</string>
+    <string name="cleaner_finish">Zakończ</string>
+    <string name="cleaner_no_photos">Brak zdjęć</string>
+    <string name="cleaner_keep">ZOSTAW</string>
+    <string name="cleaner_delete">USUŃ</string>
+    <string name="cleaner_nothing">Nie wybrano żadnych zdjęć do usunięcia</string>
+    <string name="cleaner_review_hint">Dotknij zdjęcia, aby je zostawić. Zaznaczone trafią do kosza (Ostatnio usunięte), skąd można je przywrócić przez 30 dni.</string>
+    <string name="cleaner_selected">Zaznaczone do usunięcia</string>
+    <string name="cleaner_unselected">Zostaje</string>
+    <string name="cleaner_trash_button">Przenieś do kosza (%1$d, %2$s)</string>
+    <string name="cleaner_moved">Przeniesiono do kosza: %1$d</string>
+</resources>
