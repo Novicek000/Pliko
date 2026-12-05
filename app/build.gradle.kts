@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -6,7 +8,7 @@ plugins {
 }
 
 // Single source of the version: version.properties in the repository root.
-val versionFile = java.util.Properties().apply {
+val versionFile = Properties().apply {
     rootProject.file("version.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 val appVersionName = (findProperty("versionName") as String?) ?: versionFile.getProperty("versionName", "0.1.0")
