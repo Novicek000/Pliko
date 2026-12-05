@@ -1,0 +1,121 @@
+package app.pliko.data
+
+import android.content.Context
+import app.pliko.BuildConfig
+import app.pliko.core.update.Versions
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.Json
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlin.coroutines.coroutineContext
+
+@Serializable
+data class GithubAsset(
+    val name: String,
+    @SerialName("browser_download_url") val downloadUrl: String,
+    val size: Long = 0,
+)
+
+@Serializable
+data class GithubRelease(
+    @SerialName("tag_name") val tag: String,
+    val name: String? = null,
+    val body: String? = null,
+    @SerialName("html_url") val htmlUrl: String = "",
+    val draft: Boolean = false,
+    val prerelease: Boolean = false,
+    val assets: List<GithubAsset> = emptyList(),
+) {
+    val apk: GithubAsset? get() = assets.firstOrNull { it.name.endsWith(".apk", ignoreCase = true) }
+}
+
+sealed interface UpdateResult {
+    data object UpToDate : UpdateResult
+    data class Available(val release: GithubRelease) : UpdateResult
+    data class Error(val message: String) : UpdateResult
+}
+
+/** Checks GitHub Releases of the Pliko repository and downloads the APK. */
+class UpdateChecker(private val context: Context) {
+    private val json = Json { ignoreUnknownKeys = true }
+    val currentVersion: String = BuildConfig.VERSION_NAME
+
+    suspend fun check(): UpdateResult = withContext(Dispatchers.IO) {
+        try {
+            val url = URL("https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases/latest")
+            val conn = (url.openConnection() as HttpURLConnection).apply {
+                connectTimeout = 10_000
+                readTimeout = 15_000
+                setRequestProperty("Accept", "application/vnd.github+json")
+                setRequestProperty("User-Agent", "Pliko-Android")
+            }
+            try {
+                when (conn.responseCode) {
+                    200 -> {
+                        val release = json.decodeFromString<GithubRelease>(conn.inputStream.bufferedReader().use { it.readText() })
+                        if (Versions.isNewer(release.tag, currentVersion)) UpdateResult.Available(release) else UpdateResult.UpToDate
+                    }
+                    404 -> UpdateResult.UpToDate
+                    else -> UpdateResult.Error("HTTP ${conn.responseCode}")
+                }
+            } finally {
+                conn.disconnect()
+            }
+        } catch (e: Exception) {
+            UpdateResult.Error(e.message ?: e.javaClass.simpleName)
+        }
+    }
+
+    suspend fun download(asset: GithubAsset, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
+        val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+        dir.listFiles()?.forEach { it.delete() }
+        val target = File(dir, "Pliko-update.apk")
+        var url = URL(asset.downloadUrl)
+        var conn: HttpURLConnection
+        var redirects = 0
+        while (true) {
+            conn = (url.openConnection() as HttpURLConnection).apply {
+                instanceFollowRedirects = false
+                connectTimeout = 15_000
+                readTimeout = 30_000
+                setRequestProperty("User-Agent", "Pliko-Android")
+            }
+            val code = conn.responseCode
+            if (code in 300..399 && redirects < 5) {
+                url = URL(url, conn.getHeaderField("Location"))
+                conn.disconnect()
+                redirects++
+                continue
+            }
+            if (code != 200) throw IllegalStateException("HTTP $code")
+            break
+        }
+        val total = conn.contentLengthLong.takeIf { it > 0 } ?: asset.size
+        conn.inputStream.use { input ->
+            target.outputStream().use { out ->
+                val buf = ByteArray(128 * 1024)
+                var done = 0L
+                var lastPct = -1
+                while (true) {
+                    coroutineContext.ensureActive()
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    done += n
+                    if (total > 0) {
+                        val pct = (done * 100 / total).toInt()
+                        if (pct != lastPct) { lastPct = pct; onProgress(pct) }
+                    }
+                }
+            }
+        }
+        conn.disconnect()
+        target
+    }
+}

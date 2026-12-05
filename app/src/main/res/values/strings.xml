@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pliko</string>
+
+    <!-- Tabs -->
+    <string name="tab_files">Pliki</string>
+    <string name="tab_recent">Ostatnie</string>
+    <string name="tab_tags">Znacznik</string>
+
+    <!-- Common -->
+    <string name="search">Szukaj</string>
+    <string name="settings">Ustawienia</string>
+    <string name="cancel">Anuluj</string>
+    <string name="ok">OK</string>
+    <string name="save">Zapisz</string>
+    <string name="create">Utwórz</string>
+    <string name="delete">Usuń</string>
+    <string name="more">Więcej</string>
+    <string name="back">Wstecz</string>
+    <string name="close">Zamknij</string>
+    <string name="soon">Wkrótce</string>
+    <string name="soon_toast">Ta funkcja pojawi się w kolejnej wersji</string>
+
+    <!-- Files tab -->
+    <string name="device_storage">Pamięć urządzenia</string>
+    <string name="sd_card">Karta SD</string>
+    <string name="usb_storage">Pamięć USB</string>
+    <string name="cat_photos">Zdjęcia</string>
+    <string name="cat_videos">Filmy</string>
+    <string name="cat_audio">Audio</string>
+    <string name="cat_documents">Dokumenty</string>
+    <string name="cat_apk">APK</string>
+    <string name="cat_archives">Archiwa</string>
+    <string name="sources">Źródła</string>
+    <string name="src_downloads">Pobrane</string>
+    <string name="src_bluetooth">Bluetooth</string>
+    <string name="private_safe">Prywatny sejf</string>
+    <string name="recently_deleted">Ostatnio usunięte</string>
+    <string name="locations">Lokalizacje</string>
+    <string name="network">Sieć</string>
+    <string name="network_desc">FTP, SMB, SFTP, WebDAV</string>
+    <string name="cloud">Chmura</string>
+    <string name="cloud_desc">Dropbox, Google Drive, OneDrive, ownCloud</string>
+    <string name="system_files">System</string>
+    <string name="system_files_desc">Pliki systemowe (tylko odczyt)</string>
+    <string name="system_root">System (Root)</string>
+    <string name="system_root_desc">Dostęp i edycja przez root</string>
+    <string name="web_access">Web Access</string>
+    <string name="web_access_desc">Edytuj pliki telefonu w przeglądarce na PC</string>
+
+    <!-- Browser -->
+    <string name="items_total">%1$d elementów łącznie</string>
+    <string name="sort_date">Data modyfikacji</string>
+    <string name="sort_size">Rozmiar</string>
+    <string name="sort_name">Nazwa pliku</string>
+    <string name="sort_type">Typ</string>
+    <string name="menu_edit">Edytuj</string>
+    <string name="menu_new_folder">Nowy folder</string>
+    <string name="menu_split_view">Podziel widok</string>
+    <string name="menu_close_split">Zamknij podział widoku</string>
+    <string name="grid_view">Widok siatki</string>
+    <string name="list_view">Widok listy</string>
+    <string name="selected_count">%1$d wybrane</string>
+    <string name="select_items">Wybierz elementy</string>
+    <string name="select_all">Zaznacz wszystko</string>
+    <string name="act_share">Udostępnij</string>
+    <string name="act_tag">Znacznik</string>
+    <string name="act_move">Przenieś</string>
+    <string name="act_copy">Kopiuj</string>
+    <string name="act_delete">Usuń</string>
+    <string name="act_more">Więcej</string>
+    <string name="act_rename">Zmień nazwę</string>
+    <string name="act_details">Szczegóły</string>
+    <string name="act_open_with">Otwórz za pomocą</string>
+    <string name="act_copy_other">Kopiuj do drugiego panelu</string>
+    <string name="act_move_other">Przenieś do drugiego panelu</string>
+    <string name="paste_here">Wklej tutaj</string>
+    <string name="move_here">Przenieś tutaj</string>
+    <string name="clipboard_copy">Kopiowanie: %1$d el.</string>
+    <string name="clipboard_move">Przenoszenie: %1$d el.</string>
+    <string name="empty_folder">Brak plików</string>
+    <string name="access_denied">Brak dostępu do tego folderu</string>
+    <string name="folder_name">Nazwa folderu</string>
+    <string name="file_name">Nazwa pliku</string>
+    <string name="rename_title">Zmień nazwę</string>
+    <string name="name_empty">Nazwa nie może być pusta</string>
+    <string name="name_illegal">Nazwa nie może zawierać znaków: / \\ : * ? \" &lt; &gt; |</string>
+    <string name="name_too_long">Nazwa jest za długa</string>
+    <string name="name_exists">Element o tej nazwie już istnieje</string>
+    <string name="delete_title_one">Usunąć „%1$s”?</string>
+    <string name="delete_title_many">Usunąć %1$d elementy?</string>
+    <string name="delete_message">Tej operacji nie można cofnąć.</string>
+    <string name="conflict_title">„%1$s” już istnieje</string>
+    <string name="conflict_replace">Zastąp</string>
+    <string name="conflict_keep_both">Zachowaj oba</string>
+    <string name="conflict_skip">Pomiń</string>
+    <string name="conflict_apply_all">Zastosuj do wszystkich konfliktów</string>
+    <string name="copying">Kopiowanie…</string>
+    <string name="moving">Przenoszenie…</string>
+    <string name="deleting">Usuwanie…</string>
+    <string name="done_copy">Wklejono</string>
+    <string name="done_move">Przeniesiono</string>
+    <string name="done_delete">Usunięto</string>
+    <string name="op_failed">Nie udało się: %1$s</string>
+    <string name="op_invalid_target">Nie można wkleić folderu do jego własnego podfolderu</string>
+    <string name="no_app_to_open">Brak aplikacji do otwarcia tego pliku</string>
+    <string name="details_name">Nazwa</string>
+    <string name="details_location">Lokalizacja</string>
+    <string name="details_size">Rozmiar</string>
+    <string name="details_date">Data</string>
+    <string name="details_items">Elementy</string>
+    <string name="search_hint">Szukaj w tym folderze i podfolderach</string>
+    <string name="search_no_results">Brak wyników</string>
+    <string name="searching">Wyszukiwanie…</string>
+    <string name="active_pane">Aktywny panel</string>
+
+    <!-- Recent -->
+    <string name="today">Dzisiaj</string>
+    <string name="yesterday">Wczoraj</string>
+    <string name="no_recent">Brak ostatnich plików</string>
+    <string name="recent_hint">Tutaj pojawią się pliki dodane w ciągu ostatnich 30 dni.</string>
+    <string name="just_now">Teraz</string>
+    <string name="minutes_ago">%1$d min temu</string>
+    <string name="hours_ago">%1$d godz. temu</string>
+
+    <!-- Tags -->
+    <string name="tag_important">Ważne</string>
+    <string name="tag_work">Praca</string>
+    <string name="tag_study">Nauka</string>
+    <string name="tag_private">Życie prywatne</string>
+    <string name="new_tag">Nowy znacznik</string>
+    <string name="tag_name">Nazwa znacznika</string>
+    <string name="add_to_tag">Dodaj do znacznika</string>
+    <string name="tag_added">Dodano do „%1$s”</string>
+    <string name="tag_empty">Zaznacz pliki i wybierz „Znacznik”, aby dodać je tutaj.</string>
+    <string name="tag_remove_file">Usuń ze znacznika</string>
+    <string name="tag_delete">Usuń znacznik</string>
+    <string name="tag_rename">Zmień nazwę znacznika</string>
+    <string name="tag_pin">Przypnij</string>
+    <string name="tag_unpin">Odepnij</string>
+
+    <!-- Settings -->
+    <string name="show_hidden">Wyświetlaj pliki ukryte</string>
+    <string name="show_safe_shortcut">Pokaż skrót do Prywatnego sejfu</string>
+    <string name="appearance">Wygląd</string>
+    <string name="accent_color">Kolor akcentu</string>
+    <string name="custom_color">Własny kolor</string>
+    <string name="theme">Motyw</string>
+    <string name="theme_system">Systemowy</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="advanced_access">Dostęp zaawansowany</string>
+    <string name="shizuku">Shizuku</string>
+    <string name="shizuku_desc">Dostęp do Android/data i Android/obb</string>
+    <string name="root_access">Root</string>
+    <string name="root_desc">Pełny dostęp do plików systemowych</string>
+    <string name="updates">Aktualizacje</string>
+    <string name="check_updates">Sprawdź aktualizacje</string>
+    <string name="auto_check_updates">Sprawdzaj automatycznie przy uruchomieniu</string>
+    <string name="version">Wersja</string>
+    <string name="about">Pliko – informacje</string>
+    <string name="about_text">Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.</string>
+    <string name="open_github">Otwórz na GitHubie</string>
+
+    <!-- Updates -->
+    <string name="update_checking">Sprawdzanie…</string>
+    <string name="update_latest">Masz najnowszą wersję</string>
+    <string name="update_available">Dostępna wersja %1$s</string>
+    <string name="update_download">Pobierz i zainstaluj</string>
+    <string name="update_later">Później</string>
+    <string name="update_downloading">Pobieranie… %1$d%%</string>
+    <string name="update_error">Nie udało się sprawdzić aktualizacji</string>
+    <string name="update_no_apk">Wydanie nie zawiera pliku APK</string>
+    <string name="update_allow_install">Zezwól Pliko na instalowanie aplikacji, a potem spróbuj ponownie.</string>
+
+    <!-- Permission -->
+    <string name="perm_title">Dostęp do wszystkich plików</string>
+    <string name="perm_text">Pliko potrzebuje uprawnienia „Dostęp do wszystkich plików”, aby wyświetlać, kopiować, przenosić i usuwać pliki na telefonie.</string>
+    <string name="perm_button">Przejdź do ustawień</string>
+
+    <plurals name="items">
+        <item quantity="one">%d element</item>
+        <item quantity="few">%d elementy</item>
+        <item quantity="many">%d elementów</item>
+        <item quantity="other">%d elementu</item>
+    </plurals>
+</resources>

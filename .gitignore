@@ -1,0 +1,14 @@
+.gradle/
+build/
+/local.properties
+.idea/
+*.iml
+.DS_Store
+/captures
+.kotlin/
+*.keystore
+*.jks
+# Reference material kept in the local working folder (not part of the source)
+*.apk
+*.zip
+zrzuty/

@@ -1,0 +1,208 @@
+package app.pliko
+
+import android.graphics.Bitmap
+import android.os.SystemClock
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * End-to-end UI tests run on an emulator in CI. They also save screenshots
+ * of the main screens to /sdcard/Download/pliko-ci for visual review.
+ */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+class AppTest {
+
+    companion object {
+        const val ROOT = "/sdcard"
+        const val TEST_DIR = "$ROOT/AAA_PlikoTest"
+        val shotsDir = File("$ROOT/Download/pliko-ci")
+
+        private fun shell(cmd: String) {
+            val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(cmd)
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.readBytes() }
+        }
+
+        @JvmStatic
+        @BeforeClass
+        fun setUp() {
+            val pkg = InstrumentationRegistry.getInstrumentation().targetContext.packageName
+            shell("appops set $pkg MANAGE_EXTERNAL_STORAGE allow")
+            shell("rm -rf $TEST_DIR")
+            shell("mkdir -p $TEST_DIR/Folder")
+            shell("mkdir -p ${shotsDir.absolutePath}")
+            File(TEST_DIR, "plik1.txt").writeText("Hello Pliko")
+            File(TEST_DIR, "notatki.md").writeText("# Pliko")
+            File(TEST_DIR, "Folder/w_srodku.txt").writeText("x")
+        }
+    }
+
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun screenshot(name: String) {
+        rule.waitForIdle()
+        SystemClock.sleep(400)
+        val bmp: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        shotsDir.mkdirs()
+        FileOutputStream(File(shotsDir, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
+    }
+
+    private fun waitText(text: String, timeout: Long = 10_000) {
+        rule.waitUntil(timeout) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun text(t: String): SemanticsNodeInteraction = rule.onAllNodesWithText(t).onFirst()
+
+    private fun openTestFolder() {
+        waitText("Pamięć urządzenia")
+        text("Pamięć urządzenia").performClick()
+        waitText("AAA_PlikoTest")
+        text("AAA_PlikoTest").performClick()
+        waitText("plik1.txt")
+    }
+
+    private fun openMenuItem(item: String) {
+        rule.onNodeWithContentDescription("Więcej").performClick()
+        waitText(item)
+        text(item).performClick()
+    }
+
+    @Test
+    fun homeShowsStorageCategoriesAndTabs() {
+        waitText("Pamięć urządzenia")
+        text("Zdjęcia").assertExistsCompat()
+        text("Źródła").assertExistsCompat()
+        text("Pobrane").assertExistsCompat()
+        screenshot("01-home-files")
+        text("Ostatnie").performClick()
+        rule.waitForIdle()
+        screenshot("02-home-recent")
+        text("Znacznik").performClick()
+        waitText("Ważne")
+        screenshot("03-home-tags")
+    }
+
+    @Test
+    fun browseCreateRenameDelete() {
+        openTestFolder()
+        screenshot("04-browser-list")
+
+        openMenuItem("Nowy folder")
+        rule.onNode(hasSetTextAction()).performTextReplacement("Nowy folder testowy")
+        text("Zapisz").performClick()
+        waitText("Nowy folder testowy")
+        assertTrue(File(TEST_DIR, "Nowy folder testowy").isDirectory)
+
+        text("plik1.txt").performTouchInput { longClick() }
+        waitText("1 wybrane")
+        screenshot("05-selection")
+        rule.onAllNodesWithText("Więcej").onFirst().performClick()
+        waitText("Zmień nazwę")
+        text("Zmień nazwę").performClick()
+        rule.onNode(hasSetTextAction()).performTextReplacement("zmieniony.txt")
+        text("Zapisz").performClick()
+        waitText("zmieniony.txt")
+        assertTrue(File(TEST_DIR, "zmieniony.txt").exists())
+
+        text("zmieniony.txt").performTouchInput { longClick() }
+        waitText("1 wybrane")
+        text("Usuń").performClick()
+        waitText("Tej operacji nie można cofnąć.")
+        screenshot("06-delete-dialog")
+        rule.onAllNodesWithText("Usuń").let { nodes ->
+            val n = nodes.fetchSemanticsNodes().size
+            nodes[n - 1].performClick()
+        }
+        rule.waitUntil(10_000) { !File(TEST_DIR, "zmieniony.txt").exists() }
+        assertFalse(File(TEST_DIR, "zmieniony.txt").exists())
+    }
+
+    @Test
+    fun splitViewCopyToOtherPane() {
+        openTestFolder()
+        openMenuItem("Podziel widok")
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size >= 2 }
+        screenshot("07-split-view")
+        text("notatki.md").performTouchInput { longClick() }
+        waitText("1 wybrane")
+        rule.onAllNodesWithText("Więcej").onFirst().performClick()
+        waitText("Kopiuj do drugiego panelu")
+        text("Kopiuj do drugiego panelu").performClick()
+        rule.waitUntil(10_000) { File(TEST_DIR, "notatki (1).md").exists() }
+        screenshot("08-split-after-copy")
+    }
+
+    @Test
+    fun copyAndPasteIntoSubfolder() {
+        openTestFolder()
+        text("plik1.txt").performTouchInput { longClick() }
+        waitText("1 wybrane")
+        rule.onAllNodesWithText("Więcej").onFirst().performClick()
+        waitText("Kopiuj")
+        text("Kopiuj").performClick()
+        text("Folder").performClick()
+        waitText("w_srodku.txt")
+        text("Wklej tutaj").performClick()
+        rule.waitUntil(10_000) { File(TEST_DIR, "Folder/plik1.txt").exists() }
+        assertTrue(File(TEST_DIR, "plik1.txt").exists())
+    }
+
+    @Test
+    fun gridViewAndSort() {
+        openTestFolder()
+        rule.onNodeWithContentDescription("Widok siatki").performClick()
+        rule.waitForIdle()
+        screenshot("09-grid")
+        text("Nazwa pliku").performClick()
+        waitText("Rozmiar")
+        screenshot("10-sort-menu")
+        text("Rozmiar").performClick()
+        rule.onNodeWithContentDescription("Widok listy").performClick()
+    }
+
+    @Test
+    fun settingsAccentAndTheme() {
+        waitText("Pamięć urządzenia")
+        rule.onNodeWithContentDescription("Więcej").performClick()
+        waitText("Ustawienia")
+        text("Ustawienia").performClick()
+        waitText("Kolor akcentu")
+        screenshot("11-settings")
+        text("Ciemny").performClick()
+        rule.waitForIdle()
+        screenshot("12-settings-dark")
+        rule.onNodeWithContentDescription("Wstecz").performClick()
+        waitText("Pamięć urządzenia")
+        screenshot("13-home-dark")
+        rule.onNodeWithContentDescription("Więcej").performClick()
+        text("Ustawienia").performClick()
+        waitText("Systemowy")
+        text("Systemowy").performClick()
+    }
+
+    private fun SemanticsNodeInteraction.assertExistsCompat() {
+        fetchSemanticsNode()
+    }
+}

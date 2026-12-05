@@ -1,0 +1,306 @@
+package app.pliko.ui.browser
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowDropUp
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import app.pliko.R
+import app.pliko.core.fs.FileEntry
+import app.pliko.core.fs.PathUtils
+import app.pliko.core.fs.SortField
+import app.pliko.core.fs.SortOrder
+import app.pliko.ui.components.EmptyState
+import app.pliko.ui.components.FileIcon
+import app.pliko.ui.theme.Pliko
+import app.pliko.util.Format
+
+@Composable
+fun PaneHeader(
+    pane: PaneState,
+    active: Boolean,
+    showActiveMarker: Boolean,
+    onSortChange: (SortOrder) -> Unit,
+    onActivate: () -> Unit,
+) {
+    val colors = Pliko.colors
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(if (showActiveMarker && active) colors.selection else Color.Transparent),
+    ) {
+        // Breadcrumb
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState(), reverseScrolling = false)
+                .padding(horizontal = 24.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Crumb(pane.rootLabel) { onActivate(); pane.navigateTo(pane.rootPath) }
+            PathUtils.segmentsBelow(pane.rootPath, pane.path).forEach { (name, path) ->
+                Crumb(name) { onActivate(); pane.navigateTo(path) }
+            }
+        }
+        // Count + sort
+        Row(
+            Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val count = if (pane.searchQuery != null) pane.searchResults.size else pane.entries.size
+            Text(
+                stringResource(R.string.items_total, count),
+                color = colors.textSecondary,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            SortSelector(pane.sort, onSortChange)
+        }
+    }
+}
+
+@Composable
+private fun Crumb(text: String, onClick: () -> Unit) {
+    Text(
+        text,
+        color = Pliko.colors.accent,
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onClick).padding(vertical = 4.dp, horizontal = 2.dp),
+    )
+    Text(" ▸ ", color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun SortSelector(sort: SortOrder, onChange: (SortOrder) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val label = sortLabel(sort.field)
+    Box {
+        Row(
+            Modifier.clip(RoundedCornerShape(8.dp)).clickable { open = true }.padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                if (sort.ascending) Icons.Default.ArrowDownward else Icons.Default.ArrowUpward,
+                null, tint = Pliko.colors.text, modifier = Modifier.size(14.dp),
+            )
+            Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.bodyMedium)
+            Icon(if (open) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown, null, tint = Pliko.colors.textSecondary)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            listOf(SortField.DATE, SortField.SIZE, SortField.NAME, SortField.TYPE).forEach { field ->
+                val selected = field == sort.field
+                DropdownMenuItem(
+                    text = { Text(sortLabel(field), color = if (selected) Pliko.colors.accent else Pliko.colors.text) },
+                    leadingIcon = {
+                        if (selected) Icon(
+                            if (sort.ascending) Icons.Default.ArrowDownward else Icons.Default.ArrowUpward,
+                            null, tint = Pliko.colors.accent,
+                        ) else Spacer(Modifier.size(24.dp))
+                    },
+                    onClick = {
+                        open = false
+                        onChange(if (selected) sort.copy(ascending = !sort.ascending) else SortOrder(field, ascending = field == SortField.NAME || field == SortField.TYPE))
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun sortLabel(field: SortField): String = stringResource(
+    when (field) {
+        SortField.NAME -> R.string.sort_name
+        SortField.DATE -> R.string.sort_date
+        SortField.SIZE -> R.string.sort_size
+        SortField.TYPE -> R.string.sort_type
+    }
+)
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun PaneContent(
+    pane: PaneState,
+    grid: Boolean,
+    onOpen: (FileEntry) -> Unit,
+    onActivate: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val items = if (pane.searchQuery != null) pane.searchResults else pane.entries
+    val selecting = pane.selectionMode
+    val click: (FileEntry) -> Unit = { e ->
+        onActivate()
+        if (selecting) pane.toggle(e) else onOpen(e)
+    }
+    val longClick: (FileEntry) -> Unit = { e ->
+        onActivate()
+        pane.toggle(e)
+    }
+    Box(modifier.fillMaxSize()) {
+        when {
+            pane.searchQuery != null && pane.searching && items.isEmpty() ->
+                CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
+            pane.loading && items.isEmpty() -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
+            pane.error -> EmptyState(stringResource(R.string.access_denied), Modifier.align(Alignment.Center))
+            items.isEmpty() -> EmptyState(
+                stringResource(if (pane.searchQuery != null && !pane.searchQuery.isNullOrBlank()) R.string.search_no_results else R.string.empty_folder),
+                Modifier.align(Alignment.Center),
+            )
+            grid -> {
+                val state = rememberLazyGridState()
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(104.dp),
+                    state = state,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    items(items, key = { it.path }) { e ->
+                        GridItem(e, selecting, pane.selection.containsKey(e.path), { click(e) }, { longClick(e) })
+                    }
+                }
+            }
+            else -> {
+                val memory = pane.scrollMemory[pane.path]
+                val state = rememberLazyListState(memory?.first ?: 0, memory?.second ?: 0)
+                val key = pane.path
+                LaunchedEffect(key) {
+                    snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
+                        .collect { pane.scrollMemory[key] = it }
+                }
+                LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+                    items(items, key = { it.path }) { e ->
+                        ListItemRow(e, selecting, pane.selection.containsKey(e.path), pane.searchQuery != null, { click(e) }, { longClick(e) })
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun ListItemRow(
+    e: FileEntry,
+    selecting: Boolean,
+    selected: Boolean,
+    showPath: Boolean,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val colors = Pliko.colors
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(if (selected) colors.selection else Color.Transparent)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+    ) {
+        Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            FileIcon(e, 52.dp)
+            Spacer(Modifier.width(20.dp))
+            Column(Modifier.weight(1f)) {
+                Text(e.name, color = colors.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(
+                    if (showPath) (e.parentPath ?: "") else Format.subtitle(context, e),
+                    color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (selecting) {
+                Spacer(Modifier.width(8.dp))
+                Icon(
+                    if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                    null,
+                    tint = if (selected) colors.accent else colors.textSecondary,
+                )
+            }
+        }
+        HorizontalDivider(Modifier.padding(start = 96.dp, end = 24.dp), color = colors.divider)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+    val context = LocalContext.current
+    val colors = Pliko.colors
+    Column(
+        Modifier
+            .padding(4.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (selected) colors.selection else Color.Transparent)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(vertical = 10.dp, horizontal = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Top,
+    ) {
+        Box {
+            FileIcon(e, 72.dp)
+            if (selecting) {
+                Icon(
+                    if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                    null,
+                    tint = if (selected) colors.accent else colors.textSecondary,
+                    modifier = Modifier.align(Alignment.TopEnd).size(20.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(e.name, color = colors.text, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
+        Text(
+            if (e.isDirectory) (if (e.childCount >= 0) Format.items(context, e.childCount) else "") else Format.size(e.size),
+            color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1,
+        )
+    }
+}

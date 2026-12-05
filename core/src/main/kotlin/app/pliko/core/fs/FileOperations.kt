@@ -1,0 +1,143 @@
+package app.pliko.core.fs
+
+import kotlinx.coroutines.ensureActive
+import kotlin.coroutines.coroutineContext
+
+/** What to do when the destination already has an item with the same name. */
+enum class ConflictChoice { REPLACE, KEEP_BOTH, SKIP }
+
+data class Progress(
+    val currentName: String,
+    val doneBytes: Long,
+    val totalBytes: Long,
+    val doneItems: Int,
+    val totalItems: Int,
+)
+
+data class OperationResult(
+    val succeeded: Int,
+    val skipped: Int,
+    val failed: List<Pair<String, String>>,
+)
+
+/**
+ * Copy / move / delete between any two [FileSource]s by streaming.
+ * Cancellation is cooperative through the calling coroutine.
+ */
+class FileOperations(
+    private val bufferSize: Int = 256 * 1024,
+) {
+    class InvalidTargetException(message: String) : Exception(message)
+
+    suspend fun copy(
+        from: FileSource,
+        items: List<FileEntry>,
+        to: FileSource,
+        targetDir: String,
+        onConflict: suspend (FileEntry) -> ConflictChoice,
+        onProgress: (Progress) -> Unit = {},
+        deleteSource: Boolean = false,
+    ): OperationResult {
+        if (from === to || from.id == to.id) {
+            for (item in items) {
+                if (item.isDirectory && PathUtils.isSameOrDescendant(item.path, targetDir)) {
+                    throw InvalidTargetException("Target is inside source: ${item.name}")
+                }
+            }
+        }
+        val totalBytes = items.sumOf { measure(from, it) }
+        val totalItems = items.size
+        var doneBytes = 0L
+        var succeeded = 0
+        var skipped = 0
+        val failed = mutableListOf<Pair<String, String>>()
+
+        items.forEachIndexed { index, item ->
+            coroutineContext.ensureActive()
+            try {
+                var name = item.name
+                val existing = to.stat(PathUtils.join(targetDir, name))
+                if (existing != null) {
+                    val sameItem = (from.id == to.id) && PathUtils.normalize(existing.path) == PathUtils.normalize(item.path)
+                    val choice = if (sameItem) ConflictChoice.KEEP_BOTH else onConflict(item)
+                    when (choice) {
+                        ConflictChoice.SKIP -> {
+                            skipped++
+                            doneBytes += measure(from, item)
+                            return@forEachIndexed
+                        }
+                        ConflictChoice.KEEP_BOTH -> name = FileNames.uniqueName(name, item.isDirectory) {
+                            to.exists(PathUtils.join(targetDir, it))
+                        }
+                        ConflictChoice.REPLACE -> to.delete(existing.path)
+                    }
+                }
+                val movedFast = deleteSource && (from.id == to.id) && from.moveWithin(item.path, targetDir, name)
+                if (movedFast) {
+                    doneBytes += measure(from, item.copy(path = PathUtils.join(targetDir, name)))
+                } else {
+                    copyRecursive(from, item, to, PathUtils.join(targetDir, name)) { bytes ->
+                        doneBytes += bytes
+                        onProgress(Progress(item.name, doneBytes, totalBytes, index, totalItems))
+                    }
+                    if (deleteSource) from.delete(item.path)
+                }
+                succeeded++
+                onProgress(Progress(item.name, doneBytes, totalBytes, index + 1, totalItems))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                failed += item.name to (e.message ?: e.javaClass.simpleName)
+            }
+        }
+        return OperationResult(succeeded, skipped, failed)
+    }
+
+    suspend fun delete(source: FileSource, items: List<FileEntry>): OperationResult {
+        var ok = 0
+        val failed = mutableListOf<Pair<String, String>>()
+        for (item in items) {
+            coroutineContext.ensureActive()
+            try {
+                source.delete(item.path)
+                ok++
+            } catch (e: Exception) {
+                failed += item.name to (e.message ?: e.javaClass.simpleName)
+            }
+        }
+        return OperationResult(ok, 0, failed)
+    }
+
+    private fun measure(source: FileSource, entry: FileEntry): Long =
+        if (!entry.isDirectory) entry.size
+        else runCatching { source.list(entry.path).sumOf { measure(source, it) } }.getOrDefault(0L)
+
+    private suspend fun copyRecursive(
+        from: FileSource,
+        entry: FileEntry,
+        to: FileSource,
+        targetPath: String,
+        onBytes: (Long) -> Unit,
+    ) {
+        coroutineContext.ensureActive()
+        if (entry.isDirectory) {
+            if (!to.exists(targetPath)) to.createDirectory(targetPath)
+            for (child in from.list(entry.path)) {
+                copyRecursive(from, child, to, PathUtils.join(targetPath, child.name), onBytes)
+            }
+        } else {
+            val buffer = ByteArray(bufferSize)
+            from.openInput(entry.path).use { input ->
+                to.openOutput(targetPath).use { output ->
+                    while (true) {
+                        coroutineContext.ensureActive()
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        output.write(buffer, 0, read)
+                        onBytes(read.toLong())
+                    }
+                }
+            }
+        }
+    }
+}

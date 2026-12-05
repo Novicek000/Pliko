@@ -1,0 +1,88 @@
+package app.pliko.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
+import androidx.compose.material.icons.automirrored.filled.TextSnippet
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.pliko.core.fs.FileEntry
+import app.pliko.core.fs.FileKind
+import app.pliko.core.fs.FileTypes
+import app.pliko.ui.theme.CategoryColors
+import app.pliko.ui.theme.Pliko
+import coil.compose.SubcomposeAsyncImage
+import coil.request.ImageRequest
+import java.io.File
+
+@Composable
+fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) {
+    val kind = FileTypes.kindOf(entry)
+    when (kind) {
+        FileKind.FOLDER -> {
+            val badge: (@Composable () -> Unit)? = when (entry.name.lowercase()) {
+                "download", "downloads" -> { { SmallBadge(Icons.Default.Download, CategoryColors.downloads, size) } }
+                "documents" -> { { SmallBadge(Icons.Default.Description, CategoryColors.documents, size) } }
+                else -> null
+            }
+            FolderGlyph(Pliko.colors.accent, modifier.size(size), badge)
+        }
+        FileKind.IMAGE, FileKind.VIDEO -> {
+            val context = LocalContext.current
+            SubcomposeAsyncImage(
+                model = ImageRequest.Builder(context).data(File(entry.path)).size(256).crossfade(true).build(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = modifier.size(size).clip(RoundedCornerShape(size * 0.18f)),
+                loading = { KindTile(kind, size) },
+                error = { KindTile(kind, size) },
+            )
+        }
+        else -> KindTile(kind, size, modifier)
+    }
+}
+
+@Composable
+private fun SmallBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, color: Color, parent: Dp) {
+    Box(
+        Modifier.size(parent * 0.38f).clip(RoundedCornerShape(4.dp)).background(color),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, null, tint = Color.White, modifier = Modifier.size(parent * 0.28f))
+    }
+}
+
+@Composable
+fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier) {
+    val (icon, color) = when (kind) {
+        FileKind.IMAGE -> Icons.Default.Image to CategoryColors.photos
+        FileKind.VIDEO -> Icons.Default.Movie to CategoryColors.videos
+        FileKind.AUDIO -> Icons.Default.MusicNote to CategoryColors.audio
+        FileKind.DOCUMENT -> Icons.Default.Description to CategoryColors.documents
+        FileKind.APK -> Icons.Default.Android to CategoryColors.apk
+        FileKind.ARCHIVE -> Icons.Default.FolderZip to CategoryColors.archives
+        FileKind.TEXT -> Icons.AutoMirrored.Filled.TextSnippet to Color(0xFF6B7C93)
+        else -> Icons.AutoMirrored.Filled.InsertDriveFile to Color(0xFF8E8E93)
+    }
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        IconTile(icon, color, size = size * 0.8f, iconSize = size * 0.46f)
+    }
+}

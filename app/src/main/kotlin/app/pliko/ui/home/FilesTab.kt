@@ -1,0 +1,263 @@
+package app.pliko.ui.home
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Lan
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import app.pliko.PlikoApplication
+import app.pliko.R
+import app.pliko.data.Category
+import app.pliko.data.Settings
+import app.pliko.data.StorageVolumeInfo
+import app.pliko.ui.LocalNavigator
+import app.pliko.ui.Screen
+import app.pliko.ui.components.CardGroup
+import app.pliko.ui.components.IconTile
+import app.pliko.ui.components.LargeTitle
+import app.pliko.ui.components.ListRow
+import app.pliko.ui.components.SearchPill
+import app.pliko.ui.components.SectionHeader
+import app.pliko.ui.theme.CategoryColors
+import app.pliko.ui.theme.Pliko
+import app.pliko.util.Format
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+private data class CategoryTile(val category: Category, val label: Int, val icon: ImageVector, val color: Color)
+
+private val categoryTiles = listOf(
+    CategoryTile(Category.PHOTOS, R.string.cat_photos, Icons.Default.Image, CategoryColors.photos),
+    CategoryTile(Category.VIDEOS, R.string.cat_videos, Icons.Default.Movie, CategoryColors.videos),
+    CategoryTile(Category.AUDIO, R.string.cat_audio, Icons.Default.MusicNote, CategoryColors.audio),
+    CategoryTile(Category.DOCUMENTS, R.string.cat_documents, Icons.Default.Description, CategoryColors.documents),
+    CategoryTile(Category.APK, R.string.cat_apk, Icons.Default.Android, CategoryColors.apk),
+    CategoryTile(Category.ARCHIVES, R.string.cat_archives, Icons.Default.FolderZip, CategoryColors.archives),
+)
+
+@Composable
+fun FilesTab() {
+    val context = LocalContext.current
+    val container = (context.applicationContext as PlikoApplication).container
+    val navigator = LocalNavigator.current
+    val settings by container.settings.flow.collectAsState(initial = Settings())
+    var volumes by remember { mutableStateOf<List<StorageVolumeInfo>>(emptyList()) }
+    val counts = remember { mutableStateMapOf<Category, Int>() }
+    var bluetooth by remember { mutableStateOf<String?>(null) }
+    var reloadKey by remember { mutableIntStateOf(0) }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { reloadKey++ }
+    LaunchedEffect(reloadKey) {
+        volumes = withContext(Dispatchers.IO) { runCatching { container.storage.volumes() }.getOrDefault(emptyList()) }
+        bluetooth = withContext(Dispatchers.IO) { container.storage.bluetoothPath() }
+        Category.entries.forEach { counts[it] = container.media.count(it) }
+    }
+    val soon = { Toast.makeText(context, R.string.soon_toast, Toast.LENGTH_SHORT).show() }
+    val deviceLabel = stringResource(R.string.device_storage)
+
+    LazyColumn(Modifier.fillMaxWidth()) {
+        item { HomeTopActions() }
+        item { LargeTitle(stringResource(R.string.tab_files)) }
+        item {
+            SearchPill(onClick = {
+                navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, startSearch = true))
+            })
+            Spacer(Modifier.height(16.dp))
+        }
+        volumes.forEach { v ->
+            item(key = "vol:" + v.path) {
+                val label = when {
+                    v.isPrimary -> deviceLabel
+                    v.label.isNotBlank() -> v.label
+                    else -> stringResource(R.string.sd_card)
+                }
+                StorageCard(label, v) { navigator.push(Screen.Browser(v.path, label)) }
+                Spacer(Modifier.height(12.dp))
+            }
+        }
+        item {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                categoryTiles.chunked(3).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
+                        row.forEach { t ->
+                            CategoryCard(
+                                label = stringResource(t.label),
+                                count = counts[t.category],
+                                icon = t.icon,
+                                color = t.color,
+                                modifier = Modifier.weight(1f),
+                            ) { navigator.push(Screen.CategoryList(t.category)) }
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            SectionHeader(stringResource(R.string.sources))
+            CardGroup {
+                ListRow(
+                    title = stringResource(R.string.src_downloads),
+                    onClick = {
+                        navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, container.storage.downloadsPath()))
+                    },
+                    leading = { IconTile(Icons.Default.Download, CategoryColors.downloads) },
+                    showDivider = bluetooth != null,
+                )
+                bluetooth?.let { path ->
+                    ListRow(
+                        title = stringResource(R.string.src_bluetooth),
+                        onClick = { navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, path)) },
+                        leading = { IconTile(Icons.Default.Bluetooth, CategoryColors.bluetooth) },
+                    )
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            CardGroup {
+                if (settings.showSafeShortcut) {
+                    ListRow(
+                        title = stringResource(R.string.private_safe),
+                        subtitle = stringResource(R.string.soon),
+                        onClick = soon,
+                        leading = { IconTile(Icons.Default.Lock, CategoryColors.safe) },
+                        showDivider = true,
+                    )
+                }
+                ListRow(
+                    title = stringResource(R.string.recently_deleted),
+                    subtitle = stringResource(R.string.soon),
+                    onClick = soon,
+                    leading = { IconTile(Icons.Default.Delete, CategoryColors.trash) },
+                )
+            }
+        }
+        item {
+            SectionHeader(stringResource(R.string.locations))
+            CardGroup {
+                ListRow(
+                    title = stringResource(R.string.network), subtitle = stringResource(R.string.network_desc) + " · " + stringResource(R.string.soon),
+                    onClick = soon, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
+                )
+                ListRow(
+                    title = stringResource(R.string.cloud), subtitle = stringResource(R.string.cloud_desc) + " · " + stringResource(R.string.soon),
+                    onClick = soon, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
+                )
+                val systemLabel = stringResource(R.string.system_files)
+                ListRow(
+                    title = systemLabel, subtitle = stringResource(R.string.system_files_desc),
+                    onClick = { navigator.push(Screen.Browser("/", systemLabel)) },
+                    leading = { IconTile(Icons.Default.Memory, CategoryColors.system) }, showDivider = true,
+                )
+                ListRow(
+                    title = stringResource(R.string.system_root), subtitle = stringResource(R.string.system_root_desc) + " · " + stringResource(R.string.soon),
+                    onClick = soon, leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
+                )
+                ListRow(
+                    title = stringResource(R.string.web_access), subtitle = stringResource(R.string.web_access_desc) + " · " + stringResource(R.string.soon),
+                    onClick = soon, leading = { IconTile(Icons.Default.Language, CategoryColors.web) },
+                )
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun StorageCard(label: String, v: StorageVolumeInfo, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(Pliko.colors.card)
+            .clickable(onClick = onClick)
+            .padding(20.dp),
+    ) {
+        Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(36.dp))
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(Format.size(v.usedBytes), color = Pliko.colors.text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
+            Text(
+                "  |  " + Format.size(v.totalBytes),
+                color = Pliko.colors.textSecondary,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(bottom = 4.dp),
+            )
+        }
+        Spacer(Modifier.height(10.dp))
+        LinearProgressIndicator(
+            progress = { v.usedFraction },
+            color = Pliko.colors.accent,
+            trackColor = Pliko.colors.divider,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+            modifier = Modifier.fillMaxWidth().height(8.dp),
+        )
+    }
+}
+
+@Composable
+private fun CategoryCard(label: String, count: Int?, icon: ImageVector, color: Color, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(Pliko.colors.card)
+            .clickable(onClick = onClick)
+            .padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        IconTile(icon, color, size = 34.dp, iconSize = 20.dp)
+        Spacer(Modifier.height(10.dp))
+        Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.bodyLarge)
+        Text(count?.toString() ?: "–", color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+    }
+}
