@@ -49,7 +49,7 @@ class MediaRepository(private val context: Context) {
 
     suspend fun files(category: Category): List<FileEntry> = withContext(Dispatchers.IO) {
         val (uri, sel, args) = query(category)
-        read(uri, sel, args, "${MediaStore.MediaColumns.DATE_MODIFIED} DESC").map { it.entry }
+        read(uri, sel, args, "${MediaStore.MediaColumns.DATE_MODIFIED} DESC").map { it.entry }.distinctBy { it.path }
     }
 
     /** Files added in the last [days] days, newest first. */
@@ -59,6 +59,7 @@ class MediaRepository(private val context: Context) {
         val args = arrayOf(since.toString(), MediaStore.Files.FileColumns.MEDIA_TYPE_NONE.toString())
         read(filesUri, sel, args, "${MediaStore.MediaColumns.DATE_ADDED} DESC")
             .filterNot { it.entry.path.contains("/.") }
+            .distinctBy { it.entry.path }
             .take(limit)
     }
 

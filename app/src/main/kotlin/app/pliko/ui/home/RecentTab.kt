@@ -116,8 +116,8 @@ fun RecentTab() {
                 }
             }
             if (collapsed[day] != true) {
-                dayGroups.forEach { g ->
-                    item(key = "g:${g.folderPath}:${g.newest}") {
+                dayGroups.forEachIndexed { index, g ->
+                    item(key = "g:$day:$index") {
                         RecentCard(g,
                             onFolder = { navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, g.folderPath)) },
                             onFile = { FileIntents.open(context, it.entry) },
