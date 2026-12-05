@@ -37,6 +37,7 @@ class PlikoApplication : Application(), ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
+        app.pliko.util.CrashLog.install(this)
         container = AppContainer(this)
         app.pliko.util.Format.init(this)
         app.pliko.util.AppVisibility.install(this)

@@ -11,4 +11,8 @@
     <string name="game_score">Wynik %1$d</string>
     <string name="game_level_best">Poziom %1$d · rekord %2$d</string>
     <string name="game_sound">Dźwięk</string>
+    <string name="crash_title">Pliko zamknęło się nieoczekiwanie</string>
+    <string name="crash_text">Przepraszamy! Szczegóły błędu pomogą go naprawić. Możesz je skopiować albo od razu udostępnić.</string>
+    <string name="crash_copy">Kopiuj</string>
+    <string name="crash_share">Udostępnij</string>
 </resources>

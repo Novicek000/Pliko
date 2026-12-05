@@ -19,6 +19,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -264,4 +270,47 @@ private fun App(
         }
     }
     update?.let { UpdateDialog(it) { update = null } }
+    CrashReportDialog()
+}
+
+/** After a crash: show what happened, with buttons to copy or share the details. */
+@androidx.compose.runtime.Composable
+private fun CrashReportDialog() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var report by remember { mutableStateOf(app.pliko.util.CrashLog.pending(context)) }
+    val text = report ?: return
+    fun close() { app.pliko.util.CrashLog.clear(context); report = null }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = { close() },
+        title = { androidx.compose.material3.Text(context.getString(R.string.crash_title)) },
+        text = {
+            androidx.compose.foundation.layout.Column {
+                androidx.compose.material3.Text(context.getString(R.string.crash_text))
+                androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 10.dp))
+                androidx.compose.material3.Text(
+                    text.lines().take(14).joinToString("\n"),
+                    fontSize = 11.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    color = app.pliko.ui.theme.Pliko.colors.textSecondary,
+                    modifier = Modifier.heightIn(max = 220.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                )
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = {
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                context.startActivity(Intent.createChooser(send, context.getString(R.string.crash_share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                close()
+            }) { androidx.compose.material3.Text(context.getString(R.string.crash_share)) }
+        },
+        dismissButton = {
+            androidx.compose.foundation.layout.Row {
+                androidx.compose.material3.TextButton(onClick = {
+                    val cm = context.getSystemService(android.content.ClipboardManager::class.java)
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("Pliko", text))
+                    close()
+                }) { androidx.compose.material3.Text(context.getString(R.string.crash_copy)) }
+                androidx.compose.material3.TextButton(onClick = { close() }) { androidx.compose.material3.Text(context.getString(R.string.close)) }
+            }
+        },
+    )
 }
