@@ -259,7 +259,7 @@ class NewFeaturesTest {
         text("Co nowego").performScrollTo()
         text("Co nowego").performClick()
         waitText("Zaczynamy")
-        waitText("Edytor plików tekstowych", substring = true)
+        waitText("Wersja ${BuildConfig.VERSION_NAME.substringBefore('-')}")
         screenshot("45-whats-new")
         text("Zaczynamy").performClick()
         waitText("Animacja przy uruchamianiu")
@@ -281,8 +281,9 @@ class NewFeaturesTest {
         text("Wyczyść pamięć podręczną").performScrollTo()
         screenshot("51-cache-settings")
         // Files used in the last minutes survive a manual clear.
+        val tenMinutes = File(context.cacheDir, "open/test/ten.txt").apply { writeText("z"); setLastModified(System.currentTimeMillis() - 10L * 60 * 1000) }
         text("Wyczyść pamięć podręczną").performClick()
-        waitText("Zwolniono", substring = true)
+        waitFor("manual clear removed older files") { !tenMinutes.exists() }
         assertTrue(fresh.exists())
         fresh.delete()
     }
