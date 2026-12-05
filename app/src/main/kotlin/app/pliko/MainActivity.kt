@@ -254,6 +254,7 @@ private fun App(
                     is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
                     is Screen.Volume -> app.pliko.ui.storage.VolumeScreen(screen)
                     is Screen.PhotoCleaner -> app.pliko.ui.photos.PhotoCleanerScreen(screen.videos)
+                    Screen.Game -> app.pliko.ui.game.FileInvadersScreen()
                     Screen.WhatsNew -> {
                         val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
                         app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }

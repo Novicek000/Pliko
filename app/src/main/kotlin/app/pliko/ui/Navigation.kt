@@ -47,6 +47,8 @@ sealed interface Screen {
     data class FolderPicker(val title: String, val requestId: Long) : Screen
     data class TextEditor(val sourceId: String, val path: String, val name: String) : Screen
     data object WhatsNew : Screen
+    /** The hidden mini game (20 taps on the home logo). */
+    data object Game : Screen
     /** Swipe-to-clean for photos or, with [videos], for videos. */
     data class PhotoCleaner(val videos: Boolean = false) : Screen
     /** A memory card or USB drive: details, eject, format. [key] is StorageVolumeInfo.key. */
@@ -87,6 +89,9 @@ class Navigator {
 
     /** When set, the next screen change is a soft cross-fade instead of the chosen animation style (used once). */
     var crossFadeNext by mutableStateOf(false)
+
+    /** The home logo plays its build-up animation once per app start. */
+    var homeLogoPlayed = false
 
     private fun clearRetained(depth: Int) {
         retained.remove(depth)?.values?.forEach { v -> if (v is AutoCloseable) runCatching { v.close() } }
