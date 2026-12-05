@@ -101,7 +101,7 @@ fun PaneHeader(
         ) {
             val count = if (pane.searchQuery != null) pane.searchResults.size else pane.entries.size
             Text(
-                stringResource(R.string.items_total, count),
+                stringResource(R.string.items_total, Format.items(LocalContext.current, count)),
                 color = colors.textSecondary,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),

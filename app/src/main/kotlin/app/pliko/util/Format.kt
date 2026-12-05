@@ -4,6 +4,8 @@ import android.content.Context
 import app.pliko.R
 import app.pliko.core.fs.FileEntry
 import app.pliko.core.fs.SizeFormat
+import app.pliko.core.text.Plural
+import app.pliko.core.text.PluralForm
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -13,23 +15,40 @@ import java.util.Locale
 object Format {
     private val zone: ZoneId get() = ZoneId.systemDefault()
 
-    fun size(bytes: Long): String = SizeFormat.format(bytes)
+    /**
+     * Locale of the app texts (not of the device), so a Polish UI shows
+     * "5 grudnia" and "1,2 GB" even on a phone set to English.
+     */
+    @Volatile
+    var locale: Locale = Locale.forLanguageTag("pl-PL")
+
+    fun init(context: Context) {
+        locale = Locale.forLanguageTag(context.getString(R.string.locale_tag))
+    }
+
+    fun size(bytes: Long): String = SizeFormat.format(bytes, locale)
 
     /** "5 grudnia" for this year, "3 czerwca 2025" otherwise – like the original app. */
-    fun date(millis: Long, locale: Locale = Locale.getDefault()): String {
+    fun date(millis: Long, locale: Locale = this.locale): String {
         val d = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()
         val pattern = if (d.year == LocalDate.now(zone).year) "d MMMM" else "d MMMM yyyy"
         return DateTimeFormatter.ofPattern(pattern, locale).format(d)
     }
 
-    fun dateTime(millis: Long, locale: Locale = Locale.getDefault()): String =
+    fun dateTime(millis: Long, locale: Locale = this.locale): String =
         DateTimeFormatter.ofPattern("d MMMM yyyy, HH:mm", locale).format(Instant.ofEpochMilli(millis).atZone(zone))
 
-    fun time(millis: Long, locale: Locale = Locale.getDefault()): String =
+    fun time(millis: Long, locale: Locale = this.locale): String =
         DateTimeFormatter.ofPattern("HH:mm", locale).format(Instant.ofEpochMilli(millis).atZone(zone))
 
-    fun items(context: Context, count: Int): String =
-        context.resources.getQuantityString(R.plurals.items, count, count)
+    fun items(context: Context, count: Int): String = context.getString(
+        when (Plural.polish(count.toLong())) {
+            PluralForm.ONE -> R.string.items_one
+            PluralForm.FEW -> R.string.items_few
+            PluralForm.MANY -> R.string.items_many
+        },
+        count,
+    )
 
     /** Second line of a list row: "3 elementy | 3 czerwca 2025" or "28,4 MB | 5 grudnia". */
     fun subtitle(context: Context, e: FileEntry): String {
@@ -61,7 +80,7 @@ object Format {
             today.minusDays(1) -> context.getString(R.string.yesterday)
             else -> {
                 val pattern = if (day.year == today.year) "d MMMM" else "d MMMM yyyy"
-                DateTimeFormatter.ofPattern(pattern, Locale.getDefault()).format(day)
+                DateTimeFormatter.ofPattern(pattern, locale).format(day)
             }
         }
     }

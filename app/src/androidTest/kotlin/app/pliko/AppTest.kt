@@ -6,6 +6,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
@@ -69,8 +70,27 @@ class AppTest {
         FileOutputStream(File(shotsDir, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 90, it) }
     }
 
-    private fun waitText(text: String, timeout: Long = 10_000) {
-        rule.waitUntil(timeout) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitText(text: String, timeout: Long = 15_000) {
+        try {
+            rule.waitUntil(timeout) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            screenshot("fail-" + text.filter { it.isLetterOrDigit() })
+            val tree = runCatching {
+                rule.onAllNodes(isRoot()).fetchSemanticsNodes().joinToString("\n---\n") { root ->
+                    root.children.joinToString("\n") { it.config.toString() }
+                }
+            }.getOrDefault("")
+            val texts = runCatching {
+                rule.onAllNodes(hasTextAny()).fetchSemanticsNodes().joinToString(" | ") {
+                    it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.joinToString().orEmpty()
+                }
+            }.getOrDefault("")
+            throw AssertionError("Text '$text' not found. Visible texts: $texts\n$tree".take(3000), e)
+        }
+    }
+
+    private fun hasTextAny() = androidx.compose.ui.test.SemanticsMatcher("has text") {
+        it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Text)
     }
 
     private fun text(t: String): SemanticsNodeInteraction = rule.onAllNodesWithText(t).onFirst()

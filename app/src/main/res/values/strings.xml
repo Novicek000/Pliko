@@ -49,7 +49,7 @@
     <string name="web_access_desc">Edytuj pliki telefonu w przeglądarce na PC</string>
 
     <!-- Browser -->
-    <string name="items_total">%1$d elementów łącznie</string>
+    <string name="items_total">%1$s łącznie</string>
     <string name="sort_date">Data modyfikacji</string>
     <string name="sort_size">Rozmiar</string>
     <string name="sort_name">Nazwa pliku</string>
@@ -178,10 +178,9 @@
     <string name="perm_text">Pliko potrzebuje uprawnienia „Dostęp do wszystkich plików”, aby wyświetlać, kopiować, przenosić i usuwać pliki na telefonie.</string>
     <string name="perm_button">Przejdź do ustawień</string>
 
-    <plurals name="items">
-        <item quantity="one">%d element</item>
-        <item quantity="few">%d elementy</item>
-        <item quantity="many">%d elementów</item>
-        <item quantity="other">%d elementu</item>
-    </plurals>
+    <!-- Language of the texts above; dates and numbers are formatted in it. -->
+    <string name="locale_tag" translatable="false">pl-PL</string>
+    <string name="items_one">%d element</string>
+    <string name="items_few">%d elementy</string>
+    <string name="items_many">%d elementów</string>
 </resources>

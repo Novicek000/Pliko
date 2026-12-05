@@ -19,6 +19,7 @@ class PlikoApplication : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        app.pliko.util.Format.init(this)
     }
 
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)

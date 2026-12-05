@@ -42,8 +42,11 @@ class BrowserController(
         private set
     private var job: Job? = null
 
+    private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
     private fun toast(@StringRes res: Int, vararg args: Any) {
-        Toast.makeText(context, context.getString(res, *args), Toast.LENGTH_SHORT).show()
+        val text = context.getString(res, *args)
+        mainHandler.post { Toast.makeText(context, text, Toast.LENGTH_SHORT).show() }
     }
 
     fun cancel() {
