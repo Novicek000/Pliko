@@ -1,5 +1,7 @@
 package app.pliko
 
+import app.pliko.root.RootShell
+import app.pliko.root.RootStorageSource
 import app.pliko.sync.SyncScheduler
 import app.pliko.cache.AppCache
 import android.app.Application
@@ -62,9 +64,9 @@ class AppContainer(private val app: Application) {
         ShizukuFileSource(shizuku),
         useShizuku = { settings.current.useShizuku },
         shizukuReady = { shizuku.ready() },
-        rootStorage = app.pliko.root.RootStorageSource(),
-        useRoot = { settings.current.rootEnabled && app.pliko.root.RootShell.available() },
-        rootKnownReady = { settings.current.rootEnabled && app.pliko.root.RootShell.known == true },
+        rootStorage = RootStorageSource(),
+        useRoot = { settings.current.rootEnabled && RootShell.available() },
+        rootKnownReady = { settings.current.rootEnabled && RootShell.known == true },
     )
     val http = OkHttpClient()
     val servers = ServerStore(app)
@@ -86,7 +88,7 @@ class AppContainer(private val app: Application) {
         scope.launch { settings.flow.collect { settings.current = it } }
         // Ask su once in the background, so Android/data via root needs no wait on the UI thread later.
         scope.launch(Dispatchers.IO) {
-            if (settings.flow.first().rootEnabled) runCatching { app.pliko.root.RootShell.available() }
+            if (settings.flow.first().rootEnabled) runCatching { RootShell.available() }
         }
         runCatching { shizuku.start() }
         sources.vaultSource = { vault.sourceIfUnlocked() }
