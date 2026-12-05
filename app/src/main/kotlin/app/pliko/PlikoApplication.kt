@@ -11,6 +11,8 @@ import app.pliko.core.fs.LocalFileSource
 import app.pliko.data.AppSettings
 import app.pliko.data.MediaRepository
 import app.pliko.data.StorageRepository
+import app.pliko.data.StorageMonitor
+import app.pliko.storage.VolumeAdmin
 import app.pliko.data.TagsRepository
 import app.pliko.data.UpdateChecker
 import app.pliko.data.CloudStore
@@ -69,6 +71,8 @@ class AppContainer(private val app: Application) {
     val localServers = LocalServers(app, this)
     val fileOperations = FileOperations()
     val storage = StorageRepository(app)
+    val storageMonitor = StorageMonitor(app, storage, scope)
+    val volumeAdmin = VolumeAdmin(this)
     val media = MediaRepository(app)
     val tags = TagsRepository(app)
     val updates = UpdateChecker(app)
@@ -80,5 +84,6 @@ class AppContainer(private val app: Application) {
         scope.launch(Dispatchers.IO) { runCatching { trash.purgeExpired() } }
         SyncScheduler.reschedule(app, syncJobs.items.value)
         runCatching { AppCache.schedule(app) }
+        storageMonitor.start()
     }
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usb_drive">Dysk USB</string>
+    <string name="volume_manage">Zarządzaj nośnikiem</string>
+    <string name="volume_unreadable">Nie można odczytać: nieobsługiwany format lub uszkodzony nośnik</string>
+    <string name="volume_format">Formatuj</string>
+    <string name="volume_removed">Odłączony</string>
+    <string name="volume_connected">Podłączony</string>
+    <string name="volume_open">Otwórz</string>
+    <string name="volume_eject">Wysuń bezpiecznie</string>
+    <string name="volume_eject_desc">Po wysunięciu można bezpiecznie wyjąć nośnik</string>
+    <string name="volume_eject_system">Wybierz nośnik i dotknij „Wysuń”</string>
+    <string name="volume_ejecting">Wysuwanie…</string>
+    <string name="volume_ejected">Nośnik wysunięty. Możesz go wyjąć.</string>
+    <string name="volume_not_found">Nie znaleziono nośnika</string>
+    <string name="volume_failed">Nie udało się: %1$s</string>
+    <string name="volume_format_title">Formatowanie</string>
+    <string name="volume_format_none">Bez roota i Shizuku Android nie pozwala aplikacjom formatować nośników. Zrobisz to w ustawieniach pamięci telefonu: wybierz kartę lub dysk USB, potem ⋮ → Formatuj. System sam wybierze FAT32 (do 32 GB) albo exFAT. Z Shizuku formatujesz prosto z Pliko, a z rootem możesz też wybrać system plików.</string>
+    <string name="volume_format_shizuku">Przez Shizuku formatuje system Android: FAT32 dla nośników do 32 GB, exFAT dla większych. Wybór innego systemu plików (NTFS, ext4) wymaga roota.</string>
+    <string name="volume_format_root">Z rootem możesz wybrać system plików. Na liście są te, które Twój telefon potrafi utworzyć.</string>
+    <string name="volume_open_settings">Otwórz ustawienia pamięci</string>
+    <string name="volume_fs_auto">Automatycznie</string>
+    <string name="volume_label">Nazwa nośnika</string>
+    <string name="volume_format_button">Formatuj</string>
+    <string name="volume_format_confirm_title">Sformatować „%1$s”?</string>
+    <string name="volume_format_confirm_text">Wszystkie pliki na nośniku zostaną trwale usunięte. System plików: %1$s.</string>
+    <string name="volume_formatting">Formatowanie…</string>
+    <string name="volume_formatted">Sformatowano</string>
+    <string name="volume_attached">Podłączono: %1$s</string>
+    <string name="fs_hint_auto">Jak w ustawieniach Androida: FAT32 do 32 GB, exFAT powyżej. Działa w telefonach, komputerach i telewizorach.</string>
+    <string name="fs_hint_fat32">Działa wszędzie, ale pojedynczy plik może mieć najwyżej 4 GB.</string>
+    <string name="fs_hint_exfat">Najlepszy do pendrive’ów i kart: duże pliki, działa w Windows, macOS, Linux i większości telefonów.</string>
+    <string name="fs_hint_ntfs">Dla Windows. Wiele telefonów z Androidem nie odczyta NTFS bez dodatkowych aplikacji.</string>
+    <string name="fs_hint_ext4">Dla Linuksa. Windows, macOS i Android nie odczytają go jako zwykłego nośnika.</string>
+</resources>

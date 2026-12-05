@@ -1,0 +1,76 @@
+package app.pliko.core.storage
+
+/** File systems Pliko can format a USB drive or memory card to. */
+enum class FileSystem(val label: String, val tool: List<String>) {
+    FAT32("FAT32", listOf("newfs_msdos", "mkfs.vfat", "mkfs.fat", "mkdosfs")),
+    EXFAT("exFAT", listOf("mkfs.exfat", "mkexfatfs")),
+    NTFS("NTFS", listOf("mkntfs", "mkfs.ntfs")),
+    EXT4("ext4", listOf("mke2fs", "mkfs.ext4")),
+}
+
+/** A removable volume as `sm list-volumes public` reports it. */
+data class PublicVolume(val id: String, val state: String, val uuid: String?) {
+    /** vold's block device for the volume, e.g. /dev/block/vold/public:8,1. */
+    val device: String get() = "/dev/block/vold/$id"
+    val mounted: Boolean get() = state == "mounted" || state == "mounted_read_only"
+}
+
+object VolumeTools {
+    fun quote(s: String) = "'" + s.replace("'", "'\\''") + "'"
+
+    /** Parses `sm list-volumes public` ("public:8,1 mounted 1234-ABCD", "public:179,65 unmountable null"). */
+    fun parseVolumes(output: String): List<PublicVolume> = output.lines().mapNotNull { line ->
+        val parts = line.trim().split(Regex("\\s+"))
+        if (parts.size < 2 || !parts[0].startsWith("public:")) return@mapNotNull null
+        PublicVolume(parts[0], parts[1], parts.getOrNull(2)?.takeIf { it != "null" && it.isNotBlank() })
+    }
+
+    /** Volume label rules: FAT32 11 chars upper-case, others up to 15-32; only safe characters. */
+    fun cleanLabel(label: String, fs: FileSystem): String {
+        val safe = label.filter { it.isLetterOrDigit() || it == '_' || it == '-' || it == ' ' }.trim()
+        return when (fs) {
+            FileSystem.FAT32 -> java.text.Normalizer.normalize(safe, java.text.Normalizer.Form.NFD)
+                .replace("ł", "l").replace("Ł", "L")
+                .filter { it.code < 128 }.uppercase().take(11)
+            FileSystem.EXFAT -> safe.take(15)
+            FileSystem.NTFS -> safe.take(32)
+            FileSystem.EXT4 -> safe.take(16)
+        }
+    }
+
+    /** Shell snippet that prints the first available tool for [fs], or nothing. */
+    fun findToolScript(fs: FileSystem): String =
+        fs.tool.joinToString(" || ") { "command -v $it" } + " || true"
+
+    /**
+     * Root script: unmount, make the file system with [tool] (path from [findToolScript]), mount again.
+     * Exit code 0 on success.
+     */
+    fun formatScript(volume: PublicVolume, fs: FileSystem, tool: String, label: String): String {
+        val dev = quote(volume.device)
+        val name = cleanLabel(label, fs)
+        val toolName = tool.substringAfterLast('/')
+        val mkfs = when (fs) {
+            FileSystem.FAT32 -> when (toolName) {
+                "newfs_msdos" -> "$tool -F 32 -O android" + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
+                else -> "$tool -F 32" + (if (name.isEmpty()) "" else " -n ${quote(name)}") + " $dev"
+            }
+            FileSystem.EXFAT -> "$tool" + (if (name.isEmpty()) "" else " -n ${quote(name)}") + " $dev"
+            FileSystem.NTFS -> "$tool -f -F" + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
+            FileSystem.EXT4 -> (if (toolName == "mke2fs") "$tool -F -t ext4" else "$tool -F") + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
+        }
+        return listOf(
+            "sm unmount ${volume.id} >/dev/null 2>&1",
+            "sleep 1",
+            "$mkfs || exit 1",
+            "sync",
+            "sm mount ${volume.id} >/dev/null 2>&1 || true",
+        ).joinToString("\n")
+    }
+
+    /** Shizuku (shell) can only ask vold to format: FAT32 up to ~32 GB, exFAT above, chosen by vold. */
+    fun systemFormatScript(volume: PublicVolume): String =
+        "sm unmount ${volume.id} >/dev/null 2>&1; sm format ${volume.id} && sm mount ${volume.id}"
+
+    fun unmountScript(volume: PublicVolume): String = "sm unmount ${volume.id}"
+}

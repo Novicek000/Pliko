@@ -14,7 +14,14 @@ data class StorageVolumeInfo(
     val freeBytes: Long,
     val isPrimary: Boolean,
     val isRemovable: Boolean,
+    /** Environment.MEDIA_* state; removable volumes may be "unmountable" (unsupported format). */
+    val state: String = Environment.MEDIA_MOUNTED,
+    val uuid: String? = null,
 ) {
+    val mounted: Boolean get() = state == Environment.MEDIA_MOUNTED || state == Environment.MEDIA_MOUNTED_READ_ONLY
+    /** A USB drive (OTG) rather than a memory card, guessed from the system's description. */
+    val isUsb: Boolean get() = isRemovable && label.contains("USB", ignoreCase = true)
+    val key: String get() = uuid ?: path.ifEmpty { label }
     val usedBytes: Long get() = (totalBytes - freeBytes).coerceAtLeast(0)
     val usedFraction: Float get() = if (totalBytes <= 0) 0f else usedBytes.toFloat() / totalBytes
 }
@@ -22,12 +29,18 @@ data class StorageVolumeInfo(
 class StorageRepository(private val context: Context) {
     val primaryRoot: String get() = Environment.getExternalStorageDirectory().absolutePath
 
-    fun volumes(): List<StorageVolumeInfo> {
+    fun volumes(includeUnmounted: Boolean = false): List<StorageVolumeInfo> {
         val sm = context.getSystemService(StorageManager::class.java)
         val result = mutableListOf<StorageVolumeInfo>()
         val volumes = sm?.storageVolumes.orEmpty()
         for (v in volumes) {
-            if (v.state != Environment.MEDIA_MOUNTED && v.state != Environment.MEDIA_MOUNTED_READ_ONLY) continue
+            if (v.state != Environment.MEDIA_MOUNTED && v.state != Environment.MEDIA_MOUNTED_READ_ONLY) {
+                // A plugged-in card or USB drive Android can't read (e.g. NTFS): show it so it can be formatted.
+                if (includeUnmounted && v.isRemovable && v.state in listOf(Environment.MEDIA_UNMOUNTABLE, Environment.MEDIA_UNMOUNTED, Environment.MEDIA_CHECKING, Environment.MEDIA_NOFS)) {
+                    result += StorageVolumeInfo(v.getDescription(context) ?: "", "", 0, 0, false, true, v.state, v.uuid)
+                }
+                continue
+            }
             val dir: File = when {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> v.directory
                 v.isPrimary -> Environment.getExternalStorageDirectory()
@@ -41,6 +54,8 @@ class StorageRepository(private val context: Context) {
                 freeBytes = stat.availableBytes,
                 isPrimary = v.isPrimary,
                 isRemovable = v.isRemovable,
+                state = v.state,
+                uuid = v.uuid,
             )
         }
         if (result.none { it.isPrimary }) {

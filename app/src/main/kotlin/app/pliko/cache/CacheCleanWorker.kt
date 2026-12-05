@@ -14,7 +14,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.TimeUnit
 
-/** Deletes old temporary files once a day, only while the phone is idle and the battery is fine. */
+/** Deletes old temporary files once a day, only while the phone is charging and not in use. */
 class CacheCleanWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         runCatching { AppCache.clean(applicationContext) }
@@ -40,12 +40,12 @@ object AppCache {
 
     fun schedule(context: Context) {
         val constraints = Constraints.Builder()
-            .setRequiresBatteryNotLow(true)
+            .setRequiresCharging(true)
             .apply { if (Build.VERSION.SDK_INT >= 23) setRequiresDeviceIdle(true) }
             .build()
         val request = PeriodicWorkRequestBuilder<CacheCleanWorker>(1, TimeUnit.DAYS, 6, TimeUnit.HOURS)
             .setConstraints(constraints)
             .build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE, request)
     }
 }

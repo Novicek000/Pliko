@@ -15,4 +15,6 @@ interface IFileService {
     boolean rename(String from, String to) = 9;
     boolean setLastModified(String path, long time) = 10;
     int uid() = 11;
+    // Runs a shell script; returns "<exit code>\n<output>".
+    String exec(String script) = 12;
 }

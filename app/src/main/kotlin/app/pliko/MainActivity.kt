@@ -191,6 +191,11 @@ private fun App(
     val navigator = remember { Navigator() }
     CompositionLocalProvider(LocalNavigator provides navigator) {
         BackHandler(enabled = navigator.stack.size > 1) { navigator.pop() }
+        LaunchedEffect(Unit) {
+            container.storageMonitor.attached.collect { name ->
+                app.pliko.util.MainToast.makeText(context, context.getString(R.string.volume_attached, name), Toast.LENGTH_SHORT).show()
+            }
+        }
         val requested = pendingScreen.value
         LaunchedEffect(requested) {
             val target = requested ?: return@LaunchedEffect
@@ -235,6 +240,7 @@ private fun App(
                     Screen.StorageAnalysis -> StorageAnalysisScreen()
                     is Screen.FolderPicker -> FolderPickerScreen(screen)
                     is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
+                    is Screen.Volume -> app.pliko.ui.storage.VolumeScreen(screen)
                     Screen.WhatsNew -> {
                         val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
                         app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }

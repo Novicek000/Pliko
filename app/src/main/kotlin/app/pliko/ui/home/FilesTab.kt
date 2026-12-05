@@ -1,5 +1,13 @@
 package app.pliko.ui.home
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.SdCard
+import androidx.compose.material.icons.filled.Usb
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -93,14 +101,14 @@ fun FilesTab() {
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
     val settings by container.settings.flow.collectAsState(initial = Settings())
-    var volumes by remember { mutableStateOf<List<StorageVolumeInfo>>(emptyList()) }
+    val volumes by container.storageMonitor.volumes.collectAsState()
     val counts = remember { mutableStateMapOf<Category, Int>() }
     var bluetooth by remember { mutableStateOf<String?>(null) }
     var reloadKey by remember { mutableIntStateOf(0) }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { reloadKey++ }
     LaunchedEffect(reloadKey) {
-        volumes = withContext(Dispatchers.IO) { runCatching { container.storage.volumes() }.getOrDefault(emptyList()) }
+        container.storageMonitor.refresh()
         bluetooth = withContext(Dispatchers.IO) { container.storage.bluetoothPath() }
         Category.entries.forEach { counts[it] = container.media.count(it) }
     }
@@ -116,13 +124,19 @@ fun FilesTab() {
             Spacer(Modifier.height(16.dp))
         }
         volumes.forEach { v ->
-            item(key = "vol:" + v.path) {
+            item(key = "vol:" + v.key) {
                 val label = when {
                     v.isPrimary -> deviceLabel
                     v.label.isNotBlank() -> v.label
+                    v.isUsb -> stringResource(R.string.usb_drive)
                     else -> stringResource(R.string.sd_card)
                 }
-                StorageCard(label, v) { navigator.push(Screen.Browser(v.path, label)) }
+                val manage = if (v.isRemovable) ({ navigator.push(Screen.Volume(v.key, label)) }) else null
+                if (v.mounted) {
+                    StorageCard(label, v, onManage = manage) { navigator.push(Screen.Browser(v.path, label)) }
+                } else {
+                    UnreadableVolumeCard(label) { manage?.invoke() }
+                }
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -232,7 +246,7 @@ fun FilesTab() {
 }
 
 @Composable
-private fun StorageCard(label: String, v: StorageVolumeInfo, onClick: () -> Unit) {
+private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Unit)? = null, onClick: () -> Unit) {
     Column(
         Modifier
             .padding(horizontal = 16.dp)
@@ -242,8 +256,20 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onClick: () -> Unit
             .clickable(onClick = onClick)
             .padding(20.dp),
     ) {
-        Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(36.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (v.isRemovable) {
+                Icon(if (v.isUsb) Icons.Default.Usb else Icons.Default.SdCard, null, tint = Pliko.colors.accent, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            if (onManage != null) {
+                Icon(
+                    Icons.Default.Tune, stringResource(R.string.volume_manage), tint = Pliko.colors.textSecondary,
+                    modifier = Modifier.size(36.dp).clip(CircleShape).clickable(onClick = onManage).padding(7.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(if (onManage != null) 22.dp else 36.dp))
         Row(verticalAlignment = Alignment.Bottom) {
             Text(Format.size(v.usedBytes), color = Pliko.colors.text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
             Text(
@@ -263,6 +289,29 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onClick: () -> Unit
             drawStopIndicator = {},
             modifier = Modifier.fillMaxWidth().height(8.dp),
         )
+    }
+}
+
+/** A plugged-in card or drive that Android can't read (unsupported or damaged file system). */
+@Composable
+private fun UnreadableVolumeCard(label: String, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .padding(horizontal = 16.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(Pliko.colors.card)
+            .clickable(onClick = onClick)
+            .padding(20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.Warning, null, tint = Color(0xFFF2A93B), modifier = Modifier.size(28.dp))
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.volume_unreadable), color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodySmall)
+        }
+        Text(stringResource(R.string.volume_format), color = Pliko.colors.accent, style = MaterialTheme.typography.labelLarge)
     }
 }
 

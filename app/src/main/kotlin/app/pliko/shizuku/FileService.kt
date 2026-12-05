@@ -19,6 +19,13 @@ class FileService : IFileService.Stub() {
 
     override fun uid(): Int = android.os.Process.myUid()
 
+    override fun exec(script: String): String {
+        val p = ProcessBuilder("sh", "-c", script).redirectErrorStream(true).start()
+        val out = p.inputStream.bufferedReader().readText()
+        val code = if (p.waitFor(10, java.util.concurrent.TimeUnit.MINUTES)) p.exitValue() else { p.destroy(); -1 }
+        return "$code\n$out"
+    }
+
     override fun list(path: String): ParcelFileDescriptor {
         val pipe = ParcelFileDescriptor.createPipe()
         Thread {

@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SdCard
+import androidx.compose.material.icons.filled.Usb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,10 +53,9 @@ fun LocationsList(onPick: (Location) -> Unit, modifier: Modifier = Modifier, hea
     val settings by container.settings.flow.collectAsState(initial = Settings())
     val servers by container.servers.items.collectAsState()
     val clouds by container.clouds.items.collectAsState()
-    var volumes by remember { mutableStateOf<List<StorageVolumeInfo>>(emptyList()) }
-    LaunchedEffect(Unit) {
-        volumes = withContext(Dispatchers.IO) { runCatching { container.storage.volumes() }.getOrDefault(emptyList()) }
-    }
+    val allVolumes by container.storageMonitor.volumes.collectAsState()
+    val volumes = allVolumes.filter { it.mounted }
+    LaunchedEffect(Unit) { container.storageMonitor.refresh() }
     val deviceLabel = stringResource(R.string.device_storage)
     val sdLabel = stringResource(R.string.sd_card)
 
@@ -70,7 +70,7 @@ fun LocationsList(onPick: (Location) -> Unit, modifier: Modifier = Modifier, hea
                         title = label,
                         subtitle = stringResource(R.string.storage_free, Format.size(v.freeBytes), Format.size(v.totalBytes)),
                         onClick = { onPick(Location("local", v.path, label)) },
-                        leading = { IconTile(if (v.isPrimary) Icons.Default.PhoneAndroid else Icons.Default.SdCard, CategoryColors.system) },
+                        leading = { IconTile(if (v.isPrimary) Icons.Default.PhoneAndroid else if (v.isUsb) Icons.Default.Usb else Icons.Default.SdCard, CategoryColors.system) },
                         showDivider = true,
                     )
                 }
