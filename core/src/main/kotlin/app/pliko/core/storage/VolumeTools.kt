@@ -64,13 +64,16 @@ object VolumeTools {
             "sleep 1",
             "$mkfs || exit 1",
             "sync",
-            "sm mount ${volume.id} >/dev/null 2>&1 || true",
+            "sleep 1",
+            // vold may need a moment before it accepts the freshly formatted volume.
+            "for i in 1 2 3 4 5 6; do sm mount ${volume.id} >/dev/null 2>&1 && break; sleep 2; done",
         ).joinToString("\n")
     }
 
     /** Shizuku (shell) can only ask vold to format: FAT32 up to ~32 GB, exFAT above, chosen by vold. */
     fun systemFormatScript(volume: PublicVolume): String =
-        "sm unmount ${volume.id} >/dev/null 2>&1; sm format ${volume.id} && sm mount ${volume.id}"
+        "sm unmount ${volume.id} >/dev/null 2>&1; sm format ${volume.id} || exit 1; " +
+            "for i in 1 2 3 4 5 6; do sm mount ${volume.id} >/dev/null 2>&1 && break; sleep 2; done"
 
     fun unmountScript(volume: PublicVolume): String = "sm unmount ${volume.id}"
 }

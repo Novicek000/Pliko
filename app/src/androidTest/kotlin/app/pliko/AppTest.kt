@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -122,9 +123,12 @@ class AppTest {
     fun homeShowsStorageCategoriesAndTabs() {
         waitText("Pamięć urządzenia")
         text("Zdjęcia").assertExistsCompat()
+        screenshot("01-home-files")
+        // With an SD card inserted the sources may be below the fold.
+        rule.onAllNodes(androidx.compose.ui.test.hasScrollToNodeAction()).onFirst()
+            .performScrollToNode(androidx.compose.ui.test.hasText("Pobrane"))
         text("Źródła").assertExistsCompat()
         text("Pobrane").assertExistsCompat()
-        screenshot("01-home-files")
         text("Ostatnie").performClick()
         rule.waitForIdle()
         screenshot("02-home-recent")
