@@ -37,7 +37,6 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -312,17 +311,35 @@ fun FileInvadersScreen() {
     val folder = remember { PathParser().parsePathString(FOLDER_PATH).toPath() }
     BackHandler { navigator.pop() }
 
+    // HUD values are separate states that change only when the game value changes,
+    // so the screen recomposes rarely; the Canvas alone redraws every frame.
+    var hudScore by remember { mutableIntStateOf(0) }
+    var hudLevel by remember { mutableIntStateOf(1) }
+    var hudLives by remember { mutableIntStateOf(3) }
+    var hudPhase by remember { mutableStateOf(Phase.READY) }
+    var showGameOver by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         var last = 0L
         while (true) {
-            withFrameNanos { now ->
+            // An endless animation: the frame clock knows it never settles (tests treat it as idle).
+            androidx.compose.ui.platform.withInfiniteAnimationFrameNanos { now ->
                 val dt = if (last == 0L) 0f else ((now - last) / 1e9f).coerceAtMost(0.05f)
                 last = now
                 game.tick(dt)
                 if (game.phase == Phase.GAME_OVER && game.score > best) { best = game.score; saveBest(context, best) }
+                if (hudScore != game.score) hudScore = game.score
+                if (hudLevel != game.level) hudLevel = game.level
+                if (hudLives != game.lives) hudLives = game.lives
+                if (hudPhase != game.phase) hudPhase = game.phase
+                val over = game.phase == Phase.GAME_OVER && game.phaseTime > 0.8f
+                if (showGameOver != over) showGameOver = over
                 frame = now
             }
         }
+    }
+    fun startGame() {
+        game.start()
+        hudScore = game.score; hudLevel = game.level; hudLives = game.lives; hudPhase = game.phase; showGameOver = false
     }
 
     Box(Modifier.fillMaxSize().background(Color(0xFF060B1A)).testTag("game_screen")) {
@@ -355,10 +372,10 @@ fun FileInvadersScreen() {
         ) {
             IconButton(onClick = { navigator.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Color.White) }
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.game_score, game.score.also { frame }), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                Text(stringResource(R.string.game_level_best, game.level, best), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
+                Text(stringResource(R.string.game_score, hudScore), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.game_level_best, hudLevel, best), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
             }
-            repeat(game.lives) {
+            repeat(hudLives) {
                 Canvas(Modifier.padding(horizontal = 2.dp).size(18.dp)) { drawShip(this, size.width / 2f, size.height / 2f, size.width / 1.4f, folder, flame = 0f) }
             }
             IconButton(onClick = { muted = !muted; sounds.muted = muted }) {
@@ -367,13 +384,13 @@ fun FileInvadersScreen() {
         }
 
         // Overlays
-        when (game.phase) {
-            Phase.READY -> Overlay(stringResource(R.string.game_title), stringResource(R.string.game_how), stringResource(R.string.game_start)) { game.start() }
-            Phase.GAME_OVER -> if (game.phaseTime > 0.8f) Overlay(
-                stringResource(R.string.game_over), stringResource(R.string.game_final, game.score), stringResource(R.string.game_again),
-            ) { game.start() }
+        when (hudPhase) {
+            Phase.READY -> Overlay(stringResource(R.string.game_title), stringResource(R.string.game_how), stringResource(R.string.game_start)) { startGame() }
+            Phase.GAME_OVER -> if (showGameOver) Overlay(
+                stringResource(R.string.game_over), stringResource(R.string.game_final, hudScore), stringResource(R.string.game_again),
+            ) { startGame() }
             Phase.LEVEL_CLEAR -> Text(
-                stringResource(R.string.game_level_clear, game.level + 1),
+                stringResource(R.string.game_level_clear, hudLevel + 1),
                 color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.align(Alignment.Center),
             )
