@@ -175,12 +175,15 @@ private fun App(
     var granted by remember { mutableStateOf(hasStorageAccess(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { granted = hasStorageAccess(context) }
 
-    var checkedUpdates by rememberSaveable { mutableStateOf(false) }
-    var release by remember { mutableStateOf<GithubRelease?>(null) }
-    LaunchedEffect(settings.autoCheckUpdates) {
-        if (settings.autoCheckUpdates && !checkedUpdates) {
-            checkedUpdates = true
-            (container.updates.check() as? UpdateResult.Available)?.let { release = it.release }
+    // Silent update check every time the app comes to the foreground; the screen shows only when a newer version exists.
+    var update by remember { mutableStateOf<UpdateResult.Available?>(null) }
+    val updateScope = androidx.compose.runtime.rememberCoroutineScope()
+    var updateJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        if (settings.autoCheckUpdates && update == null && updateJob?.isActive != true) {
+            updateJob = updateScope.launch {
+                (container.updates.check() as? UpdateResult.Available)?.let { if (update == null) update = it }
+            }
         }
     }
 
@@ -250,5 +253,5 @@ private fun App(
             }
         }
     }
-    release?.let { UpdateDialog(it) { release = null } }
+    update?.let { UpdateDialog(it) { update = null } }
 }

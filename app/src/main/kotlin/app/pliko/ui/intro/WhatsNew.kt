@@ -139,7 +139,7 @@ fun WhatsNewScreen(notes: List<ReleaseNotes>, onClose: () -> Unit) {
 }
 
 @Composable
-private fun NoteBlock(block: Changelog.Block) {
+internal fun NoteBlock(block: Changelog.Block) {
     val colors = Pliko.colors
     val text = buildAnnotatedString {
         Changelog.spans(block.text).forEach { s ->

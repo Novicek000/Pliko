@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">Dostępna aktualizacja</string>
+    <string name="update_size">Rozmiar: %1$s</string>
+    <string name="update_no_notes">To wydanie nie ma opisu zmian.</string>
+</resources>

@@ -83,7 +83,7 @@ fun SettingsScreen() {
     val scope = rememberCoroutineScope()
     val s by container.settings.flow.collectAsState(initial = Settings())
     var checking by remember { mutableStateOf(false) }
-    var release by remember { mutableStateOf<GithubRelease?>(null) }
+    var release by remember { mutableStateOf<UpdateResult.Available?>(null) }
     var showCustom by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
@@ -277,7 +277,7 @@ fun SettingsScreen() {
                         checking = true
                         scope.launch {
                             when (val r = container.updates.check()) {
-                                is UpdateResult.Available -> release = r.release
+                                is UpdateResult.Available -> release = r
                                 UpdateResult.UpToDate -> app.pliko.util.MainToast.makeText(context, R.string.update_latest, android.widget.Toast.LENGTH_SHORT).show()
                                 is UpdateResult.Error -> app.pliko.util.MainToast.makeText(context, context.getString(R.string.update_error) + " (" + r.message + ")", android.widget.Toast.LENGTH_LONG).show()
                             }

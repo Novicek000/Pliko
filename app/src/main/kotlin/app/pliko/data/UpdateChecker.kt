@@ -37,7 +37,8 @@ data class GithubRelease(
 
 sealed interface UpdateResult {
     data object UpToDate : UpdateResult
-    data class Available(val release: GithubRelease) : UpdateResult
+    /** [release] is the newest one; [notes] holds every release newer than the installed version, newest first. */
+    data class Available(val release: GithubRelease, val notes: List<GithubRelease> = listOf(release)) : UpdateResult
     data class Error(val message: String) : UpdateResult
 }
 
@@ -48,7 +49,7 @@ class UpdateChecker(private val context: Context) {
 
     suspend fun check(): UpdateResult = withContext(Dispatchers.IO) {
         try {
-            val url = URL("https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases/latest")
+            val url = URL("https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases?per_page=20")
             val conn = (url.openConnection() as HttpURLConnection).apply {
                 connectTimeout = 10_000
                 readTimeout = 15_000
@@ -58,8 +59,12 @@ class UpdateChecker(private val context: Context) {
             try {
                 when (conn.responseCode) {
                     200 -> {
-                        val release = json.decodeFromString<GithubRelease>(conn.inputStream.bufferedReader().use { it.readText() })
-                        if (Versions.isNewer(release.tag, currentVersion)) UpdateResult.Available(release) else UpdateResult.UpToDate
+                        val all = json.decodeFromString<List<GithubRelease>>(conn.inputStream.bufferedReader().use { it.readText() })
+                        val newer = all
+                            .filter { !it.draft && !it.prerelease && Versions.isNewer(it.tag, currentVersion) }
+                            .sortedWith { a, b -> Versions.compare(b.tag.removePrefix("v"), a.tag.removePrefix("v")) }
+                        val latest = newer.firstOrNull { it.apk != null } ?: newer.firstOrNull()
+                        if (latest == null) UpdateResult.UpToDate else UpdateResult.Available(latest, newer)
                     }
                     404 -> UpdateResult.UpToDate
                     else -> UpdateResult.Error("HTTP ${conn.responseCode}")
