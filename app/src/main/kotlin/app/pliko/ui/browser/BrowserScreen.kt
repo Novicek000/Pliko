@@ -195,6 +195,8 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     val motion = app.pliko.ui.theme.LocalMotion.current
+    // Animations need the composition's frame clock, so they run in a UI scope (not the retained one).
+    val uiScope = androidx.compose.runtime.rememberCoroutineScope()
 
     /** Animates the split bar to [target] (0 = top edge, 1 = bottom edge). */
     suspend fun animateSplit(target: Float, bouncy: Boolean = false) {
@@ -210,7 +212,7 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     fun finishSplitDrag() {
-        scope.launch {
+        uiScope.launch {
             when {
                 // Dragged to the very bottom: the top pane grows over the whole screen and stays.
                 splitFraction > 0.88f -> { animateSplit(1f); closeSplit(0) }
@@ -346,7 +348,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                             text = { Text(stringResource(if (split) R.string.menu_close_split else R.string.menu_split_view)) },
                             onClick = {
                                 menu = false
-                                scope.launch {
+                                uiScope.launch {
                                     if (split) { animateSplit(1f); closeSplit(0) }
                                     else {
                                         // The new pane slides up from the bottom edge.
