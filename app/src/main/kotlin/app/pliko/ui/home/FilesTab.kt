@@ -108,7 +108,7 @@ fun FilesTab() {
 
     LazyColumn(Modifier.fillMaxWidth()) {
         item { HomeTopActions() }
-        item { LargeTitle(stringResource(R.string.tab_files)) }
+        item { LargeTitle(stringResource(R.string.app_name)) }
         item {
             SearchPill(onClick = {
                 navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, startSearch = true))

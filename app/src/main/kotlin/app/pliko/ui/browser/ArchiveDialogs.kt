@@ -88,7 +88,7 @@ fun CompressDialog(
     onConfirm: (name: String, format: ArchiveFormat, password: String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val formats = listOf(ArchiveFormat.ZIP, ArchiveFormat.SEVEN_Z, ArchiveFormat.TAR_GZ, ArchiveFormat.TAR_XZ, ArchiveFormat.TAR)
+    val formats = listOf(ArchiveFormat.ZIP, ArchiveFormat.SEVEN_Z, ArchiveFormat.TAR_GZ, ArchiveFormat.TAR_XZ, ArchiveFormat.TAR, ArchiveFormat.ISO)
     var format by remember { mutableStateOf(ArchiveFormat.ZIP) }
     var base by remember { mutableStateOf(defaultName) }
     var pw by remember { mutableStateOf("") }

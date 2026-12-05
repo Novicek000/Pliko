@@ -98,17 +98,30 @@ fun SettingsScreen() {
                 Column(Modifier.padding(20.dp)) {
                     Text(stringResource(R.string.accent_color), color = Pliko.colors.text, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(14.dp))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        AccentPalette.forEach { c ->
-                            ColorDot(c, selected = c.toArgb() == s.accentArgb) { scope.launch { container.settings.setAccent(c.toArgb()) } }
-                        }
-                        val isCustom = AccentPalette.none { it.toArgb() == s.accentArgb }
+                    val isCustom = AccentPalette.none { it.toArgb() == s.accentArgb }
+                    val dots: List<@Composable () -> Unit> = AccentPalette.map { c ->
+                        @Composable { ColorDot(c, selected = c.toArgb() == s.accentArgb) { scope.launch { container.settings.setAccent(c.toArgb()) } } }
+                    } + listOf(@Composable {
                         Box(
                             Modifier.size(40.dp).clip(CircleShape)
                                 .background(Brush.sweepGradient(listOf(Color.Red, Color.Yellow, Color.Green, Color.Cyan, Color.Blue, Color.Magenta, Color.Red)))
                                 .border(if (isCustom) 3.dp else 0.dp, Pliko.colors.text, CircleShape)
                                 .clickable { showCustom = !showCustom },
                         )
+                    })
+                    // Evenly spread over the full width: as many per row as fit, rows aligned in columns.
+                    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val perRow = ((maxWidth + 12.dp) / (40.dp + 12.dp)).toInt().coerceIn(1, dots.size)
+                        val rows = (dots.size + perRow - 1) / perRow
+                        val columns = (dots.size + rows - 1) / rows
+                        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            dots.chunked(columns).forEach { row ->
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    row.forEach { it() }
+                                    repeat(columns - row.size) { Spacer(Modifier.size(40.dp)) }
+                                }
+                            }
+                        }
                     }
                     if (showCustom) {
                         Spacer(Modifier.height(16.dp))
@@ -138,12 +151,15 @@ fun SettingsScreen() {
                 Column(Modifier.padding(20.dp)) {
                     Text(stringResource(R.string.theme), color = Pliko.colors.text, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // Chips never break inside a word; one that does not fit moves to the next line.
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(ThemeMode.SYSTEM to R.string.theme_system, ThemeMode.LIGHT to R.string.theme_light, ThemeMode.DARK to R.string.theme_dark).forEach { (mode, label) ->
                             val sel = s.themeMode == mode
                             Text(
                                 stringResource(label),
                                 color = if (sel) Pliko.colors.onAccent else Pliko.colors.text,
+                                maxLines = 1,
+                                softWrap = false,
                                 modifier = Modifier
                                     .clip(CircleShape)
                                     .background(if (sel) Pliko.colors.accent else Pliko.colors.search)
@@ -219,14 +235,6 @@ fun SettingsScreen() {
                 SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }
                 ListRow(stringResource(R.string.recently_deleted), { navigator.push(Screen.Trash) }, showDivider = true)
                 ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) })
-            }
-
-            SectionHeader(stringResource(R.string.network_section))
-            CardGroup {
-                ListRow(stringResource(R.string.web_access), { navigator.push(Screen.WebAccess) }, subtitle = stringResource(R.string.web_access_desc), showDivider = true)
-                ListRow(stringResource(R.string.network_drive), { navigator.push(Screen.NetworkDrive) }, subtitle = stringResource(R.string.network_drive_desc), showDivider = true)
-                ListRow(stringResource(R.string.sync), { navigator.push(Screen.Sync) }, subtitle = stringResource(R.string.sync_desc), showDivider = true)
-                ListRow(stringResource(R.string.cloud_keys), { navigator.push(Screen.CloudKeys) }, subtitle = stringResource(R.string.cloud_keys_desc))
             }
 
             SectionHeader(stringResource(R.string.updates))

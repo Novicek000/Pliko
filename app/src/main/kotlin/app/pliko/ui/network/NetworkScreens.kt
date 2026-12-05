@@ -31,7 +31,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.pliko.PlikoApplication
 import app.pliko.R
+import app.pliko.core.net.DiscoveredServer
+import app.pliko.core.net.NetworkScanner
 import app.pliko.core.net.NetworkSources
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateListOf
+import kotlinx.coroutines.Job
 import app.pliko.core.net.ServerConfig
 import app.pliko.core.net.ServerType
 import app.pliko.ui.LocalNavigator
@@ -184,6 +191,16 @@ fun ServerEditScreen(screen: Screen.ServerEdit) {
 
     val isFtp = type == ServerType.FTP || type == ServerType.FTPS
     SubScreen(stringResource(if (existing == null) R.string.add_server else R.string.edit_server)) {
+        if (existing == null) {
+            DiscoveredServers { d ->
+                type = d.type
+                host = d.host
+                port = if (d.port == d.type.defaultPort) "" else d.port.toString()
+                name = d.name ?: ""
+                path = "/"
+                if (d.port == 2121 && d.type == ServerType.FTP && user.isBlank()) user = "pliko"
+            }
+        }
         SectionHeader(stringResource(R.string.server_type))
         ChipChoice(ServerType.entries.map { it to typeLabel(it) }, type, { t ->
             if (port.isBlank() || port.toIntOrNull() == type.defaultPort) port = ""
@@ -251,3 +268,69 @@ fun ServerEditScreen(screen: Screen.ServerEdit) {
 }
 
 private fun Modifier.padding20() = this.then(Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+
+
+/** "Wykryte w sieci": scans the Wi-Fi subnet for SMB / FTP / SFTP / WebDAV servers. */
+@Composable
+private fun DiscoveredServers(onPick: (DiscoveredServer) -> Unit) {
+    val context = LocalContext.current
+    val container = (context.applicationContext as PlikoApplication).container
+    val scope = rememberCoroutineScope()
+    val found = remember { mutableStateListOf<DiscoveredServer>() }
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var noWifi by remember { mutableStateOf(false) }
+    var job by remember { mutableStateOf<Job?>(null) }
+
+    fun scan() {
+        job?.cancel()
+        found.clear()
+        val own = container.localServers.wifiAddress()
+        if (own == null) {
+            noWifi = true
+            return
+        }
+        noWifi = false
+        progress = 0f
+        job = scope.launch {
+            try {
+                val scanner = NetworkScanner()
+                scanner.scan(
+                    scanner.subnetHosts(own),
+                    onFound = { s -> scope.launch { if (found.none { it.host == s.host && it.port == s.port }) found.add(s) } },
+                    onProgress = { done, total -> progress = done.toFloat() / total },
+                )
+            } finally {
+                progress = null
+            }
+        }
+    }
+    LaunchedEffect(Unit) { scan() }
+
+    SectionHeader(stringResource(R.string.discovered_servers))
+    val p = progress
+    if (p != null) {
+        LinearProgressIndicator(progress = { p }, color = Pliko.colors.accent, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp))
+    }
+    when {
+        noWifi -> HelpText(stringResource(R.string.no_wifi))
+        found.isEmpty() && p != null -> HelpText(stringResource(R.string.discovery_searching))
+        found.isEmpty() -> HelpText(stringResource(R.string.discovery_none))
+        else -> CardGroup {
+            found.forEachIndexed { i, d ->
+                ListRow(
+                    title = d.label,
+                    subtitle = typeLabel(d.type) + " · " + d.host + (if (d.port == d.type.defaultPort) "" else ":" + d.port),
+                    onClick = { onPick(d) },
+                    leading = { IconTile(Icons.Default.Lan, CategoryColors.network) },
+                    trailing = { Icon(Icons.Default.Add, null, tint = Pliko.colors.accent) },
+                    showDivider = i < found.lastIndex,
+                )
+            }
+        }
+    }
+    if (p == null) {
+        TextButton(onClick = { scan() }, modifier = Modifier.padding(horizontal = 16.dp)) {
+            Text(stringResource(R.string.discovery_rescan), color = Pliko.colors.accent)
+        }
+    }
+}

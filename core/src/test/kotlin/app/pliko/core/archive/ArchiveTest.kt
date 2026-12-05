@@ -82,6 +82,24 @@ class ArchiveTest {
     @Test fun tar() = roundTrip(ArchiveFormat.TAR, null)
     @Test fun tarGz() = roundTrip(ArchiveFormat.TAR_GZ, null)
     @Test fun tarXz() = roundTrip(ArchiveFormat.TAR_XZ, null)
+    @Test fun iso() = roundTrip(ArchiveFormat.ISO, null)
+
+    @Test fun isoLongAndDuplicateNames() {
+        val root = tmp.newFolder("long")
+        val longName = "Bardzo długa nazwa pliku z polskimi znakami ąęśćżźół i spacjami, która ma ponad sześćdziesiąt cztery znaki.txt"
+        File(root, longName).writeText("a")
+        File(root, "raport-2024-final.txt").writeText("b")
+        File(root, "raport-2024-final.TXT").writeText("c")
+        val out = File(tmp.root, "long.iso")
+        val items = root.listFiles()!!.map { local.stat(it.path)!! }
+        runBlocking { ArchiveTools.create(ArchiveFormat.ISO, local, items, out, null) }
+        Archives.open(out).use { r ->
+            val names = r.items.map { it.path.trim('/') }
+            assertEquals(names.toString(), 3, names.toSet().size)
+            assertTrue(names.toString(), names.any { it.startsWith("Bardzo długa nazwa") && it.endsWith(".txt") })
+            assertTrue(names.toString(), names.any { it.equals("raport-2024-final.txt", ignoreCase = true) })
+        }
+    }
 
     @Test fun plainGzip() {
         val f = File(tmp.root, "dane.bin.gz")

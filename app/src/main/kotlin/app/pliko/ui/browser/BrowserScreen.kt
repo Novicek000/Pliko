@@ -2,6 +2,13 @@ package app.pliko.ui.browser
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -165,14 +172,42 @@ fun BrowserScreen(screen: Screen.Browser) {
         pane.setLocation(src, loc.rootPath, loc.label, loc.startPath)
     }
 
-    BackHandler {
+    // Split view geometry, used for the draggable divider and for "back" on the pane under the finger.
+    var splitFraction by app.pliko.ui.rememberRetained("splitFraction") { androidx.compose.runtime.mutableFloatStateOf(0.5f) }
+    var panesTop by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var panesHeight by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+
+    fun activate(index: Int) {
+        if (activeIndex != index && index in panes.indices) {
+            panes[activeIndex.coerceIn(0, panes.lastIndex)].clearSelection()
+            activeIndex = index
+        }
+    }
+
+    fun handleBack() {
+        val pane = panes[activeIndex.coerceIn(0, panes.lastIndex)]
         when {
-            searchOpen -> { searchOpen = false; active.closeSearch() }
-            active.selectionMode -> active.clearSelection()
-            !active.isPicker && active.up() -> Unit
-            split && activeIndex == 1 && !active.isPicker -> active.showPicker()
+            searchOpen -> { searchOpen = false; pane.closeSearch() }
+            pane.selectionMode -> pane.clearSelection()
+            !pane.isPicker && pane.up() -> Unit
+            split && activeIndex == 1 && !pane.isPicker -> pane.showPicker()
             controller.clipboard != null && !split -> controller.clipboard = null
             else -> navigator.pop()
+        }
+    }
+
+    androidx.activity.compose.PredictiveBackHandler { progress ->
+        var touchY = -1f
+        try {
+            progress.collect { e -> touchY = e.touchY }
+            // A back swipe acts on the pane it was made over (top or bottom); the back button on the active one.
+            if (split && touchY > 0f && panesHeight > 0f) {
+                val dividerY = panesTop + panesHeight * splitFraction
+                activate(if (touchY < dividerY) 0 else 1)
+            }
+            handleBack()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // Gesture cancelled: nothing to do.
         }
     }
 
@@ -276,10 +311,26 @@ fun BrowserScreen(screen: Screen.Browser) {
         }
 
         // ---------- Panes ----------
-        Column(Modifier.weight(1f)) {
+        Column(
+            Modifier.weight(1f).onGloballyPositioned { c ->
+                panesTop = c.positionInWindow().y
+                panesHeight = c.size.height.toFloat()
+            },
+        ) {
             panes.forEachIndexed { index, pane ->
-                if (index > 0) HorizontalDivider(thickness = 6.dp, color = Pliko.colors.divider)
-                Column(Modifier.weight(1f)) {
+                if (index > 0) SplitDivider { delta ->
+                    if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.15f, 0.85f)
+                }
+                val weight = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
+                Column(
+                    Modifier.weight(weight).pointerInput(index) {
+                        // Any touch inside a pane makes it the active one (back, menu and actions follow it).
+                        awaitEachGesture {
+                            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                            activate(index)
+                        }
+                    },
+                ) {
                     if (pane.isPicker) {
                         LocationsList(
                             onPick = { activeIndex = index; pickLocation(pane, it) },
@@ -703,4 +754,21 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
         },
         dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+
+/** Bar between the split panes; drag it to resize them. */
+@Composable
+private fun SplitDivider(onDrag: (Float) -> Unit) {
+    val state = androidx.compose.foundation.gestures.rememberDraggableState(onDrag)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(22.dp)
+            .background(Pliko.colors.divider)
+            .draggable(state, androidx.compose.foundation.gestures.Orientation.Vertical),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.width(44.dp).height(5.dp).background(Pliko.colors.textSecondary.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(3.dp)))
+    }
 }

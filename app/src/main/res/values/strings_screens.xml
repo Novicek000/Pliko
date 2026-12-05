@@ -36,6 +36,10 @@
     <string name="root_enable_first">Najpierw włącz dostęp root w ustawieniach</string>
 
     <!-- Network -->
+    <string name="discovered_servers">Wykryte w sieci</string>
+    <string name="discovery_searching">Szukanie serwerów w sieci Wi-Fi…</string>
+    <string name="discovery_none">Nie znaleziono serwerów. Możesz wpisać adres ręcznie.</string>
+    <string name="discovery_rescan">Szukaj ponownie</string>
     <string name="network_empty">Brak serwerów</string>
     <string name="network_help">Dodaj serwer SMB (Windows, NAS), FTP, SFTP lub WebDAV, aby przeglądać jego pliki jak pamięć telefonu.</string>
     <string name="edit_server">Edytuj serwer</string>

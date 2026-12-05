@@ -241,6 +241,25 @@ class FeaturesTest {
     }
 
     @Test
+    fun compressToIso() {
+        openTestFolder()
+        text("Folder").performTouchInput { longClick() }
+        waitText("1 wybrane")
+        selectionMenu("Kompresuj")
+        waitText("Nazwa archiwum")
+        text("ISO").performClick()
+        lastText("Kompresuj").performClick()
+        val iso = File(testDir, "Folder.iso")
+        waitFor("iso created", 30_000) { iso.exists() && iso.length() >= 18 * 2048 }
+        waitText("Folder.iso")
+        text("Folder.iso").performClick()
+        waitFor("iso opened", 20_000) { rule.onAllNodesWithContentDescription("Wypakuj wszystko").fetchSemanticsNodes().isNotEmpty() }
+        text("Folder").performClick()
+        waitText("w_srodku.txt", 20_000)
+        screenshot("39-iso-browse")
+    }
+
+    @Test
     fun phoneAsDriveAndWebDavClient() {
         openFromHome("Telefon jako dysk sieciowy")
         waitText("Udostępniaj pamięć telefonu")
@@ -261,6 +280,7 @@ class FeaturesTest {
         openFromHome("Sieć")
         waitText("Dodaj serwer")
         lastText("Dodaj serwer").performClick()
+        waitText("Wykryte w sieci")
         waitText("Adres serwera")
         text("WebDAV").performClick()
         field(0).performTextReplacement("127.0.0.1")
@@ -376,8 +396,9 @@ class FeaturesTest {
         waitText("Kolor akcentu")
         text("Shizuku nie jest zainstalowane", substring = true).performScrollTo()
         screenshot("36-settings-advanced")
-        text("Klucze aplikacji chmury").performScrollTo()
-        screenshot("37-settings-network")
+        assertTrue(rule.onAllNodesWithText("Klucze aplikacji chmury").fetchSemanticsNodes().isEmpty())
+        text("Ciemny").performScrollTo()
+        screenshot("37-settings-theme")
     }
 
     @Test

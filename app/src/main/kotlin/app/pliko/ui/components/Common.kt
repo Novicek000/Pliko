@@ -130,7 +130,7 @@ fun ListRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (subtitle != null) {
-                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Pliko.colors.textSecondary, maxLines = 3)
+                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Pliko.colors.textSecondary, maxLines = 5)
                 }
             }
             if (trailing != null) {

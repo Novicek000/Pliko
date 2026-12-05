@@ -236,6 +236,13 @@ object ArchiveTools {
                         }
                     }
                 }
+                ArchiveFormat.ISO -> {
+                    val writer = IsoWriter(output.name.substringBeforeLast('.'))
+                    for ((e, rel) in all) {
+                        writer.add(rel, e.isDirectory, e.size, e.lastModified, if (e.isDirectory) null else ({ source.openInput(e.path) }))
+                    }
+                    writer.write(output) { n -> progress(output.name, n) }
+                }
                 else -> error("unsupported")
             }
         } catch (e: Throwable) {
