@@ -194,10 +194,13 @@ private fun App(
     var update by remember { mutableStateOf<UpdateResult.Available?>(null) }
     val updateScope = androidx.compose.runtime.rememberCoroutineScope()
     var updateJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
-    LifecycleEventEffect(Lifecycle.Event.ON_START) {
-        if (settings.autoCheckUpdates && update == null && updateJob?.isActive != true) {
+    // Silent check once per app launch (not on every return from the background), at most once a week.
+    LaunchedEffect(Unit) {
+        if (settings.autoCheckUpdates && update == null && updateJob?.isActive != true && container.updates.autoCheckDue()) {
             updateJob = updateScope.launch {
-                (container.updates.check() as? UpdateResult.Available)?.let { if (update == null) update = it }
+                val result = container.updates.check()
+                if (result !is UpdateResult.Error) container.updates.markAutoChecked()
+                (result as? UpdateResult.Available)?.let { if (update == null) update = it }
             }
         }
     }

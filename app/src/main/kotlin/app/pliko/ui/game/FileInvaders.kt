@@ -116,14 +116,14 @@ private class Game(private val sounds: GameSounds) {
     val stars = ArrayList<Star>()
     var bonusX = -1f; var bonusDir = 1f; var bonusTimer = 12f
 
-    val cellW get() = unit * 1.25f
+    val cellW get() = unit * 1.15f
     val cellH get() = unit * 1.1f
     val shipY get() = h - unit * 1.6f
 
     fun resize(width: Float, height: Float) {
         if (width == w && height == h) return
         w = width; h = height
-        unit = (w / (COLS + 3)).coerceAtMost(h / 13f)
+        unit = (w / (COLS + 4)).coerceAtMost(h / 13f)
         if (stars.isEmpty()) repeat(70) {
             val layer = it % 3
             stars += Star(Random.nextFloat() * w, Random.nextFloat() * h, 18f + layer * 30f, 1f + layer, 0.3f + layer * 0.25f)
@@ -177,34 +177,35 @@ private class Game(private val sounds: GameSounds) {
         fireCooldown -= dt
         if (firing && fireCooldown <= 0f && shots.count { !it.enemy } < 3) {
             shots += Shot(shipX * w, shipY - unit * 0.6f, -h * 1.1f, enemy = false)
-            fireCooldown = 0.32f
+            fireCooldown = 0.26f
             sounds.play(GameSounds.Fx.SHOOT, 0.6f, 0.95f + Random.nextFloat() * 0.1f)
         }
 
-        // Formation march: faster with fewer icons left and on higher levels.
+        // Formation march: a calm start that speeds up gently as icons fall and with each level.
         val alive = aliveCount()
-        val speed = unit * (0.9f + level * 0.25f) * (1f + (ROWS * COLS - alive) / 9f)
+        val cleared = (ROWS * COLS - alive).toFloat() / (ROWS * COLS)
+        val speed = unit * (0.55f + (level - 1).coerceAtMost(6) * 0.1f) * (1f + cleared * cleared * 1.6f)
         gridX += dir * speed * dt
         val living = enemies.filter { it.alive }
         if (living.isNotEmpty()) {
             val minC = living.minOf { it.col }; val maxC = living.maxOf { it.col }
             val left = gridX + minC * cellW; val right = gridX + (maxC + 1) * cellW
             if ((dir > 0 && right > w - unit * 0.3f) || (dir < 0 && left < unit * 0.3f)) {
-                dir = -dir; gridY += unit * 0.45f
+                dir = -dir; gridY += unit * (0.22f + (level - 1).coerceAtMost(4) * 0.03f)
             }
             stepTimer -= dt
             if (stepTimer <= 0f) {
-                stepTimer = (0.65f - (ROWS * COLS - alive) * 0.016f - level * 0.03f).coerceAtLeast(0.14f)
+                stepTimer = (0.7f - cleared * 0.4f - (level - 1) * 0.03f).coerceAtLeast(0.2f)
                 stepFlip = !stepFlip
                 sounds.play(if (stepFlip) GameSounds.Fx.STEP_A else GameSounds.Fx.STEP_B, 0.45f)
             }
             // Enemy fire from the lowest icon of a random column.
-            val rate = 0.55f + level * 0.2f
+            val rate = 0.35f + (level - 1).coerceAtMost(6) * 0.1f
             if (Random.nextFloat() < rate * dt) {
                 val col = living.map { it.col }.distinct().random()
                 living.filter { it.col == col }.maxByOrNull { it.row }?.let { e ->
                     val (ex, ey) = enemyPos(e)
-                    shots += Shot(ex, ey + cellH * 0.3f, h * (0.38f + level * 0.04f), enemy = true)
+                    shots += Shot(ex, ey + cellH * 0.3f, h * (0.3f + (level - 1).coerceAtMost(6) * 0.03f), enemy = true)
                 }
             }
             // Reaching the ship's row ends the game.

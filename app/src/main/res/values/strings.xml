@@ -156,7 +156,7 @@
     <string name="root_desc">Pełny dostęp do plików systemowych oraz Android/data i Android/obb (także edycja)</string>
     <string name="updates">Aktualizacje</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
-    <string name="auto_check_updates">Sprawdzaj automatycznie przy uruchomieniu</string>
+    <string name="auto_check_updates">Sprawdzaj automatycznie raz w tygodniu</string>
     <string name="version">Wersja</string>
     <string name="about">Pliko – informacje</string>
     <string name="about_text">Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.</string>

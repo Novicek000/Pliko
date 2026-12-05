@@ -46,6 +46,23 @@ sealed interface UpdateResult {
 class UpdateChecker(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
     val currentVersion: String = BuildConfig.VERSION_NAME
+    private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
+
+    /** Automatic checks run at most once a week; a manual check in Settings is always allowed. */
+    fun autoCheckDue(now: Long = System.currentTimeMillis()): Boolean {
+        val last = prefs.getLong(KEY_LAST_AUTO, 0L)
+        return last == 0L || now < last || now - last >= AUTO_INTERVAL_MS
+    }
+
+    /** Called only after the server answered, so a check without network is retried at the next start. */
+    fun markAutoChecked(now: Long = System.currentTimeMillis()) {
+        prefs.edit().putLong(KEY_LAST_AUTO, now).apply()
+    }
+
+    companion object {
+        private const val KEY_LAST_AUTO = "last_auto_check"
+        const val AUTO_INTERVAL_MS = 7L * 24 * 60 * 60 * 1000
+    }
 
     suspend fun check(): UpdateResult = withContext(Dispatchers.IO) {
         try {
