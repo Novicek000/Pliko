@@ -13,6 +13,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
@@ -191,6 +194,32 @@ class AppTest {
         text("Kopiuj do drugiego panelu").performClick()
         rule.waitUntil(10_000) { File(TEST_DIR, "notatki (1).md").exists() }
         screenshot("08-split-after-copy")
+    }
+
+    @Test
+    fun splitViewKeepsSelectionAndClosesByDragging() {
+        openTestFolder()
+        openMenuItem("Podziel widok")
+        waitText("Dodaj serwer")
+        rule.onAllNodesWithText("Pamięć urządzenia").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
+        rule.onAllNodesWithText("AAA_PlikoTest").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size >= 2 }
+        // Select in the top pane, then open a folder in the bottom pane.
+        text("notatki.md").performTouchInput { longClick() }
+        waitText("1 wybrane")
+        rule.onAllNodesWithText("Folder").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        waitText("w_srodku.txt")
+        // Back in the top pane the selection is still there: another tap adds to it instead of opening the file.
+        text("plik1.txt").performClick()
+        waitText("2 wybrane")
+        screenshot("08b-split-selection-kept")
+        // Dragging the bar to the bottom closes split view and keeps the top pane.
+        rule.onNodeWithTag("split_divider").performTouchInput { swipeDown(startY = centerY, endY = centerY + 1100f, durationMillis = 500) }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("split_divider").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("w_srodku.txt").fetchSemanticsNodes().isEmpty() }
+        assertTrue(rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size == 1)
+        screenshot("08c-split-closed")
     }
 
     @Test

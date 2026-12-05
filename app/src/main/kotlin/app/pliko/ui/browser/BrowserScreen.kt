@@ -67,6 +67,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -178,10 +179,18 @@ fun BrowserScreen(screen: Screen.Browser) {
     var panesHeight by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
 
     fun activate(index: Int) {
-        if (activeIndex != index && index in panes.indices) {
-            panes[activeIndex.coerceIn(0, panes.lastIndex)].clearSelection()
-            activeIndex = index
-        }
+        // The other pane keeps its selection, so files picked above stay picked while choosing a folder below.
+        if (activeIndex != index && index in panes.indices) activeIndex = index
+    }
+
+    /** Closes split view and keeps pane [keep] (0 = top, 1 = bottom), like dragging Android's split bar to an edge. */
+    fun closeSplit(keep: Int) {
+        if (!split) return
+        // A pane still showing the location list can't stand alone, so the other one stays then.
+        val k = if (panes[keep].isPicker) 1 - keep else keep
+        panes.removeAt(1 - k)
+        activeIndex = 0
+        splitFraction = 0.5f
     }
 
     fun handleBack() {
@@ -319,9 +328,19 @@ fun BrowserScreen(screen: Screen.Browser) {
             },
         ) {
             panes.forEachIndexed { index, pane ->
-                if (index > 0) SplitDivider { delta ->
-                    if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.15f, 0.85f)
-                }
+                if (index > 0) SplitDivider(
+                    onDrag = { delta ->
+                        if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.04f, 0.96f)
+                    },
+                    onDragEnd = {
+                        when {
+                            // Dragged to the very bottom: close and keep the top pane; to the very top: keep the bottom one.
+                            splitFraction > 0.88f -> closeSplit(0)
+                            splitFraction < 0.12f -> closeSplit(1)
+                            else -> splitFraction = splitFraction.coerceIn(0.15f, 0.85f)
+                        }
+                    },
+                )
                 val weight = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
                 Column(
                     Modifier.weight(weight).pointerInput(index) {
@@ -758,16 +777,17 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
 }
 
 
-/** Bar between the split panes; drag it to resize them. */
+/** Bar between the split panes; drag it to resize them, or to the top/bottom edge to close split view. */
 @Composable
-private fun SplitDivider(onDrag: (Float) -> Unit) {
+private fun SplitDivider(onDrag: (Float) -> Unit, onDragEnd: () -> Unit) {
     val state = androidx.compose.foundation.gestures.rememberDraggableState(onDrag)
     Box(
         Modifier
             .fillMaxWidth()
             .height(22.dp)
             .background(Pliko.colors.divider)
-            .draggable(state, androidx.compose.foundation.gestures.Orientation.Vertical),
+            .testTag("split_divider")
+            .draggable(state, androidx.compose.foundation.gestures.Orientation.Vertical, onDragStopped = { onDragEnd() }),
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.width(44.dp).height(5.dp).background(Pliko.colors.textSecondary.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(3.dp)))
