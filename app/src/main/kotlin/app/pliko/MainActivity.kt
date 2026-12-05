@@ -91,7 +91,11 @@ class MainActivity : FragmentActivity() {
         when {
             intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_WEB -> pendingScreen.value = Screen.WebAccess
             intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_DRIVE -> pendingScreen.value = Screen.NetworkDrive
-            intent?.action == "android.service.quicksettings.action.QS_TILE_PREFERENCES" -> pendingScreen.value = Screen.WebAccess
+            intent?.action == "android.service.quicksettings.action.QS_TILE_PREFERENCES" -> {
+                @Suppress("DEPRECATION")
+                val tile = intent.getParcelableExtra<android.content.ComponentName>(Intent.EXTRA_COMPONENT_NAME)
+                pendingScreen.value = if (tile?.className?.endsWith("NetworkDriveTileService") == true) Screen.NetworkDrive else Screen.WebAccess
+            }
         }
         val data = intent?.data ?: return
         if (intent.action == Intent.ACTION_VIEW && data.scheme != "pliko") pendingView.value = data
@@ -239,7 +243,7 @@ private fun App(
         AnimatedContent(
             // In landscape the navigation bar / camera cutout sit at the sides: keep content clear of them.
             modifier = Modifier.fillMaxSize().background(app.pliko.ui.theme.Pliko.colors.background).windowInsetsPadding(
-                WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(WindowInsetsSides.Horizontal),
+                WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
             ),
             targetState = navigator.stack.lastIndex to navigator.current,
             transitionSpec = {
@@ -279,7 +283,7 @@ private fun App(
                     Screen.Game -> app.pliko.ui.game.FileInvadersScreen()
                     Screen.WhatsNew -> {
                         val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
-                        app.pliko.ui.components.ReadableWidth(680.dp) { app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() } }
+                        app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }
                     }
                 }
             }

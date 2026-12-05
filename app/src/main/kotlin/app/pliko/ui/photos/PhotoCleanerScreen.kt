@@ -357,7 +357,7 @@ private fun Review(state: CleanerState, videos: Boolean, onTrash: () -> Unit, mo
             return@Column
         }
         Text(
-            stringResource(R.string.cleaner_review_hint),
+            stringResource(R.string.cleaner_review_hint, app.pliko.util.Format.duringDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)),
             color = Pliko.colors.textSecondary, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
         )
         LazyVerticalGrid(

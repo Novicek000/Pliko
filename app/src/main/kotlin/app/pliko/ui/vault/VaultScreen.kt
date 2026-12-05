@@ -161,12 +161,8 @@ private fun VaultSetup(onDone: () -> Unit) {
     VaultFrame(stringResource(R.string.private_safe)) {
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
             LockHeader(stringResource(R.string.vault_setup_intro))
-            Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-                PasswordField(pw, { pw = it }, stringResource(R.string.vault_password), isError = tooShort, supporting = if (tooShort) stringResource(R.string.vault_password_short) else null)
-            }
-            Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
-                PasswordField(pw2, { pw2 = it }, stringResource(R.string.vault_password_repeat), isError = mismatch, supporting = if (mismatch) stringResource(R.string.vault_password_mismatch) else null)
-            }
+            PasswordField(pw, { pw = it }, stringResource(R.string.vault_password), isError = tooShort, supporting = if (tooShort) stringResource(R.string.vault_password_short) else null, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
+            PasswordField(pw2, { pw2 = it }, stringResource(R.string.vault_password_repeat), isError = mismatch, supporting = if (mismatch) stringResource(R.string.vault_password_mismatch) else null, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
             FormField(hint, { hint = it }, stringResource(R.string.vault_hint))
             HelpText(stringResource(R.string.vault_setup_warning))
             PrimaryButton(stringResource(if (busy) R.string.vault_creating else R.string.vault_create), enabled = !busy && pw.length >= 4 && pw == pw2, onClick = {
@@ -220,9 +216,10 @@ private fun VaultUnlock() {
     VaultFrame(title) {
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
             LockHeader(stringResource(R.string.vault_enter_password))
-            Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
+            Box(Modifier.padding(horizontal = 16.dp, vertical = 5.dp)) {
                 PasswordField(
                     pw, { pw = it; wrong = false }, stringResource(R.string.vault_password),
+                    container = Pliko.colors.card,
                     isError = wrong,
                     supporting = if (wrong) stringResource(R.string.vault_wrong_password) + vault.vault.hint.let { if (it.isBlank()) "" else " " + context.getString(R.string.vault_hint_is, it) } else null,
                 )
@@ -351,7 +348,7 @@ private fun VaultContent() {
                 IconButton(onClick = { vault.lock(); openCacheDir(context).deleteRecursively() }) { Icon(Icons.Default.Lock, stringResource(R.string.vault_lock), tint = Pliko.colors.text) }
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.text) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                         val bioOn = vault.biometricKeyStored()
                         val canBio = BiometricManager.from(context).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
                         if (bioOn) {

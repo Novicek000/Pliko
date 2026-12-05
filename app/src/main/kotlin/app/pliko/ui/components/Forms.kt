@@ -22,9 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -34,6 +31,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.text.KeyboardActions
 import app.pliko.ui.LocalNavigator
 import app.pliko.ui.browser.TopRow
 import app.pliko.ui.theme.Pliko
@@ -76,6 +89,126 @@ fun SwitchListRow(title: String, checked: Boolean, subtitle: String? = null, div
     )
 }
 
+/**
+ * Text field in the Pliko card style: a rounded card like the option groups, with the label inside
+ * it, an accent outline while editing, and no Material outline box.
+ */
+@Composable
+fun PlikoTextField(
+    value: String,
+    onChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    singleLine: Boolean = true,
+    isError: Boolean = false,
+    supporting: String? = null,
+    placeholder: String? = null,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    container: Color = Pliko.colors.card,
+    suffix: String? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    FieldFrame(label, isError, supporting, container, trailing, modifier) { interaction, style ->
+        Box {
+            if (value.isEmpty() && placeholder != null) Text(placeholder, style = style, color = Pliko.colors.textSecondary.copy(alpha = 0.6f))
+            BasicTextField(
+                value = value, onValueChange = onChange, singleLine = singleLine, textStyle = style,
+                cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
+                visualTransformation = visualTransformation, interactionSource = interaction,
+                modifier = Modifier.fillMaxWidth(),
+                decorationBox = { inner -> Suffixed(suffix, style) { inner() } },
+            )
+        }
+    }
+}
+
+/** Same as the other [PlikoTextField], for a value with a selection (rename dialogs). */
+@Composable
+fun PlikoTextField(
+    value: TextFieldValue,
+    onChange: (TextFieldValue) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    isError: Boolean = false,
+    supporting: String? = null,
+    container: Color = Pliko.colors.search,
+    suffix: String? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) {
+    FieldFrame(label, isError, supporting, container, null, modifier) { interaction, style ->
+        BasicTextField(
+            value = value, onValueChange = onChange, singleLine = true, textStyle = style,
+            cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
+            interactionSource = interaction, modifier = Modifier.fillMaxWidth(),
+            decorationBox = { inner -> Suffixed(suffix, style) { inner() } },
+        )
+    }
+}
+
+@Composable
+private fun Suffixed(suffix: String?, style: TextStyle, inner: @Composable () -> Unit) {
+    if (suffix == null) { inner(); return }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) { inner() }
+        Text(suffix, style = style, color = Pliko.colors.textSecondary)
+    }
+}
+
+@Composable
+private fun FieldFrame(
+    label: String,
+    isError: Boolean,
+    supporting: String?,
+    container: Color,
+    trailing: (@Composable () -> Unit)?,
+    modifier: Modifier,
+    field: @Composable (MutableInteractionSource, TextStyle) -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val error = Color(0xFFE5484D)
+    val outline by animateColorAsState(
+        when {
+            isError -> error
+            focused -> Pliko.colors.accent
+            else -> Color.Transparent
+        },
+        label = "field-outline",
+    )
+    val shape = RoundedCornerShape(18.dp)
+    Column(modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().clip(shape).background(container).border(1.5.dp, outline, shape)
+                .padding(start = 20.dp, end = if (trailing != null) 6.dp else 20.dp, top = 10.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = when { isError -> error; focused -> Pliko.colors.accent; else -> Pliko.colors.textSecondary },
+                )
+                Box(Modifier.padding(top = 2.dp)) {
+                    field(interaction, MaterialTheme.typography.bodyLarge.copy(color = Pliko.colors.text))
+                }
+            }
+            if (trailing != null) trailing()
+        }
+        if (supporting != null) {
+            Text(
+                supporting,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isError) error else Pliko.colors.textSecondary,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp),
+            )
+        }
+    }
+}
+
 @Composable
 fun FormField(
     value: String,
@@ -88,17 +221,16 @@ fun FormField(
     supporting: String? = null,
     placeholder: String? = null,
 ) {
-    OutlinedTextField(
+    PlikoTextField(
         value = value,
-        onValueChange = onChange,
-        label = { Text(label) },
-        placeholder = placeholder?.let { { Text(it) } },
+        onChange = onChange,
+        label = label,
+        keyboardType = if (number) KeyboardType.Number else KeyboardType.Text,
         singleLine = singleLine,
         isError = isError,
-        supportingText = supporting?.let { { Text(it) } },
-        keyboardOptions = KeyboardOptions(keyboardType = if (number) KeyboardType.Number else KeyboardType.Text),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Pliko.colors.accent, focusedLabelColor = Pliko.colors.accent, cursorColor = Pliko.colors.accent),
-        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+        supporting = supporting,
+        placeholder = placeholder,
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 5.dp),
     )
 }
 
@@ -107,18 +239,22 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     Button(
         onClick = onClick,
         enabled = enabled,
+        shape = RoundedCornerShape(18.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Pliko.colors.accent, contentColor = Pliko.colors.onAccent),
-        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp).height(50.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp).height(52.dp),
     ) { Text(text) }
 }
 
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    OutlinedButton(
+    Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp).height(50.dp),
-    ) { Text(text, color = if (enabled) Pliko.colors.accent else Pliko.colors.textSecondary) }
+        shape = RoundedCornerShape(18.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = Pliko.colors.card, contentColor = Pliko.colors.accent, disabledContainerColor = Pliko.colors.card, disabledContentColor = Pliko.colors.textSecondary),
+        elevation = null,
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp).height(52.dp),
+    ) { Text(text) }
 }
 
 /** Row of selectable chips (single choice). */

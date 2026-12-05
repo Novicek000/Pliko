@@ -97,7 +97,7 @@ fun TagCard(tag: Tag, onOpen: () -> Unit, onRename: () -> Unit, onDelete: () -> 
             Spacer(Modifier.width(8.dp))
             Chevron()
         }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
             DropdownMenuItem(text = { Text(stringResource(if (tag.pinned) R.string.tag_unpin else R.string.tag_pin)) }, onClick = { menu = false; onPin() })
             DropdownMenuItem(text = { Text(stringResource(R.string.tag_rename)) }, onClick = { menu = false; onRename() })
             DropdownMenuItem(text = { Text(stringResource(R.string.tag_delete)) }, onClick = { menu = false; onDelete() })
@@ -148,7 +148,7 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
                             }
                             HorizontalDivider(Modifier.padding(start = 96.dp, end = 24.dp), color = Pliko.colors.divider)
                         }
-                        DropdownMenu(expanded = menuFor == e, onDismissRequest = { menuFor = null }) {
+                        DropdownMenu(expanded = menuFor == e, onDismissRequest = { menuFor = null }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.tag_remove_file)) }, onClick = {
                                 menuFor = null
                                 scope.launch { container.tags.removeFiles(screen.tagId, listOf(e.path)) }

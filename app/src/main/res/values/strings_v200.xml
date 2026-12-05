@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shizuku_start_first">Uruchom Shizuku i wróć do Pliko. Przełącznik włączy się sam, gdy Shizuku da zgodę.</string>
+    <string name="archive_format">Format</string>
+    <string name="op_background">W tle</string>
+    <string name="network_drive_tile_label">Dysk sieciowy</string>
+    <string name="drive_tile">Szybkie ustawienia</string>
+    <string name="drive_tile_help">Kafelek „Dysk sieciowy” w panelu powiadomień włącza i wyłącza dysk sieciowy jednym dotknięciem. Przytrzymaj kafelek, aby otworzyć ten ekran.</string>
+    <string name="home">Ekran główny</string>
+    <string name="trash_days_title">Usuwaj z kosza na stałe po</string>
+    <string name="days_one">1 dniu</string>
+    <string name="days_many">%1$d dniach</string>
+    <string name="after_days_one">1 dniu</string>
+    <string name="after_days_many">%1$d dniach</string>
+    <string name="during_days_one">1 dzień</string>
+    <string name="during_days_many">%1$d dni</string>
+</resources>

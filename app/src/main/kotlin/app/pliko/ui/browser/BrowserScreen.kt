@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.pliko.PlikoApplication
+import androidx.compose.material.icons.filled.Home
 import app.pliko.R
 import app.pliko.core.archive.Archives
 import app.pliko.core.fs.FileEntry
@@ -120,9 +121,17 @@ fun BrowserScreen(screen: Screen.Browser) {
         }
         return
     }
-    val title = registry.label(screen.sourceId) ?: screen.rootLabel
+    val title = if (screen.split) screen.rootLabel else registry.label(screen.sourceId) ?: screen.rootLabel
     val panes = app.pliko.ui.rememberRetained("panes") {
-        mutableStateListOf(PaneState(initialSource, screen.rootPath, screen.rootLabel, screen.startPath, scope))
+        if (screen.split) {
+            // From the home screen's menu: two panes, each showing the home screen to pick a place from.
+            mutableStateListOf(
+                PaneState(null, "/", "", "/", scope).also { it.sort = settings.sort; it.showHidden = settings.showHidden },
+                PaneState(null, "/", "", "/", scope).also { it.sort = settings.sort; it.showHidden = settings.showHidden },
+            )
+        } else {
+            mutableStateListOf(PaneState(initialSource, screen.rootPath, screen.rootLabel, screen.startPath, scope))
+        }
     }
     var activeIndex by app.pliko.ui.rememberRetained("active") { mutableIntStateOf(0) }
     val active = panes[activeIndex.coerceIn(0, panes.lastIndex)]
@@ -152,20 +161,6 @@ fun BrowserScreen(screen: Screen.Browser) {
 
     fun refreshAll() = panes.forEach { if (!it.isPicker) it.refresh() }
 
-    fun toggleSplit() {
-        if (split) {
-            panes.removeAt(1)
-            activeIndex = 0
-        } else {
-            // The second window starts at the list of locations, so any place can be chosen.
-            panes.add(PaneState(null, "/", "", "/", scope).also {
-                it.sort = settings.sort
-                it.showHidden = settings.showHidden
-            })
-            activeIndex = 1
-        }
-    }
-
     fun pickLocation(pane: PaneState, loc: Location) {
         val src = registry.get(loc.sourceId)
         if (src == null) {
@@ -190,9 +185,29 @@ fun BrowserScreen(screen: Screen.Browser) {
         if (!split) return
         // A pane still showing the location list can't stand alone, so the other one stays then.
         val k = if (panes[keep].isPicker) 1 - keep else keep
+        if (panes[k].isPicker) {
+            // Both panes still show the home screen: closing split view simply goes home.
+            navigator.homeTab = 0
+            navigator.crossFadeNext = true
+            navigator.popToHome()
+            return
+        }
         panes.removeAt(1 - k)
         activeIndex = 0
         splitFraction = 0.5f
+    }
+
+    fun toggleSplit() {
+        if (split) {
+            closeSplit(0)
+        } else {
+            // The second window starts at the list of locations, so any place can be chosen.
+            panes.add(PaneState(null, "/", "", "/", scope).also {
+                it.sort = settings.sort
+                it.showHidden = settings.showHidden
+            })
+            activeIndex = 1
+        }
     }
 
     val motion = app.pliko.ui.theme.LocalMotion.current
@@ -293,6 +308,22 @@ fun BrowserScreen(screen: Screen.Browser) {
         dialog = BrowserDialog.Extract(items, archiveEntry)
     }
 
+    // Carrying selected files with a finger (drop into a folder or the other pane).
+    val fileDrag = remember { FileDrag() }
+    fileDrag.onDrop = { d ->
+        val from = d.from.source
+        val to = d.to.source
+        if (from != null && to != null) {
+            d.from.clearSelection()
+            controller.transfer(d.items, from, to, d.dir, move = true) { refreshAll() }
+        }
+    }
+    fileDrag.onSpringOpen = { pane, entry ->
+        activeIndex = panes.indexOf(pane).coerceAtLeast(0)
+        pane.navigateTo(entry.path)
+    }
+    androidx.compose.runtime.CompositionLocalProvider(LocalFileDrag provides fileDrag) {
+    FileDragHost(fileDrag, Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         // ---------- Top bar ----------
         if (searchOpen && !active.isPicker) {
@@ -319,8 +350,16 @@ fun BrowserScreen(screen: Screen.Browser) {
             var menu by remember { mutableStateOf(false) }
             TopRow(
                 navIcon = Icons.AutoMirrored.Filled.ArrowBack,
-                onNav = { navigator.pop() },
+                onNav = { handleBack() },
                 title = title,
+                extraNav = {
+                    IconButton(onClick = {
+                        navigator.homeTab = 0
+                        navigator.popToHome()
+                    }, modifier = Modifier.testTag("browser_home")) {
+                        Icon(Icons.Default.Home, stringResource(R.string.home), tint = Pliko.colors.text)
+                    }
+                },
             ) {
                 if (screen.archive != null) {
                     IconButton(onClick = { startExtract(null, null) }) {
@@ -339,7 +378,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 }
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                         if (!active.isPicker) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.menu_edit)) }, onClick = { menu = false; active.forcedSelectionMode = true })
                             if (!readOnly) {
@@ -386,7 +425,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                         val sc = 1f - 0.05f * p
                         scaleX = sc; scaleY = sc
                     }
-                }.pointerInput(index) {
+                }.paneDropTarget(index, pane).pointerInput(index) {
                     // Any touch inside a pane makes it the active one (back, menu and actions follow it).
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -395,18 +434,13 @@ fun BrowserScreen(screen: Screen.Browser) {
                 },
             ) {
             if (pane.isPicker) {
-                LocationsList(
-                    onPick = { activeIndex = index; pickLocation(pane, it) },
-                    header = {
-                        Text(
-                            stringResource(R.string.choose_location),
-                            color = Pliko.colors.textSecondary,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 4.dp),
-                        )
-                    },
-                    modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
-                )
+                // The second window shows Pliko's home screen; storage places open inside this pane.
+                Box(Modifier.testTag("pane_home")) {
+                    app.pliko.ui.home.FilesTab(
+                        picker = { activeIndex = index; pickLocation(pane, it) },
+                        modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
+                    )
+                }
             } else {
                 PaneHeader(
                     pane = pane,
@@ -502,7 +536,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     }
                     Box(Modifier.weight(1f)) {
                         BottomAction(Icons.Default.MoreVert, stringResource(R.string.act_more), Modifier.fillMaxWidth(), enabled = selected.isNotEmpty()) { more = true }
-                        DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
+                        DropdownMenu(expanded = more, onDismissRequest = { more = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.act_copy)) }, onClick = {
                                 more = false
                                 controller.clipboard = Clipboard(activeSource, selected, move = false)
@@ -600,6 +634,8 @@ fun BrowserScreen(screen: Screen.Browser) {
             }
             else -> Spacer(Modifier.navigationBarsPadding())
         }
+    }
+    }
     }
 
     // ---------- Dialogs ----------
@@ -757,9 +793,11 @@ fun TopRow(
     onNav: () -> Unit,
     title: String,
     actions: @Composable () -> Unit = {},
+    extraNav: (@Composable () -> Unit)? = null,
 ) {
     Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onNav) { Icon(navIcon, stringResource(R.string.back), tint = Pliko.colors.text) }
+        extraNav?.invoke()
         Text(
             title,
             color = Pliko.colors.text,

@@ -276,7 +276,7 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                 }
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                         if (TextFiles.isMarkdown(screen.name)) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(if (state.preview) R.string.editor_source else R.string.editor_preview)) },

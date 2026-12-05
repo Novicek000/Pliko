@@ -134,10 +134,15 @@ fun HomeTopActions(extra: List<Pair<String, () -> Unit>> = emptyList()) {
         Box(Modifier.weight(1f))
         Box {
             IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                 extra.forEach { (label, action) ->
                     DropdownMenuItem(text = { Text(label) }, onClick = { menu = false; action() })
                 }
+                val homeLabel = stringResource(R.string.app_name)
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.menu_split_view)) },
+                    onClick = { menu = false; navigator.push(Screen.Browser("/", homeLabel, split = true)) },
+                )
                 DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, onClick = { menu = false; navigator.push(Screen.Settings) })
             }
         }

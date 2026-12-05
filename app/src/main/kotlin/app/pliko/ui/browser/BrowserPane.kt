@@ -156,7 +156,7 @@ private fun SortSelector(sort: SortOrder, onChange: (SortOrder) -> Unit) {
             Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.bodyMedium)
             Icon(if (open) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown, null, tint = Pliko.colors.textSecondary)
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
             listOf(SortField.DATE, SortField.SIZE, SortField.NAME, SortField.TYPE).forEach { field ->
                 val selected = field == sort.field
                 DropdownMenuItem(
@@ -198,9 +198,18 @@ fun PaneContent(
 ) {
     val items = if (pane.searchQuery != null) pane.searchResults else pane.entries
     val selecting = pane.selectionMode
+    val drag = LocalFileDrag.current
     val click: (FileEntry) -> Unit = { e ->
-        onActivate()
-        if (selecting) pane.toggle(e) else onOpen(e)
+        when {
+            // Lifting the finger after a drag isn't a tap.
+            drag?.recentlyEnded() == true -> Unit
+            // While another finger carries files, tapping a folder opens it.
+            drag?.active == true -> if (e.isDirectory) onOpen(e)
+            else -> {
+                onActivate()
+                if (selecting) pane.toggle(e) else onOpen(e)
+            }
+        }
     }
     val longClick: (FileEntry) -> Unit = { e ->
         onActivate()
@@ -243,7 +252,11 @@ fun PaneContent(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     items(items, key = { it.path }) { e ->
-                        GridItem(e, selecting, pane.selection.containsKey(e.path), { click(e) }, { longClick(e) })
+                        val sel = pane.selection.containsKey(e.path)
+                        GridItem(
+                            e, selecting, sel, { click(e) }, { longClick(e) }.takeUnless { selecting && sel },
+                            Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel),
+                        )
                     }
                 }
             }
@@ -257,7 +270,11 @@ fun PaneContent(
                 }
                 LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
                     items(items, key = { it.path }) { e ->
-                        ListItemRow(e, selecting, pane.selection.containsKey(e.path), pane.searchQuery != null, { click(e) }, { longClick(e) })
+                        val sel = pane.selection.containsKey(e.path)
+                        ListItemRow(
+                            e, selecting, sel, pane.searchQuery != null, { click(e) }, { longClick(e) }.takeUnless { selecting && sel },
+                            Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel),
+                        )
                     }
                 }
             }
@@ -273,12 +290,13 @@ private fun ListItemRow(
     selected: Boolean,
     showPath: Boolean,
     onClick: () -> Unit,
-    onLongClick: () -> Unit,
+    onLongClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val colors = Pliko.colors
     Column(
-        Modifier
+        modifier
             .fillMaxWidth()
             .background(if (selected) colors.selection else Color.Transparent)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
@@ -308,11 +326,11 @@ private fun ListItemRow(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
+private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val colors = Pliko.colors
     Column(
-        Modifier
+        modifier
             .padding(4.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(if (selected) colors.selection else Color.Transparent)

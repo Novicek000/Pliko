@@ -66,7 +66,7 @@ class AppContainer(private val app: Application) {
         shizukuReady = { shizuku.ready() },
         rootStorage = RootStorageSource(),
         useRoot = { settings.current.rootEnabled && RootShell.available() },
-        rootKnownReady = { settings.current.rootEnabled && RootShell.known == true },
+        rootKnownReady = { settings.current.rootEnabled && RootShell.known != false },
     )
     val http = OkHttpClient()
     val servers = ServerStore(app)
@@ -85,7 +85,15 @@ class AppContainer(private val app: Application) {
     val updates = UpdateChecker(app)
 
     fun start() {
-        scope.launch { settings.flow.collect { settings.current = it } }
+        scope.launch {
+            settings.flow.collect {
+                settings.current = it
+                if (trash.retentionDays != it.trashDays) {
+                    trash.retentionDays = it.trashDays
+                    runCatching { trash.purgeExpired() }
+                }
+            }
+        }
         // Ask su once in the background, so Android/data via root needs no wait on the UI thread later.
         scope.launch(Dispatchers.IO) {
             if (settings.flow.first().rootEnabled) runCatching { RootShell.available() }

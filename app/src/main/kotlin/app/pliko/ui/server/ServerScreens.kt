@@ -27,6 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import app.pliko.PlikoApplication
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.padding
 import app.pliko.R
 import app.pliko.ui.components.CardGroup
 import app.pliko.ui.components.FormField
@@ -175,6 +177,7 @@ fun NetworkDriveScreen() {
     var ftpPort by remember(settings.ftpPort) { mutableStateOf(settings.ftpPort.toString()) }
     var davPort by remember(settings.davPort) { mutableStateOf(settings.davPort.toString()) }
     var user by remember(settings.serverUser) { mutableStateOf(settings.serverUser) }
+    var drivePassword by remember(state.serverPassword) { mutableStateOf(state.serverPassword) }
 
     SubScreen(stringResource(R.string.network_drive)) {
         HelpText(stringResource(R.string.network_drive_help))
@@ -216,6 +219,13 @@ fun NetworkDriveScreen() {
         if (!running) {
             Spacer(Modifier.height(8.dp))
             FormField(user, { user = it.filter { c -> c.isLetterOrDigit() || c == '_' || c == '-' || c == '.' } }, stringResource(R.string.server_user))
+            app.pliko.ui.browser.PasswordField(
+                drivePassword, { drivePassword = it.filter { c -> !c.isWhitespace() }.take(32) }, stringResource(R.string.password),
+                supporting = stringResource(R.string.web_password_rules),
+                isError = drivePassword.isNotEmpty() && drivePassword.length < 4,
+                container = app.pliko.ui.theme.Pliko.colors.card,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp).testTag("drive_password"),
+            )
             FormField(davPort, { davPort = it.filter(Char::isDigit).take(5) }, stringResource(R.string.network_drive_webdav_port), number = true)
             FormField(ftpPort, { ftpPort = it.filter(Char::isDigit).take(5) }, stringResource(R.string.network_drive_ftp_port), number = true)
             SecondaryButton(stringResource(R.string.save), {
@@ -223,13 +233,38 @@ fun NetworkDriveScreen() {
                 val d = davPort.toIntOrNull()?.takeIf { it in 1024..65535 }
                 if (f == null || d == null || f == d || user.isBlank()) {
                     app.pliko.util.MainToast.makeText(context, R.string.port_invalid, android.widget.Toast.LENGTH_SHORT).show()
+                } else if (drivePassword.length < 4) {
+                    app.pliko.util.MainToast.makeText(context, R.string.web_password_rules, android.widget.Toast.LENGTH_SHORT).show()
                 } else scope.launch {
+                    if (drivePassword != state.serverPassword) container.localServers.setServerPassword(drivePassword)
                     container.settings.setPorts(settings.webPort, f, d)
                     container.settings.setServerOptions(settings.ftpEnabled, settings.davEnabled, user, settings.serverReadOnly)
                     app.pliko.util.MainToast.makeText(context, R.string.saved, android.widget.Toast.LENGTH_SHORT).show()
                 }
             })
             SecondaryButton(stringResource(R.string.network_drive_new_password), { container.localServers.newServerPassword() })
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            SectionHeader(stringResource(R.string.drive_tile))
+            HelpText(stringResource(R.string.drive_tile_help))
+            SecondaryButton(stringResource(R.string.web_tile_add), {
+                val sbm = context.getSystemService(android.app.StatusBarManager::class.java)
+                runCatching {
+                    sbm.requestAddTileService(
+                        android.content.ComponentName(context, app.pliko.server.NetworkDriveTileService::class.java),
+                        context.getString(R.string.network_drive_tile_label),
+                        android.graphics.drawable.Icon.createWithResource(context, R.drawable.ic_tile_drive),
+                        context.mainExecutor,
+                    ) { result ->
+                        if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
+                            app.pliko.util.MainToast.makeText(context, R.string.web_tile_already, android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            })
+        } else {
+            SectionHeader(stringResource(R.string.drive_tile))
+            HelpText(stringResource(R.string.drive_tile_help))
         }
         Spacer(Modifier.height(24.dp))
     }

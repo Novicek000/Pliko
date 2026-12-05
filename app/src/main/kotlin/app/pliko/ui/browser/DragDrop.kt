@@ -1,0 +1,260 @@
+package app.pliko.ui.browser
+
+import android.os.SystemClock
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.pliko.core.fs.FileEntry
+import app.pliko.ui.components.FileIcon
+import app.pliko.ui.theme.Pliko
+import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
+
+/**
+ * Dragging selected files: hold a selected item and the whole selection sticks to the finger.
+ * Holding it over a folder for a moment opens that folder (also in the other pane of split view),
+ * and lifting the finger moves the items into the folder under it or into the pane's current folder.
+ */
+class FileDrag {
+    var items by mutableStateOf<List<FileEntry>>(emptyList())
+        private set
+    var fromPane by mutableStateOf<PaneState?>(null)
+        private set
+    /** Finger position in root coordinates. */
+    var pointer by mutableStateOf(Offset.Zero)
+        private set
+    val active: Boolean get() = items.isNotEmpty()
+
+    internal var pointerId: PointerId? = null
+    private var moved = false
+    private var startPos = Offset.Zero
+    /** Set right after a drag ends, so the release isn't also taken as a tap on the item. */
+    private var endedAt = 0L
+
+    internal val folders = mutableStateMapOf<Any, DropTarget>()
+    internal val panes = mutableStateMapOf<Int, PaneTarget>()
+
+    var hover by mutableStateOf<DropTarget?>(null)
+        private set
+
+    class DropTarget(val pane: PaneState, val entry: FileEntry, val bounds: Rect)
+    class PaneTarget(val pane: PaneState, val bounds: Rect)
+
+    /** Where a drop happens: a folder, or a pane's current folder. */
+    data class Drop(val items: List<FileEntry>, val from: PaneState, val to: PaneState, val dir: String)
+
+    var onDrop: (Drop) -> Unit = {}
+    var onSpringOpen: (PaneState, FileEntry) -> Unit = { _, _ -> }
+
+    fun recentlyEnded() = SystemClock.uptimeMillis() - endedAt < 400
+
+    fun start(pane: PaneState, at: Offset) {
+        val sel = pane.selection.values.toList()
+        if (sel.isEmpty()) return
+        fromPane = pane
+        items = sel
+        pointer = at
+        startPos = at
+        moved = false
+        pointerId = null
+    }
+
+    fun move(to: Offset) {
+        if (!active) return
+        pointer = to
+        if ((to - startPos).getDistance() > 12f) moved = true
+        val dragged = items.map { it.path }.toSet()
+        hover = folders.values.firstOrNull { it.bounds.contains(to) && it.entry.path !in dragged }
+    }
+
+    fun end(drop: Boolean) {
+        if (!active) return
+        val from = fromPane
+        val list = items
+        val target = hover
+        items = emptyList()
+        fromPane = null
+        hover = null
+        pointerId = null
+        endedAt = SystemClock.uptimeMillis()
+        if (!drop || !moved || from == null) return
+        val d = when {
+            target != null -> Drop(list, from, target.pane, target.entry.path)
+            else -> panes.values.firstOrNull { it.bounds.contains(pointer) }
+                ?.takeIf { !it.pane.isPicker && it.pane.source != null }
+                ?.let { Drop(list, from, it.pane, it.pane.path) }
+        } ?: return
+        // Dropping where the items already are does nothing.
+        if (d.to === d.from && list.all { (it.parentPath ?: "") == d.dir }) return
+        onDrop(d)
+    }
+}
+
+val LocalFileDrag = staticCompositionLocalOf<FileDrag?> { null }
+
+/** Lets a selected item start a drag with a long press. */
+fun Modifier.dragSource(pane: PaneState, entry: FileEntry, enabled: Boolean): Modifier = composed {
+    val drag = LocalFileDrag.current ?: return@composed this
+    if (!enabled) return@composed this
+    val haptics = LocalHapticFeedback.current
+    var coords by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    this
+        .onGloballyPositioned { coords = it }
+        .pointerInput(pane, entry.path) {
+            detectDragGesturesAfterLongPress(
+                onDragStart = { local ->
+                    val root = coords?.takeIf { it.isAttached }?.localToRoot(local) ?: return@detectDragGesturesAfterLongPress
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    drag.start(pane, root)
+                },
+                onDrag = { change, _ -> change.consume() },
+                // The drag itself is followed by [FileDragHost], which outlives this row.
+                onDragEnd = {},
+                onDragCancel = {},
+            )
+        }
+}
+
+/** Registers a folder row as a drop target. */
+fun Modifier.dropTarget(pane: PaneState, entry: FileEntry): Modifier = composed {
+    val drag = LocalFileDrag.current ?: return@composed this
+    if (!entry.isDirectory) return@composed this
+    val key = remember(pane, entry.path) { Any() }
+    DisposableEffect(key) { onDispose { drag.folders.remove(key) } }
+    this.onGloballyPositioned { drag.folders[key] = FileDrag.DropTarget(pane, entry, it.boundsInRoot()) }
+}
+
+/** Registers a whole pane as a drop target (drops into its current folder). */
+fun Modifier.paneDropTarget(index: Int, pane: PaneState): Modifier = composed {
+    val drag = LocalFileDrag.current ?: return@composed this
+    DisposableEffect(index) { onDispose { drag.panes.remove(index) } }
+    this.onGloballyPositioned { drag.panes[index] = FileDrag.PaneTarget(pane, it.boundsInRoot()) }
+}
+
+/**
+ * Follows the finger for the whole drag (rows may leave the screen when a folder opens),
+ * draws the floating stack of files and opens a folder the stack rests on.
+ */
+@Composable
+fun FileDragHost(drag: FileDrag, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    var hostCoords by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val haptics = LocalHapticFeedback.current
+    // Spring-loaded folders: resting over a folder opens it.
+    val hover = drag.hover
+    LaunchedEffect(hover?.entry?.path, hover?.pane) {
+        val h = hover ?: return@LaunchedEffect
+        delay(900)
+        if (drag.active && drag.hover?.entry?.path == h.entry.path) {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            drag.onSpringOpen(h.pane, h.entry)
+        }
+    }
+    Box(
+        modifier
+            .onGloballyPositioned { hostCoords = it }
+            .pointerInput(drag) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (!drag.active) continue
+                        val host = hostCoords ?: continue
+                        val change = drag.pointerId?.let { id -> event.changes.firstOrNull { it.id == id } }
+                            ?: event.changes.minByOrNull { (host.localToRoot(it.position) - drag.pointer).getDistance() }
+                            ?: continue
+                        if (drag.pointerId == null) drag.pointerId = change.id
+                        drag.move(host.localToRoot(change.position))
+                        // The list under the finger must not scroll while files are being carried.
+                        change.consume()
+                        if (!change.pressed) drag.end(drop = true)
+                    }
+                }
+            },
+    ) {
+        content()
+        if (drag.active) DragStack(drag, hostCoords)
+    }
+}
+
+@Composable
+private fun DragStack(drag: FileDrag, host: LayoutCoordinates?) {
+    val density = LocalDensity.current
+    val origin = host?.takeIf { it.isAttached }?.localToRoot(Offset.Zero) ?: Offset.Zero
+    val pop = remember { Animatable(0.6f) }
+    LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 500f)) }
+    val sizePx = with(density) { 64.dp.toPx() }
+    val p = drag.pointer - origin
+    val first = drag.items.firstOrNull() ?: return
+    Box(
+        Modifier
+            .offset { IntOffset((p.x - sizePx * 0.5f).roundToInt(), (p.y - sizePx * 1.1f).roundToInt()) }
+            .graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = -4f }
+            .testTag("drag_stack"),
+    ) {
+        if (drag.items.size > 1) {
+            Box(
+                Modifier.size(64.dp).graphicsLayer { rotationZ = 10f; translationX = 8f }
+                    .shadow(6.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(Pliko.colors.card),
+            )
+        }
+        Box(
+            Modifier.size(64.dp).shadow(10.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
+                .background(Pliko.colors.card).border(2.dp, Pliko.colors.accent, RoundedCornerShape(16.dp)),
+            contentAlignment = Alignment.Center,
+        ) { FileIcon(first, 44.dp) }
+        Box(
+            Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-8).dp).size(26.dp).clip(CircleShape).background(Pliko.colors.accent),
+            contentAlignment = Alignment.Center,
+        ) { Text(drag.items.size.toString(), color = Color.White, fontSize = 13.sp) }
+    }
+    // Highlight of the folder the stack would drop into.
+    drag.hover?.let { h ->
+        val b = h.bounds.translate(-origin)
+        Box(
+            Modifier
+                .offset { IntOffset(b.left.roundToInt(), b.top.roundToInt()) }
+                .size(with(density) { b.width.toDp() }, with(density) { b.height.toDp() })
+                .padding(2.dp)
+                .border(2.dp, Pliko.colors.accent, RoundedCornerShape(14.dp)),
+        )
+    }
+}

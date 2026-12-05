@@ -191,7 +191,7 @@ fun CloudScreen() {
                         trailing = {
                             Box {
                                 IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
-                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.cloud_remove)) }, onClick = { menu = false; confirmRemove = a })
                                 }
                             }
@@ -288,7 +288,7 @@ private fun OwnCloudDialog(onDismiss: () -> Unit) {
             Column {
                 FormField(url, { url = it }, stringResource(R.string.cloud_server_url), placeholder = "https://cloud.example.com")
                 FormField(user, { user = it }, stringResource(R.string.server_user))
-                Box(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) { PasswordField(password, { password = it }, stringResource(R.string.password)) }
+                PasswordField(password, { password = it }, stringResource(R.string.password), modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
                 HelpText(stringResource(R.string.cloud_owncloud_help))
                 error?.let { Text(it, color = Color(0xFFE5383B), modifier = Modifier.padding(horizontal = 20.dp)) }
             }

@@ -274,7 +274,7 @@ fun StorageAnalysisScreen() {
         val toTrash = container.settings.current.trashEnabled
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            text = { Text(stringResource(if (toTrash) R.string.delete_message_trash else R.string.delete_message)) },
+            text = { Text(if (toTrash) stringResource(R.string.delete_message_trash, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)) else stringResource(R.string.delete_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false

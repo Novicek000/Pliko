@@ -53,6 +53,49 @@ class WebAccessTest {
         }
     }
 
+    @Test fun zipDownloadAndDeleteToTrash() {
+        val root = tmp.newFolder("phone")
+        File(root, "a.txt").writeText("aaa")
+        File(root, "docs/inner").mkdirs()
+        File(root, "docs/inner/b.txt").writeText("bbbb")
+        val trashed = mutableListOf<String>()
+        val handler = WebAccessHandler(LocalFileSource(), mapOf("Pamięć" to root.path), "123456", trash = { trashed += it; File(it).deleteRecursively() })
+        val server = HttpServer(0, InetAddress.getLoopbackAddress(), handler)
+        server.start()
+        val base = "http://127.0.0.1:${server.actualPort}"
+        val http = OkHttpClient()
+        try {
+            val json = "application/json".toMediaType()
+            val cookie = http.newCall(Request.Builder().url("$base/api/login").post("{\"password\":\"123456\"}".toRequestBody(json)).build()).execute().use {
+                it.header("Set-Cookie")!!.substringBefore(';')
+            }
+            val paths = "[\"${File(root, "a.txt").path}\",\"${File(root, "docs").path}\"]"
+            val form = "paths=" + java.net.URLEncoder.encode(paths, "UTF-8") + "&name=" + java.net.URLEncoder.encode("moje pliki", "UTF-8")
+            val names = mutableMapOf<String, String>()
+            http.newCall(Request.Builder().url("$base/api/zip").header("Cookie", cookie)
+                .post(form.toRequestBody("application/x-www-form-urlencoded".toMediaType())).build()).execute().use { r ->
+                assertEquals(200, r.code)
+                assertTrue(r.header("Content-Disposition")!!.contains("moje%20pliki.zip"))
+                java.util.zip.ZipInputStream(r.body!!.byteStream()).use { z ->
+                    while (true) {
+                        val e = z.nextEntry ?: break
+                        names[e.name] = if (e.isDirectory) "" else z.readBytes().decodeToString()
+                    }
+                }
+            }
+            assertEquals("aaa", names["a.txt"])
+            assertEquals("bbbb", names["docs/inner/b.txt"])
+            assertTrue(names.containsKey("docs/"))
+            assertEquals(403, http.newCall(Request.Builder().url("$base/api/zip?paths=" + java.net.URLEncoder.encode("[\"/etc\"]", "UTF-8")).header("Cookie", cookie).build()).execute().use { it.code })
+            val del = http.newCall(Request.Builder().url("$base/api/delete").header("Cookie", cookie)
+                .post("{\"paths\":[\"${File(root, "a.txt").path}\"]}".toRequestBody(json)).build()).execute().use { it.code }
+            assertEquals(200, del)
+            assertEquals(listOf(File(root, "a.txt").path), trashed)
+        } finally {
+            server.stop()
+        }
+    }
+
     @Test fun chunkedUploadToWebDav() {
         val root = tmp.newFolder("dav")
         val server = HttpServer(0, InetAddress.getLoopbackAddress(), WebDavHandler(LocalFileSource(), root.path, null, null))

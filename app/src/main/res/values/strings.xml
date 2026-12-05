@@ -151,9 +151,9 @@
     <string name="theme_dark">Ciemny</string>
     <string name="advanced_access">Dostęp zaawansowany</string>
     <string name="shizuku">Shizuku</string>
-    <string name="shizuku_desc">Dostęp do Android/data i Android/obb</string>
+    <string name="shizuku_desc">Dostęp do całego folderu Android (data, obb, media) z edycją</string>
     <string name="root_access">Root</string>
-    <string name="root_desc">Pełny dostęp do plików systemowych oraz Android/data i Android/obb (także edycja)</string>
+    <string name="root_desc">Pełny dostęp do plików systemowych i całego folderu Android (data, obb, media), także edycja</string>
     <string name="updates">Aktualizacje</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
     <string name="auto_check_updates">Sprawdzaj automatycznie raz w tygodniu</string>

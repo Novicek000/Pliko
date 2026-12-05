@@ -92,7 +92,7 @@
     <string name="cloud_connect">Połącz</string>
 
     <!-- Trash -->
-    <string name="trash_help">Elementy są usuwane na stałe po 30 dniach.</string>
+    <string name="trash_help">Elementy są usuwane na stałe po %1$s. Czas zmienisz w Ustawieniach.</string>
     <string name="trash_none">Brak ostatnio usuniętych elementów</string>
     <string name="trash_empty">Opróżnij</string>
     <string name="trash_empty_confirm">Usunąć trwale wszystkie elementy? Tej operacji nie można cofnąć.</string>

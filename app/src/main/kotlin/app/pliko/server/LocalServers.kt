@@ -58,6 +58,12 @@ class LocalServers(private val context: Context, private val container: AppConta
         return pw
     }
 
+    /** The user's own password for the network drive (WebDAV/FTP). */
+    fun setServerPassword(pw: String) {
+        prefs.edit().putString("password", pw).apply()
+        _state.value = _state.value.copy(serverPassword = pw)
+    }
+
     @Suppress("FunctionName")
     private fun _stateOrNull(): ServersState? = runCatching { _state.value }.getOrNull()
 
@@ -107,7 +113,13 @@ class LocalServers(private val context: Context, private val container: AppConta
         if (web?.isRunning == true) return true
         val pw = container.settings.current.webCustomPassword.ifBlank { (1..6).map { random.nextInt(10) }.joinToString("") }
         return try {
-            val server = HttpServer(container.settings.current.webPort, null, WebAccessHandler(container.localSource, roots(), pw))
+            val server = HttpServer(container.settings.current.webPort, null, WebAccessHandler(
+                    container.localSource, roots(), pw,
+                    // Deleted from the browser: to "Ostatnio usunięte" when the trash is on (not for Android/data and obb).
+                    trash = if (container.settings.current.trashEnabled) {
+                        { path -> !container.localSource.isRestricted(path) && container.trash.moveToTrash(path) }
+                    } else null,
+                ))
             server.start()
             web = server
             update { it.copy(webRunning = true, webPassword = pw, error = null) }
@@ -162,6 +174,7 @@ class LocalServers(private val context: Context, private val container: AppConta
         val next = f(_state.value).copy(ip = wifiAddress())
         _state.value = next
         WebAccessTileService.refresh(context)
+        NetworkDriveTileService.refresh(context)
         val intent = Intent(context, ServerService::class.java)
         if (next.anyRunning) {
             runCatching { ContextCompat.startForegroundService(context, intent) }

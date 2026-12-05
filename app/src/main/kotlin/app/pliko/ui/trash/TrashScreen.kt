@@ -123,7 +123,7 @@ fun TrashScreen() {
                 }
             }
         }
-        HelpText(stringResource(R.string.trash_help))
+        HelpText(stringResource(R.string.trash_help, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)))
         if (items.isEmpty()) {
             EmptyState(stringResource(R.string.trash_none), Modifier.weight(1f))
         } else {

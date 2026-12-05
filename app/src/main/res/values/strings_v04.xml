@@ -65,6 +65,6 @@
 
     <!-- Cache -->
     <string name="cache_clear">Wyczyść pamięć podręczną</string>
-    <string name="cache_auto_desc">Stare pliki tymczasowe usuwają się same raz dziennie, gdy telefon się ładuje i nie jest używany</string>
+    <string name="cache_auto_desc">Stare pliki tymczasowe usuwają się same raz w tygodniu, gdy telefon się ładuje i nie jest używany</string>
     <string name="cache_cleared">Zwolniono %1$s</string>
 </resources>

@@ -30,4 +30,9 @@ class TrashRepository(context: Context) {
     fun empty() = trash.empty().also { refresh() }
     fun purgeExpired(): Int = trash.purgeExpired().also { refresh() }
     fun daysLeft(item: TrashItem) = trash.daysLeft(item)
+
+    /** How long items stay in "Ostatnio usunięte" (Settings: 1–90 days). */
+    var retentionDays: Int
+        get() = trash.retentionDays
+        set(v) { trash.retentionDays = v }
 }

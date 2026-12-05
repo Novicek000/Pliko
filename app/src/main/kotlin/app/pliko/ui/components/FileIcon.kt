@@ -34,6 +34,9 @@ import app.pliko.ui.theme.Pliko
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
 import java.io.File
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.testTag
 
 /**
  * Greyed-out version of a colour for hidden files and folders: mostly grey, with a hint of the
@@ -69,7 +72,50 @@ fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) 
                 error = { KindTile(kind, size, muted = entry.isHidden) },
             )
         }
+        FileKind.APK -> ApkIcon(entry, size, modifier)
         else -> KindTile(kind, size, modifier, muted = entry.isHidden)
+    }
+}
+
+/** Icons read from APK files, keyed by path and modification time. */
+private val apkIcons = android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(64)
+private val noApkIcon = java.util.Collections.synchronizedSet(HashSet<String>())
+
+/** An APK shows the icon of the app inside it (like the system installer); the generic tile until it loads. */
+@Composable
+private fun ApkIcon(entry: FileEntry, size: Dp, modifier: Modifier) {
+    val context = LocalContext.current
+    val key = entry.path + "@" + entry.lastModified
+    val icon by androidx.compose.runtime.produceState(apkIcons.get(key), key) {
+        if (value != null || key in noApkIcon) return@produceState
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                val file = File(entry.path)
+                if (!file.canRead()) return@runCatching null
+                val pm = context.packageManager
+                val info = pm.getPackageArchiveInfo(entry.path, 0) ?: return@runCatching null
+                val app = info.applicationInfo ?: return@runCatching null
+                app.sourceDir = entry.path
+                app.publicSourceDir = entry.path
+                val drawable = app.loadIcon(pm)
+                val px = 144
+                val bmp = android.graphics.Bitmap.createBitmap(px, px, android.graphics.Bitmap.Config.ARGB_8888)
+                val canvas = android.graphics.Canvas(bmp)
+                drawable.setBounds(0, 0, px, px)
+                drawable.draw(canvas)
+                bmp.asImageBitmap()
+            }.getOrNull()
+        }?.also { apkIcons.put(key, it) } ?: run { noApkIcon += key; null }
+    }
+    val bmp = icon
+    if (bmp == null) {
+        KindTile(FileKind.APK, size, modifier, muted = entry.isHidden)
+    } else {
+        androidx.compose.foundation.Image(
+            bmp, null,
+            modifier = modifier.size(size).then(if (entry.isHidden) Modifier.graphicsLayer { alpha = 0.5f } else Modifier)
+                .testTag("apk_icon"),
+        )
     }
 }
 

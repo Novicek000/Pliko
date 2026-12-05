@@ -29,6 +29,8 @@ data class Settings(
     val useShizuku: Boolean = false,
     val rootEnabled: Boolean = false,
     val trashEnabled: Boolean = true,
+    /** Days before items in "Ostatnio usunięte" are deleted for good. */
+    val trashDays: Int = 30,
     val vaultBiometric: Boolean = false,
     val webPort: Int = 8080,
     val ftpPort: Int = 2121,
@@ -69,6 +71,7 @@ class AppSettings(private val context: Context) {
         val useShizuku = booleanPreferencesKey("use_shizuku")
         val root = booleanPreferencesKey("root_enabled")
         val trash = booleanPreferencesKey("trash_enabled")
+        val trashDays = androidx.datastore.preferences.core.intPreferencesKey("trash_days")
         val vaultBio = booleanPreferencesKey("vault_biometric")
         val webPort = intPreferencesKey("web_port")
         val ftpPort = intPreferencesKey("ftp_port")
@@ -106,6 +109,7 @@ class AppSettings(private val context: Context) {
             useShizuku = p[Keys.useShizuku] ?: false,
             rootEnabled = p[Keys.root] ?: false,
             trashEnabled = p[Keys.trash] ?: true,
+            trashDays = p[Keys.trashDays] ?: 30,
             vaultBiometric = p[Keys.vaultBio] ?: false,
             webPort = p[Keys.webPort] ?: 8080,
             ftpPort = p[Keys.ftpPort] ?: 2121,
@@ -145,6 +149,7 @@ class AppSettings(private val context: Context) {
     suspend fun setUseShizuku(v: Boolean) = context.dataStore.edit { it[Keys.useShizuku] = v }
     suspend fun setRootEnabled(v: Boolean) = context.dataStore.edit { it[Keys.root] = v }
     suspend fun setTrashEnabled(v: Boolean) = context.dataStore.edit { it[Keys.trash] = v }
+    suspend fun setTrashDays(v: Int) = context.dataStore.edit { it[Keys.trashDays] = v }
     suspend fun setVaultBiometric(v: Boolean) = context.dataStore.edit { it[Keys.vaultBio] = v }
     suspend fun setPorts(web: Int, ftp: Int, dav: Int) = context.dataStore.edit {
         it[Keys.webPort] = web

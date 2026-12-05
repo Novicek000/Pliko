@@ -26,7 +26,7 @@ class Trash(
     private val indexFile: File,
     /** Returns the root of the storage volume that contains a path. */
     private val volumeRootOf: (String) -> String?,
-    val retentionDays: Int = 30,
+    @Volatile var retentionDays: Int = 30,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     private var items: List<TrashItem> = load()

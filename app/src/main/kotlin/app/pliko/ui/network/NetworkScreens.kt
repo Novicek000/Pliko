@@ -107,7 +107,7 @@ fun NetworkScreen() {
                         trailing = {
                             Box {
                                 IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
-                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, onClick = { menu = false; navigator.push(Screen.ServerEdit(s.id)) })
                                     DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = { menu = false; confirmDelete = s })
                                 }
@@ -220,7 +220,7 @@ fun ServerEditScreen(screen: Screen.ServerEdit) {
         }
         if (!anonymous) {
             FormField(user, { user = it }, stringResource(R.string.server_user))
-            Box(Modifier.padding20()) { PasswordField(password, { password = it }, stringResource(R.string.password)) }
+            PasswordField(password, { password = it }, stringResource(R.string.password), modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
         }
         if (type == ServerType.SMB) FormField(domain, { domain = it }, stringResource(R.string.server_domain))
         if (type == ServerType.SFTP) {

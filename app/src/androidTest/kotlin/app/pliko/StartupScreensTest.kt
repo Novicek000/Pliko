@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
@@ -79,8 +80,12 @@ class StartupScreensTest {
             PlikoTheme(Color(Settings.DEFAULT_ACCENT), ThemeMode.DARK) { WhatsNewScreen(notes) { closed = true } }
         }
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Zaczynamy").fetchSemanticsNodes().isNotEmpty() }
-        SystemClock.sleep(800)
+        SystemClock.sleep(1800)
         screenshot("50-whats-new-dark")
+        // A whole release (2.0) celebrates with fireworks.
+        if (app.pliko.ui.intro.isMajorRelease(notes.first().version)) {
+            assertTrue(rule.onAllNodesWithTag("fireworks").fetchSemanticsNodes().isNotEmpty())
+        }
         rule.onAllNodesWithText("Zaczynamy").onFirst().performClick()
         rule.waitUntil(5_000) { closed }
     }

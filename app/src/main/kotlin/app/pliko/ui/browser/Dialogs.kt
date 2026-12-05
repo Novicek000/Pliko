@@ -31,6 +31,21 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.Icon
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
+import androidx.compose.material.icons.filled.Unarchive
+import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.automirrored.filled.DriveFileMove
+import androidx.compose.material.icons.filled.ContentCopy
 import app.pliko.R
 import app.pliko.core.fs.ConflictChoice
 import app.pliko.core.fs.FileEntry
@@ -59,16 +74,15 @@ fun NameDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            OutlinedTextField(
+            app.pliko.ui.components.PlikoTextField(
                 value = value,
-                onValueChange = { value = it },
-                label = { Text(label) },
-                singleLine = true,
+                onChange = { value = it },
+                label = label,
                 isError = error != null && value.text.isNotEmpty(),
-                supportingText = { if (error != null && value.text.isNotEmpty()) Text(stringResource(error)) },
+                supporting = if (error != null && value.text.isNotEmpty()) stringResource(error) else null,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { if (canConfirm) onConfirm(value.text) }),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                modifier = Modifier.focusRequester(focus),
             )
         },
         confirmButton = { TextButton(onClick = { onConfirm(value.text) }, enabled = canConfirm) { Text(stringResource(R.string.save)) } },
@@ -86,7 +100,7 @@ fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () ->
                 else stringResource(R.string.delete_title_many, items.size)
             )
         },
-        text = { Text(stringResource(if (toTrash) R.string.delete_message_trash else R.string.delete_message)) },
+        text = { Text(if (toTrash) stringResource(R.string.delete_message_trash, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)) else stringResource(R.string.delete_message)) },
         confirmButton = {
             TextButton(onClick = onConfirm) { Text(stringResource(R.string.delete), color = androidx.compose.ui.graphics.Color(0xFFE5383B)) }
         },
@@ -125,21 +139,69 @@ private fun ChoiceRow(text: String, onClick: () -> Unit) {
     )
 }
 
+/**
+ * Progress of a copy/move/pack/unpack: Pliko card with the comet bar from the update screen.
+ * "W tle" sends the app to the background; progress continues in the notification.
+ */
 @Composable
 fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(stringResource(op.title)) },
-        text = {
-            Column {
-                Text(op.currentName, maxLines = 1, color = Pliko.colors.textSecondary)
-                Spacer(Modifier.height(12.dp))
-                if (op.fraction != null) LinearProgressIndicator(progress = { op.fraction }, modifier = Modifier.fillMaxWidth())
-                else LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+    val context = LocalContext.current
+    val colors = Pliko.colors
+    androidx.compose.ui.window.Dialog(onDismissRequest = {}, properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
+        Column(
+            Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp)).background(colors.card)
+                .padding(horizontal = 22.dp, vertical = 20.dp).testTag("operation_dialog"),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(44.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp)).background(colors.accent.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(operationIcon(op.title), null, tint = colors.accent, modifier = Modifier.size(24.dp)) }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(op.title), color = colors.text, fontSize = 18.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                    Text(op.currentName.ifEmpty { " " }, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = colors.textSecondary, fontSize = 14.sp)
+                }
+                if (op.fraction != null) {
+                    val pct by androidx.compose.animation.core.animateIntAsState((op.fraction * 100).toInt().coerceIn(0, 100), label = "pct")
+                    Text("$pct%", color = colors.accent, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                }
             }
-        },
-        confirmButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) } },
-    )
+            Spacer(Modifier.height(18.dp))
+            if (op.fraction != null) {
+                app.pliko.ui.update.CometProgress(op.fraction, colors.accent, colors.search, Modifier.fillMaxWidth().height(14.dp))
+            } else {
+                LinearProgressIndicator(
+                    color = colors.accent, trackColor = colors.search,
+                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(androidx.compose.foundation.shape.CircleShape),
+                )
+            }
+            Spacer(Modifier.height(18.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                androidx.compose.material3.Button(
+                    onClick = onCancel,
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = colors.search, contentColor = colors.text),
+                    modifier = Modifier.weight(1f).height(48.dp),
+                ) { Text(stringResource(R.string.cancel)) }
+                androidx.compose.material3.Button(
+                    onClick = { (context as? android.app.Activity)?.moveTaskToBack(true) },
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent),
+                    modifier = Modifier.weight(1f).height(48.dp).testTag("operation_background"),
+                ) { Text(stringResource(R.string.op_background)) }
+            }
+        }
+    }
+}
+
+private fun operationIcon(@androidx.annotation.StringRes title: Int) = when (title) {
+    R.string.extracting -> androidx.compose.material.icons.Icons.Default.Unarchive
+    R.string.compressing -> androidx.compose.material.icons.Icons.Default.Archive
+    R.string.deleting -> androidx.compose.material.icons.Icons.Default.Delete
+    R.string.downloading -> androidx.compose.material.icons.Icons.Default.Download
+    R.string.moving -> androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove
+    else -> androidx.compose.material.icons.Icons.Default.ContentCopy
 }
 
 @Composable

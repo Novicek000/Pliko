@@ -26,6 +26,8 @@ class WebAccessHandler(
     private val roots: Map<String, String>,
     private val password: String,
     private val onEvent: (String) -> Unit = {},
+    /** Moves a path to the phone's trash ("Ostatnio usunięte"); null or false = delete for good. */
+    private val trash: ((String) -> Boolean)? = null,
 ) : HttpHandler {
     private val sessions = ConcurrentHashMap<String, Long>()
     private val random = SecureRandom()
@@ -70,6 +72,8 @@ class WebAccessHandler(
                 p == "/api/mkdir" && request.method == "POST" -> mkdir(request)
                 p == "/api/rename" && request.method == "POST" -> rename(request)
                 p == "/api/delete" && request.method == "POST" -> delete(request)
+                p == "/api/config" -> HttpResponse.json(buildJsonObject { put("trash", trash != null) }.toString())
+                p == "/api/zip" -> zip(request)
                 p == "/api/save" && request.method == "POST" -> save(request)
                 else -> HttpResponse.text(404, "Not found")
             }
@@ -173,7 +177,7 @@ class WebAccessHandler(
     private fun delete(req: HttpRequest): HttpResponse {
         val paths = bodyObj(req)["paths"]!!.jsonArray.map { PathUtils.normalize((it as JsonPrimitive).content) }
         if (paths.any { p -> !allowed(p) || roots.values.any { PathUtils.normalize(it) == p } }) return HttpResponse.json("{\"error\":\"forbidden\"}", 403)
-        paths.forEach { source.delete(it) }
+        paths.forEach { if (trash?.invoke(it) != true) source.delete(it) }
         onEvent("delete:${paths.size}")
         return HttpResponse.json("{\"ok\":true}")
     }
@@ -184,6 +188,50 @@ class WebAccessHandler(
         val bytes = req.readBodyBytes(32 * 1024 * 1024)
         source.openOutput(path).use { it.write(bytes) }
         return HttpResponse.json(entryJson(source.stat(path)!!).toString())
+    }
+
+    /**
+     * Several files or whole folders as one ZIP, streamed while it is being packed.
+     * Paths come as a JSON array in "paths" (query or form body, so a plain form POST can trigger the download).
+     */
+    private fun zip(req: HttpRequest): HttpResponse {
+        val form = if (req.method == "POST") HttpServer.parseQuery(req.readBodyText().replace("+", "%20")) else emptyMap()
+        val raw = form["paths"] ?: req.query["paths"] ?: return HttpResponse.text(400, "paths")
+        val paths = json.parseToJsonElement(raw).jsonArray.map { PathUtils.normalize((it as JsonPrimitive).content) }
+        if (paths.isEmpty() || paths.any { !allowed(it) }) return HttpResponse.text(403, "Forbidden")
+        val entries = paths.mapNotNull { source.stat(it) }
+        if (entries.isEmpty()) return HttpResponse.text(404, "Not found")
+        val base = (form["name"] ?: req.query["name"])?.takeIf { it.isNotBlank() }
+            ?: if (entries.size == 1) entries[0].name else PathUtils.name(PathUtils.parent(paths[0]) ?: "").ifEmpty { "pliko" }
+        val fileName = FileNames.validate("$base.zip")?.let { "pliko.zip" } ?: "$base.zip"
+        val pipeIn = java.io.PipedInputStream(256 * 1024)
+        val pipeOut = java.io.PipedOutputStream(pipeIn)
+        Thread({
+            try {
+                java.util.zip.ZipOutputStream(pipeOut.buffered(256 * 1024)).use { zip ->
+                    fun add(e: FileEntry, prefix: String) {
+                        val name = prefix + e.name
+                        if (e.isDirectory) {
+                            zip.putNextEntry(java.util.zip.ZipEntry("$name/").apply { time = e.lastModified })
+                            zip.closeEntry()
+                            runCatching { source.list(e.path) }.getOrDefault(emptyList()).forEach { add(it, "$name/") }
+                        } else {
+                            zip.putNextEntry(java.util.zip.ZipEntry(name).apply { time = e.lastModified })
+                            runCatching { source.openInput(e.path).use { it.copyTo(zip, 64 * 1024) } }
+                            zip.closeEntry()
+                        }
+                    }
+                    entries.forEach { add(it, "") }
+                }
+            } catch (_: Exception) {
+                runCatching { pipeOut.close() }
+            }
+        }, "webaccess-zip").apply { isDaemon = true }.start()
+        onEvent("zip:${entries.size}")
+        val encoded = java.net.URLEncoder.encode(fileName, "UTF-8").replace("+", "%20")
+        return HttpResponse(200, linkedMapOf("Content-Type" to "application/zip"), pipeIn, -1)
+            .header("Content-Disposition", "attachment; filename=\"pliko.zip\"; filename*=UTF-8''$encoded")
+            .header("Cache-Control", "no-store")
     }
 
     companion object {

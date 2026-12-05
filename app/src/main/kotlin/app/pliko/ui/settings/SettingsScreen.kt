@@ -199,6 +199,35 @@ fun SettingsScreen() {
             val shizukuState by container.shizuku.state.collectAsState()
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { container.shizuku.refresh() }
             CardGroup {
+                // Turning the switch on asks Shizuku for permission (or opens Shizuku when it isn't running);
+                // the setting is switched on as soon as the permission arrives.
+                var shizukuPending by remember { mutableStateOf(false) }
+                LaunchedEffect(shizukuState, shizukuPending) {
+                    if (shizukuPending && shizukuState == ShizukuState.READY) {
+                        shizukuPending = false
+                        container.settings.setUseShizuku(true)
+                    } else if (shizukuPending && shizukuState == ShizukuState.NO_PERMISSION) {
+                        container.shizuku.requestPermission()
+                    }
+                }
+                val toggleShizuku: (Boolean) -> Unit = { v ->
+                    if (!v) {
+                        shizukuPending = false
+                        scope.launch { container.settings.setUseShizuku(false) }
+                    } else {
+                        container.shizuku.refresh()
+                        when (container.shizuku.state.value) {
+                            ShizukuState.READY -> scope.launch { container.settings.setUseShizuku(true) }
+                            ShizukuState.NO_PERMISSION -> { shizukuPending = true; container.shizuku.requestPermission() }
+                            ShizukuState.NOT_INSTALLED, ShizukuState.NOT_RUNNING -> {
+                                shizukuPending = true
+                                app.pliko.util.MainToast.makeText(context, R.string.shizuku_start_first, android.widget.Toast.LENGTH_LONG).show()
+                                container.shizuku.openShizukuApp()
+                            }
+                        }
+                    }
+                }
+                val shizukuOn = (s.useShizuku && shizukuState == ShizukuState.READY) || shizukuPending
                 ListRow(
                     title = stringResource(R.string.shizuku),
                     subtitle = stringResource(R.string.shizuku_desc) + "\n" + stringResource(
@@ -209,46 +238,46 @@ fun SettingsScreen() {
                             ShizukuState.READY -> R.string.shizuku_ready
                         },
                     ),
-                    onClick = {
-                        when (shizukuState) {
-                            ShizukuState.NOT_INSTALLED, ShizukuState.NOT_RUNNING -> container.shizuku.openShizukuApp()
-                            ShizukuState.NO_PERMISSION -> container.shizuku.requestPermission()
-                            ShizukuState.READY -> scope.launch { container.settings.setUseShizuku(!s.useShizuku) }
-                        }
-                    },
+                    onClick = { toggleShizuku(!shizukuOn) },
                     trailing = {
                         Switch(
-                            checked = s.useShizuku && shizukuState == ShizukuState.READY,
-                            enabled = shizukuState == ShizukuState.READY,
-                            onCheckedChange = { v -> scope.launch { container.settings.setUseShizuku(v) } },
+                            checked = shizukuOn,
+                            onCheckedChange = toggleShizuku,
                             colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
+                            modifier = Modifier.testTag("shizuku_switch"),
                         )
                     },
                     showDivider = true,
                 )
                 var checkingRoot by remember { mutableStateOf(false) }
+                val toggleRoot: (Boolean) -> Unit = { v ->
+                    if (!v) {
+                        scope.launch { container.settings.setRootEnabled(false) }
+                    } else if (!checkingRoot) {
+                        checkingRoot = true
+                        scope.launch {
+                            // Waits for the root manager's prompt (up to a minute).
+                            val ok = withContext(Dispatchers.IO) { RootShell.available(force = true) }
+                            checkingRoot = false
+                            if (ok) container.settings.setRootEnabled(true)
+                            else app.pliko.util.MainToast.makeText(
+                                context,
+                                context.getString(R.string.root_unavailable) + (RootShell.lastError?.let { "\n$it" } ?: ""),
+                                android.widget.Toast.LENGTH_LONG,
+                            ).show()
+                        }
+                    }
+                }
                 ListRow(
                     title = stringResource(R.string.root_access),
                     subtitle = stringResource(R.string.root_desc) + if (checkingRoot) " · " + stringResource(R.string.root_checking) else "",
-                    onClick = {},
+                    onClick = { toggleRoot(!s.rootEnabled) },
                     trailing = {
                         Switch(
-                            checked = s.rootEnabled,
-                            enabled = !checkingRoot,
-                            onCheckedChange = { v ->
-                                if (!v) {
-                                    scope.launch { container.settings.setRootEnabled(false) }
-                                } else {
-                                    checkingRoot = true
-                                    scope.launch {
-                                        val ok = withContext(Dispatchers.IO) { RootShell.available(force = true) }
-                                        checkingRoot = false
-                                        if (ok) container.settings.setRootEnabled(true)
-                                        else app.pliko.util.MainToast.makeText(context, R.string.root_unavailable, android.widget.Toast.LENGTH_LONG).show()
-                                    }
-                                }
-                            },
+                            checked = s.rootEnabled || checkingRoot,
+                            onCheckedChange = toggleRoot,
                             colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
+                            modifier = Modifier.testTag("root_switch"),
                         )
                     },
                 )
@@ -257,6 +286,23 @@ fun SettingsScreen() {
             SectionHeader(stringResource(R.string.files_section))
             CardGroup {
                 SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }
+                if (s.trashEnabled) {
+                    // How long deleted items are kept.
+                    androidx.compose.foundation.layout.Column(Modifier.padding(top = 10.dp)) {
+                        Text(
+                            stringResource(R.string.trash_days_title), color = Pliko.colors.text,
+                            style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(horizontal = 20.dp),
+                        )
+                        app.pliko.ui.components.ChipChoice(
+                            options = listOf(1, 2, 7, 15, 30, 60, 90).map { it to app.pliko.util.Format.days(context, it) },
+                            selected = s.trashDays,
+                            onSelect = { d -> scope.launch { container.settings.setTrashDays(d) } },
+                            modifier = Modifier.testTag("trash_days"),
+                        )
+                        androidx.compose.material3.HorizontalDivider(Modifier.padding(top = 6.dp, start = 20.dp, end = 20.dp), color = Pliko.colors.divider)
+                    }
+                }
                 ListRow(stringResource(R.string.recently_deleted), { navigator.push(Screen.Trash) }, showDivider = true)
                 ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) }, showDivider = true)
                 SwitchRow(stringResource(R.string.transfer_notifications), s.transferNotifications, divider = true, subtitle = stringResource(R.string.transfer_notifications_desc)) { v ->

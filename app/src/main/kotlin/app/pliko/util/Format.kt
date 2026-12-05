@@ -50,6 +50,18 @@ object Format {
         count,
     )
 
+    /** "1 dzień", "7 dni". */
+    fun days(context: Context, n: Int): String =
+        if (n == 1) context.getString(R.string.days_one) else context.getString(R.string.days_many, n)
+
+    /** "po 1 dniu", "po 30 dniach" (the part after "po"). */
+    fun afterDays(context: Context, n: Int): String =
+        if (n == 1) context.getString(R.string.after_days_one) else context.getString(R.string.after_days_many, n)
+
+    /** "1 dzień", "30 dni" (how long something lasts). */
+    fun duringDays(context: Context, n: Int): String =
+        if (n == 1) context.getString(R.string.during_days_one) else context.getString(R.string.during_days_many, n)
+
     /** Second line of a list row: "3 elementy | 3 czerwca 2025" or "28,4 MB | 5 grudnia". */
     fun subtitle(context: Context, e: FileEntry): String {
         val first = if (e.isDirectory) {

@@ -182,8 +182,8 @@ class AppTest {
     fun splitViewCopyToOtherPane() {
         openTestFolder()
         openMenuItem("Podziel widok")
-        // The second pane starts at the list of locations.
-        waitText("Dodaj serwer")
+        // The second pane starts at Pliko's home screen.
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
         screenshot("07a-split-picker")
         rule.onAllNodesWithText("Pamięć urządzenia").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
         rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
@@ -203,7 +203,7 @@ class AppTest {
     fun splitViewKeepsSelectionAndClosesByDragging() {
         openTestFolder()
         openMenuItem("Podziel widok")
-        waitText("Dodaj serwer")
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Pamięć urządzenia").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
         rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
         rule.onAllNodesWithText("AAA_PlikoTest").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
@@ -229,7 +229,7 @@ class AppTest {
     fun splitViewDraggedUpOverLocationsGoesHome() {
         openTestFolder()
         openMenuItem("Podziel widok")
-        waitText("Dodaj serwer")
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
         // The bottom pane still shows the list of locations; dragging the bar to the top leaves it, so home takes over.
         rule.onNodeWithTag("split_divider").performTouchInput { swipeUp(startY = centerY, endY = centerY - 1100f, durationMillis = 500) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("split_divider").fetchSemanticsNodes().isEmpty() }
@@ -253,7 +253,7 @@ class AppTest {
             openTestFolder()
             screenshot("09b-landscape-folder")
             openMenuItem("Podziel widok")
-            waitText("Dodaj serwer")
+            rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
             // Side by side in landscape: the bar between the panes stands upright.
             rule.waitUntil(10_000) { dividerIsVertical() == true }
             screenshot("09c-landscape-split")

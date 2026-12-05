@@ -96,7 +96,11 @@ private val categoryTiles = listOf(
 )
 
 @Composable
-fun FilesTab() {
+fun FilesTab(
+    /** Set when the home screen is shown inside a split-view pane: storage places open in that pane. */
+    picker: ((app.pliko.ui.Location) -> Unit)? = null,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
@@ -114,12 +118,17 @@ fun FilesTab() {
     }
     val deviceLabel = stringResource(R.string.device_storage)
 
-    LazyColumn(Modifier.fillMaxWidth()) {
-        item { HomeTopActions() }
+    fun open(b: Screen.Browser) {
+        if (picker != null && b.archive == null) picker(app.pliko.ui.Location(b.sourceId, b.rootPath, b.rootLabel, b.startPath))
+        else navigator.push(b)
+    }
+
+    LazyColumn(modifier.fillMaxWidth()) {
+        if (picker == null) item { HomeTopActions() } else item { Spacer(Modifier.height(12.dp)) }
         item { HomeLogoTitle() }
         item {
             SearchPill(onClick = {
-                navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, startSearch = true))
+                open(Screen.Browser(container.storage.primaryRoot, deviceLabel, startSearch = true))
             })
             Spacer(Modifier.height(16.dp))
         }
@@ -133,7 +142,7 @@ fun FilesTab() {
                 }
                 val manage = if (v.isRemovable) ({ navigator.push(Screen.Volume(v.key, label)) }) else null
                 if (v.mounted) {
-                    StorageCard(label, v, onManage = manage) { navigator.push(Screen.Browser(v.path, label)) }
+                    StorageCard(label, v, onManage = manage) { open(Screen.Browser(v.path, label)) }
                 } else {
                     UnreadableVolumeCard(label) { manage?.invoke() }
                 }
@@ -163,7 +172,7 @@ fun FilesTab() {
                 ListRow(
                     title = stringResource(R.string.src_downloads),
                     onClick = {
-                        navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, container.storage.downloadsPath()))
+                        open(Screen.Browser(container.storage.primaryRoot, deviceLabel, container.storage.downloadsPath()))
                     },
                     leading = { IconTile(Icons.Default.Download, CategoryColors.downloads) },
                     showDivider = bluetooth != null,
@@ -171,7 +180,7 @@ fun FilesTab() {
                 bluetooth?.let { path ->
                     ListRow(
                         title = stringResource(R.string.src_bluetooth),
-                        onClick = { navigator.push(Screen.Browser(container.storage.primaryRoot, deviceLabel, path)) },
+                        onClick = { open(Screen.Browser(container.storage.primaryRoot, deviceLabel, path)) },
                         leading = { IconTile(Icons.Default.Bluetooth, CategoryColors.bluetooth) },
                     )
                 }
@@ -207,7 +216,7 @@ fun FilesTab() {
                 val systemLabel = stringResource(R.string.system_files)
                 ListRow(
                     title = systemLabel, subtitle = stringResource(R.string.system_files_desc),
-                    onClick = { navigator.push(Screen.Browser("/", systemLabel)) },
+                    onClick = { open(Screen.Browser("/", systemLabel)) },
                     leading = { IconTile(Icons.Default.Memory, CategoryColors.system) }, showDivider = true,
                 )
                 // "System (Root)" appears only after root is allowed in Settings.
@@ -216,7 +225,7 @@ fun FilesTab() {
                     ListRow(
                         title = rootLabel,
                         subtitle = stringResource(R.string.system_root_desc),
-                        onClick = { navigator.push(Screen.Browser("/", rootLabel, sourceId = "root")) },
+                        onClick = { open(Screen.Browser("/", rootLabel, sourceId = "root")) },
                         leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
                     )
                 }

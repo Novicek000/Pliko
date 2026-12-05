@@ -43,7 +43,7 @@ object AppCache {
             .setRequiresCharging(true)
             .apply { if (Build.VERSION.SDK_INT >= 23) setRequiresDeviceIdle(true) }
             .build()
-        val request = PeriodicWorkRequestBuilder<CacheCleanWorker>(1, TimeUnit.DAYS, 6, TimeUnit.HOURS)
+        val request = PeriodicWorkRequestBuilder<CacheCleanWorker>(7, TimeUnit.DAYS, 1, TimeUnit.DAYS)
             .setConstraints(constraints)
             .build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.UPDATE, request)

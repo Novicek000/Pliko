@@ -118,7 +118,7 @@ class FeaturesTest {
     private fun field(index: Int): SemanticsNodeInteraction = rule.onAllNodes(hasSetTextAction())[index]
 
     private fun home() {
-        repeat(6) {
+        repeat(12) {
             rule.waitForIdle()
             val back = rule.onAllNodesWithContentDescription("Wstecz").fetchSemanticsNodes()
             if (back.isEmpty()) return

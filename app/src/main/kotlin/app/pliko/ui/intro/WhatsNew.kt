@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -86,10 +87,13 @@ fun WhatsNewScreen(notes: List<ReleaseNotes>, onClose: () -> Unit) {
     }
     val version = notes.firstOrNull()?.version ?: BuildConfig.VERSION_NAME.substringBefore('-')
 
-    Column(Modifier.fillMaxSize().background(colors.background).testTag("whats_new")) {
+    Box(Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
+    // Full-width glow; on a whole release (2.0, 3.0…) fireworks go off behind everything.
+    Box(Modifier.fillMaxWidth().height(380.dp).background(Brush.verticalGradient(listOf(colors.accent.copy(alpha = 0.20f), colors.background))))
+    if (isMajorRelease(version)) Fireworks(Modifier.fillMaxSize())
+    Column(Modifier.widthIn(max = 680.dp).fillMaxSize().testTag("whats_new")) {
         Box(
             Modifier.fillMaxWidth()
-                .background(Brush.verticalGradient(listOf(colors.accent.copy(alpha = 0.20f), colors.background)))
                 .statusBarsPadding().padding(top = 28.dp, bottom = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -135,6 +139,7 @@ fun WhatsNewScreen(notes: List<ReleaseNotes>, onClose: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent),
             modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 22.dp, vertical = 14.dp).height(52.dp),
         ) { Text(stringResource(R.string.whats_new_close), fontSize = 16.sp) }
+    }
     }
 }
 

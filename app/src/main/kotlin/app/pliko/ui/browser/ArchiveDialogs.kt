@@ -31,29 +31,44 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import app.pliko.R
 import app.pliko.core.archive.ArchiveFormat
 import app.pliko.core.fs.FileNames
 import app.pliko.ui.theme.Pliko
 
 @Composable
-fun PasswordField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, numeric: Boolean = false, isError: Boolean = false, supporting: String? = null) {
+fun PasswordField(
+    value: String,
+    onChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    numeric: Boolean = false,
+    isError: Boolean = false,
+    supporting: String? = null,
+    container: androidx.compose.ui.graphics.Color = Pliko.colors.search,
+) {
     var visible by remember { mutableStateOf(false) }
-    OutlinedTextField(
+    app.pliko.ui.components.PlikoTextField(
         value = value,
-        onValueChange = onChange,
-        label = { Text(label) },
-        singleLine = true,
+        onChange = onChange,
+        label = label,
         isError = isError,
-        supportingText = supporting?.let { { Text(it) } },
+        supporting = supporting,
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = if (numeric) KeyboardType.NumberPassword else KeyboardType.Password),
-        trailingIcon = {
+        keyboardType = if (numeric) KeyboardType.NumberPassword else KeyboardType.Password,
+        container = container,
+        trailing = {
             IconButton(onClick = { visible = !visible }) {
-                Icon(if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility, stringResource(R.string.show_password))
+                Icon(if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility, stringResource(R.string.show_password), tint = Pliko.colors.textSecondary)
             }
         },
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier,
     )
 }
 
@@ -104,27 +119,37 @@ fun CompressDialog(
         title = { Text(stringResource(R.string.compress_title)) },
         text = {
             Column {
-                OutlinedTextField(
+                app.pliko.ui.components.PlikoTextField(
                     value = base,
-                    onValueChange = { base = it },
-                    label = { Text(stringResource(R.string.archive_name)) },
-                    suffix = { Text(".${format.extension}") },
-                    singleLine = true,
+                    onChange = { base = it },
+                    label = stringResource(R.string.archive_name),
+                    suffix = ".${format.extension}",
                     isError = nameError != null,
-                    supportingText = nameError?.let { { Text(stringResource(it)) } },
-                    modifier = Modifier.fillMaxWidth(),
+                    supporting = nameError?.let { stringResource(it) },
+                    container = Pliko.colors.search,
                 )
-                formats.forEach { f ->
-                    Row(
-                        Modifier.fillMaxWidth().clickable { format = f }.padding(vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = format == f, onClick = { format = f })
-                        Text(f.extension.uppercase() + if (f.canEncrypt) "  " + stringResource(R.string.with_password_support) else "", color = Pliko.colors.text)
+                Text(
+                    stringResource(R.string.archive_format), color = Pliko.colors.textSecondary,
+                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 6.dp),
+                )
+                // Formats as rounded tiles, two per row.
+                formats.chunked(2).forEach { pair ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
+                        pair.forEach { f ->
+                            ChoiceTile(
+                                selected = format == f,
+                                title = f.extension.uppercase(),
+                                subtitle = if (f.canEncrypt) stringResource(R.string.with_password_support) else null,
+                                onClick = { format = f },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
                 if (format.canEncrypt) {
-                    PasswordField(pw, { pw = it }, stringResource(R.string.password_optional), modifier = Modifier.padding(top = 8.dp))
+                    PasswordField(pw, { pw = it }, stringResource(R.string.password_optional), modifier = Modifier.padding(top = 10.dp))
                 }
             }
         },
@@ -139,6 +164,28 @@ fun CompressDialog(
 
 enum class ExtractTarget { NEW_FOLDER, HERE, PICK }
 
+/** Rounded choice in the Pliko card style; the chosen one is tinted with the accent and ticked. */
+@Composable
+fun ChoiceTile(selected: Boolean, title: String, subtitle: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val accent = Pliko.colors.accent
+    val bg by androidx.compose.animation.animateColorAsState(if (selected) accent.copy(alpha = 0.14f) else Pliko.colors.search, label = "tile")
+    val border by androidx.compose.animation.animateColorAsState(if (selected) accent else androidx.compose.ui.graphics.Color.Transparent, label = "tile-border")
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
+    Row(
+        modifier.clip(shape).background(bg).border(1.5.dp, border, shape).clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = if (selected) accent else Pliko.colors.text, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+            if (subtitle != null) Text(subtitle, color = Pliko.colors.textSecondary, style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
+        }
+        androidx.compose.animation.AnimatedVisibility(selected) {
+            Icon(Icons.Default.Check, null, tint = accent, modifier = Modifier.padding(start = 6.dp).size(18.dp))
+        }
+    }
+}
+
 @Composable
 fun ExtractDialog(archiveName: String, folderName: String, onConfirm: (ExtractTarget) -> Unit, onDismiss: () -> Unit) {
     var target by remember { mutableStateOf(ExtractTarget.NEW_FOLDER) }
@@ -152,10 +199,10 @@ fun ExtractDialog(archiveName: String, folderName: String, onConfirm: (ExtractTa
                     ExtractTarget.HERE to stringResource(R.string.extract_here),
                     ExtractTarget.PICK to stringResource(R.string.extract_pick),
                 ).forEach { (t, label) ->
-                    Row(Modifier.fillMaxWidth().clickable { target = t }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(selected = target == t, onClick = { target = t })
-                        Text(label, color = Pliko.colors.text)
-                    }
+                    ChoiceTile(
+                        selected = target == t, title = label, subtitle = null, onClick = { target = t },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                    )
                 }
             }
         },

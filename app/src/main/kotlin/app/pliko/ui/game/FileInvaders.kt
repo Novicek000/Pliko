@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -79,11 +80,23 @@ private enum class Kind(val color: Color, val points: Int) {
     FOLDER(LogoBlue, 40), IMAGE(CategoryColors.photos, 30), VIDEO(CategoryColors.videos, 25), MUSIC(CategoryColors.audio, 20), DOC(CategoryColors.apk, 10)
 }
 
-private class Enemy(val kind: Kind, val col: Int, val row: Int) { var alive = true; var hitFlash = 0f }
+private class Enemy(val kind: Kind, val col: Float, val row: Int) { var alive = true; var hitFlash = 0f }
+
+/** Every 10th level: one big bug that soaks up many hits, sweeps sideways and fires fans of shots. */
+private class Boss(var x: Float, var y: Float, val maxHp: Int) {
+    var hp = maxHp
+    var dir = 1f
+    var fireTimer = 1.6f
+    var flash = 0f
+    var t = 0f
+}
 private class Shot(var x: Float, var y: Float, val vy: Float, val enemy: Boolean, val spin: Float = Random.nextFloat() * 360f)
 private class Spark(var x: Float, var y: Float, var vx: Float, var vy: Float, var life: Float, val color: Color, val size: Float)
 private class Star(val x: Float, var y: Float, val speed: Float, val size: Float, val alpha: Float)
 private class Floater(val x: Float, var y: Float, val text: String, var life: Float)
+
+/** For UI tests: the level a new game starts at. */
+object GameDebug { @Volatile var startLevel = 1 }
 
 private enum class Phase { READY, PLAYING, LEVEL_CLEAR, GAME_OVER }
 
@@ -108,6 +121,10 @@ private class Game(private val sounds: GameSounds) {
     var time = 0f
 
     val enemies = ArrayList<Enemy>()
+    var boss: Boss? = null
+    /** Icons in this wave (grows by one every level). */
+    var waveSize = ROWS * COLS
+    var cols = COLS
     var gridX = 0f; var gridY = 0f; var dir = 1f
     var stepTimer = 0f; var stepFlip = false; var bob = 0f
     val shots = ArrayList<Shot>()
@@ -116,7 +133,7 @@ private class Game(private val sounds: GameSounds) {
     val stars = ArrayList<Star>()
     var bonusX = -1f; var bonusDir = 1f; var bonusTimer = 12f
 
-    val cellW get() = unit * 1.15f
+    val cellW get() = if (cols <= COLS) unit * 1.15f else ((w - unit * 0.8f) / cols).coerceAtMost(unit * 1.15f)
     val cellH get() = unit * 1.1f
     val shipY get() = h - unit * 1.6f
 
@@ -131,17 +148,40 @@ private class Game(private val sounds: GameSounds) {
         if (enemies.isEmpty()) newWave()
     }
 
+    /** Each level is 0.7 % faster than the one before. */
+    val levelSpeed: Float get() = Math.pow(1.007, (level - 1).toDouble()).toFloat()
+
     fun newWave() {
         enemies.clear(); shots.clear()
+        boss = null
+        if (level % 10 == 0) {
+            // Boss level: just the bug.
+            boss = Boss(w / 2f, unit * 3.2f, 40 + level * 2)
+            waveSize = 0
+            sounds.play(GameSounds.Fx.BONUS, 0.9f, 0.6f)
+            return
+        }
+        // One more icon every level; extra rows fill up, and very big waves get an extra column.
+        waveSize = ROWS * COLS + (level - 1)
+        cols = (COLS + (waveSize - 1) / (COLS * 8)).coerceAtMost(10)
         val kinds = listOf(Kind.FOLDER, Kind.IMAGE, Kind.VIDEO, Kind.MUSIC, Kind.DOC)
-        for (r in 0 until ROWS) for (c in 0 until COLS) enemies += Enemy(kinds[r], c, r)
-        gridX = (w - COLS * cellW) / 2f
+        var left = waveSize
+        var r = 0
+        while (left > 0) {
+            val n = minOf(cols, left)
+            // A partial last row sits in the middle.
+            val offset = (cols - n) / 2f
+            for (c in 0 until n) enemies += Enemy(kinds[r % kinds.size], offset + c, r)
+            left -= n
+            r++
+        }
+        gridX = (w - cols * cellW) / 2f
         gridY = unit * 2.2f + (level - 1).coerceAtMost(4) * unit * 0.3f
         dir = 1f
     }
 
     fun start() {
-        level = 1; score = 0; lives = 3; shipX = 0.5f; targetX = 0.5f
+        level = GameDebug.startLevel; score = 0; lives = 3; shipX = 0.5f; targetX = 0.5f
         newWave(); sparks.clear(); floaters.clear()
         phase = Phase.PLAYING; phaseTime = 0f; invulnerable = 1.5f
         sounds.play(GameSounds.Fx.START)
@@ -183,15 +223,15 @@ private class Game(private val sounds: GameSounds) {
 
         // Formation march: a calm start that speeds up gently as icons fall and with each level.
         val alive = aliveCount()
-        val cleared = (ROWS * COLS - alive).toFloat() / (ROWS * COLS)
-        val speed = unit * (0.55f + (level - 1).coerceAtMost(6) * 0.1f) * (1f + cleared * cleared * 1.6f)
+        val cleared = if (waveSize > 0) (waveSize - alive).toFloat() / waveSize else 0f
+        val speed = unit * 0.55f * levelSpeed * (1f + cleared * cleared * 1.6f)
         gridX += dir * speed * dt
         val living = enemies.filter { it.alive }
         if (living.isNotEmpty()) {
             val minC = living.minOf { it.col }; val maxC = living.maxOf { it.col }
             val left = gridX + minC * cellW; val right = gridX + (maxC + 1) * cellW
             if ((dir > 0 && right > w - unit * 0.3f) || (dir < 0 && left < unit * 0.3f)) {
-                dir = -dir; gridY += unit * (0.22f + (level - 1).coerceAtMost(4) * 0.03f)
+                dir = -dir; gridY += unit * 0.22f
             }
             stepTimer -= dt
             if (stepTimer <= 0f) {
@@ -200,17 +240,19 @@ private class Game(private val sounds: GameSounds) {
                 sounds.play(if (stepFlip) GameSounds.Fx.STEP_A else GameSounds.Fx.STEP_B, 0.45f)
             }
             // Enemy fire from the lowest icon of a random column.
-            val rate = 0.35f + (level - 1).coerceAtMost(6) * 0.1f
+            val rate = 0.35f * levelSpeed
             if (Random.nextFloat() < rate * dt) {
                 val col = living.map { it.col }.distinct().random()
                 living.filter { it.col == col }.maxByOrNull { it.row }?.let { e ->
                     val (ex, ey) = enemyPos(e)
-                    shots += Shot(ex, ey + cellH * 0.3f, h * (0.3f + (level - 1).coerceAtMost(6) * 0.03f), enemy = true)
+                    shots += Shot(ex, ey + cellH * 0.3f, h * 0.3f * levelSpeed, enemy = true)
                 }
             }
             // Reaching the ship's row ends the game.
             if (living.any { enemyPos(it).second > shipY - unit * 0.8f }) { lives = 0; loseLife() }
         }
+
+        boss?.let { tickBoss(it, dt) }
 
         // Bonus: a zip archive crossing the top now and then.
         if (bonusX < 0f) {
@@ -239,6 +281,22 @@ private class Game(private val sounds: GameSounds) {
                     floaters += Floater(ex, ey, "+$pts", 0.8f)
                     sounds.play(GameSounds.Fx.HIT, 0.7f, 0.9f + Random.nextFloat() * 0.25f)
                 }
+                val b = boss
+                if (b != null && b.hp > 0 && s !in hitShots && bossHit(b, s.x, s.y)) {
+                    hitShots += s
+                    b.hp--; b.flash = 1f
+                    burst(s.x, s.y, Color(0xFF7BE36B), 6)
+                    score += 5 * level
+                    sounds.play(GameSounds.Fx.HIT, 0.5f, 0.7f + Random.nextFloat() * 0.2f)
+                    if (b.hp <= 0) {
+                        val pts = 100 * level
+                        score += pts
+                        floaters += Floater(b.x, b.y, "+$pts", 1.6f)
+                        burst(b.x, b.y, Color(0xFF7BE36B), 90); burst(b.x, b.y, Color(0xFFFF4D5E), 60)
+                        shake = 1f
+                        sounds.play(GameSounds.Fx.GAME_OVER, 0.8f, 1.6f)
+                    }
+                }
                 if (bonusX >= 0f && abs(s.x - bonusX) < unit * 0.6f && abs(s.y - unit * 1.2f) < unit * 0.45f) {
                     hitShots += s; burst(bonusX, unit * 1.2f, CategoryColors.archives, 30)
                     val pts = 150 * level
@@ -250,7 +308,7 @@ private class Game(private val sounds: GameSounds) {
         }
         shots.removeAll { it in hitShots || it.y < -unit || it.y > h + unit }
 
-        if (aliveCount() == 0 && phase == Phase.PLAYING) {
+        if (aliveCount() == 0 && (boss?.hp ?: 0) <= 0 && phase == Phase.PLAYING) {
             phase = Phase.LEVEL_CLEAR; phaseTime = 0f; shots.clear()
             sounds.play(GameSounds.Fx.LEVEL)
         }
@@ -278,6 +336,34 @@ private class Game(private val sounds: GameSounds) {
     fun enemyPos(e: Enemy): Pair<Float, Float> {
         val wobble = sin(bob * 4f + e.col * 0.7f + e.row) * unit * 0.06f
         return (gridX + (e.col + 0.5f) * cellW) to (gridY + (e.row + 0.5f) * cellH + wobble)
+    }
+
+    private fun tickBoss(b: Boss, dt: Float) {
+        if (b.hp <= 0) return
+        b.t += dt
+        b.flash = (b.flash - dt * 5f).coerceAtLeast(0f)
+        // Sweeps sideways, a little faster as it gets hurt, and slowly creeps down to the middle.
+        val hurt = 1f - b.hp.toFloat() / b.maxHp
+        b.x += b.dir * unit * 1.5f * levelSpeed * (1f + hurt * 0.8f) * dt
+        if (b.x > w - unit * 1.8f) { b.x = w - unit * 1.8f; b.dir = -1f }
+        if (b.x < unit * 1.8f) { b.x = unit * 1.8f; b.dir = 1f }
+        b.y = (b.y + unit * 0.06f * dt).coerceAtMost(h * 0.42f)
+        b.fireTimer -= dt
+        if (b.fireTimer <= 0f) {
+            b.fireTimer = (1.5f - hurt * 0.6f) / levelSpeed
+            val n = if (hurt > 0.5f) 5 else 3
+            repeat(n) { i ->
+                val spread = (i - (n - 1) / 2f) * unit * 0.55f
+                shots += Shot(b.x + spread, b.y + unit * 0.9f, h * 0.32f * levelSpeed, enemy = true)
+            }
+            sounds.play(GameSounds.Fx.STEP_A, 0.6f, 0.6f)
+        }
+    }
+
+    fun bossHit(b: Boss, x: Float, y: Float): Boolean {
+        val dx = (x - b.x) / (unit * 1.6f)
+        val dy = (y - b.y) / (unit * 1.1f)
+        return dx * dx + dy * dy <= 1f
     }
 
     private fun enemyHit(e: Enemy, x: Float, y: Float): Boolean {
@@ -435,6 +521,8 @@ private fun DrawScope.drawGame(g: Game, folder: Path) {
         drawIcon(e.kind, x, y, g.unit * 0.8f, squash, g.time, folder)
     }
 
+    g.boss?.takeIf { it.hp > 0 }?.let { drawBug(it, g.unit) }
+
     // Bonus archive.
     if (g.bonusX >= 0f) {
         val y = g.unit * 1.2f
@@ -476,6 +564,46 @@ private fun DrawScope.drawGame(g: Game, folder: Path) {
             },
         )
     }
+}
+
+/** The boss: a big beetle-like bug with wiggling legs, antennae, glowing eyes and a health bar. */
+private fun DrawScope.drawBug(b: Boss, unit: Float) {
+    val x = b.x; val y = b.y
+    val body = lerp(Color(0xFF3FBF4A), Color.White, b.flash * 0.7f)
+    val dark = Color(0xFF1E6B2A)
+    // Legs: three per side, moving in a walking rhythm.
+    for (side in listOf(-1f, 1f)) for (i in 0..2) {
+        val phase = sin(b.t * 10f + i * 2.1f + (if (side > 0) PI.toFloat() else 0f))
+        val sy = y - unit * 0.45f + i * unit * 0.45f
+        val knee = Offset(x + side * unit * 1.75f, sy - unit * 0.25f + phase * unit * 0.12f)
+        drawLine(dark, Offset(x + side * unit * 0.9f, sy), knee, strokeWidth = unit * 0.14f, cap = StrokeCap.Round)
+        drawLine(dark, knee, Offset(knee.x + side * unit * 0.35f, knee.y + unit * 0.55f + phase * unit * 0.1f), strokeWidth = unit * 0.11f, cap = StrokeCap.Round)
+    }
+    // Antennae.
+    val wave = sin(b.t * 6f) * unit * 0.15f
+    for (side in listOf(-1f, 1f)) {
+        val tip = Offset(x + side * unit * 0.75f + wave, y - unit * 1.9f)
+        drawLine(dark, Offset(x + side * unit * 0.2f, y - unit * 1.2f), tip, strokeWidth = unit * 0.08f, cap = StrokeCap.Round)
+        drawCircle(Color(0xFFFF4D5E), unit * 0.12f, tip)
+    }
+    // Shell, split down the middle, with spots.
+    drawOval(Brush.radialGradient(listOf(body, dark), Offset(x - unit * 0.3f, y - unit * 0.4f), unit * 2f), Offset(x - unit * 1.1f, y - unit * 0.9f), Size(unit * 2.2f, unit * 2.1f))
+    drawLine(dark, Offset(x, y - unit * 0.85f), Offset(x, y + unit * 1.15f), strokeWidth = unit * 0.07f)
+    listOf(-0.55f to -0.2f, 0.5f to 0.1f, -0.4f to 0.55f, 0.45f to 0.65f).forEach { (dx, dy) ->
+        drawCircle(dark.copy(alpha = 0.7f), unit * 0.17f, Offset(x + dx * unit, y + dy * unit))
+    }
+    // Head and eyes.
+    drawCircle(dark, unit * 0.55f, Offset(x, y - unit * 1.05f))
+    val glow = 0.7f + 0.3f * sin(b.t * 8f)
+    for (side in listOf(-1f, 1f)) {
+        drawCircle(Color(0xFFFFE066).copy(alpha = glow), unit * 0.16f, Offset(x + side * unit * 0.22f, y - unit * 1.1f))
+        drawCircle(Color.Black, unit * 0.06f, Offset(x + side * unit * 0.22f, y - unit * 1.08f))
+    }
+    // Health bar.
+    val barW = unit * 3f
+    val top = y - unit * 2.4f
+    drawRoundRect(Color.White.copy(alpha = 0.2f), Offset(x - barW / 2, top), Size(barW, unit * 0.16f), CornerRadius(unit * 0.08f))
+    drawRoundRect(Color(0xFFFF4D5E), Offset(x - barW / 2, top), Size(barW * b.hp / b.maxHp, unit * 0.16f), CornerRadius(unit * 0.08f))
 }
 
 /** The Pliko logo as a ship: the folder body, the node "cockpit" and engine flames. */

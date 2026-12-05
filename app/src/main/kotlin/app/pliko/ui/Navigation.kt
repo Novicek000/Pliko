@@ -29,6 +29,8 @@ sealed interface Screen {
         val archive: ArchiveOrigin? = null,
         /** Path of an archive to open right away (from "Open with Pliko"). */
         val autoOpen: String? = null,
+        /** Opened from the home screen's "Split view": both panes start at the home screen. */
+        val split: Boolean = false,
     ) : Screen
     data class CategoryList(val category: Category) : Screen
     data class TagFiles(val tagId: String) : Screen

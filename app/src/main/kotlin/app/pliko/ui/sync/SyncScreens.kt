@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import app.pliko.PlikoApplication
 import app.pliko.R
@@ -131,7 +132,7 @@ fun SyncScreen() {
                             if (running != null) CircularProgressIndicator(color = Pliko.colors.accent)
                             Box {
                                 IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
-                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.sync_now)) }, enabled = running == null, onClick = { menu = false; runSyncNow(context, job) })
                                     DropdownMenuItem(text = { Text(stringResource(if (job.enabled) R.string.sync_pause else R.string.sync_resume)) }, onClick = {
                                         menu = false

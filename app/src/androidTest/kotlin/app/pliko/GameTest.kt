@@ -63,4 +63,20 @@ class GameTest {
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Wynik", substring = true).fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Wynik", substring = true).onFirst()
     }
+
+    @Test
+    fun bossLevel() {
+        app.pliko.ui.game.GameDebug.startLevel = 10
+        try {
+            rule.waitUntil(15_000) { rule.onAllNodesWithTag("home_logo").fetchSemanticsNodes().isNotEmpty() }
+            repeat(20) { rule.onNodeWithTag("home_logo").performClick(); SystemClock.sleep(60) }
+            rule.waitUntil(10_000) { rule.onAllNodesWithTag("game_screen").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithTag("game_button").performClick()
+            SystemClock.sleep(2500)
+            screenshot("74-game-boss")
+            rule.waitUntil(5_000) { rule.onAllNodesWithText("Poziom 10", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        } finally {
+            app.pliko.ui.game.GameDebug.startLevel = 1
+        }
+    }
 }

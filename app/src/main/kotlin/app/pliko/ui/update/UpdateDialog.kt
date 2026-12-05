@@ -144,10 +144,14 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
     ) {
         BackHandler { cancelOrClose() }
         Box(Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
+        // The glow spans the whole screen width, also on tablets in landscape; only the content is narrowed.
+        Box(
+            Modifier.fillMaxWidth().height(380.dp)
+                .background(Brush.verticalGradient(listOf(colors.accent.copy(alpha = 0.22f), colors.background))),
+        )
         Column(Modifier.widthIn(max = 680.dp).fillMaxSize().testTag("update_screen")) {
             Box(
                 Modifier.fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(colors.accent.copy(alpha = 0.22f), colors.background)))
                     .statusBarsPadding().padding(top = 28.dp, bottom = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
