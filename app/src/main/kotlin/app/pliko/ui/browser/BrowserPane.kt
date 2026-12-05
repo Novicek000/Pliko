@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -74,6 +75,7 @@ fun PaneHeader(
     showActiveMarker: Boolean,
     onSortChange: (SortOrder) -> Unit,
     onActivate: () -> Unit,
+    onChangeLocation: (() -> Unit)? = null,
 ) {
     val colors = Pliko.colors
     Column(
@@ -89,6 +91,15 @@ fun PaneHeader(
                 .padding(horizontal = 24.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (onChangeLocation != null) {
+                Icon(
+                    androidx.compose.material.icons.Icons.Default.SwapHoriz,
+                    stringResource(R.string.change_location),
+                    tint = colors.accent,
+                    modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onChangeLocation).padding(2.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+            }
             Crumb(pane.rootLabel) { onActivate(); pane.navigateTo(pane.rootPath) }
             PathUtils.segmentsBelow(pane.rootPath, pane.path).forEach { (name, path) ->
                 Crumb(name) { onActivate(); pane.navigateTo(path) }

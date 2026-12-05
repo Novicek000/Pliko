@@ -26,12 +26,12 @@ import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -42,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -68,80 +69,149 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.pliko.PlikoApplication
 import app.pliko.R
+import app.pliko.core.archive.Archives
 import app.pliko.core.fs.FileEntry
+import app.pliko.core.fs.FileSource
+import app.pliko.core.fs.PathUtils
 import app.pliko.data.Settings
+import app.pliko.ui.ArchiveOrigin
 import app.pliko.ui.LocalNavigator
+import app.pliko.ui.Location
 import app.pliko.ui.Screen
+import app.pliko.ui.components.EmptyState
+import app.pliko.ui.locations.LocationsList
 import app.pliko.ui.theme.Pliko
 import app.pliko.util.FileIntents
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Formats that are opened as a folder when tapped (apk/epub stay "open with"). */
+fun opensAsArchive(name: String): Boolean {
+    val ext = name.substringAfterLast('.', "").lowercase()
+    return Archives.isArchive(name) && ext !in setOf("apk", "apks", "xapk", "epub", "jar", "deb")
+}
 
 @Composable
 fun BrowserScreen(screen: Screen.Browser) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
-    val scope = rememberCoroutineScope()
+    val scope = app.pliko.ui.rememberRetainedScope()
     val settings by container.settings.flow.collectAsState(initial = Settings())
-    val controller = remember { BrowserController(context, container, scope) }
+    val controller = app.pliko.ui.rememberRetained("controller") { BrowserController(context, container, scope) }
+    val registry = container.sources
 
-    val panes = remember {
-        mutableStateListOf(PaneState(container.localSource, screen.rootPath, screen.rootLabel, screen.startPath, scope))
+    val initialSource = app.pliko.ui.rememberRetained("source") { java.util.Optional.ofNullable(registry.get(screen.sourceId)) }.orElse(null)
+    if (initialSource == null) {
+        LaunchedEffect(Unit) {
+            Toast.makeText(context, R.string.location_unavailable, Toast.LENGTH_SHORT).show()
+            navigator.pop()
+        }
+        return
     }
-    var activeIndex by remember { mutableIntStateOf(0) }
+    val title = registry.label(screen.sourceId) ?: screen.rootLabel
+    val panes = app.pliko.ui.rememberRetained("panes") {
+        mutableStateListOf(PaneState(initialSource, screen.rootPath, screen.rootLabel, screen.startPath, scope))
+    }
+    var activeIndex by app.pliko.ui.rememberRetained("active") { mutableIntStateOf(0) }
     val active = panes[activeIndex.coerceIn(0, panes.lastIndex)]
     val split = panes.size > 1
+    val activeSource: FileSource? = active.source
+    val readOnly = activeSource?.readOnly == true
+
+    app.pliko.ui.rememberRetained("close") {
+        app.pliko.ui.OnRemoved { if (screen.sourceId.startsWith("archive:")) registry.closeArchive(screen.sourceId) }
+    }
 
     LaunchedEffect(settings.sort, settings.showHidden) {
         panes.forEach {
             it.sort = settings.sort
             it.showHidden = settings.showHidden
-            if (it.entries.isEmpty() && !it.loading) it.refresh() else it.applyView()
+            if (!it.isPicker) { if (it.entries.isEmpty() && !it.loading) it.refresh() else it.applyView() }
         }
     }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { panes.forEach { it.refresh() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        panes.forEach { if (!it.isPicker) it.refresh() }
+        controller.syncBackEdits()
+    }
 
     var dialog by remember { mutableStateOf<BrowserDialog?>(null) }
     var searchOpen by remember { mutableStateOf(screen.startSearch) }
     val tags by container.tags.tags.collectAsState()
 
-    fun refreshAll() = panes.forEach { it.refresh() }
+    fun refreshAll() = panes.forEach { if (!it.isPicker) it.refresh() }
 
     fun toggleSplit() {
         if (split) {
             panes.removeAt(1)
             activeIndex = 0
         } else {
-            panes.add(PaneState(container.localSource, screen.rootPath, screen.rootLabel, active.path, scope).also {
+            // The second window starts at the list of locations, so any place can be chosen.
+            panes.add(PaneState(null, "/", "", "/", scope).also {
                 it.sort = settings.sort
                 it.showHidden = settings.showHidden
-                it.refresh()
             })
+            activeIndex = 1
         }
+    }
+
+    fun pickLocation(pane: PaneState, loc: Location) {
+        val src = registry.get(loc.sourceId)
+        if (src == null) {
+            Toast.makeText(context, R.string.location_unavailable, Toast.LENGTH_SHORT).show()
+            return
+        }
+        pane.setLocation(src, loc.rootPath, loc.label, loc.startPath)
     }
 
     BackHandler {
         when {
             searchOpen -> { searchOpen = false; active.closeSearch() }
             active.selectionMode -> active.clearSelection()
-            active.up() -> Unit
+            !active.isPicker && active.up() -> Unit
+            split && activeIndex == 1 && !active.isPicker -> active.showPicker()
             controller.clipboard != null && !split -> controller.clipboard = null
             else -> navigator.pop()
         }
     }
 
-    fun open(entry: FileEntry, pane: PaneState) {
-        if (entry.isDirectory) {
-            searchOpen = false
-            pane.navigateTo(entry.path)
-        } else {
-            FileIntents.open(context, entry)
+    fun openArchive(source: FileSource, entry: FileEntry) {
+        controller.openArchive(source, entry) { id ->
+            navigator.push(Screen.Browser("/", entry.name, sourceId = id, archive = ArchiveOrigin(source.id, entry.path)))
         }
+    }
+
+    if (screen.autoOpen != null) {
+        val opened = app.pliko.ui.rememberRetained("autoOpened") { java.util.concurrent.atomic.AtomicBoolean(false) }
+        LaunchedEffect(Unit) {
+            if (opened.compareAndSet(false, true)) {
+                val entry = withContext(Dispatchers.IO) { initialSource.stat(screen.autoOpen) }
+                if (entry != null) openArchive(initialSource, entry)
+            }
+        }
+    }
+
+    fun open(entry: FileEntry, pane: PaneState) {
+        val src = pane.source ?: return
+        when {
+            entry.isDirectory -> {
+                searchOpen = false
+                pane.navigateTo(entry.path)
+            }
+            opensAsArchive(entry.name) -> openArchive(src, entry)
+            else -> controller.openFile(src, entry)
+        }
+    }
+
+    fun startExtract(items: List<FileEntry>?, archiveEntry: FileEntry?) {
+        // From inside an archive: items are archive paths; from a list: archiveEntry is the file.
+        dialog = BrowserDialog.Extract(items, archiveEntry)
     }
 
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         // ---------- Top bar ----------
-        if (searchOpen) {
+        if (searchOpen && !active.isPicker) {
             SearchBar(
                 onQuery = { active.search(it) },
                 onClose = { searchOpen = false; active.closeSearch() },
@@ -166,8 +236,13 @@ fun BrowserScreen(screen: Screen.Browser) {
             TopRow(
                 navIcon = Icons.AutoMirrored.Filled.ArrowBack,
                 onNav = { navigator.pop() },
-                title = screen.rootLabel,
+                title = title,
             ) {
+                if (screen.archive != null) {
+                    IconButton(onClick = { startExtract(null, null) }) {
+                        Icon(Icons.Default.Unarchive, stringResource(R.string.extract_all), tint = Pliko.colors.text)
+                    }
+                }
                 IconButton(onClick = { scope.launch { container.settings.setGrid(!settings.gridView) } }) {
                     Icon(
                         if (settings.gridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
@@ -175,16 +250,25 @@ fun BrowserScreen(screen: Screen.Browser) {
                         tint = Pliko.colors.text,
                     )
                 }
-                IconButton(onClick = { searchOpen = true }) { Icon(Icons.Default.Search, stringResource(R.string.search), tint = Pliko.colors.text) }
+                IconButton(onClick = { if (!active.isPicker) searchOpen = true }, enabled = !active.isPicker) {
+                    Icon(Icons.Default.Search, stringResource(R.string.search), tint = Pliko.colors.text)
+                }
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.menu_edit)) }, onClick = { menu = false; active.forcedSelectionMode = true })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.menu_new_folder)) }, onClick = { menu = false; dialog = BrowserDialog.NewFolder })
+                        if (!active.isPicker) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.menu_edit)) }, onClick = { menu = false; active.forcedSelectionMode = true })
+                            if (!readOnly) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.menu_new_folder)) }, onClick = { menu = false; dialog = BrowserDialog.NewFolder })
+                            }
+                        }
                         DropdownMenuItem(
                             text = { Text(stringResource(if (split) R.string.menu_close_split else R.string.menu_split_view)) },
                             onClick = { menu = false; toggleSplit() },
                         )
+                        if (split && !active.isPicker) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.change_location)) }, onClick = { menu = false; active.showPicker() })
+                        }
                         DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, onClick = { menu = false; navigator.push(Screen.Settings) })
                     }
                 }
@@ -196,25 +280,45 @@ fun BrowserScreen(screen: Screen.Browser) {
             panes.forEachIndexed { index, pane ->
                 if (index > 0) HorizontalDivider(thickness = 6.dp, color = Pliko.colors.divider)
                 Column(Modifier.weight(1f)) {
-                    PaneHeader(
-                        pane = pane,
-                        active = index == activeIndex,
-                        showActiveMarker = split,
-                        onSortChange = { scope.launch { container.settings.setSort(it) } },
-                        onActivate = { activeIndex = index },
-                    )
-                    PaneContent(
-                        pane = pane,
-                        grid = settings.gridView,
-                        onOpen = { open(it, pane) },
-                        onActivate = {
-                            if (activeIndex != index) {
-                                panes[activeIndex].clearSelection()
-                                activeIndex = index
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
+                    if (pane.isPicker) {
+                        LocationsList(
+                            onPick = { activeIndex = index; pickLocation(pane, it) },
+                            header = {
+                                Text(
+                                    stringResource(R.string.choose_location),
+                                    color = Pliko.colors.textSecondary,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 4.dp),
+                                )
+                            },
+                            modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
+                        )
+                    } else {
+                        PaneHeader(
+                            pane = pane,
+                            active = index == activeIndex,
+                            showActiveMarker = split,
+                            onSortChange = { scope.launch { container.settings.setSort(it) } },
+                            onActivate = { activeIndex = index },
+                            onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
+                        )
+                        val src = pane.source
+                        if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
+                            ShizukuHint { navigator.push(Screen.Settings) }
+                        }
+                        PaneContent(
+                            pane = pane,
+                            grid = settings.gridView,
+                            onOpen = { open(it, pane) },
+                            onActivate = {
+                                if (activeIndex != index) {
+                                    panes[activeIndex].clearSelection()
+                                    activeIndex = index
+                                }
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             }
         }
@@ -222,49 +326,89 @@ fun BrowserScreen(screen: Screen.Browser) {
         // ---------- Bottom bars ----------
         val clip = controller.clipboard
         when {
-            active.selectionMode -> {
+            active.selectionMode && activeSource != null -> {
                 val selected = active.selection.values.toList()
                 var more by remember { mutableStateOf(false) }
+                val isArchive = screen.archive != null && activeSource.id == screen.sourceId
                 BottomActions {
-                    BottomAction(Icons.Default.Share, stringResource(R.string.act_share), Modifier.weight(1f), enabled = selected.any { !it.isDirectory }) {
-                        FileIntents.share(context, selected)
-                    }
-                    BottomAction(Icons.Default.BookmarkBorder, stringResource(R.string.act_tag), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
-                        dialog = BrowserDialog.PickTag(selected)
-                    }
-                    BottomAction(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
-                        controller.clipboard = Clipboard(active.source, selected, move = true)
-                        active.clearSelection()
-                    }
-                    BottomAction(Icons.Default.Delete, stringResource(R.string.act_delete), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
-                        dialog = BrowserDialog.Delete(selected)
+                    if (isArchive) {
+                        BottomAction(Icons.Default.Unarchive, stringResource(R.string.extract), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
+                            startExtract(selected, null)
+                        }
+                    } else {
+                        BottomAction(Icons.Default.Share, stringResource(R.string.act_share), Modifier.weight(1f), enabled = selected.any { !it.isDirectory }) {
+                            if (activeSource.id == "local") FileIntents.share(context, selected)
+                            else selected.firstOrNull { !it.isDirectory }?.let { f -> controller.withLocalCopy(activeSource, f) { FileIntents.shareFiles(context, listOf(it)) } }
+                        }
+                        if (activeSource.id == "local") {
+                            BottomAction(Icons.Default.BookmarkBorder, stringResource(R.string.act_tag), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
+                                dialog = BrowserDialog.PickTag(selected)
+                            }
+                        }
+                        if (!readOnly) {
+                            BottomAction(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
+                                controller.clipboard = Clipboard(activeSource, selected, move = true)
+                                active.clearSelection()
+                            }
+                            BottomAction(Icons.Default.Delete, stringResource(R.string.act_delete), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
+                                dialog = BrowserDialog.Delete(selected)
+                            }
+                        }
                     }
                     Box(Modifier.weight(1f)) {
                         BottomAction(Icons.Default.MoreVert, stringResource(R.string.act_more), Modifier.fillMaxWidth(), enabled = selected.isNotEmpty()) { more = true }
                         DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.act_copy)) }, onClick = {
                                 more = false
-                                controller.clipboard = Clipboard(active.source, selected, move = false)
+                                controller.clipboard = Clipboard(activeSource, selected, move = false)
                                 active.clearSelection()
                             })
-                            if (split) {
-                                val other = panes[1 - activeIndex]
+                            val other = if (split) panes[1 - activeIndex] else null
+                            val otherSource = other?.source
+                            if (other != null && otherSource != null && !otherSource.readOnly) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.act_copy_other)) }, onClick = {
                                     more = false
                                     active.clearSelection()
-                                    controller.transfer(selected, active.source, other.source, other.path, move = false) { refreshAll() }
+                                    controller.transfer(selected, activeSource, otherSource, other.path, move = false) { refreshAll() }
                                 })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.act_move_other)) }, onClick = {
+                                if (!readOnly) {
+                                    DropdownMenuItem(text = { Text(stringResource(R.string.act_move_other)) }, onClick = {
+                                        more = false
+                                        active.clearSelection()
+                                        controller.transfer(selected, activeSource, otherSource, other.path, move = true) { refreshAll() }
+                                    })
+                                }
+                            }
+                            if (!readOnly && !isArchive) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.compress)) }, onClick = {
                                     more = false
-                                    active.clearSelection()
-                                    controller.transfer(selected, active.source, other.source, other.path, move = true) { refreshAll() }
+                                    dialog = BrowserDialog.Compress(selected)
+                                })
+                            }
+                            if (selected.size == 1 && !selected.first().isDirectory && Archives.isArchive(selected.first().name) && !isArchive) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.extract)) }, onClick = {
+                                    more = false
+                                    startExtract(null, selected.first())
+                                })
+                            }
+                            if (activeSource.id == "local" && selected.any { !it.isDirectory } && !readOnly) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.move_to_vault)) }, onClick = {
+                                    more = false
+                                    if (!container.vault.isSetUp) {
+                                        Toast.makeText(context, R.string.vault_setup_first, Toast.LENGTH_LONG).show()
+                                        navigator.push(Screen.Vault)
+                                    } else {
+                                        dialog = BrowserDialog.ToVault(selected)
+                                    }
                                 })
                             }
                             if (selected.size == 1) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.act_rename)) }, onClick = {
-                                    more = false
-                                    dialog = BrowserDialog.Rename(selected.first())
-                                })
+                                if (!readOnly) {
+                                    DropdownMenuItem(text = { Text(stringResource(R.string.act_rename)) }, onClick = {
+                                        more = false
+                                        dialog = BrowserDialog.Rename(selected.first())
+                                    })
+                                }
                                 DropdownMenuItem(text = { Text(stringResource(R.string.act_details)) }, onClick = {
                                     more = false
                                     dialog = BrowserDialog.Details(selected.first())
@@ -272,7 +416,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                                 if (!selected.first().isDirectory) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.act_open_with)) }, onClick = {
                                         more = false
-                                        FileIntents.open(context, selected.first(), chooser = true)
+                                        controller.openFile(activeSource, selected.first(), chooser = true)
                                     })
                                 }
                             }
@@ -280,7 +424,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     }
                 }
             }
-            clip != null -> {
+            clip != null && activeSource != null && !readOnly -> {
                 Row(
                     Modifier.fillMaxWidth().background(Pliko.colors.card).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -303,7 +447,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                             .background(Pliko.colors.accent)
                             .clickable {
                                 controller.clipboard = null
-                                controller.transfer(clip.items, clip.source, active.source, active.path, clip.move) { refreshAll() }
+                                controller.transfer(clip.items, clip.source, activeSource, active.path, clip.move) { refreshAll() }
                             }
                             .padding(horizontal = 18.dp, vertical = 12.dp),
                     )
@@ -316,15 +460,17 @@ fun BrowserScreen(screen: Screen.Browser) {
     // ---------- Dialogs ----------
     controller.operation?.let { OperationDialog(it, onCancel = { controller.cancel() }) }
     controller.conflict?.let { ConflictDialog(it) }
-    when (val d = dialog) {
+    controller.passwordRequest?.let { req -> ArchivePasswordDialog(req) { controller.answerPassword(it) } }
+    val src = activeSource
+    if (src != null) when (val d = dialog) {
         null -> Unit
         BrowserDialog.NewFolder -> NameDialog(
             title = stringResource(R.string.menu_new_folder),
             label = stringResource(R.string.folder_name),
             initial = "",
             isDirectory = true,
-            validate = { controller.validateName(it, active.path, active.source) },
-            onConfirm = { name -> dialog = null; controller.createFolder(active.source, active.path, name) { active.refresh() } },
+            validate = { controller.validateName(it, active.path, src) },
+            onConfirm = { name -> dialog = null; controller.createFolder(src, active.path, name) { active.refresh() } },
             onDismiss = { dialog = null },
         )
         is BrowserDialog.Rename -> NameDialog(
@@ -332,19 +478,19 @@ fun BrowserScreen(screen: Screen.Browser) {
             label = stringResource(if (d.entry.isDirectory) R.string.folder_name else R.string.file_name),
             initial = d.entry.name,
             isDirectory = d.entry.isDirectory,
-            validate = { controller.validateName(it, d.entry.parentPath ?: "/", active.source, d.entry.name) },
+            validate = { controller.validateName(it, d.entry.parentPath ?: "/", src, d.entry.name) },
             onConfirm = { name ->
                 dialog = null
                 active.clearSelection()
-                controller.rename(active.source, d.entry, name) { refreshAll() }
+                controller.rename(src, d.entry, name) { refreshAll() }
             },
             onDismiss = { dialog = null },
         )
         is BrowserDialog.Delete -> DeleteDialog(d.items, onConfirm = {
             dialog = null
             active.clearSelection()
-            controller.delete(d.items, active.source) { refreshAll() }
-        }, onDismiss = { dialog = null })
+            controller.delete(d.items, src) { refreshAll() }
+        }, onDismiss = { dialog = null }, toTrash = controller.usesTrash(src, d.items))
         is BrowserDialog.Details -> DetailsDialog(d.entry) { dialog = null }
         is BrowserDialog.PickTag -> TagPickerDialog(
             tags = tags,
@@ -376,6 +522,56 @@ fun BrowserScreen(screen: Screen.Browser) {
             },
             onDismiss = { dialog = null },
         )
+        is BrowserDialog.Compress -> {
+            val names = remember(active.entries) { active.entries.map { it.name.lowercase() }.toSet() }
+            CompressDialog(
+                defaultName = if (d.items.size == 1) archiveBaseName(d.items.first().name) else PathUtils.name(active.path).ifEmpty { "Archiwum" },
+                exists = { it.lowercase() in names },
+                onConfirm = { name, format, password ->
+                    dialog = null
+                    active.clearSelection()
+                    controller.compress(src, d.items, active.path, name, format, password) { refreshAll() }
+                },
+                onDismiss = { dialog = null },
+            )
+        }
+        is BrowserDialog.ToVault -> ToVaultDialog(
+            onConfirm = {
+                dialog = null
+                active.clearSelection()
+                controller.moveToVault(src, d.items) { refreshAll() }
+            },
+            onDismiss = { dialog = null },
+        )
+        is BrowserDialog.Extract -> {
+            // Destination defaults: next to the archive file.
+            val origin = screen.archive
+            val archiveEntry = d.archiveEntry
+            val baseSource: FileSource? = if (archiveEntry != null) src else origin?.let { registry.get(it.sourceId) }
+            val baseDir: String = if (archiveEntry != null) active.path else (origin?.path?.let { PathUtils.parent(it) } ?: "/")
+            val archiveName = archiveEntry?.name ?: origin?.path?.let { PathUtils.name(it) } ?: screen.rootLabel
+            val folder = archiveBaseName(archiveName)
+            ExtractDialog(
+                archiveName = archiveName,
+                folderName = folder,
+                onConfirm = { target ->
+                    dialog = null
+                    active.clearSelection()
+                    fun run(targetSource: FileSource, dir: String) {
+                        if (archiveEntry != null) controller.extractFile(src, archiveEntry, targetSource, dir) { refreshAll() }
+                        else controller.extract(screen.sourceId, d.items?.map { it.path }, targetSource, dir) { refreshAll() }
+                    }
+                    when (target) {
+                        ExtractTarget.NEW_FOLDER -> if (baseSource != null && !baseSource.readOnly) run(baseSource, PathUtils.join(baseDir, folder))
+                        ExtractTarget.HERE -> if (baseSource != null && !baseSource.readOnly) run(baseSource, baseDir)
+                        ExtractTarget.PICK -> navigator.pickFolder(context.getString(R.string.extract_pick)) { loc ->
+                            registry.get(loc.sourceId)?.let { run(it, loc.startPath) }
+                        }
+                    }
+                },
+                onDismiss = { dialog = null },
+            )
+        }
     }
     LaunchedEffect(Unit) { container.tags.load() }
 }
@@ -387,6 +583,27 @@ sealed interface BrowserDialog {
     data class Details(val entry: FileEntry) : BrowserDialog
     data class PickTag(val items: List<FileEntry>) : BrowserDialog
     data class NewTag(val items: List<FileEntry>) : BrowserDialog
+    data class Compress(val items: List<FileEntry>) : BrowserDialog
+    data class ToVault(val items: List<FileEntry>) : BrowserDialog
+    /** [items] = selected entries inside an opened archive (null = all); [archiveEntry] = an archive file in a normal folder. */
+    data class Extract(val items: List<FileEntry>?, val archiveEntry: FileEntry?) : BrowserDialog
+}
+
+@Composable
+private fun ShizukuHint(onClick: () -> Unit) {
+    Row(
+        Modifier
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(Pliko.colors.card)
+            .clickable(onClick = onClick)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.shizuku_hint), color = Pliko.colors.text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.settings), color = Pliko.colors.accent, style = MaterialTheme.typography.labelLarge)
+    }
 }
 
 @Composable
@@ -409,6 +626,7 @@ fun TopRow(
         actions()
     }
 }
+
 
 @Composable
 private fun SearchBar(onQuery: (String) -> Unit, onClose: () -> Unit) {
@@ -455,4 +673,34 @@ private fun BottomAction(icon: ImageVector, label: String, modifier: Modifier = 
         Icon(icon, label, tint = tint, modifier = Modifier.size(24.dp))
         Text(label, color = tint, style = MaterialTheme.typography.labelSmall, maxLines = 1)
     }
+}
+
+
+/** Confirms "move to vault"; asks for the vault password when the vault is locked. */
+@Composable
+private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val container = (context.applicationContext as PlikoApplication).container
+    val locked = remember { !container.vault.vault.isUnlocked }
+    var pw by remember { mutableStateOf("") }
+    var wrong by remember { mutableStateOf(false) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.move_to_vault)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.move_to_vault_message))
+                if (locked) {
+                    Spacer(Modifier.height(12.dp))
+                    PasswordField(pw, { pw = it; wrong = false }, stringResource(R.string.vault_password), isError = wrong, supporting = if (wrong) stringResource(R.string.vault_wrong_password) else null)
+                }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(enabled = !locked || pw.isNotEmpty(), onClick = {
+                if (locked && !container.vault.unlock(pw)) wrong = true else onConfirm()
+            }) { Text(stringResource(R.string.move)) }
+        },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }

@@ -16,16 +16,28 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** State of one browsing pane. Split view simply uses two of these. */
+/**
+ * State of one browsing pane. Split view simply uses two of these. A pane without a source shows
+ * the location picker (storage, network, cloud...) instead of a folder.
+ */
 class PaneState(
-    val source: FileSource,
-    val rootPath: String,
-    val rootLabel: String,
+    initialSource: FileSource?,
+    rootPath: String,
+    rootLabel: String,
     startPath: String,
     private val scope: CoroutineScope,
 ) {
+    var source by mutableStateOf(initialSource)
+        private set
+    var rootPath by mutableStateOf(PathUtils.normalize(rootPath))
+        private set
+    var rootLabel by mutableStateOf(rootLabel)
+        private set
+    val isPicker: Boolean get() = source == null
     var path by mutableStateOf(PathUtils.normalize(startPath))
         private set
+    /** Source that must be used for operations; only valid when not in picker mode. */
+    val src: FileSource get() = source ?: error("Pane shows the location picker")
     var entries by mutableStateOf<List<FileEntry>>(emptyList())
         private set
     var loading by mutableStateOf(false)
@@ -56,13 +68,42 @@ class PaneState(
     val visible: List<FileEntry>
         get() = entries
 
+    var errorMessage by mutableStateOf<String?>(null)
+        private set
+
+    fun setLocation(newSource: FileSource, newRoot: String, label: String, start: String = newRoot) {
+        clearSelection()
+        closeSearch()
+        source = newSource
+        rootPath = PathUtils.normalize(newRoot)
+        rootLabel = label
+        path = PathUtils.normalize(start)
+        raw = emptyList()
+        entries = emptyList()
+        scrollMemory.clear()
+        refresh()
+    }
+
+    fun showPicker() {
+        clearSelection()
+        closeSearch()
+        loadJob?.cancel()
+        source = null
+        raw = emptyList()
+        entries = emptyList()
+        error = false
+        loading = false
+    }
+
     fun refresh() {
         loadJob?.cancel()
         val target = path
+        val s = source ?: return
         loadJob = scope.launch(Dispatchers.Main.immediate) {
             loading = true
-            val result = withContext(Dispatchers.IO) { runCatching { source.list(target) } }
-            if (target != path) return@launch
+            val result = withContext(Dispatchers.IO) { runCatching { s.list(target) } }
+            if (target != path || s !== source) return@launch
+            errorMessage = result.exceptionOrNull()?.message
             result.onSuccess {
                 raw = it
                 error = false
@@ -122,6 +163,7 @@ class PaneState(
             return
         }
         val base = path
+        val source = source ?: return
         searchJob = scope.launch(Dispatchers.Main.immediate) {
             searching = true
             val found = mutableListOf<FileEntry>()

@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import kotlinx.coroutines.ensureActive
 import android.content.Context
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -29,6 +30,13 @@ class ConflictRequest(val name: String, val isDirectory: Boolean) {
     val answer = CompletableDeferred<Pair<ConflictChoice, Boolean>>()
 }
 
+class PasswordRequest(val name: String, val wrong: Boolean) {
+    val answer = CompletableDeferred<String?>()
+}
+
+/** A remote file opened from a local cache copy; edits are uploaded back on return. */
+private class RemoteEdit(val source: FileSource, val path: String, val file: java.io.File, val modified: Long)
+
 /** Runs file operations for the browser screen (both panes) and exposes their UI state. */
 class BrowserController(
     private val context: Context,
@@ -40,7 +48,10 @@ class BrowserController(
         private set
     var conflict by mutableStateOf<ConflictRequest?>(null)
         private set
+    var passwordRequest by mutableStateOf<PasswordRequest?>(null)
+        private set
     private var job: Job? = null
+    private val edits = mutableListOf<RemoteEdit>()
 
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
 
@@ -114,13 +125,295 @@ class BrowserController(
         }
     }
 
+    /** True when deleting from [source] moves items to "Ostatnio usunięte" instead. */
+    fun usesTrash(source: FileSource, items: List<FileEntry>): Boolean =
+        source.id == "local" && container.settings.current.trashEnabled &&
+            items.none { container.localSource.isRestricted(it.path) || it.path.contains("/" + app.pliko.core.trash.Trash.TRASH_DIR) }
+
     fun delete(items: List<FileEntry>, source: FileSource, onDone: () -> Unit) {
+        val trash = usesTrash(source, items)
         job = scope.launch(Dispatchers.Main.immediate) {
             operation = OperationUi(R.string.deleting, null, items.firstOrNull()?.name ?: "")
             try {
-                val result = withContext(Dispatchers.IO) { container.fileOperations.delete(source, items) }
-                if (result.failed.isEmpty()) toast(R.string.done_delete)
+                val result = withContext(Dispatchers.IO) {
+                    if (trash) {
+                        val rest = items.filterNot { container.trash.moveToTrash(it.path) }
+                        container.fileOperations.delete(source, rest)
+                    } else {
+                        container.fileOperations.delete(source, items)
+                    }
+                }
+                if (source.id == "local") items.forEach { container.tags.pathRemoved(it.path) }
+                if (result.failed.isEmpty()) toast(if (trash) R.string.done_trash else R.string.done_delete)
                 else toast(R.string.op_failed, result.failed.joinToString { it.first })
+            } finally {
+                operation = null
+                onDone()
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ opening files
+
+    private fun isDirectLocal(source: FileSource, path: String) =
+        source.id == "local" && !container.localSource.isRestricted(path) && java.io.File(path).canRead()
+
+    /** Opens a file with another app. Remote media is streamed, other remote files are cached. */
+    fun openFile(source: FileSource, entry: FileEntry, chooser: Boolean = false) {
+        if (isDirectLocal(source, entry.path)) {
+            app.pliko.util.FileIntents.open(context, entry, chooser)
+            return
+        }
+        if (app.pliko.core.fs.MimeTypes.isMedia(entry.name)) {
+            scope.launch(Dispatchers.Main.immediate) {
+                val url = withContext(Dispatchers.IO) { runCatching { container.localServers.streamUrl(source, entry.path) }.getOrNull() }
+                if (url == null) toast(R.string.op_failed, "stream") else app.pliko.util.FileIntents.openUri(context, android.net.Uri.parse(url), entry.name, chooser)
+            }
+            return
+        }
+        withLocalCopy(source, entry) { file ->
+            app.pliko.util.FileIntents.openFile(context, file, entry.name, chooser)
+            if (!source.readOnly) synchronized(edits) { edits += RemoteEdit(source, entry.path, file, file.lastModified()) }
+        }
+    }
+
+    /** Uploads cached remote files that another app changed (call when the screen resumes). */
+    fun syncBackEdits() {
+        val changed = synchronized(edits) {
+            val c = edits.filter { it.file.exists() && it.file.lastModified() != it.modified }
+            edits.removeAll(c)
+            c
+        }
+        if (changed.isEmpty()) return
+        scope.launch(Dispatchers.Main.immediate) {
+            for (e in changed) {
+                val ok = withContext(Dispatchers.IO) {
+                    runCatching { e.file.inputStream().use { input -> e.source.openOutput(e.path).use { input.copyTo(it) } } }.isSuccess
+                }
+                if (ok) {
+                    toast(R.string.remote_saved, e.file.name)
+                    synchronized(edits) { edits += RemoteEdit(e.source, e.path, e.file, e.file.lastModified()) }
+                } else {
+                    toast(R.string.op_failed, e.file.name)
+                }
+            }
+        }
+    }
+
+    /** Gives a local java.io.File for [entry], downloading it to the cache when needed. */
+    fun withLocalCopy(source: FileSource, entry: FileEntry, onReady: (java.io.File) -> Unit) {
+        if (isDirectLocal(source, entry.path)) {
+            onReady(java.io.File(entry.path))
+            return
+        }
+        job = scope.launch(Dispatchers.Main.immediate) {
+            operation = OperationUi(R.string.downloading, 0f, entry.name)
+            try {
+                val file = withContext(Dispatchers.IO) {
+                    val dir = java.io.File(context.cacheDir, "open/" + Integer.toHexString((source.id + entry.path).hashCode()))
+                    dir.mkdirs()
+                    val target = java.io.File(dir, entry.name)
+                    val total = entry.size.coerceAtLeast(1)
+                    var done = 0L
+                    source.openInput(entry.path).use { input ->
+                        target.outputStream().use { out ->
+                            val buf = ByteArray(128 * 1024)
+                            while (true) {
+                                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                                val n = input.read(buf)
+                                if (n < 0) break
+                                out.write(buf, 0, n)
+                                done += n
+                                operation = OperationUi(R.string.downloading, (done.toFloat() / total).coerceAtMost(1f), entry.name)
+                            }
+                        }
+                    }
+                    target
+                }
+                operation = null
+                onReady(file)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                toast(R.string.op_failed, e.message ?: "")
+            } finally {
+                operation = null
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ archives
+
+    private suspend fun askPassword(name: String, wrong: Boolean): String? {
+        val req = PasswordRequest(name, wrong)
+        passwordRequest = req
+        return try {
+            req.answer.await()
+        } finally {
+            passwordRequest = null
+        }
+    }
+
+    fun answerPassword(value: String?) {
+        passwordRequest?.answer?.complete(value)
+    }
+
+    /** Opens an archive as a browsable read-only source; [onOpened] receives its source id. */
+    fun openArchive(source: FileSource, entry: FileEntry, onOpened: (String) -> Unit) {
+        withLocalCopy(source, entry) { file ->
+            scope.launch(Dispatchers.Main.immediate) {
+                var password: String? = null
+                var wrong = false
+                while (true) {
+                    val result = withContext(Dispatchers.IO) {
+                        runCatching {
+                            val reader = app.pliko.core.archive.Archives.open(file, entry.name, password)
+                            reader.items // forces listing so encrypted headers fail here
+                            reader
+                        }
+                    }
+                    val reader = result.getOrNull()
+                    if (reader != null) {
+                        val id = container.sources.newArchiveId()
+                        container.sources.registerArchive(app.pliko.core.archive.ArchiveFileSource(id, reader))
+                        archivePasswords[id] = password
+                        onOpened(id)
+                        return@launch
+                    }
+                    val err = result.exceptionOrNull()
+                    if (err is app.pliko.core.fs.PasswordRequiredException) {
+                        wrong = err.wrongPassword || password != null
+                        password = askPassword(entry.name, wrong) ?: return@launch
+                        continue
+                    }
+                    toast(R.string.archive_error, err?.message ?: "")
+                    return@launch
+                }
+            }
+        }
+    }
+
+    private val archivePasswords = HashMap<String, String?>()
+
+    /** Extracts [selection] (archive paths, null = all) of an opened archive into [targetDir] of [target]. */
+    fun extract(archiveSourceId: String, selection: List<String>?, target: FileSource, targetDir: String, onDone: () -> Unit) {
+        val archive = container.sources.get(archiveSourceId) as? app.pliko.core.archive.ArchiveFileSource ?: return
+        job = scope.launch(Dispatchers.Main.immediate) {
+            var remembered: ConflictChoice? = null
+            operation = OperationUi(R.string.extracting, 0f, "")
+            try {
+                val result = withContext(Dispatchers.IO) {
+                    if (target.stat(targetDir) == null) target.createDirectory(targetDir)
+                    app.pliko.core.archive.ArchiveTools.extract(
+                        archive.reader, selection, target, targetDir,
+                        onConflict = { name ->
+                            remembered ?: withContext(Dispatchers.Main) {
+                                val req = ConflictRequest(name, false)
+                                conflict = req
+                                val (choice, all) = req.answer.await()
+                                conflict = null
+                                if (all) remembered = choice
+                                choice
+                            }
+                        },
+                        onProgress = { p ->
+                            operation = OperationUi(R.string.extracting, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                        },
+                    )
+                }
+                if (result.failed.isEmpty()) toast(R.string.done_extract) else toast(R.string.op_failed, result.failed.joinToString { it.first })
+            } catch (e: app.pliko.core.fs.PasswordRequiredException) {
+                toast(R.string.archive_wrong_password)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                toast(R.string.op_failed, e.message ?: "")
+            } finally {
+                operation = null
+                conflict = null
+                onDone()
+            }
+        }
+    }
+
+    /** Extracts a not-yet-opened archive file (from the normal file list). */
+    fun extractFile(source: FileSource, entry: FileEntry, target: FileSource, targetDir: String, onDone: () -> Unit) {
+        openArchive(source, entry) { id ->
+            extract(id, null, target, targetDir) {
+                container.sources.closeArchive(id)
+                onDone()
+            }
+        }
+    }
+
+    fun compress(
+        source: FileSource,
+        items: List<FileEntry>,
+        targetDir: String,
+        name: String,
+        format: app.pliko.core.archive.ArchiveFormat,
+        password: String?,
+        onDone: () -> Unit,
+    ) {
+        job = scope.launch(Dispatchers.Main.immediate) {
+            operation = OperationUi(R.string.compressing, 0f, name)
+            val tmp = java.io.File(context.cacheDir, "compress/" + System.nanoTime() + "/" + name)
+            try {
+                withContext(Dispatchers.IO) {
+                    tmp.parentFile!!.mkdirs()
+                    val directTarget = isDirectLocal(source, targetDir) && java.io.File(targetDir).canWrite()
+                    val out = if (directTarget) java.io.File(targetDir, name) else tmp
+                    app.pliko.core.archive.ArchiveTools.create(format, source, items, out, password) { p ->
+                        operation = OperationUi(R.string.compressing, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                    }
+                    if (!directTarget) {
+                        tmp.inputStream().use { input -> source.openOutput(app.pliko.core.fs.PathUtils.join(targetDir, name)).use { input.copyTo(it, 128 * 1024) } }
+                    }
+                }
+                toast(R.string.done_compress, name)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                toast(R.string.op_failed, e.message ?: "")
+            } finally {
+                tmp.parentFile?.deleteRecursively()
+                operation = null
+                onDone()
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ vault
+
+    fun moveToVault(source: FileSource, items: List<FileEntry>, onDone: () -> Unit) {
+        val files = items.filter { !it.isDirectory }
+        job = scope.launch(Dispatchers.Main.immediate) {
+            operation = OperationUi(R.string.moving_to_vault, 0f, files.firstOrNull()?.name ?: "")
+            var failed = 0
+            try {
+                val total = files.sumOf { it.size }.coerceAtLeast(1)
+                var done = 0L
+                withContext(Dispatchers.IO) {
+                    for (f in files) {
+                        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                        try {
+                            source.openInput(f.path).use { input ->
+                                container.vault.vault.add(f.name, f.path, f.lastModified, input) { n ->
+                                    done += n
+                                    operation = OperationUi(R.string.moving_to_vault, done.toFloat() / total, f.name)
+                                }
+                            }
+                            source.delete(f.path)
+                            if (source.id == "local") container.tags.pathRemoved(f.path)
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            failed++
+                        }
+                    }
+                }
+                container.vault.lock() // the vault stays locked outside its own screen
+                if (failed == 0) toast(R.string.done_vault) else toast(R.string.op_failed, failed.toString())
             } finally {
                 operation = null
                 onDone()

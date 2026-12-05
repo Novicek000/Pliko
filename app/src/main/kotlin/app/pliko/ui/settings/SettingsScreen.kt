@@ -57,6 +57,13 @@ import app.pliko.data.Settings
 import app.pliko.data.ThemeMode
 import app.pliko.data.UpdateResult
 import app.pliko.ui.LocalNavigator
+import app.pliko.ui.Screen
+import app.pliko.root.RootShell
+import app.pliko.shizuku.ShizukuState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import app.pliko.ui.browser.TopRow
 import app.pliko.ui.components.CardGroup
 import app.pliko.ui.components.ListRow
@@ -149,10 +156,77 @@ fun SettingsScreen() {
             }
 
             SectionHeader(stringResource(R.string.advanced_access))
+            val shizukuState by container.shizuku.state.collectAsState()
+            LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { container.shizuku.refresh() }
             CardGroup {
-                val soon = { Toast.makeText(context, R.string.soon_toast, Toast.LENGTH_SHORT).show() }
-                ListRow(stringResource(R.string.shizuku), soon, subtitle = stringResource(R.string.shizuku_desc) + " · " + stringResource(R.string.soon), showDivider = true)
-                ListRow(stringResource(R.string.root_access), soon, subtitle = stringResource(R.string.root_desc) + " · " + stringResource(R.string.soon))
+                ListRow(
+                    title = stringResource(R.string.shizuku),
+                    subtitle = stringResource(R.string.shizuku_desc) + "\n" + stringResource(
+                        when (shizukuState) {
+                            ShizukuState.NOT_INSTALLED -> R.string.shizuku_not_installed
+                            ShizukuState.NOT_RUNNING -> R.string.shizuku_not_running
+                            ShizukuState.NO_PERMISSION -> R.string.shizuku_no_permission
+                            ShizukuState.READY -> R.string.shizuku_ready
+                        },
+                    ),
+                    onClick = {
+                        when (shizukuState) {
+                            ShizukuState.NOT_INSTALLED, ShizukuState.NOT_RUNNING -> container.shizuku.openShizukuApp()
+                            ShizukuState.NO_PERMISSION -> container.shizuku.requestPermission()
+                            ShizukuState.READY -> scope.launch { container.settings.setUseShizuku(!s.useShizuku) }
+                        }
+                    },
+                    trailing = {
+                        Switch(
+                            checked = s.useShizuku && shizukuState == ShizukuState.READY,
+                            enabled = shizukuState == ShizukuState.READY,
+                            onCheckedChange = { v -> scope.launch { container.settings.setUseShizuku(v) } },
+                            colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
+                        )
+                    },
+                    showDivider = true,
+                )
+                var checkingRoot by remember { mutableStateOf(false) }
+                ListRow(
+                    title = stringResource(R.string.root_access),
+                    subtitle = stringResource(R.string.root_desc) + if (checkingRoot) " · " + stringResource(R.string.root_checking) else "",
+                    onClick = {},
+                    trailing = {
+                        Switch(
+                            checked = s.rootEnabled,
+                            enabled = !checkingRoot,
+                            onCheckedChange = { v ->
+                                if (!v) {
+                                    scope.launch { container.settings.setRootEnabled(false) }
+                                } else {
+                                    checkingRoot = true
+                                    scope.launch {
+                                        val ok = withContext(Dispatchers.IO) { RootShell.available(force = true) }
+                                        checkingRoot = false
+                                        if (ok) container.settings.setRootEnabled(true)
+                                        else Toast.makeText(context, R.string.root_unavailable, Toast.LENGTH_LONG).show()
+                                    }
+                                }
+                            },
+                            colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
+                        )
+                    },
+                )
+            }
+
+            SectionHeader(stringResource(R.string.files_section))
+            CardGroup {
+                SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }
+                ListRow(stringResource(R.string.recently_deleted), { navigator.push(Screen.Trash) }, showDivider = true)
+                ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) })
+            }
+
+            SectionHeader(stringResource(R.string.network_section))
+            CardGroup {
+                ListRow(stringResource(R.string.web_access), { navigator.push(Screen.WebAccess) }, subtitle = stringResource(R.string.web_access_desc), showDivider = true)
+                ListRow(stringResource(R.string.network_drive), { navigator.push(Screen.NetworkDrive) }, subtitle = stringResource(R.string.network_drive_desc), showDivider = true)
+                ListRow(stringResource(R.string.sync), { navigator.push(Screen.Sync) }, subtitle = stringResource(R.string.sync_desc), showDivider = true)
+                ListRow(stringResource(R.string.cloud_keys), { navigator.push(Screen.CloudKeys) }, subtitle = stringResource(R.string.cloud_keys_desc))
             }
 
             SectionHeader(stringResource(R.string.updates))

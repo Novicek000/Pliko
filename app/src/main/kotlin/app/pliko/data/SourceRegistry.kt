@@ -1,0 +1,94 @@
+package app.pliko.data
+
+import android.content.Context
+import app.pliko.BuildConfig
+import app.pliko.core.archive.ArchiveFileSource
+import app.pliko.core.cloud.CloudAccount
+import app.pliko.core.cloud.CloudProvider
+import app.pliko.core.cloud.CloudSources
+import app.pliko.core.cloud.OAuth
+import app.pliko.core.cloud.OAuthConfig
+import app.pliko.core.fs.FileSource
+import app.pliko.core.net.NetworkSources
+import app.pliko.core.net.ServerConfig
+import app.pliko.root.RootFileSource
+import okhttp3.OkHttpClient
+import java.io.File
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+
+/** Resolves source ids ("local", "root", "net:<id>", "cloud:<id>", "archive:<id>", "vault"). */
+class SourceRegistry(
+    private val context: Context,
+    val local: SmartLocalSource,
+    private val servers: ServerStore,
+    private val clouds: CloudStore,
+    private val settings: AppSettings,
+    val http: OkHttpClient,
+) {
+    private val cache = ConcurrentHashMap<String, FileSource>()
+    private val archives = ConcurrentHashMap<String, ArchiveFileSource>()
+    val root = RootFileSource()
+    var vaultSource: (() -> FileSource?)? = null
+
+    private val tempDir get() = File(context.cacheDir, "upload").also { it.mkdirs() }
+
+    fun get(id: String): FileSource? = when {
+        id == "local" -> local
+        id == "root" -> root
+        id == "vault" -> vaultSource?.invoke()
+        id.startsWith("archive:") -> archives[id]
+        id.startsWith("net:") -> cache.getOrPut(id) {
+            val cfg = servers.items.value.firstOrNull { it.sourceId == id } ?: return null
+            NetworkSources.create(cfg, tempDir)
+        }
+        id.startsWith("cloud:") -> cache.getOrPut(id) {
+            val acc = clouds.items.value.firstOrNull { it.sourceId == id } ?: return null
+            CloudSources.create(acc, oauthConfig(acc.provider), http, tempDir) { tokens -> clouds.updateTokens(acc.id, tokens) }
+        }
+        else -> null
+    }
+
+    fun server(id: String): ServerConfig? = servers.items.value.firstOrNull { it.sourceId == id }
+    fun cloud(id: String): CloudAccount? = clouds.items.value.firstOrNull { it.sourceId == id }
+
+    /** Drops a cached connection (after editing a server, signing out...). */
+    fun invalidate(id: String) {
+        cache.remove(id)?.let { s -> Thread { runCatching { s.close() } }.start() }
+    }
+
+    fun registerArchive(source: ArchiveFileSource): String {
+        archives[source.id] = source
+        return source.id
+    }
+
+    fun newArchiveId() = "archive:" + UUID.randomUUID()
+
+    fun closeArchive(id: String) {
+        archives.remove(id)?.let { runCatching { it.close() } }
+    }
+
+    fun clientId(provider: CloudProvider): String {
+        val s = settings.current
+        return when (provider) {
+            CloudProvider.DROPBOX -> s.dropboxKey.ifBlank { BuildConfig.DROPBOX_APP_KEY }
+            CloudProvider.GOOGLE_DRIVE -> s.googleClientId.ifBlank { BuildConfig.GOOGLE_CLIENT_ID }
+            CloudProvider.ONEDRIVE -> s.oneDriveClientId.ifBlank { BuildConfig.ONEDRIVE_CLIENT_ID }
+            CloudProvider.OWNCLOUD -> ""
+        }
+    }
+
+    fun oauthConfig(provider: CloudProvider): OAuthConfig? {
+        if (provider == CloudProvider.OWNCLOUD) return null
+        val id = clientId(provider).ifBlank { return null }
+        val secret = if (provider == CloudProvider.GOOGLE_DRIVE) settings.current.googleClientSecret.ifBlank { BuildConfig.GOOGLE_CLIENT_SECRET } else null
+        return OAuth.config(provider, id, secret)
+    }
+
+    /** Human label for a source id, used in titles and pickers. */
+    fun label(id: String): String? = when {
+        id.startsWith("net:") -> server(id)?.name
+        id.startsWith("cloud:") -> cloud(id)?.name
+        else -> null
+    }
+}

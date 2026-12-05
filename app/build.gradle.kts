@@ -28,6 +28,12 @@ android {
         versionCode = appVersionCode
         versionName = appVersionName
         buildConfigField("String", "GITHUB_REPO", "\"Novicek000/Pliko\"")
+        // Cloud API keys come from GitHub secrets (or can be entered in Settings → Cloud keys).
+        fun secret(name: String) = "\"" + (System.getenv(name) ?: "").replace("\"", "") + "\""
+        buildConfigField("String", "DROPBOX_APP_KEY", secret("PLIKO_DROPBOX_APP_KEY"))
+        buildConfigField("String", "GOOGLE_CLIENT_ID", secret("PLIKO_GOOGLE_CLIENT_ID"))
+        buildConfigField("String", "GOOGLE_CLIENT_SECRET", secret("PLIKO_GOOGLE_CLIENT_SECRET"))
+        buildConfigField("String", "ONEDRIVE_CLIENT_ID", secret("PLIKO_ONEDRIVE_CLIENT_ID"))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -66,6 +72,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        aidl = true
     }
     packaging {
         resources {
@@ -101,6 +108,12 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+    implementation(libs.androidx.work)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.browser)
+    implementation(libs.androidx.fragment)
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)

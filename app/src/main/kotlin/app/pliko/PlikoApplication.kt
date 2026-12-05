@@ -11,6 +11,21 @@ import app.pliko.data.MediaRepository
 import app.pliko.data.StorageRepository
 import app.pliko.data.TagsRepository
 import app.pliko.data.UpdateChecker
+import app.pliko.data.CloudStore
+import app.pliko.data.ServerStore
+import app.pliko.data.SmartLocalSource
+import app.pliko.data.SourceRegistry
+import app.pliko.data.SyncStore
+import app.pliko.data.TrashRepository
+import app.pliko.server.LocalServers
+import app.pliko.shizuku.ShizukuFileSource
+import app.pliko.shizuku.ShizukuManager
+import app.pliko.vault.VaultManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 
 class PlikoApplication : Application(), ImageLoaderFactory {
     lateinit var container: AppContainer
@@ -20,6 +35,7 @@ class PlikoApplication : Application(), ImageLoaderFactory {
         super.onCreate()
         container = AppContainer(this)
         app.pliko.util.Format.init(this)
+        container.start()
     }
 
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
@@ -29,12 +45,36 @@ class PlikoApplication : Application(), ImageLoaderFactory {
 }
 
 /** Tiny manual DI container: one instance of each service for the whole app. */
-class AppContainer(app: Application) {
+class AppContainer(private val app: Application) {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val settings = AppSettings(app)
-    val localSource = LocalFileSource()
+    val shizuku = ShizukuManager(app)
+    val plainLocal = LocalFileSource()
+    val localSource = SmartLocalSource(
+        plainLocal,
+        ShizukuFileSource(shizuku),
+        useShizuku = { settings.current.useShizuku },
+        shizukuReady = { shizuku.ready() },
+    )
+    val http = OkHttpClient()
+    val servers = ServerStore(app)
+    val clouds = CloudStore(app)
+    val syncJobs = SyncStore(app)
+    val sources = SourceRegistry(app, localSource, servers, clouds, settings, http)
+    val trash = TrashRepository(app)
+    val vault = VaultManager(app)
+    val localServers = LocalServers(app, this)
     val fileOperations = FileOperations()
     val storage = StorageRepository(app)
     val media = MediaRepository(app)
     val tags = TagsRepository(app)
     val updates = UpdateChecker(app)
+
+    fun start() {
+        scope.launch { settings.flow.collect { settings.current = it } }
+        runCatching { shizuku.start() }
+        sources.vaultSource = { vault.sourceIfUnlocked() }
+        scope.launch(Dispatchers.IO) { runCatching { trash.purgeExpired() } }
+        app.pliko.sync.SyncScheduler.reschedule(app, syncJobs.items.value)
+    }
 }

@@ -28,6 +28,7 @@ shizuku = "13.1.5"
 work = "2.10.1"
 biometric = "1.1.0"
 browser = "1.8.0"
+fragment = "1.8.8"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -72,6 +73,7 @@ shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizu
 androidx-work = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 androidx-browser = { module = "androidx.browser:browser", version.ref = "browser" }
+androidx-fragment = { module = "androidx.fragment:fragment-ktx", version.ref = "fragment" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -1,0 +1,54 @@
+package app.pliko.data
+
+import app.pliko.core.fs.FileEntry
+import app.pliko.core.fs.FileSource
+import app.pliko.core.fs.LocalFileSource
+import app.pliko.core.fs.PathUtils
+import app.pliko.shizuku.ShizukuFileSource
+import java.io.InputStream
+import java.io.OutputStream
+
+/**
+ * The normal "local" source. Paths inside Android/data and Android/obb (blocked for apps since
+ * Android 11) are routed through Shizuku when the user turned that on.
+ */
+class SmartLocalSource(
+    private val local: LocalFileSource,
+    private val shizuku: ShizukuFileSource,
+    private val useShizuku: () -> Boolean,
+    private val shizukuReady: () -> Boolean,
+) : FileSource {
+    override val id: String = "local"
+
+    fun isRestricted(path: String): Boolean {
+        val segments = PathUtils.normalize(path).trim('/').split('/')
+        val idx = segments.indexOf("Android")
+        if (idx < 0 || idx + 1 >= segments.size) return false
+        val next = segments[idx + 1]
+        // .../Android/data or .../Android/obb on a storage volume ("storage/emulated/0/Android/data").
+        return (next == "data" || next == "obb") && segments.firstOrNull() in setOf("storage", "sdcard", "mnt")
+    }
+
+    private fun pick(path: String): FileSource =
+        if (isRestricted(path) && useShizuku() && shizukuReady()) shizuku else local
+
+    override fun list(path: String): List<FileEntry> = pick(path).list(path)
+    override fun stat(path: String): FileEntry? = pick(path).stat(path)
+    override fun openInput(path: String): InputStream = pick(path).openInput(path)
+    override fun openInput(path: String, offset: Long): InputStream = pick(path).openInput(path, offset)
+    override fun openOutput(path: String): OutputStream = pick(path).openOutput(path)
+    override fun createDirectory(path: String): FileEntry = pick(path).createDirectory(path)
+    override fun createFile(path: String): FileEntry = pick(path).createFile(path)
+    override fun delete(path: String) = pick(path).delete(path)
+    override fun rename(path: String, newName: String): FileEntry = pick(path).rename(path, newName)
+    override fun setLastModified(path: String, time: Long): Boolean = pick(path).setLastModified(path, time)
+
+    override fun moveWithin(from: String, toDirectory: String, newName: String): Boolean {
+        val a = pick(from)
+        val b = pick(toDirectory)
+        return if (a === b) a.moveWithin(from, toDirectory, newName) else false
+    }
+
+    /** True when [path] needs Shizuku but it is not usable (UI shows a hint). */
+    fun needsShizuku(path: String): Boolean = isRestricted(path) && !(useShizuku() && shizukuReady())
+}

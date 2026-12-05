@@ -23,6 +23,21 @@ data class Settings(
     val gridView: Boolean = false,
     val sort: SortOrder = SortOrder(),
     val autoCheckUpdates: Boolean = true,
+    val useShizuku: Boolean = false,
+    val rootEnabled: Boolean = false,
+    val trashEnabled: Boolean = true,
+    val vaultBiometric: Boolean = false,
+    val webPort: Int = 8080,
+    val ftpPort: Int = 2121,
+    val davPort: Int = 8081,
+    val ftpEnabled: Boolean = true,
+    val davEnabled: Boolean = true,
+    val serverUser: String = "pliko",
+    val serverReadOnly: Boolean = false,
+    val dropboxKey: String = "",
+    val googleClientId: String = "",
+    val googleClientSecret: String = "",
+    val oneDriveClientId: String = "",
 ) {
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
@@ -39,6 +54,21 @@ class AppSettings(private val context: Context) {
         val sortField = stringPreferencesKey("sort_field")
         val sortAsc = booleanPreferencesKey("sort_asc")
         val autoUpdates = booleanPreferencesKey("auto_updates")
+        val useShizuku = booleanPreferencesKey("use_shizuku")
+        val root = booleanPreferencesKey("root_enabled")
+        val trash = booleanPreferencesKey("trash_enabled")
+        val vaultBio = booleanPreferencesKey("vault_biometric")
+        val webPort = intPreferencesKey("web_port")
+        val ftpPort = intPreferencesKey("ftp_port")
+        val davPort = intPreferencesKey("dav_port")
+        val ftpEnabled = booleanPreferencesKey("ftp_enabled")
+        val davEnabled = booleanPreferencesKey("dav_enabled")
+        val serverUser = stringPreferencesKey("server_user")
+        val serverRo = booleanPreferencesKey("server_ro")
+        val dropbox = stringPreferencesKey("key_dropbox")
+        val googleId = stringPreferencesKey("key_google_id")
+        val googleSecret = stringPreferencesKey("key_google_secret")
+        val oneDrive = stringPreferencesKey("key_onedrive")
     }
 
     val flow: Flow<Settings> = context.dataStore.data.map { p ->
@@ -53,6 +83,21 @@ class AppSettings(private val context: Context) {
                 ascending = p[Keys.sortAsc] ?: true,
             ),
             autoCheckUpdates = p[Keys.autoUpdates] ?: true,
+            useShizuku = p[Keys.useShizuku] ?: false,
+            rootEnabled = p[Keys.root] ?: false,
+            trashEnabled = p[Keys.trash] ?: true,
+            vaultBiometric = p[Keys.vaultBio] ?: false,
+            webPort = p[Keys.webPort] ?: 8080,
+            ftpPort = p[Keys.ftpPort] ?: 2121,
+            davPort = p[Keys.davPort] ?: 8081,
+            ftpEnabled = p[Keys.ftpEnabled] ?: true,
+            davEnabled = p[Keys.davEnabled] ?: true,
+            serverUser = p[Keys.serverUser] ?: "pliko",
+            serverReadOnly = p[Keys.serverRo] ?: false,
+            dropboxKey = p[Keys.dropbox] ?: "",
+            googleClientId = p[Keys.googleId] ?: "",
+            googleClientSecret = p[Keys.googleSecret] ?: "",
+            oneDriveClientId = p[Keys.oneDrive] ?: "",
         )
     }
 
@@ -66,4 +111,29 @@ class AppSettings(private val context: Context) {
         it[Keys.sortAsc] = order.ascending
     }
     suspend fun setAutoCheckUpdates(v: Boolean) = context.dataStore.edit { it[Keys.autoUpdates] = v }
+    suspend fun setUseShizuku(v: Boolean) = context.dataStore.edit { it[Keys.useShizuku] = v }
+    suspend fun setRootEnabled(v: Boolean) = context.dataStore.edit { it[Keys.root] = v }
+    suspend fun setTrashEnabled(v: Boolean) = context.dataStore.edit { it[Keys.trash] = v }
+    suspend fun setVaultBiometric(v: Boolean) = context.dataStore.edit { it[Keys.vaultBio] = v }
+    suspend fun setPorts(web: Int, ftp: Int, dav: Int) = context.dataStore.edit {
+        it[Keys.webPort] = web
+        it[Keys.ftpPort] = ftp
+        it[Keys.davPort] = dav
+    }
+    suspend fun setServerOptions(ftp: Boolean, dav: Boolean, user: String, readOnly: Boolean) = context.dataStore.edit {
+        it[Keys.ftpEnabled] = ftp
+        it[Keys.davEnabled] = dav
+        it[Keys.serverUser] = user
+        it[Keys.serverRo] = readOnly
+    }
+    suspend fun setCloudKeys(dropbox: String, googleId: String, googleSecret: String, oneDrive: String) = context.dataStore.edit {
+        it[Keys.dropbox] = dropbox.trim()
+        it[Keys.googleId] = googleId.trim()
+        it[Keys.googleSecret] = googleSecret.trim()
+        it[Keys.oneDrive] = oneDrive.trim()
+    }
+
+    /** Synchronous snapshot for code that runs outside coroutines (file sources). */
+    @Volatile var current: Settings = Settings()
+        internal set
 }

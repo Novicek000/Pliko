@@ -69,6 +69,11 @@ class TagsRepository(context: Context) {
     suspend fun removeFiles(id: String, paths: Collection<String>) = update { l ->
         l.map { if (it.id == id) it.copy(files = it.files - paths.toSet()) else it }
     }
+    /** Forget a deleted file (and everything below a deleted folder). */
+    suspend fun pathRemoved(path: String) = update { l ->
+        l.map { t -> if (t.files.none { it == path || it.startsWith("$path/") }) t else t.copy(files = t.files.filterNot { it == path || it.startsWith("$path/") }) }
+    }
+
     /** Keep tags pointing at a file after it was renamed or moved inside Pliko. */
     suspend fun pathChanged(old: String, new: String) = update { l ->
         l.map { t ->

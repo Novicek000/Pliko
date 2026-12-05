@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="edit">Edytuj</string>
+    <string name="move">Przenieś</string>
+    <string name="copy">Kopiuj</string>
+    <string name="copied">Skopiowano</string>
+    <string name="saved">Zapisano</string>
+    <string name="stop">Zatrzymaj</string>
+    <string name="options">Opcje</string>
+    <string name="address">Adres</string>
+    <string name="tools">Narzędzia</string>
+    <string name="files_section">Pliki</string>
+    <string name="network_section">Sieć i serwery</string>
+    <string name="load_failed">Nie udało się wczytać</string>
+    <string name="no_subfolders">Brak podfolderów</string>
+    <string name="pick_this_folder">Wybierz ten folder</string>
+    <string name="location_unavailable">Ta lokalizacja jest niedostępna</string>
+    <string name="change_location">Zmień lokalizację</string>
+    <string name="choose_location">Wybierz lokalizację</string>
+    <string name="no_browser">Brak przeglądarki do otwarcia strony logowania</string>
+    <string name="no_wifi">Brak połączenia Wi-Fi. Połącz telefon z tą samą siecią co komputer.</string>
+    <string name="port_invalid">Nieprawidłowe ustawienia (porty 1024–65535, różne od siebie)</string>
+    <string name="archive_error_open">Nie udało się otworzyć pliku</string>
+    <string name="delete_forever">Usuń trwale</string>
+
+    <!-- Shizuku / root -->
+    <string name="shizuku_hint">Ten folder wymaga Shizuku. Dotknij, aby skonfigurować.</string>
+    <string name="shizuku_not_installed">Shizuku nie jest zainstalowane · dotknij, aby pobrać</string>
+    <string name="shizuku_not_running">Shizuku nie działa · dotknij, aby otworzyć Shizuku</string>
+    <string name="shizuku_no_permission">Brak uprawnienia · dotknij, aby zezwolić</string>
+    <string name="shizuku_ready">Shizuku gotowe</string>
+    <string name="root_checking">sprawdzanie…</string>
+    <string name="root_unavailable">Brak dostępu root (su) albo odmówiono uprawnienia</string>
+    <string name="root_off">wyłączone</string>
+    <string name="root_enable_first">Najpierw włącz dostęp root w ustawieniach</string>
+
+    <!-- Network -->
+    <string name="network_empty">Brak serwerów</string>
+    <string name="network_help">Dodaj serwer SMB (Windows, NAS), FTP, SFTP lub WebDAV, aby przeglądać jego pliki jak pamięć telefonu.</string>
+    <string name="edit_server">Edytuj serwer</string>
+    <string name="server_type">Typ</string>
+    <string name="server_host">Adres serwera</string>
+    <string name="server_host_missing">Podaj adres serwera</string>
+    <string name="server_port">Port</string>
+    <string name="server_name">Nazwa (opcjonalnie)</string>
+    <string name="server_path">Folder startowy</string>
+    <string name="server_share_path">Udział i folder</string>
+    <string name="server_share_help">Np. /Publiczne. Zostaw „/”, aby zobaczyć listę udziałów.</string>
+    <string name="server_anonymous">Logowanie anonimowe (gość)</string>
+    <string name="server_user">Użytkownik</string>
+    <string name="server_domain">Domena / grupa robocza (opcjonalnie)</string>
+    <string name="server_private_key">Klucz prywatny (opcjonalnie)</string>
+    <string name="server_private_key_help">Wklej klucz w formacie PEM / OpenSSH. Hasło powyżej odblokowuje klucz, jeśli jest zaszyfrowany.</string>
+    <string name="server_encoding">Kodowanie nazw</string>
+    <string name="server_active_mode">Tryb aktywny</string>
+    <string name="server_implicit_tls">Niejawny TLS (port 990)</string>
+    <string name="server_test">Testuj połączenie</string>
+    <string name="server_testing">Łączenie…</string>
+    <string name="server_test_ok">Połączono. Elementów w folderze: %1$d</string>
+    <string name="server_test_failed">Błąd połączenia: %1$s</string>
+    <string name="server_delete_title">Usunąć „%1$s”?</string>
+    <string name="server_delete_message">Zapisany serwer zostanie usunięty z Pliko. Pliki na serwerze pozostaną bez zmian.</string>
+
+    <!-- Cloud -->
+    <string name="cloud_accounts">Konta</string>
+    <string name="cloud_needs_key">Wymaga klucza aplikacji</string>
+    <string name="cloud_waiting">Zaloguj się w przeglądarce…</string>
+    <string name="cloud_waiting_help">Po zalogowaniu i zezwoleniu na dostęp wrócisz automatycznie do Pliko.</string>
+    <string name="cloud_added">Dodano „%1$s”</string>
+    <string name="cloud_signin_failed">Logowanie nie powiodło się: %1$s</string>
+    <string name="cloud_port_busy">Port 53682 jest zajęty przez inną aplikację. Zamknij ją i spróbuj ponownie.</string>
+    <string name="cloud_quota">Zajęte %1$s z %2$s</string>
+    <string name="cloud_remove">Wyloguj i usuń</string>
+    <string name="cloud_remove_title">Usunąć konto „%1$s”?</string>
+    <string name="cloud_remove_message">Pliko zapomni dane logowania. Pliki w chmurze pozostaną bez zmian.</string>
+    <string name="cloud_key_missing_title">Brak klucza aplikacji %1$s</string>
+    <string name="cloud_key_missing_message">Ta wersja nie ma wbudowanego klucza dla tej usługi. Wpisz własny klucz w „Klucze aplikacji chmury”.</string>
+    <string name="cloud_keys">Klucze aplikacji chmury</string>
+    <string name="cloud_keys_desc">Własne identyfikatory Dropbox, Google i Microsoft</string>
+    <string name="cloud_keys_help">Dropbox, Google Drive i OneDrive wymagają zarejestrowanej aplikacji. Utwórz ją w konsoli dewelopera danej usługi i dodaj adres przekierowania %1$s. Puste pole = klucz wbudowany w aplikację.</string>
+    <string name="cloud_app_key">App key</string>
+    <string name="cloud_client_id">Client ID</string>
+    <string name="cloud_client_secret">Client secret</string>
+    <string name="cloud_builtin_hint">wbudowany</string>
+    <string name="cloud_server_url">Adres serwera</string>
+    <string name="cloud_owncloud_help">Dla Nextcloud najlepiej użyć hasła aplikacji (Ustawienia → Bezpieczeństwo).</string>
+    <string name="cloud_connect">Połącz</string>
+
+    <!-- Trash -->
+    <string name="trash_help">Elementy są usuwane na stałe po 30 dniach.</string>
+    <string name="trash_none">Brak ostatnio usuniętych elementów</string>
+    <string name="trash_empty">Opróżnij</string>
+    <string name="trash_empty_confirm">Usunąć trwale wszystkie elementy? Tej operacji nie można cofnąć.</string>
+    <string name="trash_restore">Przywróć</string>
+    <string name="trash_restored">Przywrócono</string>
+    <string name="trash_deleted">Usunięto trwale</string>
+    <string name="trash_setting">Przenoś usunięte pliki do „Ostatnio usunięte”</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">%1$d dzień</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dni</item>
+        <item quantity="other">%1$d dnia</item>
+    </plurals>
+    <plurals name="trash_delete_confirm">
+        <item quantity="one">Usunąć trwale %1$d element? Tej operacji nie można cofnąć.</item>
+        <item quantity="few">Usunąć trwale %1$d elementy? Tej operacji nie można cofnąć.</item>
+        <item quantity="many">Usunąć trwale %1$d elementów? Tej operacji nie można cofnąć.</item>
+        <item quantity="other">Usunąć trwale %1$d elementu? Tej operacji nie można cofnąć.</item>
+    </plurals>
+
+    <!-- Vault -->
+    <string name="move_to_vault">Przenieś do sejfu</string>
+    <string name="move_to_vault_message">Pliki zostaną zaszyfrowane i ukryte w sejfie prywatnym. Zobaczysz je tylko po odblokowaniu sejfu.</string>
+    <string name="vault_setup_first">Najpierw utwórz sejf prywatny</string>
+    <string name="vault_setup_intro">Sejf prywatny szyfruje pliki (AES-256) i ukrywa je przed innymi aplikacjami.</string>
+    <string name="vault_setup_warning">Zapamiętaj hasło. Bez niego nie da się odzyskać plików z sejfu.</string>
+    <string name="vault_password">Hasło sejfu</string>
+    <string name="vault_password_repeat">Powtórz hasło</string>
+    <string name="vault_password_short">Co najmniej 4 znaki</string>
+    <string name="vault_password_mismatch">Hasła się różnią</string>
+    <string name="vault_hint">Podpowiedź (opcjonalnie)</string>
+    <string name="vault_create">Utwórz sejf</string>
+    <string name="vault_creating">Tworzenie…</string>
+    <string name="vault_enter_password">Wpisz hasło, aby otworzyć sejf</string>
+    <string name="vault_wrong_password">Nieprawidłowe hasło.</string>
+    <string name="vault_hint_is">Podpowiedź: %1$s</string>
+    <string name="vault_unlock">Otwórz</string>
+    <string name="vault_use_fingerprint">Użyj odcisku palca</string>
+    <string name="vault_bio_failed">Nie udało się odblokować odciskiem palca</string>
+    <string name="vault_all">Wszystko</string>
+    <string name="vault_other">Inne</string>
+    <string name="vault_add">Dodaj pliki</string>
+    <string name="vault_added_copies">Dodano kopie do sejfu. Oryginały pozostały na miejscu.</string>
+    <string name="vault_lock">Zablokuj</string>
+    <string name="vault_empty">Sejf jest pusty</string>
+    <string name="vault_empty_help">Zaznacz pliki w dowolnym folderze i wybierz ⋮ → „Przenieś do sejfu”.</string>
+    <string name="vault_open_failed">Nie udało się otworzyć pliku</string>
+    <string name="vault_move_out">Przenieś z sejfu</string>
+    <string name="vault_moved_out">Przeniesiono z sejfu</string>
+    <string name="vault_delete_confirm">Usunąć trwale wybrane pliki (%1$d)? Tej operacji nie można cofnąć.</string>
+    <string name="vault_fingerprint_on">Odblokowuj odciskiem palca</string>
+    <string name="vault_fingerprint_off">Wyłącz odcisk palca</string>
+    <string name="vault_fingerprint_enabled">Włączono odblokowanie odciskiem palca</string>
+    <string name="vault_change_password">Zmień hasło</string>
+    <string name="vault_old_password">Obecne hasło</string>
+    <string name="vault_new_password">Nowe hasło</string>
+    <string name="vault_password_changed">Zmieniono hasło</string>
+    <string name="vault_destroy">Usuń sejf</string>
+    <string name="vault_destroy_message">Sejf i wszystkie zaszyfrowane w nim pliki zostaną trwale usunięte.</string>
+
+    <!-- Web Access / phone as drive -->
+    <string name="web_access_help">Udostępnia pliki telefonu na stronie, którą otworzysz w przeglądarce komputera w tej samej sieci Wi-Fi. Możesz przeglądać, pobierać, wysyłać i edytować pliki.</string>
+    <string name="web_access_enable">Włącz Web Access</string>
+    <string name="web_access_open_on_pc">Otwórz na komputerze</string>
+    <string name="web_access_running_help">Hasło zmienia się przy każdym włączeniu. Wyłącz Web Access, gdy skończysz.</string>
+    <string name="server_start_failed">Nie udało się uruchomić serwera: %1$s</string>
+    <string name="server_notification_title">Pliko udostępnia pliki w sieci</string>
+    <string name="server_channel">Serwer plików</string>
+    <string name="network_drive">Telefon jako dysk sieciowy</string>
+    <string name="network_drive_desc">Dostęp do pamięci telefonu przez WebDAV i FTP</string>
+    <string name="network_drive_help">Komputer w tej samej sieci Wi-Fi zobaczy pamięć telefonu jako dysk sieciowy.</string>
+    <string name="network_drive_enable">Udostępniaj pamięć telefonu</string>
+    <string name="network_drive_connect">Połącz z komputera</string>
+    <string name="network_drive_webdav">WebDAV</string>
+    <string name="network_drive_ftp">FTP</string>
+    <string name="network_drive_webdav_port">Port WebDAV</string>
+    <string name="network_drive_ftp_port">Port FTP</string>
+    <string name="network_drive_readonly">Tylko do odczytu</string>
+    <string name="network_drive_new_password">Wygeneruj nowe hasło</string>
+    <string name="network_drive_windows">Windows: Eksplorator → Ten komputer → Mapuj dysk sieciowy → wpisz adres WebDAV. Linux: w menedżerze plików wpisz dav://adres. Albo użyj dowolnego klienta FTP.</string>
+    <string name="network_drive_smb_note">Udostępnianie przez SMB nie jest możliwe bez roota (Windows wymaga portu 445, a Android nie pozwala go otworzyć zwykłym aplikacjom). WebDAV działa w Eksploratorze Windows podobnie.</string>
+
+    <!-- Sync -->
+    <string name="sync">Synchronizacja folderów</string>
+    <string name="sync_desc">Automatyczna kopia folderu na serwer lub do chmury</string>
+    <string name="sync_help">Pliko synchronizuje folder telefonu z folderem na serwerze lub w chmurze, także w tle.</string>
+    <string name="sync_empty">Brak synchronizacji</string>
+    <string name="sync_add">Nowa synchronizacja</string>
+    <string name="sync_edit">Edytuj synchronizację</string>
+    <string name="sync_name">Nazwa</string>
+    <string name="sync_folders">Foldery</string>
+    <string name="sync_local_folder">Folder w telefonie</string>
+    <string name="sync_remote_folder">Folder na serwerze / w chmurze</string>
+    <string name="sync_choose">Wybierz…</string>
+    <string name="sync_pick_local">Folder w telefonie</string>
+    <string name="sync_pick_remote">Folder docelowy</string>
+    <string name="sync_local_only">Wybierz folder w pamięci telefonu</string>
+    <string name="sync_remote_only">Wybierz folder na serwerze sieciowym lub w chmurze</string>
+    <string name="sync_direction">Kierunek</string>
+    <string name="sync_upload">Telefon → serwer</string>
+    <string name="sync_download">Serwer → telefon</string>
+    <string name="sync_two_way">Dwukierunkowa</string>
+    <string name="sync_upload_help">Nowe i zmienione pliki z telefonu są wysyłane na serwer.</string>
+    <string name="sync_download_help">Nowe i zmienione pliki z serwera są pobierane do telefonu.</string>
+    <string name="sync_two_way_help">Zmiany i usunięcia po obu stronach są przenoszone. Gdy plik zmieni się w obu miejscach, starsza wersja zostaje zapisana jako „(konflikt)”.</string>
+    <string name="sync_interval">Jak często</string>
+    <string name="sync_manual">Ręcznie</string>
+    <string name="sync_wifi_only">Tylko przez Wi-Fi</string>
+    <string name="sync_delete_extras">Usuwaj pliki, których nie ma w źródle</string>
+    <string name="sync_delete_extras_help">Folder docelowy będzie dokładną kopią źródła</string>
+    <string name="sync_enabled">Włączona</string>
+    <string name="sync_now">Synchronizuj teraz</string>
+    <string name="sync_pause">Wstrzymaj</string>
+    <string name="sync_resume">Wznów</string>
+    <string name="sync_paused">wstrzymana</string>
+    <string name="sync_running">Synchronizacja…</string>
+    <string name="sync_never">Jeszcze nie synchronizowano</string>
+    <string name="sync_result_ok">%1$s: wysłano %2$d, pobrano %3$d, usunięto %4$d</string>
+    <string name="sync_result_error">%1$s: błąd (%2$s)</string>
+    <string name="sync_conflicts">konflikty: %1$d</string>
+    <string name="sync_errors">błędy: %1$d</string>
+    <string name="sync_delete_title">Usunąć „%1$s”?</string>
+    <string name="sync_delete_message">Synchronizacja zostanie usunięta. Pliki w obu folderach pozostaną bez zmian.</string>
+
+    <!-- Storage analysis -->
+    <string name="storage_analysis">Analiza pamięci</string>
+    <string name="storage_analysis_desc">Co zajmuje miejsce, największe pliki, duplikaty</string>
+    <string name="analysis_help">Pliko sprawdzi całą pamięć wewnętrzną i pokaże, co zajmuje najwięcej miejsca.</string>
+    <string name="analysis_start">Analizuj</string>
+    <string name="analysis_scanning">Sprawdzono plików: %1$d</string>
+    <string name="analysis_rescan">Analizuj ponownie</string>
+    <string name="analysis_files">plików: %1$d</string>
+    <string name="analysis_text">Tekst</string>
+    <string name="analysis_top_folders">Największe foldery</string>
+    <string name="analysis_largest">Największe pliki</string>
+    <string name="analysis_duplicates">Duplikaty</string>
+    <string name="analysis_dup_help">Wyszukuje pliki o identycznej zawartości (porównanie sum SHA-256).</string>
+    <string name="analysis_dup_find">Znajdź duplikaty</string>
+    <string name="analysis_dup_checking">Porównywanie plików…</string>
+    <string name="analysis_dup_none">Nie znaleziono duplikatów</string>
+    <string name="analysis_dup_summary">Grupy duplikatów: %1$d · do odzyskania %2$s. Zaznaczono wszystkie kopie oprócz najstarszej.</string>
+    <string name="analysis_dup_delete">Usuń zaznaczone (%1$d, %2$s)</string>
+    <string name="analysis_dup_deleted">Usunięto: %1$d</string>
+</resources>

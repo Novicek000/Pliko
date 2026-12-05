@@ -1,31 +1,125 @@
 package app.pliko.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import app.pliko.data.Category
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+
+/** A place that can be browsed: a source plus the folder treated as its top. */
+data class Location(val sourceId: String, val rootPath: String, val label: String, val startPath: String = rootPath)
 
 sealed interface Screen {
     data object Home : Screen
-    data class Browser(val rootPath: String, val rootLabel: String, val startPath: String = rootPath, val startSearch: Boolean = false) : Screen
+    data class Browser(
+        val rootPath: String,
+        val rootLabel: String,
+        val startPath: String = rootPath,
+        val startSearch: Boolean = false,
+        val sourceId: String = "local",
+        /** For archives: the archive file, so "extract all" knows where it lives. */
+        val archive: ArchiveOrigin? = null,
+        /** Path of an archive to open right away (from "Open with Pliko"). */
+        val autoOpen: String? = null,
+    ) : Screen
     data class CategoryList(val category: Category) : Screen
     data class TagFiles(val tagId: String) : Screen
     data object Settings : Screen
+    data object Network : Screen
+    data class ServerEdit(val id: String?) : Screen
+    data object Cloud : Screen
+    data object CloudKeys : Screen
+    data object Trash : Screen
+    data object Vault : Screen
+    data object WebAccess : Screen
+    data object NetworkDrive : Screen
+    data object Sync : Screen
+    data class SyncEdit(val id: String?) : Screen
+    data object StorageAnalysis : Screen
+    data class FolderPicker(val title: String, val requestId: Long) : Screen
 }
+
+/** Where an opened archive came from. */
+data class ArchiveOrigin(val sourceId: String, val path: String)
 
 class Navigator {
     val stack = mutableStateListOf<Screen>(Screen.Home)
     /** Selected bottom tab on the home screen, kept while other screens are open. */
     var homeTab by mutableIntStateOf(0)
     val current: Screen get() = stack.last()
-    fun push(screen: Screen) { stack.add(screen) }
+
+    /**
+     * Objects that live as long as a stack entry (not just while it is on screen), so a folder
+     * browser keeps its place and running jobs when another screen is pushed on top of it.
+     */
+    private val retained = HashMap<Int, MutableMap<String, Any>>()
+
+    fun push(screen: Screen) {
+        clearRetained(stack.size)
+        stack.add(screen)
+    }
+
     fun pop(): Boolean {
         if (stack.size <= 1) return false
+        clearRetained(stack.lastIndex)
         stack.removeAt(stack.lastIndex)
         return true
+    }
+
+    private fun clearRetained(depth: Int) {
+        retained.remove(depth)?.values?.forEach { v -> if (v is AutoCloseable) runCatching { v.close() } }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    fun <T : Any> retain(depth: Int, key: String, create: () -> T): T =
+        retained.getOrPut(depth) { HashMap() }.getOrPut(key, create) as T
+
+    // ---- Folder picker results (used by sync setup and "extract to...")
+    private val pickCallbacks = HashMap<Long, (Location) -> Unit>()
+    private var nextRequest = 1L
+
+    fun pickFolder(title: String, onPicked: (Location) -> Unit) {
+        val id = nextRequest++
+        pickCallbacks[id] = onPicked
+        push(Screen.FolderPicker(title, id))
+    }
+
+    fun deliverPick(requestId: Long, location: Location) {
+        pop()
+        pickCallbacks.remove(requestId)?.invoke(location)
     }
 }
 
 val LocalNavigator = staticCompositionLocalOf<Navigator> { error("No navigator") }
+
+/** Stack position of the screen being composed (set by MainActivity). */
+val LocalScreenDepth = staticCompositionLocalOf { 0 }
+
+/** Like remember, but survives while the screen stays on the back stack. */
+@Composable
+fun <T : Any> rememberRetained(key: String, create: () -> T): T {
+    val navigator = LocalNavigator.current
+    val depth = LocalScreenDepth.current
+    return remember(depth, key) { navigator.retain(depth, key, create) }
+}
+
+/** A coroutine scope that lives as long as the screen's back stack entry. */
+class RetainedScope : AutoCloseable {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    override fun close() = scope.cancel()
+}
+
+@Composable
+fun rememberRetainedScope(): CoroutineScope = rememberRetained("scope") { RetainedScope() }.scope
+
+/** Runs [action] when the screen's entry leaves the back stack. */
+class OnRemoved(private val action: () -> Unit) : AutoCloseable {
+    override fun close() = action()
+}

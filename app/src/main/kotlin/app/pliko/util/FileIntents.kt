@@ -42,6 +42,40 @@ object FileIntents {
         }
     }
 
+    /** Opens a local file that is not addressed by a FileEntry (cache copies of remote files). */
+    fun openFile(context: Context, file: File, name: String = file.name, chooser: Boolean = false) {
+        val uri = runCatching { uriFor(context, file) }.getOrElse {
+            Toast.makeText(context, R.string.no_app_to_open, Toast.LENGTH_SHORT).show(); return
+        }
+        openUri(context, uri, name, chooser, grant = true)
+    }
+
+    /** Opens any URI (e.g. a local streaming URL) with the app for [name]'s type. */
+    fun openUri(context: Context, uri: Uri, name: String, chooser: Boolean = false, grant: Boolean = false) {
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(uri, mimeType(name))
+            if (grant) addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            context.startActivity(if (chooser) Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) else intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, R.string.no_app_to_open, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun shareFiles(context: Context, files: List<File>) {
+        if (files.isEmpty()) return
+        val uris = ArrayList(files.map { uriFor(context, it) })
+        val types = files.map { mimeType(it.name) }.distinct()
+        val intent = if (uris.size == 1) Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uris.first())
+        else Intent(Intent.ACTION_SEND_MULTIPLE).putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+        intent.type = if (types.size == 1) types.first() else "*/*"
+        intent.clipData = ClipData.newRawUri(null, uris.first()).also { clip -> uris.drop(1).forEach { clip.addItem(ClipData.Item(it)) } }
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        context.startActivity(Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
     fun share(context: Context, entries: List<FileEntry>) {
         val files = entries.filter { !it.isDirectory }
         if (files.isEmpty()) return

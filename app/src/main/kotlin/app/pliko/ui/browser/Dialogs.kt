@@ -77,7 +77,7 @@ fun NameDialog(
 }
 
 @Composable
-fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () -> Unit, toTrash: Boolean = false) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -86,7 +86,7 @@ fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () ->
                 else stringResource(R.string.delete_title_many, items.size)
             )
         },
-        text = { Text(stringResource(R.string.delete_message)) },
+        text = { Text(stringResource(if (toTrash) R.string.delete_message_trash else R.string.delete_message)) },
         confirmButton = {
             TextButton(onClick = onConfirm) { Text(stringResource(R.string.delete), color = androidx.compose.ui.graphics.Color(0xFFE5383B)) }
         },

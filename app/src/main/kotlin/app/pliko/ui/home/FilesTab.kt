@@ -29,6 +29,9 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.PieChart
+import androidx.compose.material.icons.filled.Router
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -101,7 +104,6 @@ fun FilesTab() {
         bluetooth = withContext(Dispatchers.IO) { container.storage.bluetoothPath() }
         Category.entries.forEach { counts[it] = container.media.count(it) }
     }
-    val soon = { Toast.makeText(context, R.string.soon_toast, Toast.LENGTH_SHORT).show() }
     val deviceLabel = stringResource(R.string.device_storage)
 
     LazyColumn(Modifier.fillMaxWidth()) {
@@ -165,16 +167,14 @@ fun FilesTab() {
                 if (settings.showSafeShortcut) {
                     ListRow(
                         title = stringResource(R.string.private_safe),
-                        subtitle = stringResource(R.string.soon),
-                        onClick = soon,
+                        onClick = { navigator.push(Screen.Vault) },
                         leading = { IconTile(Icons.Default.Lock, CategoryColors.safe) },
                         showDivider = true,
                     )
                 }
                 ListRow(
                     title = stringResource(R.string.recently_deleted),
-                    subtitle = stringResource(R.string.soon),
-                    onClick = soon,
+                    onClick = { navigator.push(Screen.Trash) },
                     leading = { IconTile(Icons.Default.Delete, CategoryColors.trash) },
                 )
             }
@@ -183,12 +183,12 @@ fun FilesTab() {
             SectionHeader(stringResource(R.string.locations))
             CardGroup {
                 ListRow(
-                    title = stringResource(R.string.network), subtitle = stringResource(R.string.network_desc) + " · " + stringResource(R.string.soon),
-                    onClick = soon, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
+                    title = stringResource(R.string.network), subtitle = stringResource(R.string.network_desc),
+                    onClick = { navigator.push(Screen.Network) }, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
                 )
                 ListRow(
-                    title = stringResource(R.string.cloud), subtitle = stringResource(R.string.cloud_desc) + " · " + stringResource(R.string.soon),
-                    onClick = soon, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
+                    title = stringResource(R.string.cloud), subtitle = stringResource(R.string.cloud_desc),
+                    onClick = { navigator.push(Screen.Cloud) }, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
                 )
                 val systemLabel = stringResource(R.string.system_files)
                 ListRow(
@@ -196,13 +196,37 @@ fun FilesTab() {
                     onClick = { navigator.push(Screen.Browser("/", systemLabel)) },
                     leading = { IconTile(Icons.Default.Memory, CategoryColors.system) }, showDivider = true,
                 )
+                val rootLabel = stringResource(R.string.system_root)
                 ListRow(
-                    title = stringResource(R.string.system_root), subtitle = stringResource(R.string.system_root_desc) + " · " + stringResource(R.string.soon),
-                    onClick = soon, leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
+                    title = rootLabel,
+                    subtitle = stringResource(R.string.system_root_desc) + if (settings.rootEnabled) "" else " · " + stringResource(R.string.root_off),
+                    onClick = {
+                        if (settings.rootEnabled) navigator.push(Screen.Browser("/", rootLabel, sourceId = "root"))
+                        else {
+                            Toast.makeText(context, R.string.root_enable_first, Toast.LENGTH_LONG).show()
+                            navigator.push(Screen.Settings)
+                        }
+                    },
+                    leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
                 )
                 ListRow(
-                    title = stringResource(R.string.web_access), subtitle = stringResource(R.string.web_access_desc) + " · " + stringResource(R.string.soon),
-                    onClick = soon, leading = { IconTile(Icons.Default.Language, CategoryColors.web) },
+                    title = stringResource(R.string.web_access), subtitle = stringResource(R.string.web_access_desc),
+                    onClick = { navigator.push(Screen.WebAccess) }, leading = { IconTile(Icons.Default.Language, CategoryColors.web) },
+                )
+            }
+            SectionHeader(stringResource(R.string.tools))
+            CardGroup {
+                ListRow(
+                    title = stringResource(R.string.storage_analysis), subtitle = stringResource(R.string.storage_analysis_desc),
+                    onClick = { navigator.push(Screen.StorageAnalysis) }, leading = { IconTile(Icons.Default.PieChart, CategoryColors.photos) }, showDivider = true,
+                )
+                ListRow(
+                    title = stringResource(R.string.sync), subtitle = stringResource(R.string.sync_desc),
+                    onClick = { navigator.push(Screen.Sync) }, leading = { IconTile(Icons.Default.Sync, CategoryColors.web) }, showDivider = true,
+                )
+                ListRow(
+                    title = stringResource(R.string.network_drive), subtitle = stringResource(R.string.network_drive_desc),
+                    onClick = { navigator.push(Screen.NetworkDrive) }, leading = { IconTile(Icons.Default.Router, CategoryColors.network) },
                 )
             }
             Spacer(Modifier.height(24.dp))
