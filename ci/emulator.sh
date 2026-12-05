@@ -50,5 +50,20 @@ fi
 adb logcat -d -b crash > crash2.log || true
 if grep -q "$PKG" crash2.log; then log "FATAL EXCEPTION during monkey:"; cat crash2.log >> emulator.log; status=1; fi
 adb shell screencap -p /sdcard/after-monkey.png && adb pull /sdcard/after-monkey.png screenshots/99-after-monkey.png >/dev/null 2>&1 || true
+log "== Release build (minified) smoke test"
+if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+  adb install -r -g app/build/outputs/apk/release/app-release.apk 2>&1 | tee -a emulator.log
+  adb shell appops set app.pliko MANAGE_EXTERNAL_STORAGE allow
+  adb logcat -c
+  adb shell monkey -p app.pliko --pct-syskeys 0 --pct-appswitch 0 --throttle 80 --ignore-security-exceptions -s 7 -v 1500 > monkey-release.log 2>&1
+  tail -5 monkey-release.log | tee -a emulator.log
+  if grep -q "// CRASH" monkey-release.log; then
+    log "Monkey found a crash in the release build"
+    sed -n '/\/\/ CRASH/,/^\/\/ $/p' monkey-release.log | head -80 >> emulator.log
+    status=1
+  fi
+  adb logcat -d -b crash > crash3.log || true
+  if grep -q "app.pliko" crash3.log; then log "FATAL EXCEPTION in release build:"; cat crash3.log >> emulator.log; status=1; fi
+fi
 log "== Done, status $status"
 exit $status
