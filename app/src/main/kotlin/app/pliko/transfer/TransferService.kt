@@ -35,14 +35,18 @@ class TransferService : Service() {
             return START_NOT_STICKY
         }
         val state = Transfers.state.value
-        if (state == null || state.finished) {
-            stopSelf()
-            return START_NOT_STICKY
-        }
+        // startForegroundService() requires startForeground() even when the operation already ended.
         ServiceCompat.startForeground(
-            this, NOTIFICATION_PROGRESS, progress(state),
+            this, NOTIFICATION_PROGRESS, progress(state ?: TransferState(0, getString(R.string.transfer_channel), "", null), actions = false),
             if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0,
         )
+        if (state == null || state.finished) {
+            if (watcher == null) {
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+            return START_NOT_STICKY
+        }
         if (watcher == null) watcher = scope.launch { watch() }
         return START_NOT_STICKY
     }
@@ -76,7 +80,8 @@ class TransferService : Service() {
     private fun openApp(): PendingIntent =
         PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
 
-    private fun progress(s: TransferState) = NotificationCompat.Builder(this, CHANNEL)
+    /** Without [actions] Android may defer showing it, so a quick copy does not flash a notification. */
+    private fun progress(s: TransferState, actions: Boolean = true) = NotificationCompat.Builder(this, CHANNEL)
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(s.title)
         .setContentText(s.currentName)
@@ -86,7 +91,9 @@ class TransferService : Service() {
         .setOnlyAlertOnce(true)
         .setSilent(true)
         .setContentIntent(openApp())
-        .addAction(0, getString(R.string.cancel), PendingIntent.getService(this, 3, Intent(this, TransferService::class.java).setAction(ACTION_CANCEL), PendingIntent.FLAG_IMMUTABLE))
+        .apply {
+            if (actions) addAction(0, getString(R.string.cancel), PendingIntent.getService(this@TransferService, 3, Intent(this@TransferService, TransferService::class.java).setAction(ACTION_CANCEL), PendingIntent.FLAG_IMMUTABLE))
+        }
         .build()
 
     private fun done(s: TransferState) {

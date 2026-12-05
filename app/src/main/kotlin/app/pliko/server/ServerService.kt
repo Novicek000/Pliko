@@ -34,12 +34,21 @@ class ServerService : Service() {
         }
         val state = servers.state.value
         val nm = getSystemService(NotificationManager::class.java)
+        ensureChannel(this)
         if (!state.anyRunning) {
+            // Started with startForegroundService(): it must still enter the foreground once.
+            runCatching {
+                ServiceCompat.startForeground(
+                    this, NOTIFICATION_MAIN,
+                    NotificationCompat.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notification).setContentTitle(getString(R.string.web_access)).build(),
+                    if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,
+                )
+            }
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             nm.cancel(NOTIFICATION_SECOND)
             stopSelf()
             return START_NOT_STICKY
         }
-        ensureChannel(this)
         val driveRunning = state.davRunning || state.ftpRunning
         val web = if (state.webRunning) webNotification(state) else null
         val drive = if (driveRunning) driveNotification(state) else null

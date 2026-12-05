@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -198,6 +199,8 @@ class NewFeaturesTest {
     fun transferNotification() {
         Transfers.update(context, "Kopiowanie", "duzy_plik.bin", 0.4f) {}
         waitFor("progress notification", 10_000) { notificationText(10)?.contains("Kopiowanie") == true }
+        // Operations shorter than 2 s in the open app end with a toast only.
+        SystemClock.sleep(2_500)
         Transfers.message("Skopiowano")
         Transfers.finish()
         waitFor("done notification", 10_000) { notificationText(11)?.contains("Skopiowano") == true && notificationText(10) == null }
@@ -252,7 +255,8 @@ class NewFeaturesTest {
         rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
         waitText("Ustawienia")
         text("Ustawienia").performClick()
-        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Co nowego"))
+        waitText("Co nowego")
+        text("Co nowego").performScrollTo()
         text("Co nowego").performClick()
         waitText("Zaczynamy")
         waitText("Edytor plików tekstowych", substring = true)
