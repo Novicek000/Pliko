@@ -52,3 +52,7 @@
 -dontwarn com.jcraft.jsch.**
 -dontwarn com.hierynomus.**
 -dontwarn org.apache.commons.compress.**
+-dontwarn java.beans.**
+-dontwarn java.awt.**
+# Optional JDK-only integrations of the libraries above are never used on Android.
+-ignorewarnings

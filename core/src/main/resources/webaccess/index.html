@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pliko – Web Access</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--text:#111;--sub:#6b6b70;--line:#e5e5ea;--accent:#1a6ef5;--danger:#e5484d;--hover:#f5f7fb}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f2;--sub:#98989f;--line:#2c2c2e;--hover:#26262a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 22px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0 12px 0 0;font-weight:600}h1 span{color:var(--accent)}
+button,.btn{border:0;border-radius:18px;padding:8px 14px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px}
+button:hover{filter:brightness(.97)}button.primary{background:var(--accent);color:#fff}button.danger{color:var(--danger)}button:disabled{opacity:.4;cursor:default}
+select,input[type=text],input[type=password]{font:inherit;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.crumbs{padding:4px 22px 10px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px;align-items:center}.crumbs a{color:var(--accent);cursor:pointer;text-decoration:none}
+main{padding:0 22px 40px}.list{background:var(--card);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:34px 1fr 120px 170px 130px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);gap:8px}
+.row:last-child{border-bottom:0}.row:hover{background:var(--hover)}.row.sel{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.row .meta{color:var(--sub);font-size:13px;white-space:nowrap}
+.row .acts{display:flex;gap:4px;justify-content:flex-end;opacity:0}.row:hover .acts{opacity:1}.acts button{padding:5px 8px;background:transparent}
+.ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.empty{padding:40px;text-align:center;color:var(--sub)}
+#drop{position:fixed;inset:0;background:color-mix(in srgb,var(--accent) 20%,transparent);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;font-size:24px;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:30}
+.modal .box{background:var(--card);border-radius:22px;padding:20px;max-width:92vw;max-height:90vh;display:flex;flex-direction:column;gap:12px;min-width:320px}
+.modal textarea{width:80vw;height:65vh;font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px}
+.modal img,.modal video{max-width:85vw;max-height:75vh;border-radius:12px}.modal audio{width:60vw}
+#uploads{position:fixed;right:18px;bottom:18px;width:320px;display:flex;flex-direction:column;gap:8px;z-index:40}
+.up{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.15);font-size:13px}.bar{height:5px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:0}
+#login{display:none;align-items:center;justify-content:center;height:90vh}#login .box{background:var(--card);padding:28px;border-radius:22px;display:flex;flex-direction:column;gap:14px;width:320px;text-align:center}
+.err{color:var(--danger);font-size:13px;min-height:16px}
+@media(max-width:760px){.row{grid-template-columns:34px 1fr 90px}.row .meta.date,.row .acts{display:none}}
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><div style="font-size:40px">📁</div><h1 style="margin:0">Pliko <span>Web Access</span></h1>
+<div style="color:var(--sub)">Wpisz hasło widoczne w aplikacji Pliko na telefonie.</div>
+<input id="pw" type="password" placeholder="Hasło" autofocus><div class="err" id="loginErr"></div><button class="primary" id="loginBtn">Zaloguj</button></div></div>
+
+<div id="app" style="display:none">
+<header>
+  <h1>Pliko <span>Web Access</span></h1>
+  <select id="roots"></select>
+  <button id="up" title="Do góry">⬆︎ W górę</button>
+  <button id="newFolder">＋ Nowy folder</button>
+  <button id="newFile">＋ Nowy plik tekstowy</button>
+  <label class="btn primary" style="background:var(--accent);color:#fff">⇪ Prześlij pliki<input id="fileInput" type="file" multiple hidden></label>
+  <button id="dl" disabled>⇩ Pobierz</button>
+  <button id="del" class="danger" disabled>🗑 Usuń</button>
+  <span style="flex:1"></span>
+  <label style="color:var(--sub);font-size:13px"><input type="checkbox" id="hidden"> Ukryte pliki</label>
+  <button id="logout">Wyloguj</button>
+</header>
+<div class="crumbs" id="crumbs"></div>
+<main><div class="list" id="list"></div></main>
+</div>
+<div id="drop">Upuść pliki, aby przesłać je do tego folderu</div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div id="uploads"></div>
+
+<script>
+const $=s=>document.querySelector(s);let cwd='',roots=[],entries=[],sel=new Set();
+const textExt=['txt','md','log','json','xml','html','htm','css','js','kt','java','py','sh','ini','conf','cfg','properties','yml','yaml','toml','csv','c','h','cpp','srt','vtt','gradle','kts','bat','ps1','sql','php','rb','go','rs','ts'];
+const imgExt=['jpg','jpeg','png','gif','webp','bmp','svg','avif'],vidExt=['mp4','webm','m4v','mov','mkv'],audExt=['mp3','m4a','aac','flac','ogg','opus','wav'];
+const ext=n=>n.includes('.')?n.split('.').pop().toLowerCase():'';
+function icon(e){if(e.dir)return['📁','#ffd666'];const x=ext(e.name);if(imgExt.includes(x))return['🖼','#ffb4c8'];if(vidExt.includes(x)||x==='avi')return['🎬','#b9a6ff'];if(audExt.includes(x))return['🎵','#ffc89a'];if(['zip','rar','7z','gz','tar','xz','bz2','iso'].includes(x))return['🗜','#c9d4e3'];if(x==='apk')return['🤖','#a6e3b8'];if(x==='pdf')return['📕','#ffb3b3'];if(textExt.includes(x))return['📝','#c8dcff'];return['📄','#dde3ea']}
+function size(b){if(b<1024)return b+' B';const u=['KB','MB','GB','TB'];let i=-1;do{b/=1024;i++}while(b>=1024&&i<3);return b.toLocaleString('pl-PL',{maximumFractionDigits:b<10?2:1})+' '+u[i]}
+const date=t=>t?new Date(t).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}):'';
+async function api(url,opt={}){const r=await fetch(url,Object.assign({credentials:'same-origin'},opt));if(r.status===401){showLogin();throw new Error('auth')}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+function showLogin(){$('#app').style.display='none';$('#login').style.display='flex';$('#pw').focus()}
+async function login(){$('#loginErr').textContent='';try{const r=await fetch('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});if(!r.ok){$('#loginErr').textContent=r.status===429?'Za dużo prób. Spróbuj później.':'Nieprawidłowe hasło';return}start()}catch(e){$('#loginErr').textContent=e.message}}
+$('#loginBtn').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};
+async function start(){roots=await api('/api/roots');$('#login').style.display='none';$('#app').style.display='block';$('#roots').innerHTML=roots.map((r,i)=>`<option value="${i}">${esc(r.name)}</option>`).join('');const saved=location.hash?decodeURIComponent(location.hash.slice(1)):'';open(saved&&roots.some(r=>saved.startsWith(r.path))?saved:roots[0].path)}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function root(){return roots.filter(r=>cwd===r.path||cwd.startsWith(r.path+'/')).sort((a,b)=>b.path.length-a.path.length)[0]||roots[0]}
+async function open(p){try{const j=await api('/api/list?path='+encodeURIComponent(p));cwd=j.path;entries=j.entries;sel.clear();location.hash=encodeURIComponent(cwd);render()}catch(e){if(e.message!=='auth')toast('Nie można otworzyć: '+e.message)}}
+function render(){const r=root();$('#roots').value=roots.indexOf(r);const rel=cwd.slice(r.path.length).split('/').filter(Boolean);let acc=r.path;let h=`<a data-p="${esc(r.path)}">${esc(r.name)}</a>`;for(const s of rel){acc+='/'+s;h+=` › <a data-p="${esc(acc)}">${esc(s)}</a>`}$('#crumbs').innerHTML=h;$('#crumbs').querySelectorAll('a').forEach(a=>a.onclick=()=>open(a.dataset.p));
+const show=entries.filter(e=>$('#hidden').checked||!e.hidden);if(!show.length){$('#list').innerHTML='<div class="empty">Ten folder jest pusty. Przeciągnij tu pliki, aby je przesłać.</div>'}else{$('#list').innerHTML=show.map((e,i)=>{const[ic,c]=icon(e);return `<div class="row${sel.has(e.path)?' sel':''}" data-i="${entries.indexOf(e)}"><input type="checkbox" ${sel.has(e.path)?'checked':''}><div class="name"><span class="ico" style="display:inline-flex;background:${c}33;margin-right:10px;vertical-align:middle">${ic}</span>${esc(e.name)}</div><div class="meta">${e.dir?'':size(e.size)}</div><div class="meta date">${date(e.mtime)}</div><div class="acts">${e.dir?'':'<button data-a="dl" title="Pobierz">⇩</button>'}<button data-a="ren" title="Zmień nazwę">✎</button><button data-a="del" title="Usuń">🗑</button></div></div>`}).join('')}
+$('#list').querySelectorAll('.row').forEach(row=>{const e=entries[row.dataset.i];row.querySelector('input').onclick=ev=>{ev.stopPropagation();sel.has(e.path)?sel.delete(e.path):sel.add(e.path);render()};row.querySelector('.name').onclick=()=>activate(e);row.querySelectorAll('[data-a]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.a;if(a==='dl')download(e);if(a==='ren')rename(e);if(a==='del')remove([e.path])})});
+$('#dl').disabled=![...sel].some(p=>!entries.find(e=>e.path===p)?.dir);$('#del').disabled=!sel.size;$('#up').disabled=cwd===root().path}
+const fileUrl=(e,dl)=>'/api/file?path='+encodeURIComponent(e.path)+(dl?'&download=1':'');
+function download(e){const a=document.createElement('a');a.href=fileUrl(e,true);a.download=e.name;document.body.appendChild(a);a.click();a.remove()}
+function activate(e){if(e.dir)return open(e.path);const x=ext(e.name);if(textExt.includes(x)&&e.size<5*1024*1024)return edit(e);if(imgExt.includes(x))return modal(`<img src="${fileUrl(e)}"><div style="display:flex;gap:8px;justify-content:flex-end"><button onclick="closeModal()">Zamknij</button></div>`);if(vidExt.includes(x))return modal(`<video controls autoplay src="${fileUrl(e)}"></video><div style="display:flex;justify-content:flex-end"><button onclick="closeModal()">Zamknij</button></div>`);if(audExt.includes(x))return modal(`<b>${esc(e.name)}</b><audio controls autoplay src="${fileUrl(e)}"></audio><div style="display:flex;justify-content:flex-end"><button onclick="closeModal()">Zamknij</button></div>`);if(x==='pdf')return window.open(fileUrl(e),'_blank');download(e)}
+async function edit(e){const r=await fetch(fileUrl(e));const t=await r.text();modal(`<b>${esc(e.name)}</b><textarea id="ed" spellcheck="false"></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><span class="err" id="edErr" style="flex:1"></span><button onclick="closeModal()">Anuluj</button><button class="primary" id="edSave">Zapisz</button></div>`);$('#ed').value=t;$('#edSave').onclick=async()=>{try{await api('/api/save?path='+encodeURIComponent(e.path),{method:'POST',body:$('#ed').value});closeModal();toast('Zapisano');open(cwd)}catch(x){$('#edErr').textContent=x.message}}}
+function modal(h){$('#modalBox').innerHTML=h;$('#modal').style.display='flex'}function closeModal(){$('#modalBox').innerHTML='';$('#modal').style.display='none'}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function ask(title,value,cb){modal(`<b>${esc(title)}</b><input type="text" id="askIn"><div class="err" id="askErr"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button onclick="closeModal()">Anuluj</button><button class="primary" id="askOk">OK</button></div>`);const i=$('#askIn');i.value=value;i.focus();const dot=value.lastIndexOf('.');i.setSelectionRange(0,dot>0?dot:value.length);const go=async()=>{try{await cb(i.value.trim());closeModal();open(cwd)}catch(x){$('#askErr').textContent=x.message==='exists'?'Element o tej nazwie już istnieje':x.message==='name'?'Nieprawidłowa nazwa':x.message}};$('#askOk').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
+const rename=e=>ask('Zmień nazwę',e.name,n=>post('/api/rename',{path:e.path,name:n}));
+async function remove(paths){modal(`<b>Usunąć ${paths.length===1?'ten element':paths.length+' elementy'}?</b><div style="color:var(--sub)">Tej operacji nie można cofnąć.</div><div style="display:flex;gap:8px;justify-content:flex-end"><button onclick="closeModal()">Anuluj</button><button class="primary" style="background:var(--danger)" id="delOk">Usuń</button></div>`);$('#delOk').onclick=async()=>{try{await post('/api/delete',{paths});closeModal();open(cwd)}catch(x){toast(x.message)}}}
+$('#newFolder').onclick=()=>ask('Nowy folder','Nowy folder',n=>post('/api/mkdir',{dir:cwd,name:n}));
+$('#newFile').onclick=()=>ask('Nowy plik tekstowy','notatka.txt',async n=>{if(entries.some(e=>e.name.toLowerCase()===n.toLowerCase()))throw new Error('exists');await api('/api/save?path='+encodeURIComponent(cwd+'/'+n),{method:'POST',body:''})});
+$('#up').onclick=()=>{if(cwd!==root().path)open(cwd.substring(0,cwd.lastIndexOf('/'))||'/')};
+$('#roots').onchange=()=>open(roots[$('#roots').value].path);$('#hidden').onchange=render;
+$('#dl').onclick=()=>entries.filter(e=>sel.has(e.path)&&!e.dir).forEach((e,i)=>setTimeout(()=>download(e),i*400));
+$('#del').onclick=()=>remove([...sel]);$('#logout').onclick=async()=>{await fetch('/api/logout');showLogin()};
+function toast(t){const d=document.createElement('div');d.className='up';d.textContent=t;$('#uploads').appendChild(d);setTimeout(()=>d.remove(),3500)}
+function uploadFiles(list){const dir=cwd;let pending=list.length;for(const {file,name} of list){const d=document.createElement('div');d.className='up';d.innerHTML=`<div>${esc(name)}</div><div class="bar"><i></i></div>`;$('#uploads').appendChild(d);const x=new XMLHttpRequest();x.open('POST','/api/upload?dir='+encodeURIComponent(dir)+'&name='+encodeURIComponent(name));x.upload.onprogress=e=>{if(e.lengthComputable)d.querySelector('i').style.width=(100*e.loaded/e.total)+'%'};x.onload=()=>{d.querySelector('i').style.width='100%';if(x.status>=300)d.firstChild.textContent='Błąd: '+name;setTimeout(()=>d.remove(),x.status>=300?6000:1500);if(--pending===0&&cwd===dir)open(cwd)};x.onerror=()=>{d.firstChild.textContent='Błąd: '+name;if(--pending===0)open(cwd)};x.send(file)}}
+$('#fileInput').onchange=e=>{uploadFiles([...e.target.files].map(f=>({file:f,name:f.name})));e.target.value=''};
+let dragDepth=0;window.addEventListener('dragenter',e=>{e.preventDefault();dragDepth++;$('#drop').style.display='flex'});window.addEventListener('dragleave',e=>{if(--dragDepth<=0){dragDepth=0;$('#drop').style.display='none'}});window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',async e=>{e.preventDefault();dragDepth=0;$('#drop').style.display='none';const items=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);const out=[];async function walk(en,prefix){if(en.isFile){out.push({file:await new Promise(r=>en.file(r)),name:prefix+en.name})}else if(en.isDirectory){const rd=en.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r));for(const c of batch)await walk(c,prefix+en.name+'/')}while(batch.length)}}if(items.length){for(const it of items)await walk(it,'')}else{for(const f of e.dataTransfer.files)out.push({file:f,name:f.name})}uploadFiles(out)});
+api('/api/roots').then(start).catch(()=>showLogin());
+</script>
+</body>
+</html>

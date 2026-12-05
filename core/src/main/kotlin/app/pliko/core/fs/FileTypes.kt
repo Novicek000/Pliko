@@ -7,7 +7,7 @@ object FileTypes {
     private val video = setOf("mp4", "mkv", "webm", "avi", "mov", "3gp", "m4v", "ts", "flv", "wmv")
     private val audio = setOf("mp3", "m4a", "aac", "flac", "wav", "ogg", "opus", "amr", "wma", "mid", "midi")
     private val document = setOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "epub", "csv", "pages", "numbers", "key")
-    private val archive = setOf("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "zst")
+    private val archive = setOf("zip", "rar", "7z", "tar", "gz", "tgz", "bz2", "xz", "zst", "iso", "lzma", "cpio", "arj", "txz", "tbz2", "cab")
     private val text = setOf("txt", "md", "log", "json", "xml", "html", "htm", "css", "js", "kt", "java", "py", "sh", "ini", "conf", "cfg", "prop", "properties", "yml", "yaml", "toml", "c", "h", "cpp")
 
     fun kindOf(entry: FileEntry): FileKind = if (entry.isDirectory) FileKind.FOLDER else kindOfExtension(entry.extension)
