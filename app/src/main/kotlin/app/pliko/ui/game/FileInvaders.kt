@@ -322,7 +322,7 @@ fun FileInvadersScreen() {
         var last = 0L
         while (true) {
             // An endless animation: the frame clock knows it never settles (tests treat it as idle).
-            androidx.compose.ui.platform.withInfiniteAnimationFrameNanos { now ->
+            androidx.compose.animation.core.withInfiniteAnimationFrameNanos { now ->
                 val dt = if (last == 0L) 0f else ((now - last) / 1e9f).coerceAtMost(0.05f)
                 last = now
                 game.tick(dt)
