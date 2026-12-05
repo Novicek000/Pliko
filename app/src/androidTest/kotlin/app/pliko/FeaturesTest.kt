@@ -275,7 +275,9 @@ class FeaturesTest {
         waitText("Telefon WebDAV")
         screenshot("27-network-list")
         text("Telefon WebDAV").performClick()
-        waitText("AAA_PlikoTest", 20_000)
+        waitText("Download", 20_000)
+        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("AAA_PlikoTest"))
+        waitText("AAA_PlikoTest")
         text("AAA_PlikoTest").performClick()
         waitText("plik1.txt", 20_000)
         screenshot("28-webdav-browse")
@@ -310,7 +312,7 @@ class FeaturesTest {
         assertEquals(403, post("{\"password\":\"000000x\"}").first)
         val (code, cookie) = post("{\"password\":\"$pw\"}")
         assertEquals(200, code)
-        val c = URL("http://127.0.0.1:$port/api/list?path=$testDir").openConnection() as HttpURLConnection
+        val c = URL("http://127.0.0.1:$port/api/list?path=${container.storage.primaryRoot}/AAA_PlikoTest").openConnection() as HttpURLConnection
         c.setRequestProperty("Cookie", cookie!!.substringBefore(';'))
         val listing = c.inputStream.bufferedReader().readText()
         assertTrue(listing, listing.contains("plik1.txt"))
