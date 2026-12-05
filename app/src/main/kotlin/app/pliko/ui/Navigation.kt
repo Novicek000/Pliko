@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import app.pliko.data.Category
@@ -78,6 +79,14 @@ class Navigator {
         stack.removeAt(stack.lastIndex)
         return true
     }
+
+    /** Back to the home screen, closing everything above it. */
+    fun popToHome() {
+        while (stack.size > 1) pop()
+    }
+
+    /** When set, the next screen change is a soft cross-fade instead of the chosen animation style (used once). */
+    var crossFadeNext by mutableStateOf(false)
 
     private fun clearRetained(depth: Int) {
         retained.remove(depth)?.values?.forEach { v -> if (v is AutoCloseable) runCatching { v.close() } }

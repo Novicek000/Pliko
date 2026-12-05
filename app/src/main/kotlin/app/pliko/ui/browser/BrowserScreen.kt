@@ -68,6 +68,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -193,6 +194,40 @@ fun BrowserScreen(screen: Screen.Browser) {
         splitFraction = 0.5f
     }
 
+    val motion = app.pliko.ui.theme.LocalMotion.current
+
+    /** Animates the split bar to [target] (0 = top edge, 1 = bottom edge). */
+    suspend fun animateSplit(target: Float, bouncy: Boolean = false) {
+        val to = target.coerceIn(0.001f, 0.999f)
+        if (!motion.enabled) { splitFraction = to; return }
+        val spec: androidx.compose.animation.core.AnimationSpec<Float> = if (bouncy) {
+            // Springy settle, a little faster or slower with the animation speed setting.
+            androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = 420f * motion.speed * motion.speed)
+        } else {
+            androidx.compose.animation.core.tween(motion.ms(280), easing = app.pliko.ui.theme.Motion.Emphasized)
+        }
+        androidx.compose.animation.core.Animatable(splitFraction).animateTo(to, spec) { splitFraction = value }
+    }
+
+    fun finishSplitDrag() {
+        scope.launch {
+            when {
+                // Dragged to the very bottom: the top pane grows over the whole screen and stays.
+                splitFraction > 0.88f -> { animateSplit(1f); closeSplit(0) }
+                // To the very top with the location list below: it grows, then the home screen takes over.
+                splitFraction < 0.12f && panes.getOrNull(1)?.isPicker == true -> {
+                    animateSplit(0f)
+                    navigator.homeTab = 0
+                    navigator.crossFadeNext = true
+                    navigator.popToHome()
+                }
+                // To the very top: the bottom pane stays.
+                splitFraction < 0.12f -> { animateSplit(0f); closeSplit(1) }
+                else -> animateSplit(splitFraction.coerceIn(0.15f, 0.85f), bouncy = true)
+            }
+        }
+    }
+
     fun handleBack() {
         val pane = panes[activeIndex.coerceIn(0, panes.lastIndex)]
         when {
@@ -309,7 +344,18 @@ fun BrowserScreen(screen: Screen.Browser) {
                         }
                         DropdownMenuItem(
                             text = { Text(stringResource(if (split) R.string.menu_close_split else R.string.menu_split_view)) },
-                            onClick = { menu = false; toggleSplit() },
+                            onClick = {
+                                menu = false
+                                scope.launch {
+                                    if (split) { animateSplit(1f); closeSplit(0) }
+                                    else {
+                                        // The new pane slides up from the bottom edge.
+                                        splitFraction = 0.999f
+                                        toggleSplit()
+                                        animateSplit(0.5f, bouncy = true)
+                                    }
+                                }
+                            },
                         )
                         if (split && !active.isPicker) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.change_location)) }, onClick = { menu = false; active.showPicker() })
@@ -329,21 +375,24 @@ fun BrowserScreen(screen: Screen.Browser) {
         ) {
             panes.forEachIndexed { index, pane ->
                 if (index > 0) SplitDivider(
+                    nearEdge = splitFraction > 0.88f || splitFraction < 0.12f,
                     onDrag = { delta ->
                         if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.04f, 0.96f)
                     },
-                    onDragEnd = {
-                        when {
-                            // Dragged to the very bottom: close and keep the top pane; to the very top: keep the bottom one.
-                            splitFraction > 0.88f -> closeSplit(0)
-                            splitFraction < 0.12f -> closeSplit(1)
-                            else -> splitFraction = splitFraction.coerceIn(0.15f, 0.85f)
-                        }
-                    },
+                    onDragEnd = { finishSplitDrag() },
                 )
                 val weight = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
                 Column(
-                    Modifier.weight(weight).pointerInput(index) {
+                    Modifier.weight(weight).graphicsLayer {
+                        // The pane about to close fades and shrinks a little as the bar nears its edge.
+                        if (split) {
+                            val closing = if (index == 1) ((splitFraction - 0.72f) / 0.18f) else ((0.28f - splitFraction) / 0.18f)
+                            val p = closing.coerceIn(0f, 1f)
+                            alpha = 1f - 0.55f * p
+                            val sc = 1f - 0.05f * p
+                            scaleX = sc; scaleY = sc
+                        }
+                    }.pointerInput(index) {
                         // Any touch inside a pane makes it the active one (back, menu and actions follow it).
                         awaitEachGesture {
                             awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -777,19 +826,43 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
 }
 
 
-/** Bar between the split panes; drag it to resize them, or to the top/bottom edge to close split view. */
+/**
+ * Bar between the split panes; drag it to resize them, or to the top/bottom edge to close split view.
+ * While dragged the handle widens and takes the accent colour; past the closing point it pulses and gives a tick.
+ */
 @Composable
-private fun SplitDivider(onDrag: (Float) -> Unit, onDragEnd: () -> Unit) {
+private fun SplitDivider(nearEdge: Boolean, onDrag: (Float) -> Unit, onDragEnd: () -> Unit) {
+    val colors = Pliko.colors
+    var dragging by remember { mutableStateOf(false) }
+    val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+    LaunchedEffect(nearEdge) {
+        if (nearEdge && dragging) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+    }
+    val handleWidth by androidx.compose.animation.core.animateDpAsState(
+        when { nearEdge && dragging -> 96.dp; dragging -> 68.dp; else -> 44.dp },
+        androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 500f), label = "handleW",
+    )
+    val handleHeight by androidx.compose.animation.core.animateDpAsState(if (dragging) 6.dp else 5.dp, label = "handleH")
+    val handleColor by androidx.compose.animation.animateColorAsState(
+        if (dragging) colors.accent else colors.textSecondary.copy(alpha = 0.6f), label = "handleC",
+    )
+    val barColor by androidx.compose.animation.animateColorAsState(
+        if (dragging) androidx.compose.ui.graphics.lerp(colors.divider, colors.accent, 0.18f) else colors.divider, label = "barC",
+    )
     val state = androidx.compose.foundation.gestures.rememberDraggableState(onDrag)
     Box(
         Modifier
             .fillMaxWidth()
             .height(22.dp)
-            .background(Pliko.colors.divider)
+            .background(barColor)
             .testTag("split_divider")
-            .draggable(state, androidx.compose.foundation.gestures.Orientation.Vertical, onDragStopped = { onDragEnd() }),
+            .draggable(
+                state, androidx.compose.foundation.gestures.Orientation.Vertical,
+                onDragStarted = { dragging = true },
+                onDragStopped = { dragging = false; onDragEnd() },
+            ),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.width(44.dp).height(5.dp).background(Pliko.colors.textSecondary.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(3.dp)))
+        Box(Modifier.width(handleWidth).height(handleHeight).background(handleColor, androidx.compose.foundation.shape.RoundedCornerShape(3.dp)))
     }
 }

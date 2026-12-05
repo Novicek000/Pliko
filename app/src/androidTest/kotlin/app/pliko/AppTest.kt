@@ -16,6 +16,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
@@ -220,6 +222,19 @@ class AppTest {
         rule.waitUntil(10_000) { rule.onAllNodesWithText("w_srodku.txt").fetchSemanticsNodes().isEmpty() }
         assertTrue(rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size == 1)
         screenshot("08c-split-closed")
+    }
+
+    @Test
+    fun splitViewDraggedUpOverLocationsGoesHome() {
+        openTestFolder()
+        openMenuItem("Podziel widok")
+        waitText("Dodaj serwer")
+        // The bottom pane still shows the list of locations; dragging the bar to the top leaves it, so home takes over.
+        rule.onNodeWithTag("split_divider").performTouchInput { swipeUp(startY = centerY, endY = centerY - 1100f, durationMillis = 500) }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("split_divider").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription("Wstecz").fetchSemanticsNodes().isEmpty() }
+        waitText("Pamięć urządzenia")
+        screenshot("08d-split-to-home")
     }
 
     @Test

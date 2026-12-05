@@ -220,7 +220,15 @@ private fun App(
         }
         AnimatedContent(
             targetState = navigator.stack.lastIndex to navigator.current,
-            transitionSpec = { motion.screen(forward = targetState.first >= initialState.first) },
+            transitionSpec = {
+                if (navigator.crossFadeNext) {
+                    navigator.crossFadeNext = false
+                    // Split view collapsed into the locations list: the home screen takes over gently.
+                    (fadeIn(androidx.compose.animation.core.tween(motion.ms(320))) +
+                        androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(motion.ms(320), easing = app.pliko.ui.theme.Motion.Emphasized), initialScale = 0.98f)) togetherWith
+                        fadeOut(androidx.compose.animation.core.tween(motion.ms(200)))
+                } else motion.screen(forward = targetState.first >= initialState.first)
+            },
             contentKey = { it.first to it.second },
             label = "screen",
         ) { (depth, screen) ->
