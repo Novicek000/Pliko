@@ -1,8 +1,10 @@
 name: Release
 
+# A release is made when version.properties changes on main (or by hand).
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['version.properties']
   workflow_dispatch:
     inputs:
       version:
@@ -26,7 +28,11 @@ jobs:
         id: ver
         run: |
           V="${{ github.event.inputs.version }}"
-          if [ -z "$V" ]; then V="${GITHUB_REF_NAME#v}"; fi
+          if [ -z "$V" ]; then V=$(grep '^versionName=' version.properties | cut -d= -f2 | tr -d '[:space:]'); fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then
+            echo "::error::Release v$V already exists. Bump versionName in version.properties."
+            exit 1
+          fi
           IFS=. read -r MA MI PA <<< "$V"
           CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA:-0} ))
           echo "name=$V" >> "$GITHUB_OUTPUT"

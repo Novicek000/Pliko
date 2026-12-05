@@ -5,8 +5,15 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val appVersionName = (findProperty("versionName") as String?) ?: "0.1.0"
-val appVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+// Single source of the version: version.properties in the repository root.
+val versionFile = java.util.Properties().apply {
+    rootProject.file("version.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val appVersionName = (findProperty("versionName") as String?) ?: versionFile.getProperty("versionName", "0.1.0")
+val appVersionCode = (findProperty("versionCode") as String?)?.toInt() ?: appVersionName.split(".")
+    .map { it.filter(Char::isDigit).toIntOrNull() ?: 0 }
+    .let { (it.getOrElse(0) { 0 } * 10000) + (it.getOrElse(1) { 0 } * 100) + it.getOrElse(2) { 0 } }
+    .coerceAtLeast(1)
 
 android {
     namespace = "app.pliko"

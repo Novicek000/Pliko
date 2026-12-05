@@ -29,6 +29,6 @@ Każdy push uruchamia w GitHub Actions: testy jednostkowe, lint, testy UI na emu
 
 ## Wydanie nowej wersji
 
-Dodaj tag `vX.Y.Z` i wypchnij go. Workflow `Release` zbuduje podpisany APK i opublikuje go w Releases.
+Zmień `versionName` w pliku `version.properties` i wypchnij na `main`. Workflow `Release` zbuduje podpisany APK, utworzy tag `vX.Y.Z` i opublikuje wydanie w Releases.
 Klucz podpisu jest w sekretach repozytorium: `PLIKO_KEYSTORE_BASE64`, `PLIKO_KEYSTORE_PASSWORD`,
 `PLIKO_KEY_ALIAS`, `PLIKO_KEY_PASSWORD`.
