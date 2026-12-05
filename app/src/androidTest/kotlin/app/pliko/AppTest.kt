@@ -157,7 +157,7 @@ class AppTest {
         text("zmieniony.txt").performTouchInput { longClick() }
         waitText("1 wybrane")
         text("Usuń").performClick()
-        waitText("Tej operacji nie można cofnąć.")
+        waitText("Elementy trafią do „Ostatnio usuniętych” i zostaną trwale usunięte po 30 dniach.")
         screenshot("06-delete-dialog")
         rule.onAllNodesWithText("Usuń").let { nodes ->
             val n = nodes.fetchSemanticsNodes().size
@@ -171,6 +171,12 @@ class AppTest {
     fun splitViewCopyToOtherPane() {
         openTestFolder()
         openMenuItem("Podziel widok")
+        // The second pane starts at the list of locations.
+        waitText("Dodaj serwer")
+        screenshot("07a-split-picker")
+        rule.onAllNodesWithText("Pamięć urządzenia").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
+        rule.onAllNodesWithText("AAA_PlikoTest").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
         rule.waitUntil(10_000) { rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size >= 2 }
         screenshot("07-split-view")
         text("notatki.md").performTouchInput { longClick() }
