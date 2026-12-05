@@ -25,8 +25,7 @@ class VolumeAdmin(private val container: AppContainer) {
 
     /** Runs [script] with the rights of [mode]; returns (exit code, output). */
     fun exec(mode: AdminMode, script: String, timeoutSec: Long = 600): Pair<Int, String> = when (mode) {
-        AdminMode.ROOT -> container.sources.root.run("( $script
-) 2>&1", timeoutSec)
+        AdminMode.ROOT -> container.sources.root.run("( $script\n) 2>&1", timeoutSec)
         AdminMode.SHIZUKU -> {
             val raw = container.shizuku.service()?.exec(script) ?: error("Shizuku")
             raw.substringBefore('\n').toIntOrNull()?.let { it to raw.substringAfter('\n') } ?: (-1 to raw)
