@@ -15,6 +15,13 @@ interface FileSource {
     fun stat(path: String): FileEntry?
     fun exists(path: String): Boolean = stat(path) != null
     fun openInput(path: String): InputStream
+
+    /** Opens a file for reading starting at [offset] bytes (used for streaming / Range requests). */
+    fun openInput(path: String, offset: Long): InputStream {
+        val input = openInput(path)
+        if (offset > 0) StreamUtils.skipFully(input, offset)
+        return input
+    }
     fun openOutput(path: String): OutputStream
     fun createDirectory(path: String): FileEntry
     fun createFile(path: String): FileEntry
@@ -26,6 +33,18 @@ interface FileSource {
      * source cannot do it, in which case callers fall back to copy + delete.
      */
     fun moveWithin(from: String, toDirectory: String, newName: String): Boolean = false
+
+    /** True when the source can only be browsed (archives, plain "System" view). */
+    val readOnly: Boolean get() = false
+
+    /** Sets the modification time if the source supports it (used by folder sync). */
+    fun setLastModified(path: String, time: Long): Boolean = false
+
+    /** Releases network connections etc. The source stays usable and reconnects on demand. */
+    fun close() {}
 }
+
+/** Thrown when an encrypted archive or vault needs a (correct) password. */
+class PasswordRequiredException(val wrongPassword: Boolean, message: String = "Password required") : Exception(message)
 
 class FileSourceException(message: String, cause: Throwable? = null) : Exception(message, cause)

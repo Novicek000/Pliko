@@ -37,6 +37,14 @@ class LocalFileSource(
 
     override fun openInput(path: String): InputStream = FileInputStream(file(path))
 
+    override fun openInput(path: String, offset: Long): InputStream {
+        val input = FileInputStream(file(path))
+        if (offset > 0) input.channel.position(offset)
+        return input
+    }
+
+    override fun setLastModified(path: String, time: Long): Boolean = file(path).setLastModified(time)
+
     override fun openOutput(path: String): OutputStream {
         val f = file(path)
         f.parentFile?.mkdirs()
