@@ -52,22 +52,34 @@ object VolumeTools {
         val toolName = tool.substringAfterLast('/')
         val mkfs = when (fs) {
             FileSystem.FAT32 -> when (toolName) {
-                "newfs_msdos" -> "$tool -F 32 -O android" + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
-                else -> "$tool -F 32" + (if (name.isEmpty()) "" else " -n ${quote(name)}") + " $dev"
+                "newfs_msdos" -> "$tool -F 32 -O android -c \$spc" + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
+                else -> "$tool -F 32 -s \$spc" + (if (name.isEmpty()) "" else " -n ${quote(name)}") + " $dev"
             }
             FileSystem.EXFAT -> "$tool" + (if (name.isEmpty()) "" else " -n ${quote(name)}") + " $dev"
             FileSystem.NTFS -> "$tool -f -F" + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
             FileSystem.EXT4 -> (if (toolName == "mke2fs") "$tool -F -t ext4" else "$tool -F") + (if (name.isEmpty()) "" else " -L ${quote(name)}") + " $dev"
         }
-        return listOf(
+        // FAT32 needs at least 65525 clusters: pick the cluster size (sectors per cluster) from the device size
+        // like Windows does (4 KB up to 8 GB ... 32 KB above 32 GB), smaller for tiny cards.
+        val clusterSize = if (fs != FileSystem.FAT32) emptyList() else listOf(
+            "sz=\$(blockdev --getsize64 $dev 2>/dev/null || echo 0)",
+            "spc=64",
+            "if [ \"\$sz\" -lt 34359738368 ]; then spc=32; fi",
+            "if [ \"\$sz\" -lt 17179869184 ]; then spc=16; fi",
+            "if [ \"\$sz\" -lt 8589934592 ]; then spc=8; fi",
+            "if [ \"\$sz\" -lt 536870912 ]; then spc=1; fi",
+            "if [ \"\$sz\" -eq 0 ]; then spc=8; fi",
+        )
+        return (listOf(
             "sm unmount ${volume.id} >/dev/null 2>&1",
             "sleep 1",
+        ) + clusterSize + listOf(
             "$mkfs || exit 1",
             "sync",
             "sleep 1",
             // vold may need a moment before it accepts the freshly formatted volume.
             "for i in 1 2 3 4 5 6; do sm mount ${volume.id} >/dev/null 2>&1 && break; sleep 2; done",
-        ).joinToString("\n")
+        )).joinToString("\n")
     }
 
     /** Shizuku (shell) can only ask vold to format: FAT32 up to ~32 GB, exFAT above, chosen by vold. */
