@@ -53,6 +53,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.offset
@@ -343,9 +347,15 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                                     buildList { add(0); t.forEachIndexed { i, c -> if (c == '\n') add(i + 1) } }
                                 }
                                 val numbers = lineStarts.size <= MAX_NUMBERED_LINES
-                                Row(Modifier.fillMaxSize().verticalScroll(vertical)) {
-                                    if (numbers) LineGutter(lineStarts, layout, state.fontSize)
-                                    Box(Modifier.weight(1f).let { if (state.wrap) it else it.horizontalScroll(horizontal) }) {
+                                val gutterColor = Pliko.colors.accent.copy(alpha = 0.05f)
+                                val numberColor = Pliko.colors.textSecondary.copy(alpha = 0.55f)
+                                val digits = lineStarts.size.toString().length
+                                val gutterDp = (digits * state.fontSize * 0.62f + 22f).dp
+                                var viewport by remember { mutableStateOf(0) }
+                                // Line numbers are drawn behind the text field from its own layout (no extra
+                                // composables or fixed-height boxes, so very long files stay fast and safe).
+                                Box(Modifier.fillMaxSize().onSizeChanged { viewport = it.height }.verticalScroll(vertical)) {
+                                    Box(Modifier.let { if (state.wrap) it.fillMaxWidth() else it.horizontalScroll(horizontal) }) {
                                         BasicTextField(
                                             value = state.value,
                                             onValueChange = { v ->
@@ -361,7 +371,32 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                                             onTextLayout = { layout = it },
                                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
                                             modifier = (if (state.wrap) Modifier.fillMaxWidth() else Modifier.widthIn(min = 400.dp))
-                                                .padding(start = if (numbers) 10.dp else 18.dp, end = 16.dp, top = 14.dp, bottom = 80.dp)
+                                                .drawBehind {
+                                                    if (!numbers) return@drawBehind
+                                                    val gutter = gutterDp.toPx()
+                                                    drawRect(gutterColor, size = androidx.compose.ui.geometry.Size(gutter, size.height))
+                                                    val l = layout ?: return@drawBehind
+                                                    val padTop = 14.dp.toPx()
+                                                    val from = vertical.value - 200
+                                                    val to = vertical.value + viewport + 200
+                                                    val paint = android.graphics.Paint().apply {
+                                                        isAntiAlias = true
+                                                        color = numberColor.toArgb()
+                                                        textSize = (state.fontSize * 0.82f).sp.toPx()
+                                                        typeface = android.graphics.Typeface.MONOSPACE
+                                                        textAlign = android.graphics.Paint.Align.RIGHT
+                                                    }
+                                                    val length = l.layoutInput.text.length
+                                                    val canvas = drawContext.canvas.nativeCanvas
+                                                    for (i in lineStarts.indices) {
+                                                        val line = l.getLineForOffset(lineStarts[i].coerceAtMost(length))
+                                                        val top = l.getLineTop(line) + padTop
+                                                        if (top > to) break
+                                                        if (top < from) continue
+                                                        canvas.drawText((i + 1).toString(), gutter - 8.dp.toPx(), l.getLineBaseline(line) + padTop, paint)
+                                                    }
+                                                }
+                                                .padding(start = if (numbers) gutterDp + 10.dp else 18.dp, end = 16.dp, top = 14.dp, bottom = 80.dp)
                                                 .testTag("editor_text"),
                                         )
                                     }
@@ -410,7 +445,7 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     }
 }
 
-private const val MAX_NUMBERED_LINES = 3000
+private const val MAX_NUMBERED_LINES = 50_000
 
 /** "Podgląd" / "Edycja" pill in the title bar, so the current mode is always visible. */
 @Composable
@@ -430,38 +465,6 @@ private fun ModeChip(editing: Boolean) {
             stringResource(if (editing) R.string.editor_mode_edit else R.string.editor_mode_view),
             color = if (editing) colors.onAccent else colors.accent, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1,
         )
-    }
-}
-
-/** Line numbers next to the text, aligned with wrapped lines using the text layout. */
-@Composable
-private fun LineGutter(lineStarts: List<Int>, layout: androidx.compose.ui.text.TextLayoutResult?, fontSize: Int) {
-    val colors = Pliko.colors
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val digits = lineStarts.size.toString().length
-    val width = (digits * fontSize * 0.62f + 22f).dp
-    val height = layout?.let { with(density) { it.size.height.toDp() } } ?: 0.dp
-    Box(
-        Modifier.width(width).background(colors.accent.copy(alpha = 0.05f))
-            .padding(top = 14.dp, bottom = 80.dp).height(height),
-    ) {
-        if (layout != null) {
-            val textLength = layout.layoutInput.text.length
-            lineStarts.forEachIndexed { i, start ->
-                val line = layout.getLineForOffset(start.coerceAtMost(textLength))
-                val top = layout.getLineTop(line).toInt()
-                Text(
-                    (i + 1).toString(),
-                    color = colors.textSecondary.copy(alpha = 0.55f),
-                    fontSize = (fontSize * 0.82f).sp,
-                    lineHeight = (fontSize * 1.5f).sp,
-                    fontFamily = FontFamily.Monospace,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.End,
-                    modifier = Modifier.fillMaxWidth().padding(end = 8.dp)
-                        .offset { androidx.compose.ui.unit.IntOffset(0, top) },
-                )
-            }
-        }
     }
 }
 

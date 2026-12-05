@@ -15,6 +15,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
@@ -342,5 +346,29 @@ class NewFeaturesTest {
         runBlocking { container.settings.setAnimationsEnabled(false) }
         text(".ukryty_folder").performClick()
         waitText("Brak plików")
+    }
+
+    /** Long txt/html files (taller than the old fixed-size line-number column could be) open, scroll and edit. */
+    @Test
+    fun longTextAndHtmlFilesOpen() {
+        val html = buildString {
+            append("<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Test</title></head><body>\n")
+            repeat(3000) { i -> append("  <p class=\"row\">Wiersz $i: zażółć gęślą jaźń — Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>\n") }
+            append("</body></html>\n")
+        }
+        File(testDir, "duzy.html").writeText(html)
+        File(testDir, "dlugi.txt").writeText((1..6000).joinToString("\n") { "Linia numer $it\twartość\t" + "x".repeat(it % 70) })
+        for (name in listOf("duzy.html", "dlugi.txt")) {
+            openTestFolder()
+            waitText(name)
+            text(name).performClick()
+            waitText("Podgląd")
+            waitFor("editor shown") { rule.onAllNodesWithTag("editor_text").fetchSemanticsNodes().isNotEmpty() }
+            repeat(3) { rule.onRoot().performTouchInput { swipeUp() } }
+            screenshot("62-long-" + name.substringBefore('.'))
+            rule.onNodeWithTag("editor_edit_fab").performClick()
+            waitText("Edycja")
+            rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()
+        }
     }
 }
