@@ -49,7 +49,7 @@ class StartupScreensTest {
         screenshot("46-intro-1")
         rule.mainClock.advanceTimeBy(450)
         screenshot("47-intro-2")
-        rule.mainClock.advanceTimeBy(1000)
+        rule.mainClock.advanceTimeBy(2500)
         rule.mainClock.autoAdvance = true
         rule.waitUntil(5_000) { finished }
     }

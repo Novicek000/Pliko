@@ -27,16 +27,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pliko.R
 import app.pliko.ui.theme.Pliko
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** About one second: the logo assembles itself, the name slides in, then everything fades out. */
+/** About two seconds: the logo assembles itself, the name slides in, then everything fades out. */
 @Composable
 fun IntroScreen(onFinished: () -> Unit) {
     val progress = remember { Animatable(0f) }
     val exit = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        progress.animateTo(1f, tween(850, easing = LinearEasing))
-        launch { exit.animateTo(1f, tween(220, easing = FastOutSlowInEasing)) }.join()
+        progress.animateTo(1f, tween(950, easing = LinearEasing))
+        // Keep the finished logo and name on screen long enough to read them.
+        delay(1000)
+        launch { exit.animateTo(1f, tween(300, easing = FastOutSlowInEasing)) }.join()
         onFinished()
     }
     val p = progress.value
