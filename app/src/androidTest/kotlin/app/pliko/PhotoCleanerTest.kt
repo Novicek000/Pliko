@@ -108,6 +108,13 @@ class PhotoCleanerTest {
         rule.onAllNodesWithText("Usuń zdjęcia").onFirst().performClick()
         waitText("1 z ", substring = true)
         screenshot("55-photo-swipe")
+        // Tap shows the whole photo; closing returns to the same card.
+        rule.onAllNodesWithTag("swipe_card").onFirst().performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("media_viewer").fetchSemanticsNodes().isNotEmpty() }
+        screenshot("55b-photo-full")
+        rule.onAllNodesWithContentDescription("Zamknij").onFirst().performClick()
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("media_viewer").fetchSemanticsNodes().isEmpty() }
+        waitText("1 z ", substring = true)
         // 1st photo: swipe left = delete.
         rule.onAllNodesWithTag("swipe_card").onFirst().performTouchInput { swipeLeft(startX = centerX, endX = left - 400f, durationMillis = 300) }
         waitText("2 z ", substring = true)

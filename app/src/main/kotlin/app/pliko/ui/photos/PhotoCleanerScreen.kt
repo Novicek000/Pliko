@@ -6,7 +6,10 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +38,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -98,20 +102,22 @@ private class CleanerState {
 }
 
 /**
- * "Usuń zdjęcia": swipe right keeps a photo, swipe left marks it for deletion.
- * At the end the marked photos are shown, can be unmarked, and go to the trash.
+ * "Usuń zdjęcia" / "Usuń filmy": swipe right keeps a photo or video, swipe left marks it for deletion.
+ * Tapping the card shows it whole (zoomable photo, playing video).
+ * At the end the marked items are shown, can be unmarked, and go to the trash.
  */
 @Composable
-fun PhotoCleanerScreen() {
+fun PhotoCleanerScreen(videos: Boolean = false) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
     val scope = rememberCoroutineScope()
-    val state = rememberRetained("cleaner") { CleanerState() }
+    val state = rememberRetained(if (videos) "cleaner_videos" else "cleaner") { CleanerState() }
     var moving by remember { mutableStateOf(false) }
+    var viewing by remember { mutableStateOf<FileEntry?>(null) }
 
     LaunchedEffect(Unit) {
-        if (state.photos == null) state.photos = container.media.files(Category.PHOTOS)
+        if (state.photos == null) state.photos = container.media.files(if (videos) Category.VIDEOS else Category.PHOTOS)
     }
     val photos = state.photos
     val toDelete = state.decisions.filter { it.second }.map { it.first }
@@ -163,7 +169,7 @@ fun PhotoCleanerScreen() {
             }
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
                 Text(
-                    stringResource(if (state.reviewing) R.string.cleaner_review_title else R.string.cleaner_title),
+                    stringResource(if (state.reviewing) R.string.cleaner_review_title else if (videos) R.string.cleaner_title_videos else R.string.cleaner_title),
                     color = Pliko.colors.text, fontSize = 21.sp,
                 )
                 if (photos != null && !state.reviewing && photos.isNotEmpty()) {
@@ -181,16 +187,17 @@ fun PhotoCleanerScreen() {
         when {
             photos == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Pliko.colors.accent) }
             photos.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.cleaner_no_photos), color = Pliko.colors.textSecondary)
+                Text(stringResource(if (videos) R.string.cleaner_no_videos else R.string.cleaner_no_photos), color = Pliko.colors.textSecondary)
             }
-            state.reviewing -> Review(state, onTrash = { moveToTrash() }, moving = moving)
-            else -> SwipeDeck(photos, state.index, onDecide = { decide(it) }, onUndo = { undo() }, canUndo = state.decisions.isNotEmpty())
+            state.reviewing -> Review(state, videos, onTrash = { moveToTrash() }, moving = moving, onOpen = { viewing = it })
+            else -> SwipeDeck(photos, state.index, videos, onDecide = { decide(it) }, onUndo = { undo() }, canUndo = state.decisions.isNotEmpty(), onOpen = { viewing = it })
         }
     }
+    viewing?.let { MediaViewer(it, videos) { viewing = null } }
 }
 
 @Composable
-private fun SwipeDeck(photos: List<FileEntry>, index: Int, onDecide: (Boolean) -> Unit, onUndo: () -> Unit, canUndo: Boolean) {
+private fun SwipeDeck(photos: List<FileEntry>, index: Int, videos: Boolean, onDecide: (Boolean) -> Unit, onUndo: () -> Unit, canUndo: Boolean, onOpen: (FileEntry) -> Unit) {
     val scope = rememberCoroutineScope()
     val flinger = remember { mutableStateOf<((Boolean) -> Unit)?>(null) }
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
@@ -212,7 +219,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, onDecide: (Boolean) -
             // Next photo underneath.
             photos.getOrNull(index + 1)?.let { next ->
                 val progress = (kotlin.math.abs(offset.value) / (widthPx * 0.4f)).coerceIn(0f, 1f)
-                PhotoCard(next, Modifier.graphicsLayer { val s = 0.92f + 0.08f * progress; scaleX = s; scaleY = s; alpha = 0.6f + 0.4f * progress })
+                PhotoCard(next, videos, Modifier.graphicsLayer { val s = 0.92f + 0.08f * progress; scaleX = s; scaleY = s; alpha = 0.6f + 0.4f * progress })
             }
             photos.getOrNull(index)?.let { photo ->
                 val threshold = widthPx * 0.28f
@@ -224,6 +231,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, onDecide: (Boolean) -
                             translationY = vertical.value
                             rotationZ = offset.value / widthPx * 14f
                         }
+                        .pointerInput(index) { detectTapGestures(onTap = { onOpen(photo) }) }
                         .pointerInput(index) {
                             detectDragGestures(
                                 onDragEnd = {
@@ -246,7 +254,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, onDecide: (Boolean) -
                             }
                         },
                 ) {
-                    PhotoCard(photo, Modifier)
+                    PhotoCard(photo, videos, Modifier)
                     val keep = (offset.value / threshold).coerceIn(0f, 1f)
                     val del = (-offset.value / threshold).coerceIn(0f, 1f)
                     if (keep > 0f) Stamp(stringResource(R.string.cleaner_keep), KeepGreen, keep, Modifier.align(Alignment.TopStart).padding(24.dp).graphicsLayer { rotationZ = -14f })
@@ -259,6 +267,11 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, onDecide: (Boolean) -
                 photo.name + " · " + Format.size(photo.size),
                 color = Pliko.colors.textSecondary, fontSize = 13.sp, maxLines = 1,
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 24.dp),
+            )
+            Text(
+                stringResource(if (videos) R.string.cleaner_tap_hint_video else R.string.cleaner_tap_hint),
+                color = Pliko.colors.textSecondary.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1,
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 24.dp, vertical = 2.dp),
             )
         }
         Row(
@@ -277,7 +290,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, onDecide: (Boolean) -
 }
 
 @Composable
-private fun PhotoCard(photo: FileEntry, modifier: Modifier) {
+private fun PhotoCard(photo: FileEntry, video: Boolean, modifier: Modifier) {
     val context = LocalContext.current
     Box(
         modifier.fillMaxSize().shadow(10.dp, RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)).background(Pliko.colors.card),
@@ -288,6 +301,12 @@ private fun PhotoCard(photo: FileEntry, modifier: Modifier) {
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
+        if (video) {
+            Box(
+                Modifier.align(Alignment.Center).size(72.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Default.PlayArrow, null, tint = Color.White, modifier = Modifier.size(44.dp)) }
+        }
     }
 }
 
@@ -313,13 +332,14 @@ private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, l
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Review(state: CleanerState, onTrash: () -> Unit, moving: Boolean) {
+private fun Review(state: CleanerState, videos: Boolean, onTrash: () -> Unit, moving: Boolean, onOpen: (FileEntry) -> Unit) {
     val marked = state.decisions.filter { it.second }.map { it.first }
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
         if (marked.isEmpty()) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.cleaner_nothing), color = Pliko.colors.textSecondary)
+                Text(stringResource(if (videos) R.string.cleaner_nothing_videos else R.string.cleaner_nothing), color = Pliko.colors.textSecondary)
             }
             return@Column
         }
@@ -336,13 +356,20 @@ private fun Review(state: CleanerState, onTrash: () -> Unit, moving: Boolean) {
                 val selected = photo.path in state.selected
                 Box(
                     Modifier.padding(3.dp).aspectRatio(1f).clip(RoundedCornerShape(12.dp))
-                        .clickable { if (selected) state.selected.remove(photo.path) else state.selected.add(photo.path) }
+                        .combinedClickable(
+                            onClick = { if (selected) state.selected.remove(photo.path) else state.selected.add(photo.path) },
+                            onLongClick = { onOpen(photo) },
+                        )
                         .testTag("review_item"),
                 ) {
                     AsyncImage(
                         model = ImageRequest.Builder(LocalContext.current).data(File(photo.path)).size(360).build(),
                         contentDescription = photo.name, contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (selected) 1f else 0.45f },
+                    )
+                    if (videos) Icon(
+                        Icons.Default.PlayArrow, null, tint = Color.White,
+                        modifier = Modifier.align(Alignment.Center).size(34.dp).background(Color.Black.copy(alpha = 0.4f), CircleShape),
                     )
                     Icon(
                         if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,

@@ -46,7 +46,8 @@ sealed interface Screen {
     data class FolderPicker(val title: String, val requestId: Long) : Screen
     data class TextEditor(val sourceId: String, val path: String, val name: String) : Screen
     data object WhatsNew : Screen
-    data object PhotoCleaner : Screen
+    /** Swipe-to-clean for photos or, with [videos], for videos. */
+    data class PhotoCleaner(val videos: Boolean = false) : Screen
     /** A memory card or USB drive: details, eject, format. [key] is StorageVolumeInfo.key. */
     data class Volume(val key: String, val label: String) : Screen
 }

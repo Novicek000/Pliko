@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cleaner_title_videos">Usuń filmy</string>
+    <string name="cleaner_no_videos">Brak filmów</string>
+    <string name="cleaner_nothing_videos">Nie wybrano żadnych filmów do usunięcia</string>
+    <string name="cleaner_tap_hint">Dotknij zdjęcia, aby zobaczyć je w całości</string>
+    <string name="cleaner_tap_hint_video">Dotknij filmu, aby go odtworzyć</string>
+</resources>

@@ -72,11 +72,12 @@ fun CategoryScreen(screen: Screen.CategoryList) {
     val grid = screen.category == Category.PHOTOS || screen.category == Category.VIDEOS
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions = {
-            if (screen.category == Category.PHOTOS && !files.isNullOrEmpty()) {
-                androidx.compose.material3.TextButton(onClick = { navigator.push(Screen.PhotoCleaner) }) {
+            if (grid && !files.isNullOrEmpty()) {
+                val videos = screen.category == Category.VIDEOS
+                androidx.compose.material3.TextButton(onClick = { navigator.push(Screen.PhotoCleaner(videos)) }) {
                     androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.Swipe, null, tint = Pliko.colors.accent)
                     androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 6.dp))
-                    Text(stringResource(R.string.cleaner_title), color = Pliko.colors.accent)
+                    Text(stringResource(if (videos) R.string.cleaner_title_videos else R.string.cleaner_title), color = Pliko.colors.accent)
                 }
             }
         })
