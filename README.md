@@ -70,6 +70,7 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
   <img src="docs/screenshots/24-archive-browse.png" width="200" alt="Przeglądanie archiwum">
   <img src="docs/screenshots/25-network-drive.png" width="200" alt="Telefon jako dysk sieciowy">
   <img src="docs/screenshots/32-analysis.png" width="200" alt="Analiza pamięci">
+  <img src="docs/screenshots/15-drag-drop.png" width="200" alt="Przeciąganie plików">
 </p>
 
 ## Dobrze wiedzieć
@@ -85,4 +86,4 @@ Pliko nie zbiera żadnych danych i nie wysyła ich nigdzie. Łączy się z inter
 
 ---
 
-<sub>Informacje dla programistów: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) · Lista zmian: [docs/changelog](docs/changelog/)</sub>
+<sub>Strona projektu: [novicek000.github.io/Pliko](https://novicek000.github.io/Pliko/) · Informacje dla programistów: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) · Lista zmian: [docs/changelog](docs/changelog/)</sub>
