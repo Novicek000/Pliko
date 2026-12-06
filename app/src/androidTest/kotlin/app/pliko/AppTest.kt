@@ -113,7 +113,12 @@ class AppTest {
 
     private fun openTestFolder() {
         waitText("Pamięć urządzenia")
-        text("Pamięć urządzenia").performClick()
+        // The home cards can shift while storage volumes appear: tap again if the first tap missed.
+        for (attempt in 0 until 3) {
+            text("Pamięć urządzenia").performClick()
+            val opened = runCatching { rule.waitUntil(4_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().isNotEmpty() } }.isSuccess
+            if (opened) break
+        }
         waitText("AAA_PlikoTest")
         text("AAA_PlikoTest").performClick()
         waitText("plik1.txt")

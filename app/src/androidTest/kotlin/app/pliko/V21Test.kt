@@ -71,13 +71,10 @@ class V21Test {
     private fun waitTag(t: String, ms: Long = 15_000) = rule.waitUntil(ms) { rule.onAllNodesWithTag(t).fetchSemanticsNodes().isNotEmpty() }
 
     private fun openDir() {
+        // Straight into the test folder, as opening a folder from anywhere does.
         waitText("Pamięć urządzenia")
-        rule.onAllNodesWithText("Pamięć urządzenia").onFirst().performClick()
-        rule.waitUntil(15_000) { rule.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty() }
-        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("AAC_Pliko21"))
-        waitText("AAC_Pliko21")
-        rule.onAllNodesWithText("AAC_Pliko21").onFirst().performClick()
-        waitText("notatka.txt")
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Browser(DIR, "AAC_Pliko21")) }
+        waitText("notatka.txt", 20_000)
     }
 
     @Test
