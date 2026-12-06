@@ -11,6 +11,9 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -70,6 +73,8 @@ class V21Test {
     private fun openDir() {
         waitText("Pamięć urządzenia")
         rule.onAllNodesWithText("Pamięć urządzenia").onFirst().performClick()
+        rule.waitUntil(15_000) { rule.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("AAC_Pliko21"))
         waitText("AAC_Pliko21")
         rule.onAllNodesWithText("AAC_Pliko21").onFirst().performClick()
         waitText("notatka.txt")
@@ -87,6 +92,8 @@ class V21Test {
             rule.onAllNodesWithText("Podziel widok").onFirst().performClick()
             rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().size == 2 }
             // "Sieć" in the lower pane: the server list opens, and the chosen server fills that pane.
+            // The lower pane's list may need scrolling down to the locations.
+            rule.onAllNodes(hasScrollToNodeAction()).let { it[it.fetchSemanticsNodes().size - 1] }.performScrollToNode(hasText("Sieć"))
             rule.onAllNodesWithText("Sieć").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
             waitText("Serwer w oknie")
             rule.onAllNodesWithText("Serwer w oknie").onFirst().performClick()

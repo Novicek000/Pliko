@@ -237,7 +237,7 @@ private fun DragStack(drag: FileDrag, host: LayoutCoordinates?) {
     LaunchedEffect(Unit) {
         var last = 0L
         while (true) {
-            androidx.compose.runtime.withFrameNanos { now ->
+            androidx.compose.animation.core.withInfiniteAnimationFrameNanos { now ->
                 val dt = if (last == 0L) 0.016f else ((now - last) / 1e9f).coerceIn(0.001f, 0.04f)
                 last = now
                 var target = drag.pointer - originState.value
