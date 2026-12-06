@@ -30,16 +30,21 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
 ## Co potrafi
 
 **Pliki na telefonie**
-- Kategorie: zdjęcia, filmy, audio, dokumenty, APK i archiwa
+- Kategorie: zdjęcia, filmy, audio, dokumenty, APK i archiwa. Pliki APK pokazują ikonę swojej aplikacji
 - Zakładki Ostatnie i Znacznik, wyszukiwanie, sortowanie, widok listy i siatki
 - Kopiowanie, przenoszenie, zmiana nazwy, udostępnianie i szczegóły pliku
-- **Podzielony widok** góra/dół z przesuwaną belką. Gest wstecz działa w tym oknie, w którym go wykonasz
-- Kosz z możliwością przywracania
+- **Przeciąganie**: zaznaczone pliki przytrzymujesz palcem i upuszczasz w innym folderze albo w drugim oknie
+- **Podzielony widok** z przesuwaną belką: góra/dół w pionie, lewo/prawo w poziomie. Drugie okno zaczyna od ekranu głównego, a otworzysz go też z menu ekranu głównego
+- Strzałka cofa o jeden folder, ikonka domu wraca od razu na ekran główny
+- Kosz z przywracaniem i wybranym czasem przechowywania (od 1 do 90 dni)
 - **Prywatny sejf** chroniony hasłem lub odciskiem palca
+- **Czyszczenie zdjęć i filmów** gestem w lewo lub prawo, z podglądem na cały ekran
+- Podgląd i edycja plików tekstowych i HTML
 
 **Archiwa**
 - Otwieranie i rozpakowywanie ZIP, 7z, RAR, TAR, GZ i ISO, także z hasłem
 - Tworzenie archiwów ZIP, 7z, TAR, GZ i ISO
+- Pakowanie może trwać w tle, a postęp widać w powiadomieniu
 
 **Sieć i chmura**
 - Serwery FTP, SFTP, SMB i WebDAV, z wykrywaniem serwerów w sieci lokalnej
@@ -48,14 +53,18 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
 - Automatyczna synchronizacja folderów
 
 **Dostęp z komputera**
-- **Web Access**: przeglądaj, pobieraj, wysyłaj i edytuj pliki telefonu w przeglądarce na komputerze
-- **Telefon jako dysk sieciowy** przez WebDAV lub FTP
+- **Web Access**: przeglądaj, pobieraj (kilka plików lub cały folder jako ZIP), wysyłaj i edytuj pliki telefonu w przeglądarce na komputerze. Usunięte pliki trafiają do kosza w telefonie
+- **Telefon jako dysk sieciowy** przez WebDAV lub FTP, z własnym hasłem
+- Kafelki w szybkich ustawieniach dla Web Access i dysku sieciowego
 
 **Narzędzia**
 - Analiza pamięci: co zajmuje najwięcej miejsca, wyszukiwanie duplikatów
-- Dostęp do `Android/data` i `Android/obb` przez Shizuku
+- Pendrive'y i karty SD: wykrywanie, bezpieczne wysuwanie i formatowanie
+- Cały folder `Android` (data, obb, media) z edycją przez Shizuku albo root
 - Przeglądanie folderów systemowych, a na telefonie z rootem także ich edycja
-- Motyw jasny, ciemny lub systemowy i wybór koloru akcentu
+- Motyw jasny, ciemny lub systemowy, kolor akcentu i kilka stylów animacji
+- Układ dopasowany do ekranu poziomego i tabletów
+- Automatyczne aktualizacje z ekranem „Co nowego”
 
 <p align="center">
   <img src="docs/screenshots/24-archive-browse.png" width="200" alt="Przeglądanie archiwum">
@@ -66,8 +75,8 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
 ## Dobrze wiedzieć
 
 - **Chmura**: aby zalogować się do Dropboxa, Google Drive lub OneDrive, wpisz na ekranie Chmura klucz własnej aplikacji z konsoli danego dostawcy. ownCloud i Nextcloud działają od razu.
-- **Shizuku**: do folderów `Android/data` i `Android/obb` potrzebna jest aplikacja [Shizuku](https://shizuku.rikka.app/). Włączysz to w Ustawieniach.
-- **Root**: edycja plików systemowych wymaga zrootowanego telefonu. Bez roota foldery systemowe są tylko do odczytu.
+- **Shizuku**: do folderu `Android` (data, obb) bez roota potrzebna jest aplikacja [Shizuku](https://shizuku.rikka.app/). Włączysz to przełącznikiem w Ustawieniach, a Pliko poprosi Shizuku o zgodę.
+- **Root**: edycja plików systemowych wymaga zrootowanego telefonu. Po włączeniu roota w Ustawieniach zatwierdź prośbę w menedżerze roota. Bez roota foldery systemowe są tylko do odczytu.
 - **Telefon jako dysk SMB** nie jest możliwy bez roota, dlatego Pliko udostępnia pamięć przez WebDAV i FTP. Eksplorator Windows obsługuje WebDAV.
 
 ## Prywatność
