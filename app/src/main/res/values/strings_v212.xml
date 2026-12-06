@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="battery_section">Oszczędzanie baterii</string>
+    <string name="server_power_saving">Oszczędny Web Access i dysk sieciowy</string>
+    <string name="server_power_saving_desc">Pełna moc Wi-Fi tylko podczas przesyłania plików, w przerwach zwykły tryb</string>
+    <string name="web_auto_off">Wyłączaj Web Access po 2 godzinach</string>
+    <string name="web_auto_off_desc">Gdy przez 2 godziny nikt z niego nie korzysta</string>
+    <string name="sync_only_charging">Synchronizuj tylko podczas ładowania</string>
+    <string name="sync_only_charging_desc">Automatyczna synchronizacja folderów czeka, aż telefon będzie na ładowarce. Ręczne „Synchronizuj teraz” działa zawsze</string>
+</resources>

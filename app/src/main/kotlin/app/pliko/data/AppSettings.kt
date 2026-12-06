@@ -52,6 +52,12 @@ data class Settings(
     val animationStyle: AnimationStyle = AnimationStyle.SLIDE,
     /** 0.5 = twice as slow, 2.0 = twice as fast. */
     val animationSpeed: Float = 1f,
+    /** Web Access / network drive keep Wi-Fi at full power only while something is transferred. */
+    val serverPowerSaving: Boolean = true,
+    /** Scheduled folder sync runs only while the phone is charging. */
+    val syncOnlyCharging: Boolean = true,
+    /** Web Access turns itself off after 2 hours without use. */
+    val webAutoOff: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
@@ -72,6 +78,9 @@ class AppSettings(private val context: Context) {
         val root = booleanPreferencesKey("root_enabled")
         val trash = booleanPreferencesKey("trash_enabled")
         val trashDays = androidx.datastore.preferences.core.intPreferencesKey("trash_days")
+        val serverPowerSaving = booleanPreferencesKey("server_power_saving")
+        val syncOnlyCharging = booleanPreferencesKey("sync_only_charging")
+        val webAutoOff = booleanPreferencesKey("web_auto_off")
         val vaultBio = booleanPreferencesKey("vault_biometric")
         val webPort = intPreferencesKey("web_port")
         val ftpPort = intPreferencesKey("ftp_port")
@@ -130,6 +139,9 @@ class AppSettings(private val context: Context) {
             animationsEnabled = p[Keys.animOn] ?: true,
             animationStyle = p[Keys.animStyle]?.let { runCatching { AnimationStyle.valueOf(it) }.getOrNull() } ?: AnimationStyle.SLIDE,
             animationSpeed = (p[Keys.animSpeed] ?: 1f).coerceIn(0.5f, 2f),
+            serverPowerSaving = p[Keys.serverPowerSaving] ?: true,
+            syncOnlyCharging = p[Keys.syncOnlyCharging] ?: true,
+            webAutoOff = p[Keys.webAutoOff] ?: true,
         )
     }
 
@@ -150,6 +162,9 @@ class AppSettings(private val context: Context) {
     suspend fun setRootEnabled(v: Boolean) = context.dataStore.edit { it[Keys.root] = v }
     suspend fun setTrashEnabled(v: Boolean) = context.dataStore.edit { it[Keys.trash] = v }
     suspend fun setTrashDays(v: Int) = context.dataStore.edit { it[Keys.trashDays] = v }
+    suspend fun setServerPowerSaving(v: Boolean) = context.dataStore.edit { it[Keys.serverPowerSaving] = v }
+    suspend fun setSyncOnlyCharging(v: Boolean) = context.dataStore.edit { it[Keys.syncOnlyCharging] = v }
+    suspend fun setWebAutoOff(v: Boolean) = context.dataStore.edit { it[Keys.webAutoOff] = v }
     suspend fun setVaultBiometric(v: Boolean) = context.dataStore.edit { it[Keys.vaultBio] = v }
     suspend fun setPorts(web: Int, ftp: Int, dav: Int) = context.dataStore.edit {
         it[Keys.webPort] = web

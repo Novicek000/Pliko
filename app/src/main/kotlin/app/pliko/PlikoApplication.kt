@@ -3,6 +3,7 @@ package app.pliko
 import app.pliko.root.RootShell
 import app.pliko.root.RootStorageSource
 import app.pliko.sync.SyncScheduler
+import app.pliko.server.ServerPower
 import app.pliko.cache.AppCache
 import android.app.Application
 import coil.ImageLoader
@@ -87,7 +88,12 @@ class AppContainer(private val app: Application) {
     fun start() {
         scope.launch {
             settings.flow.collect {
+                val before = settings.current
                 settings.current = it
+                if (before.syncOnlyCharging != it.syncOnlyCharging) SyncScheduler.reschedule(app, syncJobs.items.value)
+                if (before.serverPowerSaving != it.serverPowerSaving && localServers.state.value.anyRunning) {
+                    ServerPower.serversRunning(app, it.serverPowerSaving)
+                }
                 if (trash.retentionDays != it.trashDays) {
                     trash.retentionDays = it.trashDays
                     runCatching { trash.purgeExpired() }

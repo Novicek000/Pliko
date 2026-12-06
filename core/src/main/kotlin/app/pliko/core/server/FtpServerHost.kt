@@ -22,8 +22,16 @@ class FtpServerHost(
     private val allowAnonymous: Boolean,
     private val readOnly: Boolean = false,
     private val passivePorts: String = "50000-50100",
+    /** Called for every FTP command, so the app can keep Wi-Fi awake while in use. */
+    private val onActivity: () -> Unit = {},
+    /** A file transfer started (true) or ended (false). */
+    private val onTransfer: (Boolean) -> Unit = {},
 ) {
     private var server: FtpServer? = null
+
+    private companion object {
+        val TRANSFERS = setOf("RETR", "STOR", "APPE", "STOU")
+    }
 
     val isRunning: Boolean get() = server?.let { !it.isStopped && !it.isSuspended } == true
 
@@ -45,6 +53,18 @@ class FtpServerHost(
             maxAnonymousLogins = if (allowAnonymous) 10 else 0
         }.createConnectionConfig()
         factory.fileSystem = NativeFileSystemFactory().apply { isCreateHome = false }
+        factory.ftplets = mapOf("activity" to object : org.apache.ftpserver.ftplet.DefaultFtplet() {
+            override fun beforeCommand(session: org.apache.ftpserver.ftplet.FtpSession, request: org.apache.ftpserver.ftplet.FtpRequest): org.apache.ftpserver.ftplet.FtpletResult {
+                onActivity()
+                if (request.command?.uppercase() in TRANSFERS) onTransfer(true)
+                return super.beforeCommand(session, request)
+            }
+            override fun afterCommand(session: org.apache.ftpserver.ftplet.FtpSession, request: org.apache.ftpserver.ftplet.FtpRequest, reply: org.apache.ftpserver.ftplet.FtpReply): org.apache.ftpserver.ftplet.FtpletResult {
+                if (request.command?.uppercase() in TRANSFERS) onTransfer(false)
+                onActivity()
+                return super.afterCommand(session, request, reply)
+            }
+        })
         val users = PropertiesUserManagerFactory().createUserManager()
         fun user(name: String, pass: String?) = BaseUser().apply {
             this.name = name

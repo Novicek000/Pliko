@@ -284,6 +284,19 @@ fun SettingsScreen() {
                 )
             }
 
+            SectionHeader(stringResource(R.string.battery_section))
+            CardGroup {
+                SwitchRow(stringResource(R.string.server_power_saving), s.serverPowerSaving, divider = true, subtitle = stringResource(R.string.server_power_saving_desc)) { v ->
+                    scope.launch { container.settings.setServerPowerSaving(v) }
+                }
+                SwitchRow(stringResource(R.string.web_auto_off), s.webAutoOff, divider = true, subtitle = stringResource(R.string.web_auto_off_desc)) { v ->
+                    scope.launch { container.settings.setWebAutoOff(v) }
+                }
+                SwitchRow(stringResource(R.string.sync_only_charging), s.syncOnlyCharging, subtitle = stringResource(R.string.sync_only_charging_desc)) { v ->
+                    scope.launch { container.settings.setSyncOnlyCharging(v) }
+                }
+            }
+
             SectionHeader(stringResource(R.string.files_section))
             CardGroup {
                 SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }

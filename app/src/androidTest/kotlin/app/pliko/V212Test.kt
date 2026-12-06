@@ -4,6 +4,10 @@ import android.os.SystemClock
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
@@ -70,5 +74,30 @@ class V212Test {
         leaveAndComeBack(3_500)
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("browser_home").fetchSemanticsNodes().isEmpty() }
         waitText("Pamięć urządzenia")
+    }
+
+    @Test
+    fun batterySettingsAreOnByDefaultAndCanBeTurnedOff() {
+        val container = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as PlikoApplication).container
+        val s = container.settings.current
+        assertTrue(s.serverPowerSaving && s.syncOnlyCharging && s.webAutoOff)
+        waitText("Pamięć urządzenia")
+        rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
+        waitText("Ustawienia")
+        rule.onAllNodesWithText("Ustawienia").onFirst().performClick()
+        waitText("Oszczędzanie baterii")
+        rule.onAllNodesWithText("Wyłączaj Web Access po 2 godzinach").onFirst().performScrollTo().performClick()
+        rule.waitUntil(5_000) { !container.settings.current.webAutoOff }
+        screenshot("95-battery-settings")
+        rule.onAllNodesWithText("Wyłączaj Web Access po 2 godzinach").onFirst().performClick()
+        rule.waitUntil(5_000) { container.settings.current.webAutoOff }
+    }
+
+    private fun screenshot(name: String) {
+        rule.waitForIdle()
+        SystemClock.sleep(400)
+        val bmp = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        val dir = File("/sdcard/Download/pliko-ci").apply { mkdirs() }
+        java.io.FileOutputStream(File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
     }
 }

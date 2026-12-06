@@ -128,10 +128,10 @@ class LocalServers(private val context: Context, private val container: AppConta
                     } else null,
                 )
             // Every request (browsing, download, upload, edit) counts as use; see [watchIdleWeb].
-            val server = HttpServer(container.settings.current.webPort, null, app.pliko.core.server.HttpHandler { req ->
+            val server = HttpServer(container.settings.current.webPort, null, ServerPower.track(app.pliko.core.server.HttpHandler { req ->
                 webLastUsed = android.os.SystemClock.elapsedRealtime()
                 try { handler.handle(req) } finally { webLastUsed = android.os.SystemClock.elapsedRealtime() }
-            })
+            }))
             server.start()
             web = server
             webLastUsed = android.os.SystemClock.elapsedRealtime()
@@ -154,7 +154,7 @@ class LocalServers(private val context: Context, private val container: AppConta
             while (true) {
                 kotlinx.coroutines.delay(60_000)
                 if (web?.isRunning != true) break
-                if (android.os.SystemClock.elapsedRealtime() - webLastUsed >= WEB_IDLE_MS) {
+                if (container.settings.current.webAutoOff && android.os.SystemClock.elapsedRealtime() - webLastUsed >= WEB_IDLE_MS) {
                     stopWeb()
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                         app.pliko.util.MainToast.makeText(context, R.string.web_idle_stopped, android.widget.Toast.LENGTH_LONG).show()
@@ -180,10 +180,10 @@ class LocalServers(private val context: Context, private val container: AppConta
         val pw = serverPassword()
         return try {
             if (s.davEnabled && dav?.isRunning != true) {
-                dav = HttpServer(s.davPort, null, WebDavHandler(container.localSource, root, s.serverUser, pw, s.serverReadOnly)).also { it.start() }
+                dav = HttpServer(s.davPort, null, ServerPower.track(WebDavHandler(container.localSource, root, s.serverUser, pw, s.serverReadOnly))).also { it.start() }
             }
             if (s.ftpEnabled && ftp?.isRunning != true) {
-                ftp = FtpServerHost(File(root), s.ftpPort, s.serverUser, pw, allowAnonymous = false, readOnly = s.serverReadOnly).also { it.start() }
+                ftp = FtpServerHost(File(root), s.ftpPort, s.serverUser, pw, allowAnonymous = false, readOnly = s.serverReadOnly, onActivity = { ServerPower.activity() }, onTransfer = { ServerPower.ftpTransfer(it) }).also { it.start() }
             }
             update { it.copy(davRunning = dav?.isRunning == true, ftpRunning = ftp?.isRunning == true, serverPassword = pw, error = null) }
             true

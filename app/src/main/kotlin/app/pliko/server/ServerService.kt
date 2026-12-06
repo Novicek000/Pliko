@@ -20,8 +20,6 @@ import app.pliko.R
 
 /** Keeps the process alive (with a notification) while Web Access or the network drive runs. */
 class ServerService : Service() {
-    private var wifiLock: WifiManager.WifiLock? = null
-    private var wakeLock: PowerManager.WakeLock? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -59,13 +57,8 @@ class ServerService : Service() {
             if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,
         )
         if (web != null && drive != null) runCatching { nm.notify(NOTIFICATION_SECOND, drive) } else nm.cancel(NOTIFICATION_SECOND)
-        if (wifiLock == null) {
-            val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            @Suppress("DEPRECATION")
-            wifiLock = wm.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "pliko:server").apply { acquire() }
-            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "pliko:server").apply { acquire(6 * 60 * 60 * 1000L) }
-        }
+        // Full power only while something is transferred (or always, with power saving off in Settings).
+        ServerPower.serversRunning(this, (application as PlikoApplication).container.settings.current.serverPowerSaving)
         return START_NOT_STICKY
     }
 
@@ -118,8 +111,7 @@ class ServerService : Service() {
 
     override fun onDestroy() {
         getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_SECOND)
-        runCatching { wifiLock?.release() }
-        runCatching { wakeLock?.release() }
+        ServerPower.serversStopped()
         super.onDestroy()
     }
 

@@ -59,13 +59,19 @@ object SyncScheduler {
 
     fun reschedule(context: Context, jobs: List<SyncJob>) {
         val wm = runCatching { WorkManager.getInstance(context) }.getOrNull() ?: return
+        val onlyCharging = (context.applicationContext as? PlikoApplication)?.container?.settings?.current?.syncOnlyCharging ?: true
         for (job in jobs) {
             if (!job.enabled || job.intervalMinutes <= 0) {
                 wm.cancelUniqueWork(name(job.id))
                 continue
             }
             val req = PeriodicWorkRequestBuilder<SyncWorker>(job.intervalMinutes.coerceAtLeast(15).toLong(), TimeUnit.MINUTES)
-                .setConstraints(Constraints.Builder().setRequiredNetworkType(if (job.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED).build())
+                .setConstraints(
+                    Constraints.Builder()
+                        .setRequiredNetworkType(if (job.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
+                        .setRequiresCharging(onlyCharging)
+                        .build(),
+                )
                 .setInputData(workDataOf("job" to job.id))
                 .build()
             wm.enqueueUniquePeriodicWork(name(job.id), ExistingPeriodicWorkPolicy.UPDATE, req)
