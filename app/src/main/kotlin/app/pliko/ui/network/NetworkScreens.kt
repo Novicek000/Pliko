@@ -276,14 +276,15 @@ private fun DiscoveredServers(onPick: (DiscoveredServer) -> Unit) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val scope = rememberCoroutineScope()
-    val found = remember { mutableStateListOf<DiscoveredServer>() }
+    // An immutable list swapped as a whole: results arrive from many scanner threads at once.
+    var found by remember { mutableStateOf(listOf<DiscoveredServer>()) }
     var progress by remember { mutableStateOf<Float?>(null) }
     var noWifi by remember { mutableStateOf(false) }
     var job by remember { mutableStateOf<Job?>(null) }
 
     fun scan() {
         job?.cancel()
-        found.clear()
+        found = emptyList()
         val own = container.localServers.wifiAddress()
         if (own == null) {
             noWifi = true
@@ -296,7 +297,12 @@ private fun DiscoveredServers(onPick: (DiscoveredServer) -> Unit) {
                 val scanner = NetworkScanner()
                 scanner.scan(
                     scanner.subnetHosts(own),
-                    onFound = { s -> scope.launch { if (found.none { it.host == s.host && it.port == s.port }) found.add(s) } },
+                    onFound = { s ->
+                        scope.launch {
+                            val now = found
+                            if (now.none { it.host == s.host && it.port == s.port }) found = now + s
+                        }
+                    },
                     onProgress = { done, total -> progress = done.toFloat() / total },
                 )
             } finally {
