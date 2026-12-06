@@ -90,7 +90,16 @@ private class Boss(var x: Float, var y: Float, val maxHp: Int) {
     var flash = 0f
     var t = 0f
 }
-private class Shot(var x: Float, var y: Float, val vy: Float, val enemy: Boolean, val spin: Float = Random.nextFloat() * 360f)
+private class Shot(var x: Float, var y: Float, val vy: Float, val enemy: Boolean, val spin: Float = Random.nextFloat() * 360f, val vx: Float = 0f)
+
+/** Power-ups dropped by shot-down icons (and the boss). */
+private enum class PowerKind(val color: Color, val label: String) {
+    TRIPLE(Color(0xFF4DA3FF), "3"),
+    RAPID(Color(0xFFFFC93C), "R"),
+    SHIELD(Color(0xFF3DDBB4), "S"),
+    LIFE(Color(0xFFFF5C8A), "+"),
+}
+private class PowerUp(val kind: PowerKind, var x: Float, var y: Float)
 private class Spark(var x: Float, var y: Float, var vx: Float, var vy: Float, var life: Float, val color: Color, val size: Float)
 private class Star(val x: Float, var y: Float, val speed: Float, val size: Float, val alpha: Float)
 private class Floater(val x: Float, var y: Float, val text: String, var life: Float)
@@ -132,6 +141,11 @@ private class Game(private val sounds: GameSounds) {
     val floaters = ArrayList<Floater>()
     val stars = ArrayList<Star>()
     var bonusX = -1f; var bonusDir = 1f; var bonusTimer = 12f
+    val powerUps = ArrayList<PowerUp>()
+    /** Seconds left for each timed power-up. */
+    var tripleTime = 0f
+    var rapidTime = 0f
+    var shieldTime = 0f
 
     val cellW get() = if (cols <= COLS) unit * 1.15f else ((w - unit * 0.8f) / cols).coerceAtMost(unit * 1.15f)
     val cellH get() = unit * 1.1f
@@ -152,7 +166,7 @@ private class Game(private val sounds: GameSounds) {
     val levelSpeed: Float get() = Math.pow(1.007, (level - 1).toDouble()).toFloat()
 
     fun newWave() {
-        enemies.clear(); shots.clear()
+        enemies.clear(); shots.clear(); powerUps.clear()
         boss = null
         if (level % 10 == 0) {
             // Boss level: just the bug.
@@ -182,6 +196,7 @@ private class Game(private val sounds: GameSounds) {
 
     fun start() {
         level = GameDebug.startLevel; score = 0; lives = 3; shipX = 0.5f; targetX = 0.5f
+        tripleTime = 0f; rapidTime = 0f; shieldTime = 0f
         newWave(); sparks.clear(); floaters.clear()
         phase = Phase.PLAYING; phaseTime = 0f; invulnerable = 1.5f
         sounds.play(GameSounds.Fx.START)
@@ -215,9 +230,17 @@ private class Game(private val sounds: GameSounds) {
 
         // Ship fire.
         fireCooldown -= dt
-        if (firing && fireCooldown <= 0f && shots.count { !it.enemy } < 3) {
+        tripleTime = (tripleTime - dt).coerceAtLeast(0f)
+        rapidTime = (rapidTime - dt).coerceAtLeast(0f)
+        shieldTime = (shieldTime - dt).coerceAtLeast(0f)
+        val maxShots = (if (rapidTime > 0f) 6 else 3) * (if (tripleTime > 0f) 3 else 1)
+        if (firing && fireCooldown <= 0f && shots.count { !it.enemy } < maxShots) {
             shots += Shot(shipX * w, shipY - unit * 0.6f, -h * 1.1f, enemy = false)
-            fireCooldown = 0.26f
+            if (tripleTime > 0f) {
+                shots += Shot(shipX * w - unit * 0.25f, shipY - unit * 0.5f, -h * 1.05f, enemy = false, vx = -h * 0.18f)
+                shots += Shot(shipX * w + unit * 0.25f, shipY - unit * 0.5f, -h * 1.05f, enemy = false, vx = h * 0.18f)
+            }
+            fireCooldown = if (rapidTime > 0f) 0.12f else 0.26f
             sounds.play(GameSounds.Fx.SHOOT, 0.6f, 0.95f + Random.nextFloat() * 0.1f)
         }
 
@@ -263,13 +286,29 @@ private class Game(private val sounds: GameSounds) {
             if (bonusX <= 0f || bonusX >= w) { bonusX = -1f; bonusTimer = 14f + Random.nextFloat() * 10f }
         }
 
+        // Falling power-ups: catch them with the ship.
+        powerUps.forEach { it.y += unit * 2.2f * dt }
+        powerUps.removeAll { p ->
+            val caught = abs(p.x - shipX * w) < unit * 0.7f && abs(p.y - shipY) < unit * 0.6f
+            if (caught) collect(p)
+            caught || p.y > h + unit
+        }
+
         // Shots.
-        shots.forEach { it.y += it.vy * dt }
+        shots.forEach { it.y += it.vy * dt; it.x += it.vx * dt }
         val hitShots = HashSet<Shot>()
         for (s in shots) {
             if (s.enemy) {
                 if (invulnerable <= 0f && abs(s.x - shipX * w) < unit * 0.55f && abs(s.y - shipY) < unit * 0.45f) {
-                    hitShots += s; burst(shipX * w, shipY, LogoBlue, 26); loseLife()
+                    hitShots += s
+                    if (shieldTime > 0f) {
+                        // The shield takes the hit instead of the ship.
+                        shieldTime = 0f; invulnerable = 1f; shake = 0.5f
+                        burst(shipX * w, shipY, PowerKind.SHIELD.color, 30)
+                        sounds.play(GameSounds.Fx.HIT, 0.8f, 0.6f)
+                    } else {
+                        burst(shipX * w, shipY, LogoBlue, 26); loseLife()
+                    }
                 }
             } else {
                 enemies.firstOrNull { e -> e.alive && enemyHit(e, s.x, s.y) }?.let { e ->
@@ -280,6 +319,7 @@ private class Game(private val sounds: GameSounds) {
                     score += pts
                     floaters += Floater(ex, ey, "+$pts", 0.8f)
                     sounds.play(GameSounds.Fx.HIT, 0.7f, 0.9f + Random.nextFloat() * 0.25f)
+                    maybeDrop(ex, ey)
                 }
                 val b = boss
                 if (b != null && b.hp > 0 && s !in hitShots && bossHit(b, s.x, s.y)) {
@@ -295,12 +335,17 @@ private class Game(private val sounds: GameSounds) {
                         burst(b.x, b.y, Color(0xFF7BE36B), 90); burst(b.x, b.y, Color(0xFFFF4D5E), 60)
                         shake = 1f
                         sounds.play(GameSounds.Fx.GAME_OVER, 0.8f, 1.6f)
+                        // The boss always leaves a gift behind.
+                        powerUps += PowerUp(PowerKind.LIFE, b.x, b.y)
+                        powerUps += PowerUp(listOf(PowerKind.TRIPLE, PowerKind.RAPID, PowerKind.SHIELD).random(), b.x + unit, b.y)
                     }
                 }
                 if (bonusX >= 0f && abs(s.x - bonusX) < unit * 0.6f && abs(s.y - unit * 1.2f) < unit * 0.45f) {
                     hitShots += s; burst(bonusX, unit * 1.2f, CategoryColors.archives, 30)
                     val pts = 150 * level
                     score += pts; floaters += Floater(bonusX, unit * 1.2f, "+$pts", 1.2f)
+                    // The zip archive always unpacks a power-up.
+                    powerUps += PowerUp(listOf(PowerKind.TRIPLE, PowerKind.RAPID, PowerKind.SHIELD).random(), bonusX, unit * 1.2f)
                     bonusX = -1f; bonusTimer = 16f
                     sounds.play(GameSounds.Fx.BONUS, 0.8f, 1.3f)
                 }
@@ -312,6 +357,35 @@ private class Game(private val sounds: GameSounds) {
             phase = Phase.LEVEL_CLEAR; phaseTime = 0f; shots.clear()
             sounds.play(GameSounds.Fx.LEVEL)
         }
+    }
+
+    /** About one icon in twelve drops a power-up; an extra life is rarer. */
+    private fun maybeDrop(x: Float, y: Float) {
+        if (Random.nextFloat() > 0.085f) return
+        val kind = when (Random.nextInt(10)) {
+            0 -> PowerKind.LIFE
+            in 1..3 -> PowerKind.TRIPLE
+            in 4..6 -> PowerKind.RAPID
+            else -> PowerKind.SHIELD
+        }
+        powerUps += PowerUp(kind, x, y)
+    }
+
+    private fun collect(p: PowerUp) {
+        when (p.kind) {
+            PowerKind.TRIPLE -> tripleTime = 10f
+            PowerKind.RAPID -> rapidTime = 10f
+            PowerKind.SHIELD -> shieldTime = 12f
+            PowerKind.LIFE -> lives = (lives + 1).coerceAtMost(5)
+        }
+        burst(p.x, p.y, p.kind.color, 22)
+        floaters += Floater(p.x, p.y - unit * 0.4f, when (p.kind) {
+            PowerKind.TRIPLE -> "×3"
+            PowerKind.RAPID -> "TURBO"
+            PowerKind.SHIELD -> "TARCZA"
+            PowerKind.LIFE -> "+1 ♥"
+        }, 1.1f)
+        sounds.play(GameSounds.Fx.BONUS, 0.8f, 1.5f)
     }
 
     private fun moveShip(dt: Float) {
@@ -545,12 +619,47 @@ private fun DrawScope.drawGame(g: Game, folder: Path) {
         }
     }
 
+    // Power-ups: glowing capsules with a letter, gently swinging.
+    g.powerUps.forEach { p ->
+        val c = Offset(p.x, p.y)
+        drawCircle(Brush.radialGradient(listOf(p.kind.color.copy(alpha = 0.55f), Color.Transparent), c, g.unit * 0.8f), g.unit * 0.8f, c)
+        rotate(sin(g.time * 5f + p.x) * 14f, c) {
+            drawRoundRect(p.kind.color, Offset(p.x - g.unit * 0.32f, p.y - g.unit * 0.24f), Size(g.unit * 0.64f, g.unit * 0.48f), CornerRadius(g.unit * 0.24f))
+            drawRoundRect(Color.White.copy(alpha = 0.35f), Offset(p.x - g.unit * 0.26f, p.y - g.unit * 0.2f), Size(g.unit * 0.52f, g.unit * 0.14f), CornerRadius(g.unit * 0.07f))
+            drawContext.canvas.nativeCanvas.drawText(
+                p.kind.label, p.x, p.y + g.unit * 0.13f,
+                android.graphics.Paint().apply {
+                    color = android.graphics.Color.WHITE; textSize = g.unit * 0.36f
+                    textAlign = android.graphics.Paint.Align.CENTER; isFakeBoldText = true; isAntiAlias = true
+                },
+            )
+        }
+    }
+
     // Ship (blinks while invulnerable).
     if (g.phase != Phase.GAME_OVER && (g.invulnerable <= 0f || (g.time * 12f).toInt() % 2 == 0)) {
         val tilt = (g.targetX - g.shipX) * 60f
         rotate(tilt.coerceIn(-14f, 14f), Offset(g.shipX * g.w, g.shipY)) {
             drawShip(this, g.shipX * g.w, g.shipY, g.unit, folder, flame = 0.6f + 0.4f * sin(g.time * 40f))
         }
+        // Shield bubble (flickers in its last two seconds).
+        if (g.shieldTime > 0f && (g.shieldTime > 2f || (g.time * 10f).toInt() % 2 == 0)) {
+            val c = Offset(g.shipX * g.w, g.shipY)
+            val pulse = 1f + 0.05f * sin(g.time * 8f)
+            drawCircle(PowerKind.SHIELD.color.copy(alpha = 0.18f), g.unit * 0.85f * pulse, c)
+            drawCircle(PowerKind.SHIELD.color.copy(alpha = 0.8f), g.unit * 0.85f * pulse, c, style = androidx.compose.ui.graphics.drawscope.Stroke(g.unit * 0.06f))
+        }
+    }
+
+    // Active power-ups: small bars along the bottom edge.
+    var slot = 0
+    listOf(PowerKind.TRIPLE to g.tripleTime / 10f, PowerKind.RAPID to g.rapidTime / 10f, PowerKind.SHIELD to g.shieldTime / 12f).forEach { (k, f) ->
+        if (f <= 0f) return@forEach
+        val left = g.unit * 0.4f + slot * g.unit * 1.5f
+        val top = g.h - g.unit * 0.45f
+        drawRoundRect(Color.White.copy(alpha = 0.15f), Offset(left, top), Size(g.unit * 1.3f, g.unit * 0.14f), CornerRadius(g.unit * 0.07f))
+        drawRoundRect(k.color, Offset(left, top), Size(g.unit * 1.3f * f.coerceIn(0f, 1f), g.unit * 0.14f), CornerRadius(g.unit * 0.07f))
+        slot++
     }
 
     // Sparks and score pop-ups.
@@ -566,44 +675,78 @@ private fun DrawScope.drawGame(g: Game, folder: Path) {
     }
 }
 
-/** The boss: a big beetle-like bug with wiggling legs, antennae, glowing eyes and a health bar. */
+/** Two walking frames of the pixel-art boss bug (legs swap every few steps). */
+private val BUG_FRAMES = listOf(
+    listOf(
+        "....R.......R....",
+        ".....D.....D.....",
+        "......D...D......",
+        ".....DDDDDDD.....",
+        "....DEKDDDEKD....",
+        "....DDDDDDDDD....",
+        "D..GGGGGDGGGGG..D",
+        ".DGGLLGGDGGGGGGD.",
+        "..GLLGGGDGGGSSG..",
+        "DDGGGSSGDGGGSSGDD",
+        "..GGGSSGDGGGGGG..",
+        ".DGGGGGGDGGSSGGD.",
+        "D..GGGGGDGGSSG..D",
+        ".....GGGDGGG.....",
+    ),
+    listOf(
+        "...R.........R...",
+        ".....D.....D.....",
+        "......D...D......",
+        ".....DDDDDDD.....",
+        "....DEKDDDEKD....",
+        "....DDDDDDDDD....",
+        ".D.GGGGGDGGGGG.D.",
+        "D.GGLLGGDGGGGGG.D",
+        "..GLLGGGDGGGSSG..",
+        "..GGGSSGDGGGSSG..",
+        "DDGGGSSGDGGGGGGDD",
+        "..GGGGGGDGGSSGG..",
+        ".D.GGGGGDGGSSG.D.",
+        "D....GGGDGGG....D",
+    ),
+)
+
+/** The boss: a big pixel-art bug that walks in two frames, blinks its eyes and flashes white when hit. */
 private fun DrawScope.drawBug(b: Boss, unit: Float) {
-    val x = b.x; val y = b.y
-    val body = lerp(Color(0xFF3FBF4A), Color.White, b.flash * 0.7f)
-    val dark = Color(0xFF1E6B2A)
-    // Legs: three per side, moving in a walking rhythm.
-    for (side in listOf(-1f, 1f)) for (i in 0..2) {
-        val phase = sin(b.t * 10f + i * 2.1f + (if (side > 0) PI.toFloat() else 0f))
-        val sy = y - unit * 0.45f + i * unit * 0.45f
-        val knee = Offset(x + side * unit * 1.75f, sy - unit * 0.25f + phase * unit * 0.12f)
-        drawLine(dark, Offset(x + side * unit * 0.9f, sy), knee, strokeWidth = unit * 0.14f, cap = StrokeCap.Round)
-        drawLine(dark, knee, Offset(knee.x + side * unit * 0.35f, knee.y + unit * 0.55f + phase * unit * 0.1f), strokeWidth = unit * 0.11f, cap = StrokeCap.Round)
+    val frame = BUG_FRAMES[((b.t * 6f).toInt()) % 2]
+    val px = unit * 0.25f
+    val cols = frame[0].length
+    val left = (b.x - cols * px / 2f).let { kotlin.math.floor(it / px) * px }
+    val top = b.y - frame.size * px / 2f - px * 2f
+    val flash = b.flash * 0.75f
+    val eyeOn = (b.t % 2.4f) < 2.25f // a quick blink now and then
+    fun c(base: Color) = lerp(base, Color.White, flash)
+    val palette = mapOf(
+        'G' to c(Color(0xFF3FBF4A)), 'L' to c(Color(0xFF9BF08C)), 'D' to c(Color(0xFF1E6B2A)),
+        'S' to c(Color(0xFF2A8A35)), 'R' to c(Color(0xFFFF4D5E)),
+        'E' to if (eyeOn) Color(0xFFFFE066) else c(Color(0xFF1E6B2A)), 'K' to if (eyeOn) Color.Black else c(Color(0xFF1E6B2A)),
+    )
+    // Soft shadow glow behind the sprite.
+    drawCircle(Brush.radialGradient(listOf(Color(0xFF3FBF4A).copy(alpha = 0.25f), Color.Transparent), Offset(b.x, b.y), unit * 2.6f), unit * 2.6f, Offset(b.x, b.y))
+    frame.forEachIndexed { r, row ->
+        row.forEachIndexed { col, ch ->
+            val color = palette[ch] ?: return@forEachIndexed
+            // Pixels overlap by a hair so no seams show between them.
+            drawRect(color, Offset(left + col * px, top + r * px), Size(px + 0.6f, px + 0.6f))
+        }
     }
-    // Antennae.
-    val wave = sin(b.t * 6f) * unit * 0.15f
-    for (side in listOf(-1f, 1f)) {
-        val tip = Offset(x + side * unit * 0.75f + wave, y - unit * 1.9f)
-        drawLine(dark, Offset(x + side * unit * 0.2f, y - unit * 1.2f), tip, strokeWidth = unit * 0.08f, cap = StrokeCap.Round)
-        drawCircle(Color(0xFFFF4D5E), unit * 0.12f, tip)
-    }
-    // Shell, split down the middle, with spots.
-    drawOval(Brush.radialGradient(listOf(body, dark), Offset(x - unit * 0.3f, y - unit * 0.4f), unit * 2f), Offset(x - unit * 1.1f, y - unit * 0.9f), Size(unit * 2.2f, unit * 2.1f))
-    drawLine(dark, Offset(x, y - unit * 0.85f), Offset(x, y + unit * 1.15f), strokeWidth = unit * 0.07f)
-    listOf(-0.55f to -0.2f, 0.5f to 0.1f, -0.4f to 0.55f, 0.45f to 0.65f).forEach { (dx, dy) ->
-        drawCircle(dark.copy(alpha = 0.7f), unit * 0.17f, Offset(x + dx * unit, y + dy * unit))
-    }
-    // Head and eyes.
-    drawCircle(dark, unit * 0.55f, Offset(x, y - unit * 1.05f))
-    val glow = 0.7f + 0.3f * sin(b.t * 8f)
-    for (side in listOf(-1f, 1f)) {
-        drawCircle(Color(0xFFFFE066).copy(alpha = glow), unit * 0.16f, Offset(x + side * unit * 0.22f, y - unit * 1.1f))
-        drawCircle(Color.Black, unit * 0.06f, Offset(x + side * unit * 0.22f, y - unit * 1.08f))
-    }
-    // Health bar.
+    // Health bar, chunky like the sprite.
     val barW = unit * 3f
-    val top = y - unit * 2.4f
-    drawRoundRect(Color.White.copy(alpha = 0.2f), Offset(x - barW / 2, top), Size(barW, unit * 0.16f), CornerRadius(unit * 0.08f))
-    drawRoundRect(Color(0xFFFF4D5E), Offset(x - barW / 2, top), Size(barW * b.hp / b.maxHp, unit * 0.16f), CornerRadius(unit * 0.08f))
+    val barTop = top - px * 2.2f
+    val segments = 20
+    val filled = kotlin.math.ceil(segments * b.hp.toFloat() / b.maxHp).toInt()
+    val segW = barW / segments
+    for (k in 0 until segments) {
+        drawRect(
+            if (k < filled) Color(0xFFFF4D5E) else Color.White.copy(alpha = 0.18f),
+            Offset(b.x - barW / 2 + k * segW, barTop), Size(segW - px * 0.25f, px * 0.8f),
+        )
+    }
 }
 
 /** The Pliko logo as a ship: the folder body, the node "cockpit" and engine flames. */

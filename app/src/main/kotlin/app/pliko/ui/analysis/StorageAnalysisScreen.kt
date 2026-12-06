@@ -155,7 +155,7 @@ fun StorageAnalysisScreen() {
         if (report == null) {
             HelpText(stringResource(R.string.analysis_help))
             if (state.scanning) {
-                LinearProgressIndicator(color = Pliko.colors.accent, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp))
+                app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(14.dp))
                 HelpText(stringResource(R.string.analysis_scanning, state.scanned))
             } else {
                 PrimaryButton(stringResource(R.string.analysis_start), { state.scan(container, root, scope) })
@@ -217,10 +217,9 @@ fun StorageAnalysisScreen() {
         val progress = state.dupProgress
         when {
             progress != null -> {
-                LinearProgressIndicator(
-                    progress = { if (progress.second == 0) 0f else progress.first.toFloat() / progress.second },
-                    color = Pliko.colors.accent,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                app.pliko.ui.update.PlikoProgress(
+                    if (progress.second == 0) 0f else progress.first.toFloat() / progress.second,
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(14.dp),
                 )
                 HelpText(stringResource(R.string.analysis_dup_checking))
             }

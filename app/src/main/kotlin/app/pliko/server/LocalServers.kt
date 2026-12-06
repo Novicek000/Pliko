@@ -14,6 +14,8 @@ import app.pliko.data.StorageRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
+import kotlinx.coroutines.launch
+import app.pliko.R
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.NetworkInterface
@@ -36,6 +38,11 @@ data class ServersState(
  * Web Access, and "phone as network drive" (FTP + WebDAV).
  */
 class LocalServers(private val context: Context, private val container: AppContainer) {
+    companion object {
+        /** Two hours without use. */
+        const val WEB_IDLE_MS = 2 * 60 * 60 * 1000L
+    }
+
     private val random = SecureRandom()
     private val prefs = context.getSharedPreferences("servers", Context.MODE_PRIVATE)
 
@@ -113,15 +120,22 @@ class LocalServers(private val context: Context, private val container: AppConta
         if (web?.isRunning == true) return true
         val pw = container.settings.current.webCustomPassword.ifBlank { (1..6).map { random.nextInt(10) }.joinToString("") }
         return try {
-            val server = HttpServer(container.settings.current.webPort, null, WebAccessHandler(
+            val handler = WebAccessHandler(
                     container.localSource, roots(), pw,
                     // Deleted from the browser: to "Ostatnio usunięte" when the trash is on (not for Android/data and obb).
                     trash = if (container.settings.current.trashEnabled) {
                         { path -> !container.localSource.isRestricted(path) && container.trash.moveToTrash(path) }
                     } else null,
-                ))
+                )
+            // Every request (browsing, download, upload, edit) counts as use; see [watchIdleWeb].
+            val server = HttpServer(container.settings.current.webPort, null, app.pliko.core.server.HttpHandler { req ->
+                webLastUsed = android.os.SystemClock.elapsedRealtime()
+                try { handler.handle(req) } finally { webLastUsed = android.os.SystemClock.elapsedRealtime() }
+            })
             server.start()
             web = server
+            webLastUsed = android.os.SystemClock.elapsedRealtime()
+            watchIdleWeb()
             update { it.copy(webRunning = true, webPassword = pw, error = null) }
             true
         } catch (e: Exception) {
@@ -130,8 +144,30 @@ class LocalServers(private val context: Context, private val container: AppConta
         }
     }
 
+    @Volatile private var webLastUsed = 0L
+    private var idleJob: kotlinx.coroutines.Job? = null
+
+    /** Web Access switches itself off after [WEB_IDLE_MS] without any request, to save battery. */
+    private fun watchIdleWeb() {
+        idleJob?.cancel()
+        idleJob = container.scope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(60_000)
+                if (web?.isRunning != true) break
+                if (android.os.SystemClock.elapsedRealtime() - webLastUsed >= WEB_IDLE_MS) {
+                    stopWeb()
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        app.pliko.util.MainToast.makeText(context, R.string.web_idle_stopped, android.widget.Toast.LENGTH_LONG).show()
+                    }
+                    break
+                }
+            }
+        }
+    }
+
     @Synchronized
     fun stopWeb() {
+        idleJob?.cancel(); idleJob = null
         web?.stop()
         web = null
         update { it.copy(webRunning = false, webPassword = "") }

@@ -310,12 +310,18 @@ fun BrowserScreen(screen: Screen.Browser) {
 
     // Carrying selected files with a finger (drop into a folder or the other pane).
     val fileDrag = remember { FileDrag() }
-    fileDrag.onDrop = { d ->
-        val from = d.from.source
-        val to = d.to.source
-        if (from != null && to != null) {
-            d.from.clearSelection()
-            controller.transfer(d.items, from, to, d.dir, move = true) { refreshAll() }
+    // After the finger lifts, ask whether to move or copy.
+    var pendingDrop by remember { mutableStateOf<FileDrag.Drop?>(null) }
+    fileDrag.onDrop = { d -> if (d.from.source != null && d.to.source != null) pendingDrop = d }
+    pendingDrop?.let { d ->
+        DropChoiceDialog(d, onDismiss = { pendingDrop = null }) { move ->
+            pendingDrop = null
+            val from = d.from.source
+            val to = d.to.source
+            if (from != null && to != null) {
+                d.from.clearSelection()
+                controller.transfer(d.items, from, to, d.dir, move = move) { refreshAll() }
+            }
         }
     }
     fileDrag.onSpringOpen = { pane, entry ->
@@ -639,7 +645,8 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     // ---------- Dialogs ----------
-    controller.operation?.let { OperationDialog(it, onCancel = { controller.cancel() }) }
+    val opInBackground by app.pliko.transfer.Transfers.background.collectAsState()
+    if (!opInBackground) controller.operation?.let { OperationDialog(it, onCancel = { controller.cancel() }) }
     controller.conflict?.let { ConflictDialog(it) }
     controller.passwordRequest?.let { req -> ArchivePasswordDialog(req) { controller.answerPassword(it) } }
     val src = activeSource

@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -97,5 +98,21 @@ fun CometProgress(progress: Float, accent: Color, track: Color, modifier: Modifi
         val head = Offset(fillW, h / 2f)
         drawCircle(Brush.radialGradient(listOf(bright.copy(alpha = 0.55f + 0.25f * pulse), Color.Transparent), head, h * (0.55f + 0.15f * pulse)), h * (0.55f + 0.15f * pulse), head)
         drawCircle(Color.White, r * (0.55f + 0.15f * pulse), head)
+    }
+}
+
+/**
+ * The comet bar for any running job. With a known [progress] it fills up; without one the
+ * comet keeps flowing back and forth, so every operation in the app looks the same.
+ */
+@Composable
+fun PlikoProgress(progress: Float?, modifier: Modifier = Modifier) {
+    val colors = app.pliko.ui.theme.Pliko.colors
+    if (progress != null) {
+        CometProgress(progress, colors.accent, colors.search, modifier.testTag("comet_progress"))
+    } else {
+        val loop = rememberInfiniteTransition(label = "cometWait")
+        val sweep by loop.animateFloat(0.12f, 0.88f, infiniteRepeatable(tween(1300), RepeatMode.Reverse), label = "sweep")
+        CometProgress(sweep, colors.accent, colors.search, modifier.testTag("comet_progress"))
     }
 }

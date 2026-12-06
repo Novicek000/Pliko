@@ -73,7 +73,7 @@ fun typeLabel(t: ServerType): String = when (t) {
 }
 
 fun openServer(navigator: app.pliko.ui.Navigator, s: ServerConfig) {
-    navigator.push(Screen.Browser("/", s.name, NetworkSources.startPath(s), sourceId = s.sourceId))
+    navigator.openLocation(Screen.Browser("/", s.name, NetworkSources.startPath(s), sourceId = s.sourceId))
 }
 
 @Composable
@@ -309,7 +309,7 @@ private fun DiscoveredServers(onPick: (DiscoveredServer) -> Unit) {
     SectionHeader(stringResource(R.string.discovered_servers))
     val p = progress
     if (p != null) {
-        LinearProgressIndicator(progress = { p }, color = Pliko.colors.accent, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp))
+        app.pliko.ui.update.PlikoProgress(p, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp).height(14.dp))
     }
     when {
         noWifi -> HelpText(stringResource(R.string.no_wifi))

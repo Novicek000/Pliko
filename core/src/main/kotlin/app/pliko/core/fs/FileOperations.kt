@@ -93,11 +93,12 @@ class FileOperations(
         return OperationResult(succeeded, skipped, failed)
     }
 
-    suspend fun delete(source: FileSource, items: List<FileEntry>): OperationResult {
+    suspend fun delete(source: FileSource, items: List<FileEntry>, onItem: (index: Int, entry: FileEntry) -> Unit = { _, _ -> }): OperationResult {
         var ok = 0
         val failed = mutableListOf<Pair<String, String>>()
-        for (item in items) {
+        for ((index, item) in items.withIndex()) {
             coroutineContext.ensureActive()
+            onItem(index, item)
             try {
                 source.delete(item.path)
                 ok++

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drop_title">Przenieść czy skopiować?</string>
+    <string name="drop_message">%1$s do folderu „%2$s”</string>
+    <string name="web_idle_stopped">Web Access wyłączony po 2 godzinach bez użycia</string>
+</resources>

@@ -25,6 +25,15 @@ object Transfers {
     private val _state = MutableStateFlow<TransferState?>(null)
     val state: StateFlow<TransferState?> = _state
 
+    private val _background = MutableStateFlow(false)
+    /** True after "W tle": the operation dialog is hidden and a small bar shows progress on every screen. */
+    val background: StateFlow<Boolean> = _background
+
+    fun sendToBackground() { _background.value = true }
+
+    /** Tapping the small bar shows the full progress dialog again. */
+    fun bringToFront() { _background.value = false }
+
     @Volatile private var cancelAction: (() -> Unit)? = null
     @Volatile private var lastMessage: String? = null
     private var nextId = 1L
@@ -36,6 +45,7 @@ object Transfers {
         cancelAction = onCancel
         if (current == null || current.finished) {
             lastMessage = null
+            _background.value = false
             _state.value = TransferState(nextId++, title, currentName, fraction)
             if (enabled(context)) {
                 runCatching { ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java)) }
@@ -55,6 +65,7 @@ object Transfers {
         val current = _state.value ?: return
         if (current.finished) return
         cancelAction = null
+        _background.value = false
         _state.value = current.copy(finished = true, result = lastMessage)
     }
 

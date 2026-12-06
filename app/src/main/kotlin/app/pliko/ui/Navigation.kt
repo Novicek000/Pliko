@@ -79,6 +79,7 @@ class Navigator {
 
     fun pop(): Boolean {
         if (stack.size <= 1) return false
+        paneRequest?.let { if (stack.size <= it.first + 1) paneRequest = null }
         clearRetained(stack.lastIndex)
         stack.removeAt(stack.lastIndex)
         return true
@@ -111,6 +112,30 @@ class Navigator {
         val id = nextRequest++
         pickCallbacks[id] = onPicked
         push(Screen.FolderPicker(title, id))
+    }
+
+    // ---- A split-view pane choosing Sieć / Chmura: the server picked there opens in that pane.
+    private var paneRequest: Pair<Int, (Location) -> Unit>? = null
+
+    /** Opens [screen] (network or cloud list) so that picking a location fills the pane instead of opening a new screen. */
+    fun pushForPane(screen: Screen, onPicked: (Location) -> Unit) {
+        paneRequest = stack.size to onPicked
+        push(screen)
+    }
+
+    /**
+     * Opens a browser location: inside the split pane that asked for it (see [pushForPane]),
+     * otherwise as a new screen.
+     */
+    fun openLocation(b: Screen.Browser) {
+        val req = paneRequest
+        paneRequest = null
+        if (req != null && stack.size == req.first + 1 && b.archive == null) {
+            pop()
+            req.second(Location(b.sourceId, b.rootPath, b.rootLabel, b.startPath))
+        } else {
+            push(b)
+        }
     }
 
     fun deliverPick(requestId: Long, location: Location) {

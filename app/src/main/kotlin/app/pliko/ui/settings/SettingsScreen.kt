@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import kotlin.math.roundToInt
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -287,24 +288,42 @@ fun SettingsScreen() {
             CardGroup {
                 SwitchRow(stringResource(R.string.trash_setting), s.trashEnabled, divider = true) { v -> scope.launch { container.settings.setTrashEnabled(v) } }
                 if (s.trashEnabled) {
-                    // How long deleted items are kept.
-                    androidx.compose.foundation.layout.Column(Modifier.padding(top = 10.dp)) {
-                        Text(
-                            stringResource(R.string.trash_days_title), color = Pliko.colors.text,
-                            style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(horizontal = 20.dp),
+                    // How long deleted items are kept: a slider over 1, 2, 7, 15, 30, 60, 90 days.
+                    val dayOptions = remember { listOf(1, 2, 7, 15, 30, 60, 90) }
+                    var dayIndex by remember(s.trashDays) {
+                        mutableStateOf(dayOptions.indexOf(s.trashDays).takeIf { it >= 0 } ?: dayOptions.indexOf(30))
+                    }
+                    androidx.compose.foundation.layout.Column(Modifier.padding(top = 12.dp)) {
+                        androidx.compose.foundation.layout.Row(
+                            Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                stringResource(R.string.trash_days_title), color = Pliko.colors.text,
+                                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                app.pliko.util.Format.days(context, dayOptions[dayIndex]), color = Pliko.colors.accent,
+                                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.testTag("trash_days_value"),
+                            )
+                        }
+                        androidx.compose.material3.Slider(
+                            value = dayIndex.toFloat(),
+                            onValueChange = { dayIndex = it.roundToInt().coerceIn(0, dayOptions.lastIndex) },
+                            onValueChangeFinished = { scope.launch { container.settings.setTrashDays(dayOptions[dayIndex]) } },
+                            valueRange = 0f..dayOptions.lastIndex.toFloat(),
+                            steps = dayOptions.size - 2,
+                            colors = androidx.compose.material3.SliderDefaults.colors(
+                                thumbColor = Pliko.colors.accent, activeTrackColor = Pliko.colors.accent,
+                                inactiveTrackColor = Pliko.colors.search,
+                                activeTickColor = Pliko.colors.onAccent.copy(alpha = 0.6f), inactiveTickColor = Pliko.colors.textSecondary.copy(alpha = 0.5f),
+                            ),
+                            modifier = Modifier.padding(horizontal = 14.dp).testTag("trash_days"),
                         )
-                        app.pliko.ui.components.ChipChoice(
-                            options = listOf(1, 2, 7, 15, 30, 60, 90).map { it to app.pliko.util.Format.days(context, it) },
-                            selected = s.trashDays,
-                            onSelect = { d -> scope.launch { container.settings.setTrashDays(d) } },
-                            modifier = Modifier.testTag("trash_days"),
-                        )
-                        androidx.compose.material3.HorizontalDivider(Modifier.padding(top = 6.dp, start = 20.dp, end = 20.dp), color = Pliko.colors.divider)
+                        androidx.compose.material3.HorizontalDivider(Modifier.padding(top = 2.dp, start = 20.dp, end = 20.dp), color = Pliko.colors.divider)
                     }
                 }
-                ListRow(stringResource(R.string.recently_deleted), { navigator.push(Screen.Trash) }, showDivider = true)
-                ListRow(stringResource(R.string.private_safe), { navigator.push(Screen.Vault) }, showDivider = true)
                 SwitchRow(stringResource(R.string.transfer_notifications), s.transferNotifications, divider = true, subtitle = stringResource(R.string.transfer_notifications_desc)) { v ->
                     scope.launch { container.settings.setTransferNotifications(v) }
                 }

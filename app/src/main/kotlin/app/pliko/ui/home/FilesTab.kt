@@ -207,11 +207,11 @@ fun FilesTab(
             CardGroup {
                 ListRow(
                     title = stringResource(R.string.network), subtitle = stringResource(R.string.network_desc),
-                    onClick = { navigator.push(Screen.Network) }, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
+                    onClick = { if (picker != null) navigator.pushForPane(Screen.Network, picker) else navigator.push(Screen.Network) }, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
                 )
                 ListRow(
                     title = stringResource(R.string.cloud), subtitle = stringResource(R.string.cloud_desc),
-                    onClick = { navigator.push(Screen.Cloud) }, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
+                    onClick = { if (picker != null) navigator.pushForPane(Screen.Cloud, picker) else navigator.push(Screen.Cloud) }, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
                 )
                 val systemLabel = stringResource(R.string.system_files)
                 ListRow(

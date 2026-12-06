@@ -20,6 +20,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Rule
@@ -127,6 +129,10 @@ class V2Test {
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("drag_stack").fetchSemanticsNodes().isNotEmpty() }
         screenshot("83-drag-files")
         rule.onRoot().performTouchInput { up() }
+        // Lifting the finger asks: move or copy?
+        waitTag("drop_choice")
+        screenshot("90-drop-choice")
+        rule.onNodeWithTag("drop_move").performClick()
         rule.waitUntil(15_000) { File(DIR, "Cel/przenies.txt").exists() && !File(DIR, "przenies.txt").exists() }
     }
 
@@ -145,12 +151,16 @@ class V2Test {
         rule.onAllNodesWithText("Ustawienia").onFirst().performClick()
         waitText("Kolor akcentu")
         rule.onNodeWithTag("trash_days").performScrollTo()
-        rule.onAllNodesWithText("7 dniach").onFirst().performScrollTo().performClick()
+        // A slider over 1, 2, 7, 15, 30, 60, 90 days: position 2 = 7 days.
+        rule.onNodeWithTag("trash_days").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(2f) }
         val container = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as PlikoApplication).container
         rule.waitUntil(5_000) { container.settings.current.trashDays == 7 }
+        rule.onNodeWithTag("trash_days_value").assertTextEquals("7 dniach")
         screenshot("85-settings-trash-days")
-        rule.onAllNodesWithText("30 dniach").onFirst().performScrollTo().performClick()
+        rule.onNodeWithTag("trash_days").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(4f) }
         rule.waitUntil(5_000) { container.settings.current.trashDays == 30 }
+        // Trash and vault live on the home screen only.
+        assertTrue(rule.onAllNodesWithText("Prywatny sejf").fetchSemanticsNodes().isEmpty())
         rule.onNodeWithTag("shizuku_switch").performScrollTo()
         screenshot("86-settings-access")
         rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()

@@ -1,6 +1,10 @@
 package app.pliko.ui.browser
 
 import androidx.compose.foundation.clickable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -141,11 +145,10 @@ private fun ChoiceRow(text: String, onClick: () -> Unit) {
 
 /**
  * Progress of a copy/move/pack/unpack: Pliko card with the comet bar from the update screen.
- * "W tle" sends the app to the background; progress continues in the notification.
+ * "W tle" hides the dialog so the user can keep working; a small bar (and the notification) shows the progress.
  */
 @Composable
 fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
-    val context = LocalContext.current
     val colors = Pliko.colors
     androidx.compose.ui.window.Dialog(onDismissRequest = {}, properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Column(
@@ -168,14 +171,7 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(18.dp))
-            if (op.fraction != null) {
-                app.pliko.ui.update.CometProgress(op.fraction, colors.accent, colors.search, Modifier.fillMaxWidth().height(14.dp))
-            } else {
-                LinearProgressIndicator(
-                    color = colors.accent, trackColor = colors.search,
-                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(androidx.compose.foundation.shape.CircleShape),
-                )
-            }
+            app.pliko.ui.update.PlikoProgress(op.fraction, Modifier.fillMaxWidth().height(14.dp))
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 androidx.compose.material3.Button(
@@ -185,7 +181,7 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
                     modifier = Modifier.weight(1f).height(48.dp),
                 ) { Text(stringResource(R.string.cancel)) }
                 androidx.compose.material3.Button(
-                    onClick = { (context as? android.app.Activity)?.moveTaskToBack(true) },
+                    onClick = { app.pliko.transfer.Transfers.sendToBackground() },
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                     colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent),
                     modifier = Modifier.weight(1f).height(48.dp).testTag("operation_background"),
@@ -267,5 +263,92 @@ suspend fun requestFocusSafely(focus: FocusRequester) {
     repeat(20) {
         if (runCatching { focus.requestFocus() }.isSuccess) return
         kotlinx.coroutines.delay(25)
+    }
+}
+
+/**
+ * Small floating card for an operation sent to the background: comet bar, name, and buttons to
+ * bring the full dialog back or cancel. Shown over every screen.
+ */
+@Composable
+fun BackgroundOperationBar(modifier: Modifier = Modifier) {
+    val state by app.pliko.transfer.Transfers.state.collectAsState()
+    val background by app.pliko.transfer.Transfers.background.collectAsState()
+    val s = state
+    val visible = background && s != null && !s.finished
+    androidx.compose.animation.AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = androidx.compose.animation.slideInVertically { it } + androidx.compose.animation.fadeIn(),
+        exit = androidx.compose.animation.slideOutVertically { it } + androidx.compose.animation.fadeOut(),
+    ) {
+        val colors = Pliko.colors
+        val shown = remember { mutableStateOf(s) }
+        if (s != null && !s.finished) shown.value = s
+        val st = shown.value ?: return@AnimatedVisibility
+        Column(
+            Modifier.padding(horizontal = 16.dp).widthIn(max = 520.dp).fillMaxWidth()
+                .shadow(10.dp, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).background(colors.card)
+                .clickable { app.pliko.transfer.Transfers.bringToFront() }
+                .padding(start = 16.dp, end = 6.dp, top = 8.dp, bottom = 10.dp)
+                .testTag("background_operation"),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(st.title, color = colors.text, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
+                    Text(st.currentName, color = colors.textSecondary, fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                }
+                st.fraction?.let { Text("${(it * 100).toInt().coerceIn(0, 100)}%", color = colors.accent, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) }
+                androidx.compose.material3.IconButton(onClick = { app.pliko.transfer.Transfers.cancel() }) {
+                    Icon(androidx.compose.material.icons.Icons.Default.Close, stringResource(R.string.cancel), tint = colors.textSecondary)
+                }
+            }
+            app.pliko.ui.update.PlikoProgress(st.fraction, Modifier.padding(end = 10.dp).fillMaxWidth().height(12.dp))
+        }
+    }
+}
+
+/** After dropping dragged files: move them or copy them? */
+@Composable
+fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, onChoose: (move: Boolean) -> Unit) {
+    val context = LocalContext.current
+    val colors = Pliko.colors
+    val target = app.pliko.core.fs.PathUtils.name(drop.dir).ifEmpty { drop.dir }
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp)).background(colors.card)
+                .padding(horizontal = 22.dp, vertical = 20.dp).testTag("drop_choice"),
+        ) {
+            Text(stringResource(R.string.drop_title), color = colors.text, fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                stringResource(R.string.drop_message, Format.items(context, drop.items.size), target),
+                color = colors.textSecondary, fontSize = 15.sp,
+            )
+            Spacer(Modifier.height(18.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                DropChoice(androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), true, Modifier.weight(1f).testTag("drop_move")) { onChoose(true) }
+                DropChoice(androidx.compose.material.icons.Icons.Default.ContentCopy, stringResource(R.string.act_copy), false, Modifier.weight(1f).testTag("drop_copy")) { onChoose(false) }
+            }
+            Spacer(Modifier.height(6.dp))
+            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.cancel)) }
+        }
+    }
+}
+
+@Composable
+private fun DropChoice(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val colors = Pliko.colors
+    Column(
+        modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
+            .background(if (primary) colors.accent else colors.search)
+            .clickable(onClick = onClick)
+            .padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(icon, null, tint = if (primary) colors.onAccent else colors.accent, modifier = Modifier.size(28.dp))
+        Spacer(Modifier.height(6.dp))
+        Text(label, color = if (primary) colors.onAccent else colors.text, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
     }
 }

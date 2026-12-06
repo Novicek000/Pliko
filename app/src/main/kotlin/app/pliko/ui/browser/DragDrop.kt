@@ -53,7 +53,7 @@ import kotlin.math.roundToInt
 /**
  * Dragging selected files: hold a selected item and the whole selection sticks to the finger.
  * Holding it over a folder for a moment opens that folder (also in the other pane of split view),
- * and lifting the finger moves the items into the folder under it or into the pane's current folder.
+ * and lifting the finger asks whether to move or copy the items into the folder under it or into the pane's current folder.
  */
 class FileDrag {
     var items by mutableStateOf<List<FileEntry>>(emptyList())
@@ -215,36 +215,78 @@ fun FileDragHost(drag: FileDrag, modifier: Modifier = Modifier, content: @Compos
     }
 }
 
+/** A card of the floating stack: a little spring that chases the card in front of it (the first one chases the finger). */
+private class Follower(var pos: Offset) {
+    var vel = Offset.Zero
+}
+
 @Composable
 private fun DragStack(drag: FileDrag, host: LayoutCoordinates?) {
     val density = LocalDensity.current
     val origin = host?.takeIf { it.isAttached }?.localToRoot(Offset.Zero) ?: Offset.Zero
+    val originState = androidx.compose.runtime.rememberUpdatedState(origin)
     val pop = remember { Animatable(0.6f) }
-    LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 500f)) }
+    LaunchedEffect(Unit) { pop.animateTo(1.06f, spring(dampingRatio = 0.45f, stiffness = 420f)) }
     val sizePx = with(density) { 64.dp.toPx() }
-    val p = drag.pointer - origin
-    val first = drag.items.firstOrNull() ?: return
-    Box(
-        Modifier
-            .offset { IntOffset((p.x - sizePx * 0.5f).roundToInt(), (p.y - sizePx * 1.1f).roundToInt()) }
-            .graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = -4f }
-            .testTag("drag_stack"),
-    ) {
-        if (drag.items.size > 1) {
-            Box(
-                Modifier.size(64.dp).graphicsLayer { rotationZ = 10f; translationX = 8f }
-                    .shadow(6.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(Pliko.colors.card),
-            )
+    val shown = drag.items.take(3)
+    if (shown.isEmpty()) return
+    // Each card follows the one in front with a soft spring, so the stack stretches and sways
+    // behind the finger and settles back into a pile when the finger stops.
+    val cards = remember { List(3) { Follower(drag.pointer - origin) } }
+    var frame by remember { mutableStateOf(0L) }
+    LaunchedEffect(Unit) {
+        var last = 0L
+        while (true) {
+            androidx.compose.runtime.withFrameNanos { now ->
+                val dt = if (last == 0L) 0.016f else ((now - last) / 1e9f).coerceIn(0.001f, 0.04f)
+                last = now
+                var target = drag.pointer - originState.value
+                cards.forEachIndexed { i, c ->
+                    val k = if (i == 0) 900f else 420f
+                    val damping = 2f * kotlin.math.sqrt(k) * (if (i == 0) 0.72f else 0.62f)
+                    val acc = (target - c.pos) * k - c.vel * damping
+                    c.vel += acc * dt
+                    c.pos += c.vel * dt
+                    target = c.pos
+                }
+                frame = now
+            }
         }
+    }
+    fun tilt(c: Follower) = (c.vel.x * 0.012f).coerceIn(-18f, 18f)
+    // Back cards first, so the lead card is drawn on top.
+    for (i in shown.indices.reversed()) {
+        val c = cards[i]
+        val entry = shown[i]
+        val lead = i == 0
         Box(
-            Modifier.size(64.dp).shadow(10.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
-                .background(Pliko.colors.card).border(2.dp, Pliko.colors.accent, RoundedCornerShape(16.dp)),
-            contentAlignment = Alignment.Center,
-        ) { FileIcon(first, 44.dp) }
-        Box(
-            Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-8).dp).size(26.dp).clip(CircleShape).background(Pliko.colors.accent),
-            contentAlignment = Alignment.Center,
-        ) { Text(drag.items.size.toString(), color = Color.White, fontSize = 13.sp) }
+            Modifier
+                .offset {
+                    frame // re-place on every animation frame
+                    IntOffset((c.pos.x - sizePx * 0.5f).roundToInt(), (c.pos.y - sizePx * 1.1f).roundToInt())
+                }
+                .graphicsLayer {
+                    frame
+                    val sc = pop.value * (if (lead) 1f else 0.94f - 0.04f * i)
+                    scaleX = sc; scaleY = sc
+                    rotationZ = tilt(c) + (if (lead) -4f else 6f * i)
+                    alpha = if (lead) 1f else 0.92f
+                }
+                .then(if (lead) Modifier.testTag("drag_stack") else Modifier),
+        ) {
+            Box(
+                Modifier.size(64.dp).shadow(if (lead) 14.dp else 6.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
+                    .background(Pliko.colors.card)
+                    .then(if (lead) Modifier.border(2.dp, Pliko.colors.accent, RoundedCornerShape(16.dp)) else Modifier),
+                contentAlignment = Alignment.Center,
+            ) { FileIcon(entry, 44.dp) }
+            if (lead) {
+                Box(
+                    Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-8).dp).size(26.dp).clip(CircleShape).background(Pliko.colors.accent),
+                    contentAlignment = Alignment.Center,
+                ) { Text(drag.items.size.toString(), color = Color.White, fontSize = 13.sp) }
+            }
+        }
     }
     // Highlight of the folder the stack would drop into.
     drag.hover?.let { h ->

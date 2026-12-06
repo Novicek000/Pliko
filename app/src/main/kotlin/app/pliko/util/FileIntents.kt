@@ -28,8 +28,15 @@ object FileIntents {
 
     /** Opens a local file: text files in Pliko's editor, everything else with another app. */
     fun openLocal(context: Context, navigator: app.pliko.ui.Navigator, entry: FileEntry) {
-        if (app.pliko.core.text.TextFiles.isText(entry.name)) navigator.push(app.pliko.ui.Screen.TextEditor("local", entry.path, entry.name))
-        else open(context, entry)
+        when {
+            app.pliko.core.text.TextFiles.isText(entry.name) -> navigator.push(app.pliko.ui.Screen.TextEditor("local", entry.path, entry.name))
+            // Archives (ZIP, 7z, RAR...) open inside Pliko, not in another app.
+            app.pliko.ui.browser.opensAsArchive(entry.name) -> {
+                val parent = File(entry.path).parentFile
+                navigator.push(app.pliko.ui.Screen.Browser(parent?.absolutePath ?: "/", parent?.name ?: "/", autoOpen = entry.path))
+            }
+            else -> open(context, entry)
+        }
     }
 
     fun open(context: Context, entry: FileEntry, chooser: Boolean = false) {

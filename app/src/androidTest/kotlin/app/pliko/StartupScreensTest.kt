@@ -77,15 +77,13 @@ class StartupScreensTest {
         assertTrue(notes.map { it.version }.toString(), notes.size >= 2 && notes.first().version == BuildConfig.VERSION_NAME.substringBefore('-'))
         var closed = false
         rule.setContent {
-            PlikoTheme(Color(Settings.DEFAULT_ACCENT), ThemeMode.DARK) { WhatsNewScreen(notes) { closed = true } }
+            PlikoTheme(Color(Settings.DEFAULT_ACCENT), ThemeMode.DARK) { WhatsNewScreen(notes, celebrate = true) { closed = true } }
         }
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Zaczynamy").fetchSemanticsNodes().isNotEmpty() }
         SystemClock.sleep(1800)
         screenshot("50-whats-new-dark")
-        // A whole release (2.0) celebrates with fireworks.
-        if (app.pliko.ui.intro.isMajorRelease(notes.first().version)) {
-            assertTrue(rule.onAllNodesWithTag("fireworks").fetchSemanticsNodes().isNotEmpty())
-        }
+        // Every update celebrates with fireworks.
+        assertTrue(rule.onAllNodesWithTag("fireworks").fetchSemanticsNodes().isNotEmpty())
         rule.onAllNodesWithText("Zaczynamy").onFirst().performClick()
         rule.waitUntil(5_000) { closed }
     }

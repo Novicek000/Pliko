@@ -186,7 +186,7 @@ fun CloudScreen() {
                     ListRow(
                         title = a.name,
                         subtitle = listOfNotNull(a.email.ifBlank { null } ?: a.serverUrl.ifBlank { null }, quotas[a.id]).joinToString(" · ").ifBlank { null },
-                        onClick = { navigator.push(Screen.Browser("/", a.name, sourceId = a.sourceId)) },
+                        onClick = { navigator.openLocation(Screen.Browser("/", a.name, sourceId = a.sourceId)) },
                         leading = { IconTile(providerIcon(a.provider), providerColor(a.provider)) },
                         trailing = {
                             Box {

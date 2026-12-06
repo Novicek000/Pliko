@@ -78,7 +78,7 @@ private sealed interface NoteRow {
 
 /** Full-screen "What's new" with an animated header and items that slide in one after another. */
 @Composable
-fun WhatsNewScreen(notes: List<ReleaseNotes>, onClose: () -> Unit) {
+fun WhatsNewScreen(notes: List<ReleaseNotes>, celebrate: Boolean = false, onClose: () -> Unit) {
     val colors = Pliko.colors
     val logo = remember { Animatable(0f) }
     LaunchedEffect(Unit) { logo.animateTo(1f, tween(900, easing = LinearEasing)) }
@@ -88,9 +88,9 @@ fun WhatsNewScreen(notes: List<ReleaseNotes>, onClose: () -> Unit) {
     val version = notes.firstOrNull()?.version ?: BuildConfig.VERSION_NAME.substringBefore('-')
 
     Box(Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
-    // Full-width glow; on a whole release (2.0, 3.0…) fireworks go off behind everything.
+    // Full-width glow; right after an update fireworks go off behind everything.
     Box(Modifier.fillMaxWidth().height(380.dp).background(Brush.verticalGradient(listOf(colors.accent.copy(alpha = 0.20f), colors.background))))
-    if (isMajorRelease(version)) Fireworks(Modifier.fillMaxSize())
+    if (celebrate) Fireworks(Modifier.fillMaxSize())
     Column(Modifier.widthIn(max = 680.dp).fillMaxSize().testTag("whats_new")) {
         Box(
             Modifier.fillMaxWidth()

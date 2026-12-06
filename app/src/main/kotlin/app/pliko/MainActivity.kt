@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.toArgb
@@ -123,6 +124,8 @@ class MainActivity : FragmentActivity() {
     }
 
     companion object {
+        /** The app's navigator, for instrumentation tests only. */
+        @Volatile var debugNavigator: Navigator? = null
         const val EXTRA_SCREEN = "app.pliko.SCREEN"
         const val SCREEN_WEB = "web_access"
         const val SCREEN_DRIVE = "network_drive"
@@ -132,7 +135,7 @@ class MainActivity : FragmentActivity() {
 private enum class Phase { INTRO, ONBOARDING, WHATS_NEW, APP }
 
 /**
- * Intro animation (first start, or every start when enabled in Settings), first setup
+ * Intro animation (first start, after every update, or every start when enabled in Settings), first setup
  * (file access, notifications) and "What's new" after an update, then the app.
  */
 @androidx.compose.runtime.Composable
@@ -146,7 +149,8 @@ private fun Startup(settings: Settings, freshStart: Boolean, content: @androidx.
         val notes = if (settings.lastSeenVersion == null && (settings.onboardingDone || !existingUser)) emptyList<String>()
         else app.pliko.ui.intro.ReleaseNotesRepository.sinceLastSeen(context, settings.lastSeenVersion).map { it.version }
         ArrayList(listOf(
-            (!settings.onboardingDone || (settings.introEveryLaunch && freshStart)).toString(),
+            // The intro also plays once after every update (before "What's new").
+            (!settings.onboardingDone || (settings.introEveryLaunch && freshStart) || notes.isNotEmpty()).toString(),
             (!settings.onboardingDone).toString(),
         ) + notes)
     }
@@ -174,7 +178,7 @@ private fun Startup(settings: Settings, freshStart: Boolean, content: @androidx.
                 scope.launch { container.settings.setOnboardingDone(true) }
                 phase = next(Phase.ONBOARDING)
             }
-            Phase.WHATS_NEW -> app.pliko.ui.intro.WhatsNewScreen(notes) {
+            Phase.WHATS_NEW -> app.pliko.ui.intro.WhatsNewScreen(notes, celebrate = true) {
                 scope.launch { container.settings.setLastSeenVersion(BuildConfig.VERSION_NAME) }
                 phase = Phase.APP
             }
@@ -214,6 +218,7 @@ private fun App(
         return
     }
     val navigator = remember { Navigator() }
+    MainActivity.debugNavigator = navigator
     val motion = app.pliko.ui.theme.Motion(settings.animationStyle, settings.animationSpeed, settings.animationsEnabled)
     CompositionLocalProvider(LocalNavigator provides navigator, app.pliko.ui.theme.LocalMotion provides motion) {
         BackHandler(enabled = navigator.stack.size > 1) { navigator.pop() }
@@ -240,6 +245,7 @@ private fun App(
                 navigator.push(Screen.Browser(dir, file.parentFile?.name ?: "/", autoOpen = file.absolutePath))
             }
         }
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             // In landscape the navigation bar / camera cutout sit at the sides: keep content clear of them.
             modifier = Modifier.fillMaxSize().background(app.pliko.ui.theme.Pliko.colors.background).windowInsetsPadding(
@@ -287,6 +293,11 @@ private fun App(
                     }
                 }
             }
+        }
+        // An operation sent to the background ("W tle") keeps showing its progress here, on every screen.
+        app.pliko.ui.browser.BackgroundOperationBar(
+            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 76.dp),
+        )
         }
     }
     update?.let { UpdateDialog(it) { update = null } }

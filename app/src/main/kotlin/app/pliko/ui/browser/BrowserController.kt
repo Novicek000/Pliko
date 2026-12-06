@@ -58,6 +58,8 @@ class BrowserController(
     var passwordRequest by mutableStateOf<PasswordRequest?>(null)
         private set
     private var job: Job? = null
+    /** File operations outlive the screen, so "W tle" lets the user keep browsing (even elsewhere). */
+    private val opScope = CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate)
     private val edits = mutableListOf<RemoteEdit>()
 
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
@@ -81,7 +83,7 @@ class BrowserController(
         onDone: () -> Unit,
     ) {
         if (items.isEmpty()) return
-        job = scope.launch(Dispatchers.Main.immediate) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
             var remembered: ConflictChoice? = null
             val title = if (move) R.string.moving else R.string.copying
             operation = OperationUi(title, 0f, items.first().name)
@@ -140,17 +142,23 @@ class BrowserController(
 
     fun delete(items: List<FileEntry>, source: FileSource, onDone: () -> Unit) {
         val trash = usesTrash(source, items)
-        job = scope.launch(Dispatchers.Main.immediate) {
-            operation = OperationUi(R.string.deleting, null, items.firstOrNull()?.name ?: "")
+        job = opScope.launch(Dispatchers.Main.immediate) {
+            operation = OperationUi(R.string.deleting, 0f, items.firstOrNull()?.name ?: "")
+            val total = items.size.coerceAtLeast(1)
             try {
                 val result = withContext(Dispatchers.IO) {
                     if (trash) {
-                        val rest = items.filterNot { container.trash.moveToTrash(it.path) }
+                        val rest = items.filterIndexed { i, it ->
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            operation = OperationUi(R.string.deleting, i.toFloat() / total, it.name)
+                            !container.trash.moveToTrash(it.path)
+                        }
                         container.fileOperations.delete(source, rest)
                     } else {
-                        container.fileOperations.delete(source, items)
+                        container.fileOperations.delete(source, items) { i, e -> operation = OperationUi(R.string.deleting, i.toFloat() / total, e.name) }
                     }
                 }
+                operation = OperationUi(R.string.deleting, 1f, items.lastOrNull()?.name ?: "")
                 if (source.id == "local") items.forEach { container.tags.pathRemoved(it.path) }
                 if (result.failed.isEmpty()) toast(if (trash) R.string.done_trash else R.string.done_delete)
                 else toast(R.string.op_failed, result.failed.joinToString { it.first })
@@ -214,7 +222,7 @@ class BrowserController(
             onReady(java.io.File(entry.path))
             return
         }
-        job = scope.launch(Dispatchers.Main.immediate) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
             operation = OperationUi(R.string.downloading, 0f, entry.name)
             try {
                 val file = withArchivePassword(source) { withContext(Dispatchers.IO) {
@@ -330,7 +338,7 @@ class BrowserController(
     /** Extracts [selection] (archive paths, null = all) of an opened archive into [targetDir] of [target]. */
     fun extract(archiveSourceId: String, selection: List<String>?, target: FileSource, targetDir: String, onDone: () -> Unit) {
         val archive = container.sources.get(archiveSourceId) as? app.pliko.core.archive.ArchiveFileSource ?: return
-        job = scope.launch(Dispatchers.Main.immediate) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
             var remembered: ConflictChoice? = null
             operation = OperationUi(R.string.extracting, 0f, "")
             try {
@@ -387,7 +395,7 @@ class BrowserController(
         password: String?,
         onDone: () -> Unit,
     ) {
-        job = scope.launch(Dispatchers.Main.immediate) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
             operation = OperationUi(R.string.compressing, 0f, name)
             val tmp = java.io.File(context.cacheDir, "compress/" + System.nanoTime() + "/" + name)
             try {
@@ -419,7 +427,7 @@ class BrowserController(
 
     fun moveToVault(source: FileSource, items: List<FileEntry>, onDone: () -> Unit) {
         val files = items.filter { !it.isDirectory }
-        job = scope.launch(Dispatchers.Main.immediate) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
             operation = OperationUi(R.string.moving_to_vault, 0f, files.firstOrNull()?.name ?: "")
             var failed = 0
             try {

@@ -380,7 +380,7 @@ private fun VaultContent() {
         }
         ChipChoice(VaultTab.entries.map { it to stringResource(it.label) }, tab, { tab = it })
         progress?.let {
-            LinearProgressIndicator(color = Pliko.colors.accent, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp))
+            app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).height(14.dp))
             Text(it, color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 20.dp), maxLines = 1)
         }
         if (shown.isEmpty()) {

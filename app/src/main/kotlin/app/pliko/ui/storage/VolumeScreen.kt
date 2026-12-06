@@ -226,7 +226,7 @@ fun VolumeScreen(screen: Screen.Volume) {
             onDismissRequest = {},
             confirmButton = {},
             title = { Text(text) },
-            text = { LinearProgressIndicator(color = Pliko.colors.accent, modifier = Modifier.fillMaxWidth()) },
+            text = { app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().height(14.dp)) },
         )
     }
 
