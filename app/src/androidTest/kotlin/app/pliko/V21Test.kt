@@ -74,7 +74,8 @@ class V21Test {
         // Straight into the test folder, as opening a folder from anywhere does.
         waitText("Pamięć urządzenia")
         rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Browser(DIR, "AAC_Pliko21")) }
-        waitText("notatka.txt", 20_000)
+        // Folders come first; files are sorted by size, so a given file may be further down.
+        waitText("Folder", 20_000)
     }
 
     @Test
@@ -139,7 +140,8 @@ class V21Test {
     fun deletingShowsTheCometBar() {
         repeat(40) { File(DIR, "kasuj_$it.txt").writeText("x".repeat(10_000)) }
         openDir()
-        rule.onAllNodesWithText("kasuj_0.txt").onFirst().performTouchInput { longClick() }
+        rule.waitUntil(15_000) { rule.onAllNodesWithText("kasuj_", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodesWithText("kasuj_", substring = true).onFirst().performTouchInput { longClick() }
         waitText("1 wybrane")
         rule.onAllNodesWithContentDescription("Zaznacz wszystko").let { if (it.fetchSemanticsNodes().isNotEmpty()) it.onFirst().performClick() }
         rule.onAllNodesWithText("Usuń").onFirst().performClick()
