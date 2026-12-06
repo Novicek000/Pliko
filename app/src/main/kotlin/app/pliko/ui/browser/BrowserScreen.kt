@@ -645,8 +645,7 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     // ---------- Dialogs ----------
-    val opInBackground by app.pliko.transfer.Transfers.background.collectAsState()
-    if (!opInBackground) controller.operation?.let { OperationDialog(it, onCancel = { controller.cancel() }) }
+    // The progress dialog itself is shown app-wide (TransferDialogHost), so it can come back on any screen.
     controller.conflict?.let { ConflictDialog(it) }
     controller.passwordRequest?.let { req -> ArchivePasswordDialog(req) { controller.answerPassword(it) } }
     val src = activeSource

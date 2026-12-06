@@ -15,6 +15,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.pliko.core.net.ServerConfig
@@ -128,6 +129,27 @@ class V21Test {
             if (app.pliko.transfer.Transfers.state.value?.finished == false) {
                 waitTag("background_operation", 5_000)
                 screenshot("92-background-operation")
+                // 2.1.1: swiping the bar left hides it; the notification keeps the progress.
+                rule.onNodeWithTag("background_operation").performTouchInput { swipeLeft(startX = right - 10f, endX = left - width, durationMillis = 300) }
+                rule.waitUntil(5_000) { rule.onAllNodesWithTag("background_operation").fetchSemanticsNodes().isEmpty() }
+                if (app.pliko.transfer.Transfers.state.value?.finished == false) {
+                    assertTrue(app.pliko.transfer.Transfers.hidden.value)
+                    // Tapping the progress notification brings the dialog back.
+                    val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+                    ctx.startActivity(
+                        android.content.Intent(ctx, MainActivity::class.java)
+                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                            .putExtra(MainActivity.EXTRA_SHOW_OPERATION, true),
+                    )
+                    rule.waitUntil(10_000) {
+                        app.pliko.transfer.Transfers.state.value?.finished != false ||
+                            rule.onAllNodesWithTag("operation_dialog").fetchSemanticsNodes().isNotEmpty()
+                    }
+                    if (app.pliko.transfer.Transfers.state.value?.finished == false) {
+                        screenshot("94-operation-back")
+                        rule.onNodeWithTag("operation_background").performClick()
+                    }
+                }
             }
             // Browsing still works meanwhile.
             rule.onAllNodesWithText("Folder").onFirst().performClick()

@@ -2,6 +2,12 @@ package app.pliko.ui.browser
 
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.Close
@@ -274,8 +280,12 @@ suspend fun requestFocusSafely(focus: FocusRequester) {
 fun BackgroundOperationBar(modifier: Modifier = Modifier) {
     val state by app.pliko.transfer.Transfers.state.collectAsState()
     val background by app.pliko.transfer.Transfers.background.collectAsState()
+    val hidden by app.pliko.transfer.Transfers.hidden.collectAsState()
     val s = state
-    val visible = background && s != null && !s.finished
+    val visible = background && !hidden && s != null && !s.finished
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val swipe = remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(visible) { if (visible) swipe.snapTo(0f) }
     androidx.compose.animation.AnimatedVisibility(
         visible = visible,
         modifier = modifier,
@@ -290,6 +300,29 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
             Modifier.padding(horizontal = 16.dp).widthIn(max = 520.dp).fillMaxWidth()
                 .shadow(10.dp, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).background(colors.card)
+                .offset { androidx.compose.ui.unit.IntOffset(swipe.value.roundToInt(), 0) }
+                .graphicsLayer { alpha = (1f - kotlin.math.abs(swipe.value) / (size.width.coerceAtLeast(1f) * 0.9f)).coerceIn(0f, 1f) }
+                .pointerInput(Unit) {
+                    detectHorizontalDragGestures(
+                        onDragEnd = {
+                            val w = size.width.toFloat()
+                            scope.launch {
+                                if (swipe.value < -w * 0.3f) {
+                                    // Swiped left: out of the way, the notification keeps the progress.
+                                    swipe.animateTo(-w * 1.2f, androidx.compose.animation.core.tween(180))
+                                    app.pliko.transfer.Transfers.hide()
+                                } else {
+                                    swipe.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.6f))
+                                }
+                            }
+                        },
+                        onDragCancel = { scope.launch { swipe.animateTo(0f) } },
+                    ) { change, dx ->
+                        change.consume()
+                        // Mostly to the left; a little rubber band to the right.
+                        scope.launch { swipe.snapTo((swipe.value + dx).coerceAtMost(48f)) }
+                    }
+                }
                 .clickable { app.pliko.transfer.Transfers.bringToFront() }
                 .padding(start = 16.dp, end = 6.dp, top = 8.dp, bottom = 10.dp)
                 .testTag("background_operation"),
@@ -351,4 +384,21 @@ private fun DropChoice(icon: androidx.compose.ui.graphics.vector.ImageVector, la
         Spacer(Modifier.height(6.dp))
         Text(label, color = if (primary) colors.onAccent else colors.text, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
     }
+}
+
+/**
+ * The progress dialog of the running file operation, on whatever screen is open. Hidden while the
+ * operation is in the background (small bar) or swiped away (notification only).
+ */
+@Composable
+fun TransferDialogHost() {
+    val state by app.pliko.transfer.Transfers.state.collectAsState()
+    val background by app.pliko.transfer.Transfers.background.collectAsState()
+    val hidden by app.pliko.transfer.Transfers.hidden.collectAsState()
+    val s = state ?: return
+    if (s.finished || background || hidden) return
+    OperationDialog(
+        OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName),
+        onCancel = { app.pliko.transfer.Transfers.cancel() },
+    )
 }

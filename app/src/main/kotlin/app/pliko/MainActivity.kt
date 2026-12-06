@@ -89,6 +89,8 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun takeViewIntent(intent: Intent?) {
+        // Tapping the progress notification brings the operation back from the background.
+        if (intent?.getBooleanExtra(EXTRA_SHOW_OPERATION, false) == true) app.pliko.transfer.Transfers.bringToFront()
         when {
             intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_WEB -> pendingScreen.value = Screen.WebAccess
             intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_DRIVE -> pendingScreen.value = Screen.NetworkDrive
@@ -127,6 +129,7 @@ class MainActivity : FragmentActivity() {
         /** The app's navigator, for instrumentation tests only. */
         @Volatile var debugNavigator: Navigator? = null
         const val EXTRA_SCREEN = "app.pliko.SCREEN"
+        const val EXTRA_SHOW_OPERATION = "app.pliko.SHOW_OPERATION"
         const val SCREEN_WEB = "web_access"
         const val SCREEN_DRIVE = "network_drive"
     }
@@ -294,6 +297,8 @@ private fun App(
                 }
             }
         }
+        // The progress dialog of a running operation, and its small bar once sent to the background ("W tle").
+        app.pliko.ui.browser.TransferDialogHost()
         // An operation sent to the background ("W tle") keeps showing its progress here, on every screen.
         app.pliko.ui.browser.BackgroundOperationBar(
             Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 76.dp),

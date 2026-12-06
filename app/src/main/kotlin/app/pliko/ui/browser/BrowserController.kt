@@ -50,7 +50,7 @@ class BrowserController(
         private set(value) {
             operationState = value
             // Mirror progress into the notification (TransferService).
-            if (value != null) app.pliko.transfer.Transfers.update(context.applicationContext, context.getString(value.title), value.currentName, value.fraction) { cancel() }
+            if (value != null) app.pliko.transfer.Transfers.update(context.applicationContext, context.getString(value.title), value.currentName, value.fraction, value.title) { cancel() }
             else app.pliko.transfer.Transfers.finish()
         }
     var conflict by mutableStateOf<ConflictRequest?>(null)

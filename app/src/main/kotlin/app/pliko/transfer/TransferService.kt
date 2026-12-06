@@ -80,6 +80,14 @@ class TransferService : Service() {
     private fun openApp(): PendingIntent =
         PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
 
+    /** Tapping the progress notification opens Pliko with the operation's progress dialog on screen. */
+    private fun showOperation(): PendingIntent =
+        PendingIntent.getActivity(
+            this, 4,
+            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(MainActivity.EXTRA_SHOW_OPERATION, true),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+
     /** Without [actions] Android may defer showing it, so a quick copy does not flash a notification. */
     private fun progress(s: TransferState, actions: Boolean = true) = NotificationCompat.Builder(this, CHANNEL)
         .setSmallIcon(R.drawable.ic_notification)
@@ -90,7 +98,7 @@ class TransferService : Service() {
         .setOngoing(true)
         .setOnlyAlertOnce(true)
         .setSilent(true)
-        .setContentIntent(openApp())
+        .setContentIntent(showOperation())
         .apply {
             if (actions) addAction(0, getString(R.string.cancel), PendingIntent.getService(this@TransferService, 3, Intent(this@TransferService, TransferService::class.java).setAction(ACTION_CANCEL), PendingIntent.FLAG_IMMUTABLE))
         }

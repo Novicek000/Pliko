@@ -15,6 +15,8 @@ data class TransferState(
     val finished: Boolean = false,
     /** Message shown after the operation ended ("Skopiowano", an error...). */
     val result: String? = null,
+    /** String resource of [title], for the in-app progress dialog's icon. */
+    val titleRes: Int = 0,
 )
 
 /**
@@ -31,8 +33,15 @@ object Transfers {
 
     fun sendToBackground() { _background.value = true }
 
-    /** Tapping the small bar shows the full progress dialog again. */
-    fun bringToFront() { _background.value = false }
+    private val _hidden = MutableStateFlow(false)
+    /** True after the small bar was swiped away: progress shows only in the notification. */
+    val hidden: StateFlow<Boolean> = _hidden
+
+    /** Swiping the small bar away: the operation keeps running, shown only in the notification. */
+    fun hide() { _hidden.value = true }
+
+    /** Tapping the small bar or the notification shows the full progress dialog again. */
+    fun bringToFront() { _background.value = false; _hidden.value = false }
 
     @Volatile private var cancelAction: (() -> Unit)? = null
     @Volatile private var lastMessage: String? = null
@@ -40,18 +49,19 @@ object Transfers {
 
     /** Reports progress. Starts the notification service for a new operation. */
     @Synchronized
-    fun update(context: Context, title: String, currentName: String, fraction: Float?, onCancel: () -> Unit) {
+    fun update(context: Context, title: String, currentName: String, fraction: Float?, titleRes: Int = 0, onCancel: () -> Unit) {
         val current = _state.value
         cancelAction = onCancel
         if (current == null || current.finished) {
             lastMessage = null
             _background.value = false
-            _state.value = TransferState(nextId++, title, currentName, fraction)
+            _hidden.value = false
+            _state.value = TransferState(nextId++, title, currentName, fraction, titleRes = titleRes)
             if (enabled(context)) {
                 runCatching { ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java)) }
             }
         } else {
-            _state.value = current.copy(title = title, currentName = currentName, fraction = fraction)
+            _state.value = current.copy(title = title, currentName = currentName, fraction = fraction, titleRes = titleRes)
         }
     }
 
@@ -66,6 +76,7 @@ object Transfers {
         if (current.finished) return
         cancelAction = null
         _background.value = false
+        _hidden.value = false
         _state.value = current.copy(finished = true, result = lastMessage)
     }
 
