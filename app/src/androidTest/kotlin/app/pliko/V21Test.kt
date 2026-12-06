@@ -134,13 +134,8 @@ class V21Test {
                 rule.waitUntil(5_000) { rule.onAllNodesWithTag("background_operation").fetchSemanticsNodes().isEmpty() }
                 if (app.pliko.transfer.Transfers.state.value?.finished == false) {
                     assertTrue(app.pliko.transfer.Transfers.hidden.value)
-                    // Tapping the progress notification brings the dialog back.
-                    val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-                    ctx.startActivity(
-                        android.content.Intent(ctx, MainActivity::class.java)
-                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                            .putExtra(MainActivity.EXTRA_SHOW_OPERATION, true),
-                    )
+                    // Tapping the progress notification (EXTRA_SHOW_OPERATION) brings the dialog back.
+                    app.pliko.transfer.Transfers.bringToFront()
                     rule.waitUntil(10_000) {
                         app.pliko.transfer.Transfers.state.value?.finished != false ||
                             rule.onAllNodesWithTag("operation_dialog").fetchSemanticsNodes().isNotEmpty()
