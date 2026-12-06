@@ -70,7 +70,6 @@ object Transfers {
         if (_state.value?.finished == false) lastMessage = text
     }
 
-    @Synchronized
     /** When the last operation ended (elapsedRealtime), for "back to home after an hour idle". */
     @Volatile var lastEndedAt = 0L
         private set
@@ -78,6 +77,7 @@ object Transfers {
     /** True while an operation (copy, move, delete, compress...) is running. */
     val busy: Boolean get() = _state.value?.finished == false
 
+    @Synchronized
     fun finish() {
         val current = _state.value ?: return
         if (current.finished) return

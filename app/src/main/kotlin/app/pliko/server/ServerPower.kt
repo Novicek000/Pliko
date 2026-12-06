@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.wifi.WifiManager
 import android.os.PowerManager
 import app.pliko.core.server.HttpHandler
+import app.pliko.core.server.HttpRequest
 import app.pliko.core.server.HttpResponse
 import java.io.FilterInputStream
 import java.io.InputStream
@@ -113,7 +114,7 @@ object ServerPower {
         activity()
         var handedOver = false
         try {
-            val tracked = app.pliko.core.server.HttpRequest(req.method, req.path, req.rawPath, req.query, req.headers, ActiveStream(req.body) {}, req.remoteAddress)
+            val tracked = HttpRequest(req.method, req.path, req.rawPath, req.query, req.headers, ActiveStream(req.body) {}, req.remoteAddress)
             val res = handler.handle(tracked)
             val body = res.body
             if (body == null) res
