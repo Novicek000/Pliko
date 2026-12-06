@@ -71,9 +71,17 @@ object Transfers {
     }
 
     @Synchronized
+    /** When the last operation ended (elapsedRealtime), for "back to home after an hour idle". */
+    @Volatile var lastEndedAt = 0L
+        private set
+
+    /** True while an operation (copy, move, delete, compress...) is running. */
+    val busy: Boolean get() = _state.value?.finished == false
+
     fun finish() {
         val current = _state.value ?: return
         if (current.finished) return
+        lastEndedAt = android.os.SystemClock.elapsedRealtime()
         cancelAction = null
         _background.value = false
         _hidden.value = false

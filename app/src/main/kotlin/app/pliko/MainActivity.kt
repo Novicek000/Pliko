@@ -130,6 +130,8 @@ class MainActivity : FragmentActivity() {
         @Volatile var debugNavigator: Navigator? = null
         const val EXTRA_SCREEN = "app.pliko.SCREEN"
         const val EXTRA_SHOW_OPERATION = "app.pliko.SHOW_OPERATION"
+        /** How long in the background before Pliko opens on the home screen again (tests shorten it). */
+        @Volatile var idleResetMs = app.pliko.core.session.IdleReset.IDLE_MS
         const val SCREEN_WEB = "web_access"
         const val SCREEN_DRIVE = "network_drive"
     }
@@ -222,6 +224,18 @@ private fun App(
     }
     val navigator = remember { Navigator() }
     MainActivity.debugNavigator = navigator
+    // Back after an hour in the background with nothing running: start again from the home screen.
+    val leftAt = remember { longArrayOf(0L) }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { leftAt[0] = android.os.SystemClock.elapsedRealtime() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        val left = leftAt[0]
+        leftAt[0] = 0L
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (app.pliko.core.session.IdleReset.shouldReset(left, app.pliko.transfer.Transfers.lastEndedAt, now, app.pliko.transfer.Transfers.busy, MainActivity.idleResetMs)) {
+            navigator.popToHome()
+            navigator.homeTab = 0
+        }
+    }
     val motion = app.pliko.ui.theme.Motion(settings.animationStyle, settings.animationSpeed, settings.animationsEnabled)
     CompositionLocalProvider(LocalNavigator provides navigator, app.pliko.ui.theme.LocalMotion provides motion) {
         BackHandler(enabled = navigator.stack.size > 1) { navigator.pop() }
