@@ -170,7 +170,7 @@ private class Game(private val sounds: GameSounds) {
         boss = null
         if (level % 10 == 0) {
             // Boss level: just the bug.
-            boss = Boss(w / 2f, unit * 3.2f, 40 + level * 2)
+            boss = Boss(w / 2f, unit * 4.4f, 40 + level * 2)
             waveSize = 0
             sounds.play(GameSounds.Fx.BONUS, 0.9f, 0.6f)
             return
