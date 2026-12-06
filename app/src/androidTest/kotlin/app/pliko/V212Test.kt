@@ -1,7 +1,5 @@
 package app.pliko
 
-import android.accessibilityservice.AccessibilityService
-import android.content.Intent
 import android.os.SystemClock
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -42,13 +40,11 @@ class V212Test {
 
     private fun waitText(t: String, ms: Long = 15_000) = rule.waitUntil(ms) { rule.onAllNodesWithText(t).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Like pressing the home button, waiting, and opening Pliko again (onStop … onStart). */
     private fun leaveAndComeBack(awayMs: Long) {
-        val instr = InstrumentationRegistry.getInstrumentation()
-        instr.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
         SystemClock.sleep(awayMs)
-        val ctx = instr.targetContext
-        ctx.startActivity(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-        SystemClock.sleep(1500)
+        rule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
         rule.waitForIdle()
     }
 
