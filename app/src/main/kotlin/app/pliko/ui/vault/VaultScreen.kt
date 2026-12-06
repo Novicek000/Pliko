@@ -133,7 +133,7 @@ fun VaultScreen() {
 private fun VaultFrame(title: String, actions: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
     val navigator = LocalNavigator.current
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions)
+        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions = actions)
         content()
     }
 }

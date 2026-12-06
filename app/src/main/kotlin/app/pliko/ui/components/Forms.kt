@@ -62,7 +62,7 @@ fun SubScreen(
 ) {
     val navigator = LocalNavigator.current
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (onBack != null) onBack() else navigator.pop() }, title, actions)
+        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (onBack != null) onBack() else navigator.pop() }, title, actions = actions)
         val body = Modifier.weight(1f).fillMaxWidth().imePadding()
         Column(
             (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding(),

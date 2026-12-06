@@ -792,8 +792,8 @@ fun TopRow(
     navIcon: ImageVector,
     onNav: () -> Unit,
     title: String,
-    actions: @Composable () -> Unit = {},
     extraNav: (@Composable () -> Unit)? = null,
+    actions: @Composable () -> Unit = {},
 ) {
     Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onNav) { Icon(navIcon, stringResource(R.string.back), tint = Pliko.colors.text) }
