@@ -33,18 +33,18 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
 - Kategorie: zdjęcia, filmy, audio, dokumenty, APK i archiwa. Pliki APK pokazują ikonę swojej aplikacji
 - Zakładki Ostatnie i Znacznik, wyszukiwanie, sortowanie, widok listy i siatki
 - Kopiowanie, przenoszenie, zmiana nazwy, udostępnianie i szczegóły pliku
-- **Przeciąganie**: zaznaczone pliki przytrzymujesz palcem i upuszczasz w innym folderze albo w drugim oknie
-- **Podzielony widok** z przesuwaną belką: góra/dół w pionie, lewo/prawo w poziomie. Drugie okno zaczyna od ekranu głównego, a otworzysz go też z menu ekranu głównego
+- **Przeciąganie**: zaznaczone pliki lecą za palcem jak stos kart. Upuszczasz je w innym folderze albo w drugim oknie i wybierasz, czy przenieść, czy skopiować
+- **Podzielony widok** z przesuwaną belką: góra/dół w pionie, lewo/prawo w poziomie. Drugie okno zaczyna od ekranu głównego, także z siecią i chmurą, a otworzysz go też z menu ekranu głównego
 - Strzałka cofa o jeden folder, ikonka domu wraca od razu na ekran główny
-- Kosz z przywracaniem i wybranym czasem przechowywania (od 1 do 90 dni)
+- Kosz z przywracaniem i czasem przechowywania ustawianym suwakiem (od 1 do 90 dni)
 - **Prywatny sejf** chroniony hasłem lub odciskiem palca
 - **Czyszczenie zdjęć i filmów** gestem w lewo lub prawo, z podglądem na cały ekran
 - Podgląd i edycja plików tekstowych i HTML
 
 **Archiwa**
-- Otwieranie i rozpakowywanie ZIP, 7z, RAR, TAR, GZ i ISO, także z hasłem
+- Otwieranie i rozpakowywanie ZIP, 7z, RAR, TAR, GZ i ISO, także z hasłem, prosto w Pliko
 - Tworzenie archiwów ZIP, 7z, TAR, GZ i ISO
-- Pakowanie może trwać w tle, a postęp widać w powiadomieniu
+- Każda operacja ma animowany pasek postępu. Przycisk **W tle** chowa okno, a Ty dalej przeglądasz pliki, postęp widać na małym pasku i w powiadomieniu
 
 **Sieć i chmura**
 - Serwery FTP, SFTP, SMB i WebDAV, z wykrywaniem serwerów w sieci lokalnej
@@ -53,7 +53,7 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
 - Automatyczna synchronizacja folderów
 
 **Dostęp z komputera**
-- **Web Access**: przeglądaj, pobieraj (kilka plików lub cały folder jako ZIP), wysyłaj i edytuj pliki telefonu w przeglądarce na komputerze. Usunięte pliki trafiają do kosza w telefonie
+- **Web Access**: przeglądaj, pobieraj (kilka plików lub cały folder jako ZIP), wysyłaj i edytuj pliki telefonu w przeglądarce na komputerze. Usunięte pliki trafiają do kosza w telefonie. Wyłącza się sam po 2 godzinach bez użycia
 - **Telefon jako dysk sieciowy** przez WebDAV lub FTP, z własnym hasłem
 - Kafelki w szybkich ustawieniach dla Web Access i dysku sieciowego
 
@@ -64,13 +64,18 @@ Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
 - Przeglądanie folderów systemowych, a na telefonie z rootem także ich edycja
 - Motyw jasny, ciemny lub systemowy, kolor akcentu i kilka stylów animacji
 - Układ dopasowany do ekranu poziomego i tabletów
-- Automatyczne aktualizacje z ekranem „Co nowego”
+- Automatyczne aktualizacje z animacją i ekranem „Co nowego”
 
 <p align="center">
   <img src="docs/screenshots/24-archive-browse.png" width="200" alt="Przeglądanie archiwum">
   <img src="docs/screenshots/25-network-drive.png" width="200" alt="Telefon jako dysk sieciowy">
   <img src="docs/screenshots/32-analysis.png" width="200" alt="Analiza pamięci">
   <img src="docs/screenshots/15-drag-drop.png" width="200" alt="Przeciąganie plików">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/17-drop-choice.png" width="200" alt="Przenieść czy skopiować">
+  <img src="docs/screenshots/16-background.png" width="200" alt="Praca w tle">
 </p>
 
 ## Dobrze wiedzieć
