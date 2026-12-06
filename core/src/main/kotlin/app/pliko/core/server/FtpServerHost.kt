@@ -53,16 +53,17 @@ class FtpServerHost(
             maxAnonymousLogins = if (allowAnonymous) 10 else 0
         }.createConnectionConfig()
         factory.fileSystem = NativeFileSystemFactory().apply { isCreateHome = false }
+        // (DefaultFtplet's per-command callbacks return null, which drops the connection: answer DEFAULT ourselves.)
         factory.ftplets = mapOf("activity" to object : org.apache.ftpserver.ftplet.DefaultFtplet() {
             override fun beforeCommand(session: org.apache.ftpserver.ftplet.FtpSession, request: org.apache.ftpserver.ftplet.FtpRequest): org.apache.ftpserver.ftplet.FtpletResult {
                 onActivity()
                 if (request.command?.uppercase() in TRANSFERS) onTransfer(true)
-                return super.beforeCommand(session, request)
+                return org.apache.ftpserver.ftplet.FtpletResult.DEFAULT
             }
             override fun afterCommand(session: org.apache.ftpserver.ftplet.FtpSession, request: org.apache.ftpserver.ftplet.FtpRequest, reply: org.apache.ftpserver.ftplet.FtpReply): org.apache.ftpserver.ftplet.FtpletResult {
                 if (request.command?.uppercase() in TRANSFERS) onTransfer(false)
                 onActivity()
-                return super.afterCommand(session, request, reply)
+                return org.apache.ftpserver.ftplet.FtpletResult.DEFAULT
             }
         })
         val users = PropertiesUserManagerFactory().createUserManager()
