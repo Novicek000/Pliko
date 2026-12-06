@@ -325,12 +325,12 @@ class NewFeaturesTest {
         waitText("Styl animacji")
         text("Styl animacji").performScrollTo()
         waitText("Cała strona przesuwa się", substring = true)
-        text("Zoom").performClick()
+        text("Zoom").performScrollTo().performClick()
         waitFor("style saved") { runBlocking { container.settings.flow.first().animationStyle } == app.pliko.data.AnimationStyle.ZOOM }
         waitText("Nowy ekran wyrasta", substring = true)
         rule.onNodeWithTag("anim_preview").performScrollTo()
         screenshot("60-animation-settings")
-        text("Classic").performClick()
+        text("Classic").performScrollTo().performClick()
         waitFor("classic saved") { runBlocking { container.settings.flow.first().animationStyle } == app.pliko.data.AnimationStyle.CLASSIC }
         runBlocking {
             container.settings.setAnimationStyle(app.pliko.data.AnimationStyle.SLIDE)

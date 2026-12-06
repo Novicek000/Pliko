@@ -133,7 +133,7 @@ class V2Test {
     @Test
     fun apkShowsItsAppIcon() {
         openDir()
-        waitTag("apk_icon")
+        rule.waitUntil(15_000) { rule.onAllNodesWithTag("apk_icon", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         screenshot("84-apk-icon")
     }
 
@@ -145,11 +145,11 @@ class V2Test {
         rule.onAllNodesWithText("Ustawienia").onFirst().performClick()
         waitText("Kolor akcentu")
         rule.onNodeWithTag("trash_days").performScrollTo()
-        rule.onAllNodesWithText("7 dniach").onFirst().performClick()
+        rule.onAllNodesWithText("7 dniach").onFirst().performScrollTo().performClick()
         val container = (InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as PlikoApplication).container
         rule.waitUntil(5_000) { container.settings.current.trashDays == 7 }
         screenshot("85-settings-trash-days")
-        rule.onAllNodesWithText("30 dniach").onFirst().performClick()
+        rule.onAllNodesWithText("30 dniach").onFirst().performScrollTo().performClick()
         rule.waitUntil(5_000) { container.settings.current.trashDays == 30 }
         rule.onNodeWithTag("shizuku_switch").performScrollTo()
         screenshot("86-settings-access")
@@ -178,7 +178,7 @@ class V2Test {
         screenshot("88-compress-dialog")
         rule.onAllNodesWithText("Kompresuj").let { it[it.fetchSemanticsNodes().size - 1] }.performClick()
         rule.waitUntil(15_000) {
-            rule.onAllNodesWithTag("operation_dialog").fetchSemanticsNodes().isNotEmpty() || File(DIR, "duzy.bin.zip").exists()
+            rule.onAllNodesWithTag("operation_dialog").fetchSemanticsNodes().isNotEmpty() || File(DIR).list()!!.any { it.endsWith(".zip") }
         }
         if (rule.onAllNodesWithTag("operation_dialog").fetchSemanticsNodes().isNotEmpty()) screenshot("89-operation-progress")
         rule.waitUntil(60_000) { rule.onAllNodesWithTag("operation_dialog").fetchSemanticsNodes().isEmpty() }
