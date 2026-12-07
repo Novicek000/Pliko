@@ -201,7 +201,8 @@ class FeaturesTest {
         text("plik1.txt").performTouchInput { longClick() }
         waitText("Przenieś z sejfu")
         text("Przenieś z sejfu").performClick()
-        waitFor("file moved out of vault") { File(testDir, "plik1.txt").exists() }
+        // The file appears before decryption finishes writing it, so wait for its content too.
+        waitFor("file moved out of vault") { File(testDir, "plik1.txt").let { it.exists() && runCatching { it.readText() }.getOrNull() == "Hello Pliko" } }
         assertEquals("Hello Pliko", File(testDir, "plik1.txt").readText())
     }
 
