@@ -174,7 +174,7 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
                     Text(op.currentName.ifEmpty { " " }, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, color = colors.textSecondary, fontSize = 14.sp)
                 }
                 if (op.fraction != null) {
-                    val pct by androidx.compose.animation.core.animateIntAsState((op.fraction * 100).toInt().coerceIn(0, 100), label = "pct")
+                    val pct = (op.fraction * 100).toInt().coerceIn(0, 100)
                     Text("$pct%", color = colors.accent, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
                 }
             }

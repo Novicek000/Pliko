@@ -32,7 +32,7 @@ import kotlin.math.sin
  */
 @Composable
 fun CometProgress(progress: Float, accent: Color, track: Color, modifier: Modifier = Modifier) {
-    val shown by animateFloatAsState(progress.coerceIn(0f, 1f), spring(dampingRatio = 0.85f, stiffness = 60f), label = "comet")
+    val shown by animateFloatAsState(progress.coerceIn(0f, 1f), spring(dampingRatio = 0.85f, stiffness = 150f), label = "comet")
     val loop = rememberInfiniteTransition(label = "cometLoop")
     val phase by loop.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "phase")
     val pulse by loop.animateFloat(0f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse")

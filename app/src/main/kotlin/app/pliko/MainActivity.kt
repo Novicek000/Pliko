@@ -286,34 +286,7 @@ private fun App(
             label = "screen",
         ) { (depth, screen) ->
             CompositionLocalProvider(LocalScreenDepth provides depth) {
-                when (screen) {
-                    Screen.Home -> HomeScreen()
-                    is Screen.Browser -> BrowserScreen(screen)
-                    is Screen.CategoryList -> CategoryScreen(screen)
-                    is Screen.TagFiles -> TagFilesScreen(screen)
-                    Screen.Settings -> app.pliko.ui.components.ReadableWidth { SettingsScreen() }
-                    Screen.Language -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.settings.LanguageScreen() }
-                    Screen.Network -> app.pliko.ui.components.ReadableWidth { NetworkScreen() }
-                    is Screen.ServerEdit -> app.pliko.ui.components.ReadableWidth { ServerEditScreen(screen) }
-                    Screen.Cloud -> app.pliko.ui.components.ReadableWidth { CloudScreen() }
-                    Screen.CloudKeys -> app.pliko.ui.components.ReadableWidth { CloudKeysScreen() }
-                    Screen.Trash -> app.pliko.ui.components.ReadableWidth { TrashScreen() }
-                    Screen.Vault -> app.pliko.ui.components.ReadableWidth { VaultScreen() }
-                    Screen.WebAccess -> app.pliko.ui.components.ReadableWidth { WebAccessScreen() }
-                    Screen.NetworkDrive -> app.pliko.ui.components.ReadableWidth { NetworkDriveScreen() }
-                    Screen.Sync -> app.pliko.ui.components.ReadableWidth { SyncScreen() }
-                    is Screen.SyncEdit -> app.pliko.ui.components.ReadableWidth { SyncEditScreen(screen) }
-                    Screen.StorageAnalysis -> app.pliko.ui.components.ReadableWidth { StorageAnalysisScreen() }
-                    is Screen.FolderPicker -> app.pliko.ui.components.ReadableWidth { FolderPickerScreen(screen) }
-                    is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
-                    is Screen.Volume -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.storage.VolumeScreen(screen) }
-                    is Screen.PhotoCleaner -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.photos.PhotoCleanerScreen(screen.videos) }
-                    Screen.Game -> app.pliko.ui.game.FileInvadersScreen()
-                    Screen.WhatsNew -> {
-                        val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
-                        app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }
-                    }
-                }
+                ScreenContent(screen)
             }
         }
         // The progress dialog of a running operation, and its small bar once sent to the background ("W tle").
@@ -326,6 +299,41 @@ private fun App(
     }
     update?.let { UpdateDialog(it) { update = null } }
     CrashReportDialog()
+}
+
+/** The content of one [screen]; also used inside a split-view pane (see [app.pliko.ui.PaneNavigator]). */
+@androidx.compose.runtime.Composable
+fun ScreenContent(screen: Screen) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val navigator = app.pliko.ui.LocalNavigator.current
+    when (screen) {
+        Screen.Home -> HomeScreen()
+        is Screen.Browser -> BrowserScreen(screen)
+        is Screen.CategoryList -> CategoryScreen(screen)
+        is Screen.TagFiles -> TagFilesScreen(screen)
+        Screen.Settings -> app.pliko.ui.components.ReadableWidth { SettingsScreen() }
+        Screen.Language -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.settings.LanguageScreen() }
+        Screen.Network -> app.pliko.ui.components.ReadableWidth { NetworkScreen() }
+        is Screen.ServerEdit -> app.pliko.ui.components.ReadableWidth { ServerEditScreen(screen) }
+        Screen.Cloud -> app.pliko.ui.components.ReadableWidth { CloudScreen() }
+        Screen.CloudKeys -> app.pliko.ui.components.ReadableWidth { CloudKeysScreen() }
+        Screen.Trash -> app.pliko.ui.components.ReadableWidth { TrashScreen() }
+        Screen.Vault -> app.pliko.ui.components.ReadableWidth { VaultScreen() }
+        Screen.WebAccess -> app.pliko.ui.components.ReadableWidth { WebAccessScreen() }
+        Screen.NetworkDrive -> app.pliko.ui.components.ReadableWidth { NetworkDriveScreen() }
+        Screen.Sync -> app.pliko.ui.components.ReadableWidth { SyncScreen() }
+        is Screen.SyncEdit -> app.pliko.ui.components.ReadableWidth { SyncEditScreen(screen) }
+        Screen.StorageAnalysis -> app.pliko.ui.components.ReadableWidth { StorageAnalysisScreen() }
+        is Screen.FolderPicker -> app.pliko.ui.components.ReadableWidth { FolderPickerScreen(screen) }
+        is Screen.TextEditor -> app.pliko.ui.editor.TextEditorScreen(screen)
+        is Screen.Volume -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.storage.VolumeScreen(screen) }
+        is Screen.PhotoCleaner -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.photos.PhotoCleanerScreen(screen.videos) }
+        Screen.Game -> app.pliko.ui.game.FileInvadersScreen()
+        Screen.WhatsNew -> {
+            val notes = remember { app.pliko.ui.intro.ReleaseNotesRepository.current(context) }
+            app.pliko.ui.intro.WhatsNewScreen(notes) { navigator.pop() }
+        }
+    }
 }
 
 /** After a crash: show what happened, with buttons to copy or share the details. */

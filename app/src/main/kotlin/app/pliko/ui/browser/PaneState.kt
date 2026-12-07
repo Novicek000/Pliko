@@ -34,6 +34,8 @@ class PaneState(
     var rootLabel by mutableStateOf(rootLabel)
         private set
     val isPicker: Boolean get() = source == null
+    /** Screens opened from this pane in split view (created by BrowserScreen). */
+    var nav: app.pliko.ui.PaneNavigator? = null
     var path by mutableStateOf(PathUtils.normalize(startPath))
         private set
     /** Source that must be used for operations; only valid when not in picker mode. */

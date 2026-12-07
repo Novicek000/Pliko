@@ -97,7 +97,8 @@ class UpdateChecker(private val context: Context) {
         }
     }
 
-    suspend fun download(asset: GithubAsset, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
+    /** Downloads the APK; [onProgress] gets 0..1 about ten times a second. */
+    suspend fun download(asset: GithubAsset, onProgress: (Float) -> Unit): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
         val target = File(dir, "Pliko-update.apk")
@@ -126,21 +127,23 @@ class UpdateChecker(private val context: Context) {
             target.outputStream().use { out ->
                 val buf = ByteArray(128 * 1024)
                 var done = 0L
-                var lastPct = -1
+                var lastReport = 0L
                 while (true) {
                     coroutineContext.ensureActive()
                     val n = input.read(buf)
                     if (n < 0) break
                     out.write(buf, 0, n)
                     done += n
-                    if (total > 0) {
-                        val pct = (done * 100 / total).toInt()
-                        if (pct != lastPct) { lastPct = pct; onProgress(pct) }
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    if (total > 0 && now - lastReport >= 100) {
+                        lastReport = now
+                        onProgress((done.toFloat() / total).coerceIn(0f, 1f))
                     }
                 }
             }
         }
         conn.disconnect()
+        onProgress(1f)
         target
     }
 }

@@ -90,7 +90,7 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
     val container = (context.applicationContext as PlikoApplication).container
     val colors = Pliko.colors
     val scope = rememberCoroutineScope()
-    var progress by remember { mutableStateOf<Int?>(null) }
+    var progress by remember { mutableStateOf<Float?>(null) }
     var job by remember { mutableStateOf<Job?>(null) }
     val release = update.release
     val newVersion = release.tag.removePrefix("v")
@@ -113,7 +113,7 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
             )
             return
         }
-        progress = 0
+        progress = 0f
         job = scope.launch {
             try {
                 val file = container.updates.download(apk) { progress = it }
@@ -224,9 +224,10 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
                             modifier = Modifier.fillMaxWidth().height(52.dp),
                         ) { Text(stringResource(R.string.update_download), fontSize = 16.sp) }
                     } else {
-                        val p = progress ?: 100
-                        val left = rememberRemainingMs(p / 100f)
-                        val shownPct by androidx.compose.animation.core.animateIntAsState(p, androidx.compose.animation.core.tween(400), label = "pct")
+                        val p = progress ?: 1f
+                        val left = rememberRemainingMs(p)
+                        // Shown as is (no animation): an animated Int restarted by every update stayed stuck at a low number.
+                        val shownPct = (p * 100).toInt().coerceIn(0, 100)
                         Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
                                 .background(colors.card).padding(horizontal = 18.dp, vertical = 10.dp)
@@ -239,7 +240,7 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
                                     style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
                                 )
                             }
-                            CometProgress(p / 100f, colors.accent, colors.accent.copy(alpha = 0.14f), Modifier.fillMaxWidth().height(26.dp))
+                            CometProgress(p, colors.accent, colors.accent.copy(alpha = 0.14f), Modifier.fillMaxWidth().height(26.dp))
                             app.pliko.ui.browser.RemainingText(left)
                         }
                     }

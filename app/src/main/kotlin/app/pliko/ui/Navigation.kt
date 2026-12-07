@@ -61,7 +61,7 @@ sealed interface Screen {
 /** Where an opened archive came from. */
 data class ArchiveOrigin(val sourceId: String, val path: String)
 
-class Navigator {
+open class Navigator {
     val stack = mutableStateListOf<Screen>(Screen.Home)
     /** Selected bottom tab on the home screen, kept while other screens are open. */
     var homeTab by mutableIntStateOf(0)
@@ -73,12 +73,12 @@ class Navigator {
      */
     private val retained = HashMap<Int, MutableMap<String, Any>>()
 
-    fun push(screen: Screen) {
+    open fun push(screen: Screen) {
         clearRetained(stack.size)
         stack.add(screen)
     }
 
-    fun pop(): Boolean {
+    open fun pop(): Boolean {
         if (stack.size <= 1) return false
         paneRequest?.let { if (stack.size <= it.first + 1) paneRequest = null }
         clearRetained(stack.lastIndex)
@@ -97,7 +97,7 @@ class Navigator {
     /** The home logo plays its build-up animation once per app start. */
     var homeLogoPlayed = false
 
-    private fun clearRetained(depth: Int) {
+    protected fun clearRetained(depth: Int) {
         retained.remove(depth)?.values?.forEach { v -> if (v is AutoCloseable) runCatching { v.close() } }
     }
 
@@ -128,7 +128,7 @@ class Navigator {
      * Opens a browser location: inside the split pane that asked for it (see [pushForPane]),
      * otherwise as a new screen.
      */
-    fun openLocation(b: Screen.Browser) {
+    open fun openLocation(b: Screen.Browser) {
         val req = paneRequest
         paneRequest = null
         if (req != null && stack.size == req.first + 1 && b.archive == null) {
@@ -142,6 +142,34 @@ class Navigator {
     fun deliverPick(requestId: Long, location: Location) {
         pop()
         pickCallbacks.remove(requestId)?.invoke(location)
+    }
+}
+
+/**
+ * Navigation inside one split-view pane: every screen opened from the pane (Sieć, Chmura,
+ * Ustawienia, the editor...) shows inside that pane instead of over the whole split view.
+ * stack[0] stands for the pane's own content (its folder or its home screen); a folder chosen in
+ * any of those screens opens in the pane through [onLocation].
+ */
+class PaneNavigator(private val main: Navigator, private val onLocation: (Screen.Browser) -> Unit) : Navigator() {
+    /** True while a screen is shown inside the pane. */
+    val showing: Boolean get() = stack.size > 1
+
+    override fun push(screen: Screen) {
+        when {
+            // Archives (with "extract all" next to the archive) and a new split view stay full screen.
+            screen is Screen.Browser && (screen.archive != null || screen.split || screen.autoOpen != null) -> main.push(screen)
+            screen is Screen.Browser -> { closeAll(); onLocation(screen) }
+            screen == Screen.Home -> closeAll()
+            else -> super.push(screen)
+        }
+    }
+
+    override fun openLocation(b: Screen.Browser) = push(b)
+
+    /** Back to the pane's own content. */
+    fun closeAll() {
+        while (stack.size > 1) super.pop()
     }
 }
 

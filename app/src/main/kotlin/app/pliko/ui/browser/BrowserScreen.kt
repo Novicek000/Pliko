@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -170,6 +172,15 @@ fun BrowserScreen(screen: Screen.Browser) {
         pane.setLocation(src, loc.rootPath, loc.label, loc.startPath)
     }
 
+    /** In split view, screens opened from a pane (Sieć, Ustawienia, the editor...) stay inside it. */
+    fun paneNav(pane: PaneState): app.pliko.ui.PaneNavigator = pane.nav ?: app.pliko.ui.PaneNavigator(navigator) { b ->
+        val index = panes.indexOf(pane)
+        if (index >= 0) activeIndex = index
+        pickLocation(pane, Location(b.sourceId, b.rootPath, b.rootLabel, b.startPath))
+    }.also { pane.nav = it }
+
+    fun navFor(pane: PaneState): app.pliko.ui.Navigator = if (split) paneNav(pane) else navigator
+
     // Split view geometry, used for the draggable divider and for "back" on the pane under the finger.
     var splitFraction by app.pliko.ui.rememberRetained("splitFraction") { androidx.compose.runtime.mutableFloatStateOf(0.5f) }
     var panesTop by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
@@ -249,6 +260,7 @@ fun BrowserScreen(screen: Screen.Browser) {
     fun handleBack() {
         val pane = panes[activeIndex.coerceIn(0, panes.lastIndex)]
         when {
+            split && pane.nav?.showing == true -> pane.nav?.pop()
             searchOpen -> { searchOpen = false; pane.closeSearch() }
             pane.selectionMode -> pane.clearSelection()
             !pane.isPicker && pane.up() -> Unit
@@ -298,7 +310,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 pane.navigateTo(entry.path)
             }
             opensAsArchive(entry.name) -> openArchive(src, entry)
-            app.pliko.core.text.TextFiles.isText(entry.name) -> navigator.push(Screen.TextEditor(src.id, entry.path, entry.name))
+            app.pliko.core.text.TextFiles.isText(entry.name) -> navFor(pane).push(Screen.TextEditor(src.id, entry.path, entry.name))
             else -> controller.openFile(src, entry)
         }
     }
@@ -409,7 +421,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                         if (split && !active.isPicker) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.change_location)) }, onClick = { menu = false; active.showPicker() })
                         }
-                        DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, onClick = { menu = false; navigator.push(Screen.Settings) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, onClick = { menu = false; navFor(active).push(Screen.Settings) })
                     }
                 }
             }
@@ -439,13 +451,32 @@ fun BrowserScreen(screen: Screen.Browser) {
                     }
                 },
             ) {
-            if (pane.isPicker) {
+            val inPane = if (split) paneNav(pane) else null
+            if (inPane != null && inPane.showing) {
+                // A screen opened from this pane (Sieć, Chmura, Ustawienia, Kosz...) shows inside it.
+                val depth = inPane.stack.lastIndex
+                val shown = inPane.stack.last()
+                androidx.compose.runtime.CompositionLocalProvider(
+                    app.pliko.ui.LocalNavigator provides inPane,
+                    app.pliko.ui.LocalScreenDepth provides depth,
+                ) {
+                    Box(
+                        Modifier.weight(1f).fillMaxWidth()
+                            .consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.systemBars)
+                            .testTag("pane_screen"),
+                    ) {
+                        androidx.compose.runtime.key(depth, shown) { app.pliko.ScreenContent(shown) }
+                    }
+                }
+            } else if (pane.isPicker) {
                 // The second window shows Pliko's home screen; storage places open inside this pane.
-                Box(Modifier.testTag("pane_home")) {
-                    app.pliko.ui.home.FilesTab(
-                        picker = { activeIndex = index; pickLocation(pane, it) },
-                        modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
-                    )
+                androidx.compose.runtime.CompositionLocalProvider(app.pliko.ui.LocalNavigator provides (inPane ?: navigator)) {
+                    Box(Modifier.testTag("pane_home")) {
+                        app.pliko.ui.home.FilesTab(
+                            picker = { activeIndex = index; pickLocation(pane, it) },
+                            modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
+                        )
+                    }
                 }
             } else {
                 PaneHeader(
@@ -458,7 +489,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 )
                 val src = pane.source
                 if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
-                    ShizukuHint { navigator.push(Screen.Settings) }
+                    ShizukuHint { navFor(pane).push(Screen.Settings) }
                 }
                 PaneContent(
                     pane = pane,
@@ -588,7 +619,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                                     more = false
                                     if (!container.vault.isSetUp) {
                                         app.pliko.util.MainToast.makeText(context, R.string.vault_setup_first, android.widget.Toast.LENGTH_LONG).show()
-                                        navigator.push(Screen.Vault)
+                                        navFor(active).push(Screen.Vault)
                                     } else {
                                         dialog = BrowserDialog.ToVault(selected)
                                     }
@@ -768,7 +799,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     when (target) {
                         ExtractTarget.NEW_FOLDER -> if (baseSource != null && !baseSource.readOnly) run(baseSource, PathUtils.join(baseDir, folder))
                         ExtractTarget.HERE -> if (baseSource != null && !baseSource.readOnly) run(baseSource, baseDir)
-                        ExtractTarget.PICK -> navigator.pickFolder(context.getString(R.string.extract_pick)) { loc ->
+                        ExtractTarget.PICK -> navFor(active).pickFolder(context.getString(R.string.extract_pick)) { loc ->
                             registry.get(loc.sourceId)?.let { run(it, loc.startPath) }
                         }
                     }

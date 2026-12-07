@@ -91,18 +91,43 @@ class FtpFileSource(private val config: ServerConfig) : FileSource {
         lastModified = f.timestamp?.timeInMillis ?: 0L,
     )
 
+    /**
+     * Lists a folder by changing into it first and listing "here". Some servers ignore the path
+     * given to LIST/MLSD (they list the current folder instead), and LIST of a symbolic link shows
+     * the link rather than its contents; both made every folder look like the top one.
+     */
     private fun listRaw(client: FTPClient, path: String): Array<FTPFile> {
         val p = PathUtils.normalize(path)
-        val files = if (mlsd == true) client.mlistDir(p) else client.listFiles(p)
-        if (files == null) throw FileSourceException("FTP: ${client.replyString.trim()}")
-        if (files.isEmpty() && !FTPReply.isPositiveCompletion(client.replyCode) && !FTPReply.isPositivePreliminary(client.replyCode)) {
-            throw FileSourceException("FTP: ${client.replyString.trim()}")
+        val inside = runCatching { client.changeWorkingDirectory(p) }.getOrDefault(false)
+        val files = when {
+            inside && mlsd == true -> client.mlistDir()
+            inside -> client.listFiles()
+            mlsd == true -> client.mlistDir(p)
+            else -> client.listFiles(p)
         }
-        return files
+        val failed = files == null ||
+            (files.isEmpty() && !FTPReply.isPositiveCompletion(client.replyCode) && !FTPReply.isPositivePreliminary(client.replyCode))
+        val reply = client.replyString?.trim()
+        // Don't stay inside: a server may refuse to remove or rename the current folder.
+        if (inside) runCatching { client.changeWorkingDirectory("/") }
+        if (failed) throw FileSourceException("FTP: $reply")
+        return files!!
     }
 
     override fun list(path: String): List<FileEntry> = withClient { c ->
-        listRaw(c, path).filter { it.name != "." && it.name != ".." && it.name.isNotEmpty() }.map { toEntry(PathUtils.normalize(path), it) }
+        val dir = PathUtils.normalize(path)
+        listRaw(c, path)
+            // Some servers answer with full paths ("/data/x"): keep just the name.
+            .onEach { if (it.name.contains('/')) it.name = it.name.trimEnd('/').substringAfterLast('/') }
+            .filter { it.name != "." && it.name != ".." && it.name.isNotEmpty() }
+            .map { f ->
+                val e = toEntry(dir, f)
+                // A link to a folder opens as a folder.
+                if (f.isSymbolicLink && runCatching { c.changeWorkingDirectory(e.path) }.getOrDefault(false)) {
+                    runCatching { c.changeWorkingDirectory("/") }
+                    e.copy(isDirectory = true, size = 0)
+                } else e
+            }
     }
 
     override fun stat(path: String): FileEntry? {
