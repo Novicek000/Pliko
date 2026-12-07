@@ -1,0 +1,572 @@
+tab_files|ファイル
+tab_recent|最近
+tab_tags|タグ
+search|検索
+settings|設定
+cancel|キャンセル
+ok|OK
+save|保存
+create|作成
+delete|削除
+more|その他
+back|戻る
+close|閉じる
+soon|近日公開
+soon_toast|この機能は今後のバージョンで追加されます
+device_storage|デバイスのストレージ
+sd_card|SD カード
+usb_storage|USB ストレージ
+cat_photos|写真
+cat_videos|動画
+cat_audio|音声
+cat_documents|ドキュメント
+cat_apk|APK
+cat_archives|アーカイブ
+sources|ソース
+src_downloads|ダウンロード
+src_bluetooth|Bluetooth
+private_safe|プライベート金庫
+recently_deleted|最近削除した項目
+locations|場所
+network|ネットワーク
+network_desc|FTP、SMB、SFTP、WebDAV
+cloud|クラウド
+cloud_desc|Dropbox、Google Drive、OneDrive、ownCloud
+system_files|システム
+system_files_desc|システムファイル（読み取り専用）
+system_root|システム（Root）
+system_root_desc|Root でアクセス・編集
+web_access|Web Access
+web_access_desc|スマホのファイルを PC のブラウザで編集
+items_total|合計 %1$s
+sort_date|更新日時
+sort_size|サイズ
+sort_name|ファイル名
+sort_type|種類
+menu_edit|編集
+menu_new_folder|新しいフォルダ
+menu_split_view|分割表示
+menu_close_split|分割表示を閉じる
+grid_view|グリッド表示
+list_view|リスト表示
+selected_count|%1$d 件選択
+select_items|項目を選択
+select_all|すべて選択
+act_share|共有
+act_tag|タグ
+act_move|移動
+act_copy|コピー
+act_delete|削除
+act_more|その他
+act_rename|名前を変更
+act_details|詳細
+act_open_with|アプリで開く
+act_copy_other|もう一方のパネルにコピー
+act_move_other|もう一方のパネルに移動
+paste_here|ここに貼り付け
+move_here|ここに移動
+clipboard_copy|コピー中：%1$d 件
+clipboard_move|移動中：%1$d 件
+empty_folder|ファイルがありません
+access_denied|このフォルダにはアクセスできません
+folder_name|フォルダ名
+file_name|ファイル名
+rename_title|名前を変更
+name_empty|名前を入力してください
+name_illegal|名前に次の文字は使えません：/ \\ : * ? \" < > |
+name_too_long|名前が長すぎます
+name_exists|同じ名前の項目がすでにあります
+delete_title_one|「%1$s」を削除しますか？
+delete_title_many|%1$d 件の項目を削除しますか？
+delete_message|この操作は元に戻せません。
+conflict_title|「%1$s」はすでに存在します
+conflict_replace|置き換える
+conflict_keep_both|両方残す
+conflict_skip|スキップ
+conflict_apply_all|すべての競合に適用
+copying|コピー中…
+moving|移動中…
+deleting|削除中…
+done_copy|貼り付けました
+done_move|移動しました
+done_delete|削除しました
+op_failed|失敗しました：%1$s
+op_invalid_target|フォルダをそのサブフォルダに貼り付けることはできません
+no_app_to_open|このファイルを開けるアプリがありません
+details_name|名前
+details_location|場所
+details_size|サイズ
+details_date|日付
+details_items|項目
+search_hint|このフォルダとサブフォルダを検索
+search_no_results|結果はありません
+searching|検索中…
+active_pane|アクティブなパネル
+today|今日
+yesterday|昨日
+no_recent|最近のファイルはありません
+recent_hint|過去 30 日間に追加されたファイルがここに表示されます。
+just_now|たった今
+minutes_ago|%1$d 分前
+hours_ago|%1$d 時間前
+tag_important|重要
+tag_work|仕事
+tag_study|勉強
+tag_private|プライベート
+new_tag|新しいタグ
+tag_name|タグ名
+add_to_tag|タグに追加
+tag_added|「%1$s」に追加しました
+tag_empty|ファイルを選択して「タグ」を選ぶと、ここに追加されます。
+tag_remove_file|タグから外す
+tag_delete|タグを削除
+tag_rename|タグの名前を変更
+tag_pin|固定
+tag_unpin|固定を解除
+show_hidden|隠しファイルを表示
+show_safe_shortcut|プライベート金庫のショートカットを表示
+appearance|外観
+accent_color|アクセントカラー
+custom_color|カスタムカラー
+theme|テーマ
+theme_system|システム
+theme_light|ライト
+theme_dark|ダーク
+advanced_access|高度なアクセス
+shizuku|Shizuku
+shizuku_desc|Android フォルダ全体（data、obb、media）へのアクセスと編集
+root_access|Root
+root_desc|システムファイルと Android フォルダ全体（data、obb、media）へのフルアクセス（編集を含む）
+updates|アップデート
+check_updates|アップデートを確認
+auto_check_updates|週に 1 回自動で確認
+version|バージョン
+about|Pliko について
+about_text|Pliko はネットワーク、クラウド、システムファイルにアクセスできるファイルマネージャーです。ソースコードは GitHub で公開しています。
+open_github|GitHub で開く
+update_checking|確認中…
+update_latest|最新バージョンです
+update_available|バージョン %1$s が利用可能です
+update_download|ダウンロードしてインストール
+update_later|後で
+update_downloading|ダウンロード中… %1$d%%
+update_error|アップデートを確認できませんでした
+update_no_apk|このリリースには APK ファイルがありません
+update_allow_install|Pliko にアプリのインストールを許可してから、もう一度お試しください。
+perm_title|すべてのファイルへのアクセス
+perm_text|スマホのファイルを表示、コピー、移動、削除するには、Pliko に「すべてのファイルへのアクセス」権限が必要です。
+perm_button|設定を開く
+storage|ストレージ
+storage_free|空き %1$s / %2$s
+add_server|サーバーを追加
+add_cloud|クラウドアカウントを追加
+delete_message_trash|項目は「最近削除した項目」に移動し、%1$s後に完全に削除されます。
+done_trash|「最近削除した項目」に移動しました
+show_password|パスワードを表示
+password|パスワード
+password_optional|パスワード（任意）
+archive_password_title|パスワード付きアーカイブ
+archive_password_message|「%1$s」のパスワードを入力してください。
+archive_wrong_password|パスワードが違います
+archive_error|アーカイブを開けません：%1$s
+compress_title|圧縮
+compress|圧縮
+archive_name|アーカイブ名
+with_password_support|（パスワード付き）
+extract|展開
+extract_all|すべて展開
+extract_title|「%1$s」を展開
+extract_to_folder|フォルダ「%1$s」へ
+extract_here|ここ（現在のフォルダ）
+extract_pick|フォルダを選択…
+extracting|展開中
+compressing|圧縮中
+downloading|ダウンロード中
+done_extract|展開しました
+done_compress|「%1$s」を作成しました
+remote_saved|「%1$s」の変更を保存しました
+moving_to_vault|金庫に移動中
+done_vault|プライベート金庫に移動しました
+edit|編集
+move|移動
+copy|コピー
+copied|コピーしました
+saved|保存しました
+stop|停止
+options|オプション
+address|アドレス
+tools|ツール
+files_section|ファイル
+network_section|ネットワークとサーバー
+load_failed|読み込めませんでした
+no_subfolders|サブフォルダはありません
+pick_this_folder|このフォルダを選択
+location_unavailable|この場所は利用できません
+change_location|場所を変更
+choose_location|場所を選択
+no_browser|ログインページを開くブラウザがありません
+no_wifi|Wi-Fi に接続されていません。スマホをパソコンと同じネットワークに接続してください。
+port_invalid|設定が無効です（ポートは 1024～65535 で、互いに異なる値）
+archive_error_open|ファイルを開けませんでした
+delete_forever|完全に削除
+shizuku_hint|このフォルダには Shizuku が必要です。タップして設定します。
+shizuku_not_installed|Shizuku がインストールされていません · タップしてダウンロード
+shizuku_not_running|Shizuku が起動していません · タップして Shizuku を開く
+shizuku_no_permission|権限がありません · タップして許可
+shizuku_ready|Shizuku の準備ができました
+root_checking|確認中…
+root_unavailable|Root アクセス（su）がないか、権限が拒否されました
+root_off|オフ
+root_enable_first|まず設定で Root アクセスをオンにしてください
+discovered_servers|ネットワーク上で検出
+discovery_searching|Wi-Fi ネットワークでサーバーを検索中…
+discovery_none|サーバーが見つかりません。アドレスを手動で入力できます。
+discovery_rescan|再検索
+network_empty|サーバーはありません
+network_help|SMB（Windows、NAS）、FTP、SFTP、WebDAV サーバーを追加すると、スマホのストレージと同じようにファイルを閲覧できます。
+edit_server|サーバーを編集
+server_type|種類
+server_host|サーバーのアドレス
+server_host_missing|サーバーのアドレスを入力してください
+server_port|ポート
+server_name|名前（任意）
+server_path|開始フォルダ
+server_share_path|共有とフォルダ
+server_share_help|例：/Public。「/」のままにすると共有の一覧が表示されます。
+server_anonymous|匿名ログイン（ゲスト）
+server_user|ユーザー
+server_domain|ドメイン / ワークグループ（任意）
+server_private_key|秘密鍵（任意）
+server_private_key_help|鍵を PEM / OpenSSH 形式で貼り付けます。鍵が暗号化されている場合は、上のパスワードで解除します。
+server_encoding|名前の文字コード
+server_active_mode|アクティブモード
+server_implicit_tls|暗黙的 TLS（ポート 990）
+server_test|接続をテスト
+server_testing|接続中…
+server_test_ok|接続しました。フォルダ内の項目：%1$d
+server_test_failed|接続エラー：%1$s
+server_delete_title|「%1$s」を削除しますか？
+server_delete_message|保存済みのサーバーを Pliko から削除します。サーバー上のファイルは変更されません。
+cloud_accounts|アカウント
+cloud_needs_key|アプリキーが必要です
+cloud_waiting|ブラウザでログインしてください…
+cloud_waiting_help|ログインしてアクセスを許可すると、自動的に Pliko に戻ります。
+cloud_added|「%1$s」を追加しました
+cloud_signin_failed|ログインできませんでした：%1$s
+cloud_port_busy|ポート 53682 は別のアプリが使用しています。そのアプリを閉じてからもう一度お試しください。
+cloud_quota|%1$s / %2$s 使用中
+cloud_remove|ログアウトして削除
+cloud_remove_title|アカウント「%1$s」を削除しますか？
+cloud_remove_message|Pliko はログイン情報を削除します。クラウド上のファイルは変更されません。
+cloud_key_missing_title|%1$s のアプリキーがありません
+cloud_key_missing_message|このバージョンにはこのサービス用の組み込みキーがありません。「クラウドのアプリキー」に独自のキーを入力してください。
+cloud_keys|クラウドのアプリキー
+cloud_keys_desc|独自の Dropbox、Google、Microsoft の ID
+cloud_keys_help|Dropbox、Google Drive、OneDrive には登録済みのアプリが必要です。各サービスの開発者コンソールでアプリを作成し、リダイレクトアドレス %1$s を追加してください。空欄 = アプリに組み込まれたキーを使用。
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|組み込み
+cloud_server_url|サーバーのアドレス
+cloud_owncloud_help|Nextcloud ではアプリパスワードを使うのがおすすめです（設定 → セキュリティ）。
+cloud_connect|接続
+trash_help|項目は %1$s後に完全に削除されます。期間は設定で変更できます。
+trash_none|最近削除した項目はありません
+trash_empty|空にする
+trash_empty_confirm|すべての項目を完全に削除しますか？この操作は元に戻せません。
+trash_restore|復元
+trash_restored|復元しました
+trash_deleted|完全に削除しました
+trash_setting|削除したファイルを「最近削除した項目」に移動
+trash_days_left#other|%1$d 日
+trash_delete_confirm#other|%1$d 件の項目を完全に削除しますか？この操作は元に戻せません。
+move_to_vault|金庫に移動
+move_to_vault_message|ファイルは暗号化され、プライベート金庫に隠されます。金庫のロックを解除したときだけ表示されます。
+vault_setup_first|まずプライベート金庫を作成してください
+vault_setup_intro|プライベート金庫はファイルを暗号化（AES-256）し、ほかのアプリから隠します。
+vault_setup_warning|パスワードを忘れないでください。パスワードがないと金庫のファイルは復元できません。
+vault_password|金庫のパスワード
+vault_password_repeat|パスワードを再入力
+vault_password_short|4 文字以上
+vault_password_mismatch|パスワードが一致しません
+vault_hint|ヒント（任意）
+vault_create|金庫を作成
+vault_creating|作成中…
+vault_enter_password|金庫を開くにはパスワードを入力してください
+vault_wrong_password|パスワードが違います。
+vault_hint_is|ヒント：%1$s
+vault_unlock|開く
+vault_use_fingerprint|指紋を使用
+vault_bio_failed|指紋でロックを解除できませんでした
+vault_all|すべて
+vault_other|その他
+vault_add|ファイルを追加
+vault_added_copies|金庫にコピーを追加しました。元のファイルはそのまま残っています。
+vault_lock|ロック
+vault_empty|金庫は空です
+vault_empty_help|任意のフォルダでファイルを選択し、⋮ →「金庫に移動」を選んでください。
+vault_open_failed|ファイルを開けませんでした
+vault_move_out|金庫から出す
+vault_moved_out|金庫から出しました
+vault_delete_confirm|選択したファイル（%1$d）を完全に削除しますか？この操作は元に戻せません。
+vault_fingerprint_on|指紋でロック解除
+vault_fingerprint_off|指紋をオフにする
+vault_fingerprint_enabled|指紋によるロック解除をオンにしました
+vault_change_password|パスワードを変更
+vault_old_password|現在のパスワード
+vault_new_password|新しいパスワード
+vault_password_changed|パスワードを変更しました
+vault_destroy|金庫を削除
+vault_destroy_message|金庫と、その中の暗号化されたファイルはすべて完全に削除されます。
+web_access_help|同じ Wi-Fi ネットワークにあるパソコンのブラウザで開くページで、スマホのファイルを共有します。ファイルの閲覧、ダウンロード、アップロード、編集ができます。
+web_access_enable|Web Access をオンにする
+web_access_open_on_pc|パソコンで開く
+web_access_running_help|パスワードはオンにするたびに変わります。使い終わったら Web Access をオフにしてください。
+server_start_failed|サーバーを起動できませんでした：%1$s
+server_notification_title|Pliko がネットワークでファイルを共有しています
+server_channel|ファイルサーバー
+network_drive|スマホをネットワークドライブとして使用
+network_drive_desc|WebDAV と FTP でスマホのストレージにアクセス
+network_drive_help|同じ Wi-Fi ネットワークのパソコンから、スマホのストレージがネットワークドライブとして見えます。
+network_drive_enable|スマホのストレージを共有
+network_drive_connect|パソコンから接続
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|WebDAV ポート
+network_drive_ftp_port|FTP ポート
+network_drive_readonly|読み取り専用
+network_drive_new_password|新しいパスワードを生成
+network_drive_windows|Windows：エクスプローラー → PC → ネットワークドライブの割り当て → WebDAV アドレスを入力。Linux：ファイルマネージャーに dav://アドレス を入力。または任意の FTP クライアントを使用します。
+network_drive_smb_note|Root なしでは SMB で共有できません（Windows はポート 445 を必要としますが、Android は通常のアプリにそれを開かせません）。WebDAV は Windows のエクスプローラーで同じように使えます。
+sync|フォルダの同期
+sync_desc|フォルダをサーバーやクラウドに自動コピー
+sync_help|Pliko はスマホのフォルダとサーバーやクラウド上のフォルダを、バックグラウンドでも同期します。
+sync_empty|同期はありません
+sync_add|新しい同期
+sync_edit|同期を編集
+sync_name|名前
+sync_folders|フォルダ
+sync_local_folder|スマホのフォルダ
+sync_remote_folder|サーバー / クラウドのフォルダ
+sync_choose|選択…
+sync_pick_local|スマホのフォルダ
+sync_pick_remote|同期先フォルダ
+sync_local_only|スマホのストレージ内のフォルダを選択してください
+sync_remote_only|ネットワークサーバーかクラウドのフォルダを選択してください
+sync_direction|方向
+sync_upload|スマホ → サーバー
+sync_download|サーバー → スマホ
+sync_two_way|双方向
+sync_upload_help|スマホの新しいファイルと変更されたファイルをサーバーにアップロードします。
+sync_download_help|サーバーの新しいファイルと変更されたファイルをスマホにダウンロードします。
+sync_two_way_help|両側の変更と削除を反映します。ファイルが両方で変更された場合、古いほうのバージョンは「(競合)」として保存されます。
+sync_interval|頻度
+sync_manual|手動
+sync_wifi_only|Wi-Fi のみ
+sync_delete_extras|同期元にないファイルを削除
+sync_delete_extras_help|同期先フォルダは同期元とまったく同じ内容になります
+sync_enabled|オン
+sync_now|今すぐ同期
+sync_pause|一時停止
+sync_resume|再開
+sync_paused|一時停止中
+sync_running|同期中…
+sync_never|まだ同期していません
+sync_result_ok|%1$s：アップロード %2$d、ダウンロード %3$d、削除 %4$d
+sync_result_error|%1$s：エラー（%2$s）
+sync_conflicts|競合：%1$d
+sync_errors|エラー：%1$d
+sync_delete_title|「%1$s」を削除しますか？
+sync_delete_message|同期を削除します。両方のフォルダのファイルは変更されません。
+storage_analysis|ストレージ分析
+storage_analysis_desc|容量を使っているもの、大きなファイル、重複
+analysis_help|Pliko が内部ストレージ全体を調べ、何が一番容量を使っているかを表示します。
+analysis_start|分析
+analysis_scanning|確認したファイル：%1$d
+analysis_rescan|再分析
+analysis_files|ファイル：%1$d
+analysis_text|テキスト
+analysis_top_folders|大きなフォルダ
+analysis_largest|大きなファイル
+analysis_duplicates|重複
+analysis_dup_help|内容がまったく同じファイルを探します（SHA-256 のチェックサムを比較）。
+analysis_dup_find|重複を探す
+analysis_dup_checking|ファイルを比較中…
+analysis_dup_none|重複は見つかりませんでした
+analysis_dup_summary|重複グループ：%1$d · %2$s 解放できます。いちばん古いもの以外のコピーをすべて選択しています。
+analysis_dup_delete|選択した項目を削除（%1$d、%2$s）
+analysis_dup_deleted|削除しました：%1$d
+editor_unavailable|この場所は利用できません
+editor_saved|保存しました
+editor_save_failed|保存できませんでした：%1$s
+editor_not_found|見つかりません
+editor_find|ファイル内を検索
+editor_prev|前へ
+editor_next|次へ
+editor_read_only|読み取り専用
+editor_undo|元に戻す
+editor_view|閲覧モード
+editor_edit|編集
+editor_preview|Markdown プレビュー
+editor_source|ソーステキストを表示
+editor_wrap|行を折り返す
+editor_no_wrap|行を折り返さない
+editor_font_bigger|文字を大きく
+editor_font_smaller|文字を小さく
+editor_open_failed|ファイルを開けませんでした：%1$s
+editor_too_big|ファイルが大きい（1 MB 超）ため、読み取り専用で開きました。
+editor_truncated|ファイルが非常に大きいため、最初の 8 MB を読み取り専用で表示しています。
+editor_unsaved_title|変更を保存しますか？
+editor_unsaved_text|ファイルに未保存の変更があります。
+editor_discard|破棄
+transfer_channel|コピーと移動
+transfer_done_channel|完了したファイル操作
+transfer_notifications|ファイル操作の通知
+transfer_notifications_desc|コピー、移動、圧縮、展開の進行状況を通知バーに表示
+notif_web_title|Web Access がオンです
+notif_web_text|アドレス：%1$s\nパスワード：%2$s
+notif_drive_title|スマホがネットワークドライブとして動作中
+notif_drive_login|ユーザー：%1$s · パスワード：%2$s
+notif_turn_off|オフにする
+web_custom_password|独自のパスワード
+web_custom_password_desc|オンにするたびに新しいパスワードを使う代わりに、固定のパスワードを使用
+web_password_rules|4 文字以上、スペースなし
+web_access_running_help_custom|独自のパスワードを使用しています。使い終わったら Web Access をオフにしてください。
+web_tile|クイック設定
+web_tile_help|通知パネルの「Web Access」タイルをタップすると Web Access をオン / オフできます。タイルを長押しするとこの画面が開きます。
+web_tile_add|クイック設定にタイルを追加
+web_tile_already|タイルはすでに追加されています
+tile_on|オン
+tile_off|オフ
+intro_tagline|あなたのファイルを、どこでも
+intro_every_launch|起動アニメーション
+intro_every_launch_desc|アプリを新しく起動するたびにイントロを表示
+onboarding_files_title|ファイルへのアクセス
+onboarding_files_text|Pliko がファイルを表示、コピー、移動、整理するには、すべてのファイルへのアクセスが必要です。設定で「すべてのファイルの管理を許可」をオンにしてください。
+onboarding_notifications_title|通知
+onboarding_notifications_text|コピーや移動の進行状況と、Web Access やネットワークドライブがオンのときのアドレスとパスワードを表示します。
+onboarding_allow|許可
+onboarding_not_now|後で
+whats_new|新機能
+whats_new_title|新機能
+whats_new_version|バージョン %1$s
+whats_new_close|はじめる
+cache_clear|キャッシュを消去
+cache_auto_desc|古い一時ファイルは、スマホが充電中で使われていないときに週 1 回自動で削除されます
+cache_cleared|%1$s 解放しました
+usb_drive|USB ドライブ
+volume_manage|メディアを管理
+volume_unreadable|読み取れません：未対応の形式か、メディアが破損しています
+volume_format|フォーマット
+volume_removed|取り外し済み
+volume_connected|接続済み
+volume_open|開く
+volume_eject|安全に取り出す
+volume_eject_desc|取り出し後はメディアを安全に取り外せます
+volume_eject_system|メディアを選び「取り出し」をタップしてください
+volume_ejecting|取り出し中…
+volume_ejected|メディアを取り出しました。取り外せます。
+volume_not_found|メディアが見つかりません
+volume_failed|失敗しました：%1$s
+volume_format_title|フォーマット
+volume_format_none|Root も Shizuku もない場合、Android はアプリにメディアのフォーマットを許可しません。スマホのストレージ設定で行えます：カードか USB ドライブを選び、⋮ → フォーマット。システムが FAT32（32 GB まで）か exFAT を選びます。Shizuku があれば Pliko から直接フォーマットでき、Root があればファイルシステムも選べます。
+volume_format_shizuku|Shizuku 経由では Android がフォーマットします：32 GB までは FAT32、それより大きい場合は exFAT。ほかのファイルシステム（NTFS、ext4）を選ぶには Root が必要です。
+volume_format_root|Root があればファイルシステムを選べます。一覧には、お使いのスマホで作成できるものが表示されます。
+volume_open_settings|ストレージ設定を開く
+volume_fs_auto|自動
+volume_label|メディア名
+volume_format_button|フォーマット
+volume_format_confirm_title|「%1$s」をフォーマットしますか？
+volume_format_confirm_text|メディア上のすべてのファイルが完全に削除されます。ファイルシステム：%1$s。
+volume_formatting|フォーマット中…
+volume_formatted|フォーマットしました
+volume_attached|接続しました：%1$s
+fs_hint_auto|Android の設定と同じ：32 GB までは FAT32、それ以上は exFAT。スマホ、パソコン、テレビで使えます。
+fs_hint_fat32|どこでも使えますが、1 ファイルは最大 4 GB です。
+fs_hint_exfat|USB メモリやカードに最適：大きなファイルに対応し、Windows、macOS、Linux、ほとんどのスマホで使えます。
+fs_hint_ntfs|Windows 向け。多くの Android スマホは追加アプリなしでは NTFS を読み取れません。
+fs_hint_ext4|Linux 向け。Windows、macOS、Android では通常のメディアとして読み取れません。
+cleaner_title|写真を削除
+cleaner_review_title|削除する項目
+cleaner_progress|%1$d / %2$d · 削除：%3$d
+cleaner_finish|完了
+cleaner_no_photos|写真はありません
+cleaner_keep|残す
+cleaner_delete|削除
+cleaner_nothing|削除する写真が選択されていません
+cleaner_review_hint|タップで残します。長押しで全体を表示します。選択した項目はゴミ箱（最近削除した項目）に移動し、%1$s以内なら復元できます。
+cleaner_selected|削除対象
+cleaner_unselected|残す
+cleaner_trash_button|ゴミ箱に移動（%1$d、%2$s）
+cleaner_moved|ゴミ箱に移動しました：%1$d
+update_title|アップデートがあります
+update_size|サイズ：%1$s
+update_no_notes|このリリースには変更内容の説明がありません。
+update_downloading_label|アップデートをダウンロード中
+cleaner_title_videos|動画を削除
+cleaner_no_videos|動画はありません
+cleaner_nothing_videos|削除する動画が選択されていません
+cleaner_tap_hint|写真をタップすると全体を表示します
+cleaner_tap_hint_video|動画をタップすると再生します
+anim_section|アニメーション
+anim_enabled|アニメーション
+anim_style|アニメーションのスタイル
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|軽いズームを伴うなめらかなスライドイン。
+anim_slide_desc|ページ全体が横にスライドします。ページをめくるように（デフォルト）。
+anim_zoom_desc|新しい画面が中央から広がり、前の画面は遠ざかります。
+anim_lift_desc|画面が下からそっと持ち上がります。
+anim_classic_desc|以前のバージョンと同じシンプルなクロスフェード。
+anim_speed|アニメーションの速度
+anim_speed_value|×%1$s
+anim_slower|遅く
+anim_faster|速く
+editor_mode_view|表示
+editor_mode_edit|編集
+game_taps_left|あと %1$d 回…
+game_title|ファイル侵略
+game_how|ファイルとフォルダが攻めてきた！指をスライドして Pliko の宇宙船を操縦しよう。指を画面に置いている間、宇宙船は撃ち続けます。
+game_start|スタート
+game_over|ゲームオーバー
+game_final|スコア：%1$d
+game_again|もう一度プレイ
+game_level_clear|レベル %1$d
+game_score|スコア %1$d
+game_level_best|レベル %1$d · 最高 %2$d
+game_sound|サウンド
+crash_title|Pliko が予期せず終了しました
+crash_text|申し訳ありません。エラーの詳細は修正に役立ちます。コピーするか、そのまま共有できます。
+crash_copy|コピー
+crash_share|共有
+shizuku_start_first|Shizuku を起動して Pliko に戻ってください。Shizuku が許可するとスイッチが自動でオンになります。
+archive_format|形式
+op_background|バックグラウンドで実行
+network_drive_tile_label|ネットワークドライブ
+drive_tile|クイック設定
+drive_tile_help|通知パネルの「ネットワークドライブ」タイルをタップするとネットワークドライブをオン / オフできます。タイルを長押しするとこの画面が開きます。
+home|ホーム画面
+trash_days_title|ゴミ箱から完全に削除するまで
+drop_title|移動しますか、コピーしますか？
+drop_message|%1$sをフォルダ「%2$s」へ
+web_idle_stopped|2 時間使われなかったため Web Access をオフにしました
+battery_section|バッテリーの節約
+server_power_saving|省電力の Web Access とネットワークドライブ
+server_power_saving_desc|ファイル転送中だけ Wi-Fi をフルパワーにし、それ以外は通常モード
+web_auto_off|2 時間後に Web Access をオフにする
+web_auto_off_desc|2 時間誰も使っていない場合
+sync_only_charging|充電中のみ同期
+sync_only_charging_desc|フォルダの自動同期は、スマホが充電器につながるまで待ちます。手動の「今すぐ同期」はいつでも使えます
+items_count#other|%d 件
+days_value#other|%d 日
+days_after#other|%d 日
+days_during#other|%d 日
+language|言語
+language_system|システムの言語
+language_system_desc|スマホの言語に合わせます
+oauth_done|ログインしました。Pliko に戻れます。
+oauth_failed|ログインできませんでした。Pliko に戻ってもう一度お試しください。
+trash_emptying|ゴミ箱を空にしています

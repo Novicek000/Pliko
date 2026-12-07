@@ -1,0 +1,572 @@
+tab_files|File
+tab_recent|Terbaru
+tab_tags|Tag
+search|Cari
+settings|Setelan
+cancel|Batal
+ok|OK
+save|Simpan
+create|Buat
+delete|Hapus
+more|Lainnya
+back|Kembali
+close|Tutup
+soon|Segera hadir
+soon_toast|Fitur ini akan hadir di versi berikutnya
+device_storage|Penyimpanan perangkat
+sd_card|Kartu SD
+usb_storage|Penyimpanan USB
+cat_photos|Foto
+cat_videos|Video
+cat_audio|Audio
+cat_documents|Dokumen
+cat_apk|APK
+cat_archives|Arsip
+sources|Sumber
+src_downloads|Unduhan
+src_bluetooth|Bluetooth
+private_safe|Brankas pribadi
+recently_deleted|Baru dihapus
+locations|Lokasi
+network|Jaringan
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Cloud
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|Sistem
+system_files_desc|File sistem (hanya baca)
+system_root|Sistem (Root)
+system_root_desc|Akses dan edit dengan root
+web_access|Web Access
+web_access_desc|Edit file ponsel di browser PC
+items_total|Total %1$s
+sort_date|Tanggal diubah
+sort_size|Ukuran
+sort_name|Nama file
+sort_type|Jenis
+menu_edit|Edit
+menu_new_folder|Folder baru
+menu_split_view|Tampilan terpisah
+menu_close_split|Tutup tampilan terpisah
+grid_view|Tampilan petak
+list_view|Tampilan daftar
+selected_count|%1$d dipilih
+select_items|Pilih item
+select_all|Pilih semua
+act_share|Bagikan
+act_tag|Tag
+act_move|Pindahkan
+act_copy|Salin
+act_delete|Hapus
+act_more|Lainnya
+act_rename|Ganti nama
+act_details|Detail
+act_open_with|Buka dengan
+act_copy_other|Salin ke panel lain
+act_move_other|Pindahkan ke panel lain
+paste_here|Tempel di sini
+move_here|Pindahkan ke sini
+clipboard_copy|Menyalin: %1$d item
+clipboard_move|Memindahkan: %1$d item
+empty_folder|Tidak ada file
+access_denied|Tidak ada akses ke folder ini
+folder_name|Nama folder
+file_name|Nama file
+rename_title|Ganti nama
+name_empty|Nama tidak boleh kosong
+name_illegal|Nama tidak boleh berisi: / \\ : * ? \" < > |
+name_too_long|Nama terlalu panjang
+name_exists|Item dengan nama ini sudah ada
+delete_title_one|Hapus "%1$s"?
+delete_title_many|Hapus %1$d item?
+delete_message|Tindakan ini tidak dapat diurungkan.
+conflict_title|"%1$s" sudah ada
+conflict_replace|Ganti
+conflict_keep_both|Simpan keduanya
+conflict_skip|Lewati
+conflict_apply_all|Terapkan ke semua konflik
+copying|Menyalin…
+moving|Memindahkan…
+deleting|Menghapus…
+done_copy|Ditempel
+done_move|Dipindahkan
+done_delete|Dihapus
+op_failed|Gagal: %1$s
+op_invalid_target|Tidak dapat menempelkan folder ke dalam subfoldernya sendiri
+no_app_to_open|Tidak ada aplikasi untuk membuka file ini
+details_name|Nama
+details_location|Lokasi
+details_size|Ukuran
+details_date|Tanggal
+details_items|Item
+search_hint|Cari di folder ini dan subfoldernya
+search_no_results|Tidak ada hasil
+searching|Mencari…
+active_pane|Panel aktif
+today|Hari ini
+yesterday|Kemarin
+no_recent|Tidak ada file terbaru
+recent_hint|File yang ditambahkan dalam 30 hari terakhir akan muncul di sini.
+just_now|Baru saja
+minutes_ago|%1$d mnt lalu
+hours_ago|%1$d jam lalu
+tag_important|Penting
+tag_work|Kerja
+tag_study|Belajar
+tag_private|Pribadi
+new_tag|Tag baru
+tag_name|Nama tag
+add_to_tag|Tambahkan ke tag
+tag_added|Ditambahkan ke "%1$s"
+tag_empty|Pilih file lalu pilih "Tag" untuk menambahkannya ke sini.
+tag_remove_file|Hapus dari tag
+tag_delete|Hapus tag
+tag_rename|Ganti nama tag
+tag_pin|Sematkan
+tag_unpin|Lepas sematan
+show_hidden|Tampilkan file tersembunyi
+show_safe_shortcut|Tampilkan pintasan Brankas pribadi
+appearance|Tampilan
+accent_color|Warna aksen
+custom_color|Warna kustom
+theme|Tema
+theme_system|Sistem
+theme_light|Terang
+theme_dark|Gelap
+advanced_access|Akses lanjutan
+shizuku|Shizuku
+shizuku_desc|Akses ke seluruh folder Android (data, obb, media) dengan pengeditan
+root_access|Root
+root_desc|Akses penuh ke file sistem dan seluruh folder Android (data, obb, media), termasuk pengeditan
+updates|Pembaruan
+check_updates|Periksa pembaruan
+auto_check_updates|Periksa otomatis seminggu sekali
+version|Versi
+about|Tentang Pliko
+about_text|Pliko adalah pengelola file dengan akses ke jaringan, cloud, dan file sistem. Kode sumbernya ada di GitHub.
+open_github|Buka di GitHub
+update_checking|Memeriksa…
+update_latest|Anda memakai versi terbaru
+update_available|Versi %1$s tersedia
+update_download|Unduh dan instal
+update_later|Nanti
+update_downloading|Mengunduh… %1$d%%
+update_error|Tidak dapat memeriksa pembaruan
+update_no_apk|Rilis ini tidak berisi file APK
+update_allow_install|Izinkan Pliko menginstal aplikasi, lalu coba lagi.
+perm_title|Akses ke semua file
+perm_text|Pliko memerlukan izin "Akses ke semua file" untuk menampilkan, menyalin, memindahkan, dan menghapus file di ponsel.
+perm_button|Buka setelan
+storage|Penyimpanan
+storage_free|%1$s kosong dari %2$s
+add_server|Tambah server
+add_cloud|Tambah akun cloud
+delete_message_trash|Item akan masuk ke "Baru dihapus" dan dihapus permanen setelah %1$s.
+done_trash|Dipindahkan ke "Baru dihapus"
+show_password|Tampilkan sandi
+password|Sandi
+password_optional|Sandi (opsional)
+archive_password_title|Arsip dilindungi sandi
+archive_password_message|Masukkan sandi untuk "%1$s".
+archive_wrong_password|Sandi salah
+archive_error|Tidak dapat membuka arsip: %1$s
+compress_title|Kompres
+compress|Kompres
+archive_name|Nama arsip
+with_password_support|(dengan sandi)
+extract|Ekstrak
+extract_all|Ekstrak semua
+extract_title|Ekstrak "%1$s"
+extract_to_folder|Ke folder "%1$s"
+extract_here|Di sini (folder saat ini)
+extract_pick|Pilih folder…
+extracting|Mengekstrak
+compressing|Mengompres
+downloading|Mengunduh
+done_extract|Diekstrak
+done_compress|"%1$s" dibuat
+remote_saved|Perubahan pada "%1$s" disimpan
+moving_to_vault|Memindahkan ke brankas
+done_vault|Dipindahkan ke brankas pribadi
+edit|Edit
+move|Pindahkan
+copy|Salin
+copied|Disalin
+saved|Disimpan
+stop|Hentikan
+options|Opsi
+address|Alamat
+tools|Alat
+files_section|File
+network_section|Jaringan dan server
+load_failed|Gagal memuat
+no_subfolders|Tidak ada subfolder
+pick_this_folder|Pilih folder ini
+location_unavailable|Lokasi ini tidak tersedia
+change_location|Ubah lokasi
+choose_location|Pilih lokasi
+no_browser|Tidak ada browser untuk membuka halaman masuk
+no_wifi|Tidak ada koneksi Wi-Fi. Hubungkan ponsel ke jaringan yang sama dengan komputer.
+port_invalid|Setelan tidak valid (port 1024–65535, berbeda satu sama lain)
+archive_error_open|Tidak dapat membuka file
+delete_forever|Hapus permanen
+shizuku_hint|Folder ini memerlukan Shizuku. Ketuk untuk menyiapkan.
+shizuku_not_installed|Shizuku belum terinstal · ketuk untuk mengunduh
+shizuku_not_running|Shizuku tidak berjalan · ketuk untuk membuka Shizuku
+shizuku_no_permission|Tidak ada izin · ketuk untuk mengizinkan
+shizuku_ready|Shizuku siap
+root_checking|memeriksa…
+root_unavailable|Tidak ada akses root (su) atau izin ditolak
+root_off|nonaktif
+root_enable_first|Aktifkan dulu akses root di setelan
+discovered_servers|Ditemukan di jaringan
+discovery_searching|Mencari server di jaringan Wi-Fi…
+discovery_none|Server tidak ditemukan. Anda dapat memasukkan alamat secara manual.
+discovery_rescan|Cari lagi
+network_empty|Tidak ada server
+network_help|Tambahkan server SMB (Windows, NAS), FTP, SFTP, atau WebDAV untuk menjelajahi file-nya seperti penyimpanan ponsel.
+edit_server|Edit server
+server_type|Jenis
+server_host|Alamat server
+server_host_missing|Masukkan alamat server
+server_port|Port
+server_name|Nama (opsional)
+server_path|Folder awal
+server_share_path|Share dan folder
+server_share_help|Mis. /Publik. Biarkan "/" untuk melihat daftar share.
+server_anonymous|Masuk anonim (tamu)
+server_user|Pengguna
+server_domain|Domain / workgroup (opsional)
+server_private_key|Kunci pribadi (opsional)
+server_private_key_help|Tempel kunci dalam format PEM / OpenSSH. Sandi di atas membuka kunci jika terenkripsi.
+server_encoding|Pengodean nama
+server_active_mode|Mode aktif
+server_implicit_tls|TLS implisit (port 990)
+server_test|Uji koneksi
+server_testing|Menghubungkan…
+server_test_ok|Terhubung. Item di folder: %1$d
+server_test_failed|Kesalahan koneksi: %1$s
+server_delete_title|Hapus "%1$s"?
+server_delete_message|Server tersimpan akan dihapus dari Pliko. File di server tidak berubah.
+cloud_accounts|Akun
+cloud_needs_key|Memerlukan kunci aplikasi
+cloud_waiting|Masuk di browser…
+cloud_waiting_help|Setelah masuk dan mengizinkan akses, Anda akan kembali ke Pliko secara otomatis.
+cloud_added|"%1$s" ditambahkan
+cloud_signin_failed|Gagal masuk: %1$s
+cloud_port_busy|Port 53682 sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.
+cloud_quota|%1$s terpakai dari %2$s
+cloud_remove|Keluar dan hapus
+cloud_remove_title|Hapus akun "%1$s"?
+cloud_remove_message|Pliko akan melupakan data masuk. File di cloud tidak berubah.
+cloud_key_missing_title|Tidak ada kunci aplikasi %1$s
+cloud_key_missing_message|Versi ini tidak memiliki kunci bawaan untuk layanan ini. Masukkan kunci Anda sendiri di "Kunci aplikasi cloud".
+cloud_keys|Kunci aplikasi cloud
+cloud_keys_desc|ID Dropbox, Google, dan Microsoft milik Anda
+cloud_keys_help|Dropbox, Google Drive, dan OneDrive memerlukan aplikasi terdaftar. Buat di konsol pengembang layanan tersebut dan tambahkan alamat pengalihan %1$s. Kolom kosong = kunci bawaan aplikasi.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|bawaan
+cloud_server_url|Alamat server
+cloud_owncloud_help|Untuk Nextcloud sebaiknya gunakan sandi aplikasi (Setelan → Keamanan).
+cloud_connect|Hubungkan
+trash_help|Item dihapus permanen setelah %1$s. Anda dapat mengubahnya di Setelan.
+trash_none|Tidak ada item yang baru dihapus
+trash_empty|Kosongkan
+trash_empty_confirm|Hapus semua item secara permanen? Tindakan ini tidak dapat diurungkan.
+trash_restore|Pulihkan
+trash_restored|Dipulihkan
+trash_deleted|Dihapus permanen
+trash_setting|Pindahkan file yang dihapus ke "Baru dihapus"
+trash_days_left#other|%1$d hari
+trash_delete_confirm#other|Hapus %1$d item secara permanen? Tindakan ini tidak dapat diurungkan.
+move_to_vault|Pindahkan ke brankas
+move_to_vault_message|File akan dienkripsi dan disembunyikan di brankas pribadi. Anda hanya dapat melihatnya setelah membuka brankas.
+vault_setup_first|Buat brankas pribadi terlebih dahulu
+vault_setup_intro|Brankas pribadi mengenkripsi file (AES-256) dan menyembunyikannya dari aplikasi lain.
+vault_setup_warning|Ingat sandinya. Tanpa sandi, file di brankas tidak dapat dipulihkan.
+vault_password|Sandi brankas
+vault_password_repeat|Ulangi sandi
+vault_password_short|Minimal 4 karakter
+vault_password_mismatch|Sandi tidak cocok
+vault_hint|Petunjuk (opsional)
+vault_create|Buat brankas
+vault_creating|Membuat…
+vault_enter_password|Masukkan sandi untuk membuka brankas
+vault_wrong_password|Sandi salah.
+vault_hint_is|Petunjuk: %1$s
+vault_unlock|Buka
+vault_use_fingerprint|Gunakan sidik jari
+vault_bio_failed|Tidak dapat membuka dengan sidik jari
+vault_all|Semua
+vault_other|Lainnya
+vault_add|Tambah file
+vault_added_copies|Salinan ditambahkan ke brankas. File asli tetap di tempatnya.
+vault_lock|Kunci
+vault_empty|Brankas kosong
+vault_empty_help|Pilih file di folder mana pun lalu pilih ⋮ → "Pindahkan ke brankas".
+vault_open_failed|Tidak dapat membuka file
+vault_move_out|Keluarkan dari brankas
+vault_moved_out|Dikeluarkan dari brankas
+vault_delete_confirm|Hapus permanen file yang dipilih (%1$d)? Tindakan ini tidak dapat diurungkan.
+vault_fingerprint_on|Buka dengan sidik jari
+vault_fingerprint_off|Nonaktifkan sidik jari
+vault_fingerprint_enabled|Buka dengan sidik jari diaktifkan
+vault_change_password|Ubah sandi
+vault_old_password|Sandi saat ini
+vault_new_password|Sandi baru
+vault_password_changed|Sandi diubah
+vault_destroy|Hapus brankas
+vault_destroy_message|Brankas dan semua file terenkripsi di dalamnya akan dihapus permanen.
+web_access_help|Membagikan file ponsel di halaman yang Anda buka di browser komputer dalam jaringan Wi-Fi yang sama. Anda dapat menjelajah, mengunduh, mengunggah, dan mengedit file.
+web_access_enable|Aktifkan Web Access
+web_access_open_on_pc|Buka di komputer
+web_access_running_help|Sandi berubah setiap kali diaktifkan. Nonaktifkan Web Access setelah selesai.
+server_start_failed|Tidak dapat memulai server: %1$s
+server_notification_title|Pliko membagikan file di jaringan
+server_channel|Server file
+network_drive|Ponsel sebagai drive jaringan
+network_drive_desc|Akses penyimpanan ponsel lewat WebDAV dan FTP
+network_drive_help|Komputer di jaringan Wi-Fi yang sama akan melihat penyimpanan ponsel sebagai drive jaringan.
+network_drive_enable|Bagikan penyimpanan ponsel
+network_drive_connect|Hubungkan dari komputer
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|Port WebDAV
+network_drive_ftp_port|Port FTP
+network_drive_readonly|Hanya baca
+network_drive_new_password|Buat sandi baru
+network_drive_windows|Windows: File Explorer → This PC → Map network drive → masukkan alamat WebDAV. Linux: ketik dav://alamat di pengelola file. Atau gunakan klien FTP apa pun.
+network_drive_smb_note|Berbagi lewat SMB tidak dapat dilakukan tanpa root (Windows memerlukan port 445, dan Android tidak mengizinkan aplikasi biasa membukanya). WebDAV bekerja dengan cara serupa di File Explorer Windows.
+sync|Sinkronisasi folder
+sync_desc|Salinan otomatis folder ke server atau cloud
+sync_help|Pliko menyinkronkan folder ponsel dengan folder di server atau cloud, juga di latar belakang.
+sync_empty|Tidak ada sinkronisasi
+sync_add|Sinkronisasi baru
+sync_edit|Edit sinkronisasi
+sync_name|Nama
+sync_folders|Folder
+sync_local_folder|Folder di ponsel
+sync_remote_folder|Folder di server / cloud
+sync_choose|Pilih…
+sync_pick_local|Folder di ponsel
+sync_pick_remote|Folder tujuan
+sync_local_only|Pilih folder di penyimpanan ponsel
+sync_remote_only|Pilih folder di server jaringan atau cloud
+sync_direction|Arah
+sync_upload|Ponsel → server
+sync_download|Server → ponsel
+sync_two_way|Dua arah
+sync_upload_help|File baru dan yang berubah dari ponsel diunggah ke server.
+sync_download_help|File baru dan yang berubah dari server diunduh ke ponsel.
+sync_two_way_help|Perubahan dan penghapusan di kedua sisi diteruskan. Jika file berubah di kedua tempat, versi yang lebih lama disimpan sebagai "(konflik)".
+sync_interval|Seberapa sering
+sync_manual|Manual
+sync_wifi_only|Hanya lewat Wi-Fi
+sync_delete_extras|Hapus file yang tidak ada di sumber
+sync_delete_extras_help|Folder tujuan akan menjadi salinan persis dari sumber
+sync_enabled|Aktif
+sync_now|Sinkronkan sekarang
+sync_pause|Jeda
+sync_resume|Lanjutkan
+sync_paused|dijeda
+sync_running|Menyinkronkan…
+sync_never|Belum pernah disinkronkan
+sync_result_ok|%1$s: %2$d diunggah, %3$d diunduh, %4$d dihapus
+sync_result_error|%1$s: kesalahan (%2$s)
+sync_conflicts|konflik: %1$d
+sync_errors|kesalahan: %1$d
+sync_delete_title|Hapus "%1$s"?
+sync_delete_message|Sinkronisasi akan dihapus. File di kedua folder tidak berubah.
+storage_analysis|Analisis penyimpanan
+storage_analysis_desc|Apa yang memakan ruang, file terbesar, duplikat
+analysis_help|Pliko akan memeriksa seluruh penyimpanan internal dan menunjukkan apa yang paling banyak memakan ruang.
+analysis_start|Analisis
+analysis_scanning|File diperiksa: %1$d
+analysis_rescan|Analisis lagi
+analysis_files|file: %1$d
+analysis_text|Teks
+analysis_top_folders|Folder terbesar
+analysis_largest|File terbesar
+analysis_duplicates|Duplikat
+analysis_dup_help|Menemukan file dengan isi yang sama (membandingkan checksum SHA-256).
+analysis_dup_find|Temukan duplikat
+analysis_dup_checking|Membandingkan file…
+analysis_dup_none|Tidak ada duplikat
+analysis_dup_summary|Grup duplikat: %1$d · %2$s dapat dikosongkan. Semua salinan kecuali yang tertua sudah dipilih.
+analysis_dup_delete|Hapus yang dipilih (%1$d, %2$s)
+analysis_dup_deleted|Dihapus: %1$d
+editor_unavailable|Lokasi tidak tersedia
+editor_saved|Disimpan
+editor_save_failed|Tidak dapat menyimpan: %1$s
+editor_not_found|Tidak ditemukan
+editor_find|Cari di file
+editor_prev|Sebelumnya
+editor_next|Berikutnya
+editor_read_only|hanya baca
+editor_undo|Urungkan
+editor_view|Mode baca
+editor_edit|Edit
+editor_preview|Pratinjau Markdown
+editor_source|Tampilkan teks sumber
+editor_wrap|Bungkus baris
+editor_no_wrap|Jangan bungkus baris
+editor_font_bigger|Huruf lebih besar
+editor_font_smaller|Huruf lebih kecil
+editor_open_failed|Tidak dapat membuka file: %1$s
+editor_too_big|File berukuran besar (lebih dari 1 MB), jadi dibuka dalam mode hanya baca.
+editor_truncated|File sangat besar: menampilkan 8 MB pertama, hanya baca.
+editor_unsaved_title|Simpan perubahan?
+editor_unsaved_text|File memiliki perubahan yang belum disimpan.
+editor_discard|Buang
+transfer_channel|Menyalin dan memindahkan
+transfer_done_channel|Operasi file selesai
+transfer_notifications|Notifikasi operasi file
+transfer_notifications_desc|Progres menyalin, memindahkan, mengompres, dan mengekstrak di bilah notifikasi
+notif_web_title|Web Access aktif
+notif_web_text|Alamat: %1$s\nSandi: %2$s
+notif_drive_title|Ponsel berfungsi sebagai drive jaringan
+notif_drive_login|Pengguna: %1$s · sandi: %2$s
+notif_turn_off|Nonaktifkan
+web_custom_password|Sandi sendiri
+web_custom_password_desc|Sandi tetap, bukan sandi baru setiap kali diaktifkan
+web_password_rules|Minimal 4 karakter, tanpa spasi
+web_access_running_help_custom|Anda memakai sandi sendiri. Nonaktifkan Web Access setelah selesai.
+web_tile|Setelan cepat
+web_tile_help|Kotak "Web Access" di panel notifikasi menyalakan dan mematikan Web Access dengan sekali ketuk. Tekan lama kotak tersebut untuk membuka layar ini.
+web_tile_add|Tambahkan kotak ke setelan cepat
+web_tile_already|Kotak sudah ditambahkan
+tile_on|Aktif
+tile_off|Nonaktif
+intro_tagline|File Anda, di mana saja
+intro_every_launch|Animasi pembuka
+intro_every_launch_desc|Tampilkan intro setiap kali aplikasi dimulai dari awal
+onboarding_files_title|Akses file
+onboarding_files_text|Pliko memerlukan akses ke semua file untuk menampilkan, menyalin, memindahkan, dan merapikannya. Di setelan, aktifkan "Izinkan akses untuk mengelola semua file".
+onboarding_notifications_title|Notifikasi
+onboarding_notifications_text|Kami akan menampilkan progres menyalin dan memindahkan, serta alamat dan sandi saat Web Access atau drive jaringan aktif.
+onboarding_allow|Izinkan
+onboarding_not_now|Lain kali
+whats_new|Yang baru
+whats_new_title|Yang baru
+whats_new_version|Versi %1$s
+whats_new_close|Ayo mulai
+cache_clear|Hapus cache
+cache_auto_desc|File sementara lama dihapus otomatis seminggu sekali saat ponsel diisi daya dan tidak digunakan
+cache_cleared|%1$s dikosongkan
+usb_drive|Drive USB
+volume_manage|Kelola media
+volume_unreadable|Tidak dapat dibaca: format tidak didukung atau media rusak
+volume_format|Format
+volume_removed|Terputus
+volume_connected|Terhubung
+volume_open|Buka
+volume_eject|Keluarkan dengan aman
+volume_eject_desc|Setelah dikeluarkan, media dapat dilepas dengan aman
+volume_eject_system|Pilih media lalu ketuk "Keluarkan"
+volume_ejecting|Mengeluarkan…
+volume_ejected|Media dikeluarkan. Anda dapat melepasnya.
+volume_not_found|Media tidak ditemukan
+volume_failed|Gagal: %1$s
+volume_format_title|Pemformatan
+volume_format_none|Tanpa root atau Shizuku, Android tidak mengizinkan aplikasi memformat media. Anda dapat melakukannya di setelan penyimpanan ponsel: pilih kartu atau drive USB, lalu ⋮ → Format. Sistem memilih FAT32 (hingga 32 GB) atau exFAT. Dengan Shizuku Anda dapat memformat langsung dari Pliko, dan dengan root Anda juga dapat memilih sistem file.
+volume_format_shizuku|Dengan Shizuku, Android yang memformat: FAT32 untuk media hingga 32 GB, exFAT untuk yang lebih besar. Memilih sistem file lain (NTFS, ext4) memerlukan root.
+volume_format_root|Dengan root Anda dapat memilih sistem file. Daftar menampilkan yang dapat dibuat oleh ponsel Anda.
+volume_open_settings|Buka setelan penyimpanan
+volume_fs_auto|Otomatis
+volume_label|Nama media
+volume_format_button|Format
+volume_format_confirm_title|Format "%1$s"?
+volume_format_confirm_text|Semua file di media akan dihapus permanen. Sistem file: %1$s.
+volume_formatting|Memformat…
+volume_formatted|Diformat
+volume_attached|Terhubung: %1$s
+fs_hint_auto|Seperti di setelan Android: FAT32 hingga 32 GB, exFAT di atasnya. Berfungsi di ponsel, komputer, dan TV.
+fs_hint_fat32|Berfungsi di mana saja, tetapi satu file maksimal 4 GB.
+fs_hint_exfat|Terbaik untuk flashdisk dan kartu: file besar, berfungsi di Windows, macOS, Linux, dan sebagian besar ponsel.
+fs_hint_ntfs|Untuk Windows. Banyak ponsel Android tidak dapat membaca NTFS tanpa aplikasi tambahan.
+fs_hint_ext4|Untuk Linux. Windows, macOS, dan Android tidak membacanya sebagai media biasa.
+cleaner_title|Hapus foto
+cleaner_review_title|Akan dihapus
+cleaner_progress|%1$d dari %2$d · akan dihapus: %3$d
+cleaner_finish|Selesai
+cleaner_no_photos|Tidak ada foto
+cleaner_keep|SIMPAN
+cleaner_delete|HAPUS
+cleaner_nothing|Tidak ada foto yang dipilih untuk dihapus
+cleaner_review_hint|Ketuk untuk menyimpan. Tekan lama untuk melihat penuh. Yang dipilih akan masuk ke sampah (Baru dihapus) dan dapat dipulihkan selama %1$s.
+cleaner_selected|Dipilih untuk dihapus
+cleaner_unselected|Disimpan
+cleaner_trash_button|Pindahkan ke sampah (%1$d, %2$s)
+cleaner_moved|Dipindahkan ke sampah: %1$d
+update_title|Pembaruan tersedia
+update_size|Ukuran: %1$s
+update_no_notes|Rilis ini tidak memiliki catatan perubahan.
+update_downloading_label|Mengunduh pembaruan
+cleaner_title_videos|Hapus video
+cleaner_no_videos|Tidak ada video
+cleaner_nothing_videos|Tidak ada video yang dipilih untuk dihapus
+cleaner_tap_hint|Ketuk foto untuk melihatnya penuh
+cleaner_tap_hint_video|Ketuk video untuk memutarnya
+anim_section|Animasi
+anim_enabled|Animasi
+anim_style|Gaya animasi
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Geser masuk yang halus dengan sedikit zoom.
+anim_slide_desc|Seluruh halaman bergeser ke samping, seperti membalik halaman (default).
+anim_zoom_desc|Layar baru tumbuh dari tengah, layar sebelumnya menjauh.
+anim_lift_desc|Layar naik perlahan dari bawah.
+anim_classic_desc|Transisi pudar sederhana, seperti di versi sebelumnya.
+anim_speed|Kecepatan animasi
+anim_speed_value|×%1$s
+anim_slower|Lebih lambat
+anim_faster|Lebih cepat
+editor_mode_view|Lihat
+editor_mode_edit|Edit
+game_taps_left|%1$d lagi…
+game_title|Invasi File
+game_how|File dan folder menyerang! Geser jari untuk mengemudikan kapal Pliko. Selama jari Anda di layar, kapal terus menembak.
+game_start|Mulai
+game_over|Permainan selesai
+game_final|Skor: %1$d
+game_again|Main lagi
+game_level_clear|Level %1$d
+game_score|Skor %1$d
+game_level_best|Level %1$d · rekor %2$d
+game_sound|Suara
+crash_title|Pliko tertutup secara tiba-tiba
+crash_text|Maaf! Detail kesalahan akan membantu memperbaikinya. Anda dapat menyalin atau langsung membagikannya.
+crash_copy|Salin
+crash_share|Bagikan
+shizuku_start_first|Jalankan Shizuku lalu kembali ke Pliko. Tombol akan aktif sendiri setelah Shizuku memberi izin.
+archive_format|Format
+op_background|Di latar belakang
+network_drive_tile_label|Drive jaringan
+drive_tile|Setelan cepat
+drive_tile_help|Kotak "Drive jaringan" di panel notifikasi menyalakan dan mematikan drive jaringan dengan sekali ketuk. Tekan lama kotak tersebut untuk membuka layar ini.
+home|Layar utama
+trash_days_title|Hapus permanen dari sampah setelah
+drop_title|Pindahkan atau salin?
+drop_message|%1$s ke folder "%2$s"
+web_idle_stopped|Web Access dinonaktifkan setelah 2 jam tidak digunakan
+battery_section|Penghemat baterai
+server_power_saving|Web Access dan drive jaringan hemat daya
+server_power_saving_desc|Daya Wi-Fi penuh hanya saat transfer file, mode normal di antaranya
+web_auto_off|Nonaktifkan Web Access setelah 2 jam
+web_auto_off_desc|Jika tidak ada yang memakainya selama 2 jam
+sync_only_charging|Sinkronkan hanya saat mengisi daya
+sync_only_charging_desc|Sinkronisasi folder otomatis menunggu sampai ponsel diisi daya. "Sinkronkan sekarang" secara manual selalu berfungsi
+items_count#other|%d item
+days_value#other|%d hari
+days_after#other|%d hari
+days_during#other|%d hari
+language|Bahasa
+language_system|Bahasa sistem
+language_system_desc|Mengikuti bahasa ponsel
+oauth_done|Berhasil masuk. Anda dapat kembali ke Pliko.
+oauth_failed|Gagal masuk. Kembali ke Pliko dan coba lagi.
+trash_emptying|Mengosongkan sampah

@@ -1,0 +1,572 @@
+tab_files|파일
+tab_recent|최근
+tab_tags|태그
+search|검색
+settings|설정
+cancel|취소
+ok|확인
+save|저장
+create|만들기
+delete|삭제
+more|더보기
+back|뒤로
+close|닫기
+soon|곧 제공
+soon_toast|이 기능은 다음 버전에서 제공됩니다
+device_storage|기기 저장공간
+sd_card|SD 카드
+usb_storage|USB 저장장치
+cat_photos|사진
+cat_videos|동영상
+cat_audio|오디오
+cat_documents|문서
+cat_apk|APK
+cat_archives|압축 파일
+sources|소스
+src_downloads|다운로드
+src_bluetooth|블루투스
+private_safe|개인 금고
+recently_deleted|최근 삭제됨
+locations|위치
+network|네트워크
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|클라우드
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|시스템
+system_files_desc|시스템 파일(읽기 전용)
+system_root|시스템(Root)
+system_root_desc|루트로 접근 및 편집
+web_access|Web Access
+web_access_desc|PC 브라우저에서 휴대폰 파일 편집
+items_total|총 %1$s
+sort_date|수정한 날짜
+sort_size|크기
+sort_name|파일 이름
+sort_type|유형
+menu_edit|편집
+menu_new_folder|새 폴더
+menu_split_view|분할 화면
+menu_close_split|분할 화면 닫기
+grid_view|그리드 보기
+list_view|목록 보기
+selected_count|%1$d개 선택됨
+select_items|항목 선택
+select_all|모두 선택
+act_share|공유
+act_tag|태그
+act_move|이동
+act_copy|복사
+act_delete|삭제
+act_more|더보기
+act_rename|이름 바꾸기
+act_details|세부정보
+act_open_with|다른 앱으로 열기
+act_copy_other|다른 패널로 복사
+act_move_other|다른 패널로 이동
+paste_here|여기에 붙여넣기
+move_here|여기로 이동
+clipboard_copy|복사 중: %1$d개
+clipboard_move|이동 중: %1$d개
+empty_folder|파일 없음
+access_denied|이 폴더에 접근할 수 없습니다
+folder_name|폴더 이름
+file_name|파일 이름
+rename_title|이름 바꾸기
+name_empty|이름을 입력하세요
+name_illegal|이름에 다음 문자를 사용할 수 없습니다: / \\ : * ? \" < > |
+name_too_long|이름이 너무 깁니다
+name_exists|같은 이름의 항목이 이미 있습니다
+delete_title_one|"%1$s"을(를) 삭제할까요?
+delete_title_many|항목 %1$d개를 삭제할까요?
+delete_message|이 작업은 되돌릴 수 없습니다.
+conflict_title|"%1$s"이(가) 이미 있습니다
+conflict_replace|바꾸기
+conflict_keep_both|둘 다 유지
+conflict_skip|건너뛰기
+conflict_apply_all|모든 충돌에 적용
+copying|복사 중…
+moving|이동 중…
+deleting|삭제 중…
+done_copy|붙여넣음
+done_move|이동함
+done_delete|삭제함
+op_failed|실패: %1$s
+op_invalid_target|폴더를 자신의 하위 폴더에 붙여넣을 수 없습니다
+no_app_to_open|이 파일을 열 수 있는 앱이 없습니다
+details_name|이름
+details_location|위치
+details_size|크기
+details_date|날짜
+details_items|항목
+search_hint|이 폴더와 하위 폴더에서 검색
+search_no_results|결과 없음
+searching|검색 중…
+active_pane|활성 패널
+today|오늘
+yesterday|어제
+no_recent|최근 파일 없음
+recent_hint|최근 30일 동안 추가된 파일이 여기에 표시됩니다.
+just_now|방금
+minutes_ago|%1$d분 전
+hours_ago|%1$d시간 전
+tag_important|중요
+tag_work|업무
+tag_study|공부
+tag_private|개인
+new_tag|새 태그
+tag_name|태그 이름
+add_to_tag|태그에 추가
+tag_added|"%1$s"에 추가함
+tag_empty|파일을 선택하고 "태그"를 누르면 여기에 추가됩니다.
+tag_remove_file|태그에서 제거
+tag_delete|태그 삭제
+tag_rename|태그 이름 바꾸기
+tag_pin|고정
+tag_unpin|고정 해제
+show_hidden|숨김 파일 표시
+show_safe_shortcut|개인 금고 바로가기 표시
+appearance|화면 스타일
+accent_color|강조 색상
+custom_color|사용자 지정 색상
+theme|테마
+theme_system|시스템
+theme_light|밝게
+theme_dark|어둡게
+advanced_access|고급 접근
+shizuku|Shizuku
+shizuku_desc|Android 폴더 전체(data, obb, media)에 접근 및 편집
+root_access|Root
+root_desc|시스템 파일과 Android 폴더 전체(data, obb, media)에 대한 편집 포함 전체 접근
+updates|업데이트
+check_updates|업데이트 확인
+auto_check_updates|일주일에 한 번 자동으로 확인
+version|버전
+about|Pliko 정보
+about_text|Pliko는 네트워크, 클라우드, 시스템 파일에 접근할 수 있는 파일 관리자입니다. 소스 코드는 GitHub에 있습니다.
+open_github|GitHub에서 열기
+update_checking|확인 중…
+update_latest|최신 버전을 사용 중입니다
+update_available|버전 %1$s 사용 가능
+update_download|다운로드 및 설치
+update_later|나중에
+update_downloading|다운로드 중… %1$d%%
+update_error|업데이트를 확인할 수 없습니다
+update_no_apk|이 릴리스에는 APK 파일이 없습니다
+update_allow_install|Pliko가 앱을 설치할 수 있도록 허용한 다음 다시 시도하세요.
+perm_title|모든 파일에 대한 접근
+perm_text|휴대폰의 파일을 표시, 복사, 이동, 삭제하려면 Pliko에 "모든 파일에 대한 접근" 권한이 필요합니다.
+perm_button|설정으로 이동
+storage|저장공간
+storage_free|%2$s 중 %1$s 사용 가능
+add_server|서버 추가
+add_cloud|클라우드 계정 추가
+delete_message_trash|항목은 "최근 삭제됨"으로 이동하며 %1$s 후 영구 삭제됩니다.
+done_trash|"최근 삭제됨"으로 이동함
+show_password|비밀번호 표시
+password|비밀번호
+password_optional|비밀번호(선택사항)
+archive_password_title|비밀번호로 보호된 압축 파일
+archive_password_message|"%1$s"의 비밀번호를 입력하세요.
+archive_wrong_password|비밀번호가 틀렸습니다
+archive_error|압축 파일을 열 수 없습니다: %1$s
+compress_title|압축
+compress|압축
+archive_name|압축 파일 이름
+with_password_support|(비밀번호 포함)
+extract|압축 풀기
+extract_all|모두 압축 풀기
+extract_title|"%1$s" 압축 풀기
+extract_to_folder|"%1$s" 폴더에
+extract_here|여기(현재 폴더)
+extract_pick|폴더 선택…
+extracting|압축 푸는 중
+compressing|압축 중
+downloading|다운로드 중
+done_extract|압축을 풀었습니다
+done_compress|"%1$s"을(를) 만들었습니다
+remote_saved|"%1$s"의 변경사항을 저장했습니다
+moving_to_vault|금고로 이동 중
+done_vault|개인 금고로 이동함
+edit|편집
+move|이동
+copy|복사
+copied|복사함
+saved|저장함
+stop|중지
+options|옵션
+address|주소
+tools|도구
+files_section|파일
+network_section|네트워크 및 서버
+load_failed|불러오지 못했습니다
+no_subfolders|하위 폴더 없음
+pick_this_folder|이 폴더 선택
+location_unavailable|이 위치를 사용할 수 없습니다
+change_location|위치 변경
+choose_location|위치 선택
+no_browser|로그인 페이지를 열 브라우저가 없습니다
+no_wifi|Wi-Fi에 연결되어 있지 않습니다. 휴대폰을 컴퓨터와 같은 네트워크에 연결하세요.
+port_invalid|잘못된 설정(포트 1024–65535, 서로 달라야 함)
+archive_error_open|파일을 열지 못했습니다
+delete_forever|영구 삭제
+shizuku_hint|이 폴더에는 Shizuku가 필요합니다. 탭하여 설정하세요.
+shizuku_not_installed|Shizuku가 설치되지 않음 · 탭하여 다운로드
+shizuku_not_running|Shizuku가 실행되지 않음 · 탭하여 Shizuku 열기
+shizuku_no_permission|권한 없음 · 탭하여 허용
+shizuku_ready|Shizuku 준비됨
+root_checking|확인 중…
+root_unavailable|루트 권한(su)이 없거나 권한이 거부되었습니다
+root_off|꺼짐
+root_enable_first|먼저 설정에서 루트 접근을 켜세요
+discovered_servers|네트워크에서 찾음
+discovery_searching|Wi-Fi 네트워크에서 서버를 찾는 중…
+discovery_none|서버를 찾지 못했습니다. 주소를 직접 입력할 수 있습니다.
+discovery_rescan|다시 검색
+network_empty|서버 없음
+network_help|SMB(Windows, NAS), FTP, SFTP 또는 WebDAV 서버를 추가하면 휴대폰 저장공간처럼 파일을 탐색할 수 있습니다.
+edit_server|서버 편집
+server_type|유형
+server_host|서버 주소
+server_host_missing|서버 주소를 입력하세요
+server_port|포트
+server_name|이름(선택사항)
+server_path|시작 폴더
+server_share_path|공유 및 폴더
+server_share_help|예: /Public. 공유 목록을 보려면 "/"를 그대로 두세요.
+server_anonymous|익명 로그인(게스트)
+server_user|사용자
+server_domain|도메인 / 작업 그룹(선택사항)
+server_private_key|개인 키(선택사항)
+server_private_key_help|키를 PEM / OpenSSH 형식으로 붙여넣으세요. 키가 암호화되어 있으면 위의 비밀번호로 잠금 해제됩니다.
+server_encoding|이름 인코딩
+server_active_mode|액티브 모드
+server_implicit_tls|암시적 TLS(포트 990)
+server_test|연결 테스트
+server_testing|연결 중…
+server_test_ok|연결됨. 폴더의 항목: %1$d
+server_test_failed|연결 오류: %1$s
+server_delete_title|"%1$s"을(를) 삭제할까요?
+server_delete_message|저장된 서버가 Pliko에서 삭제됩니다. 서버의 파일은 그대로 유지됩니다.
+cloud_accounts|계정
+cloud_needs_key|앱 키 필요
+cloud_waiting|브라우저에서 로그인하세요…
+cloud_waiting_help|로그인하고 접근을 허용하면 자동으로 Pliko로 돌아옵니다.
+cloud_added|"%1$s" 추가됨
+cloud_signin_failed|로그인 실패: %1$s
+cloud_port_busy|포트 53682를 다른 앱이 사용 중입니다. 해당 앱을 닫고 다시 시도하세요.
+cloud_quota|%2$s 중 %1$s 사용
+cloud_remove|로그아웃 및 삭제
+cloud_remove_title|"%1$s" 계정을 삭제할까요?
+cloud_remove_message|Pliko가 로그인 정보를 잊습니다. 클라우드의 파일은 그대로 유지됩니다.
+cloud_key_missing_title|%1$s 앱 키 없음
+cloud_key_missing_message|이 버전에는 이 서비스용 내장 키가 없습니다. "클라우드 앱 키"에 직접 키를 입력하세요.
+cloud_keys|클라우드 앱 키
+cloud_keys_desc|직접 발급한 Dropbox, Google, Microsoft ID
+cloud_keys_help|Dropbox, Google Drive, OneDrive에는 등록된 앱이 필요합니다. 해당 서비스의 개발자 콘솔에서 앱을 만들고 리디렉션 주소 %1$s을(를) 추가하세요. 빈칸 = 앱에 내장된 키 사용.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|내장
+cloud_server_url|서버 주소
+cloud_owncloud_help|Nextcloud는 앱 비밀번호를 사용하는 것이 좋습니다(설정 → 보안).
+cloud_connect|연결
+trash_help|항목은 %1$s 후 영구 삭제됩니다. 설정에서 변경할 수 있습니다.
+trash_none|최근 삭제된 항목 없음
+trash_empty|비우기
+trash_empty_confirm|모든 항목을 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다.
+trash_restore|복원
+trash_restored|복원함
+trash_deleted|영구 삭제함
+trash_setting|삭제한 파일을 "최근 삭제됨"으로 이동
+trash_days_left#other|%1$d일
+trash_delete_confirm#other|항목 %1$d개를 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다.
+move_to_vault|금고로 이동
+move_to_vault_message|파일이 암호화되어 개인 금고에 숨겨집니다. 금고 잠금을 해제해야만 볼 수 있습니다.
+vault_setup_first|먼저 개인 금고를 만드세요
+vault_setup_intro|개인 금고는 파일을 암호화(AES-256)하고 다른 앱에서 숨깁니다.
+vault_setup_warning|비밀번호를 기억하세요. 비밀번호가 없으면 금고의 파일을 복구할 수 없습니다.
+vault_password|금고 비밀번호
+vault_password_repeat|비밀번호 다시 입력
+vault_password_short|4자 이상
+vault_password_mismatch|비밀번호가 일치하지 않습니다
+vault_hint|힌트(선택사항)
+vault_create|금고 만들기
+vault_creating|만드는 중…
+vault_enter_password|금고를 열려면 비밀번호를 입력하세요
+vault_wrong_password|비밀번호가 틀렸습니다.
+vault_hint_is|힌트: %1$s
+vault_unlock|열기
+vault_use_fingerprint|지문 사용
+vault_bio_failed|지문으로 잠금 해제하지 못했습니다
+vault_all|전체
+vault_other|기타
+vault_add|파일 추가
+vault_added_copies|금고에 사본을 추가했습니다. 원본은 그대로 남아 있습니다.
+vault_lock|잠그기
+vault_empty|금고가 비어 있습니다
+vault_empty_help|아무 폴더에서 파일을 선택하고 ⋮ → "금고로 이동"을 선택하세요.
+vault_open_failed|파일을 열지 못했습니다
+vault_move_out|금고에서 꺼내기
+vault_moved_out|금고에서 꺼냄
+vault_delete_confirm|선택한 파일(%1$d)을 영구 삭제할까요? 이 작업은 되돌릴 수 없습니다.
+vault_fingerprint_on|지문으로 잠금 해제
+vault_fingerprint_off|지문 끄기
+vault_fingerprint_enabled|지문 잠금 해제를 켰습니다
+vault_change_password|비밀번호 변경
+vault_old_password|현재 비밀번호
+vault_new_password|새 비밀번호
+vault_password_changed|비밀번호를 변경했습니다
+vault_destroy|금고 삭제
+vault_destroy_message|금고와 그 안에 암호화된 모든 파일이 영구 삭제됩니다.
+web_access_help|같은 Wi-Fi 네트워크에 있는 컴퓨터의 브라우저에서 여는 페이지로 휴대폰 파일을 공유합니다. 파일을 탐색, 다운로드, 업로드, 편집할 수 있습니다.
+web_access_enable|Web Access 켜기
+web_access_open_on_pc|컴퓨터에서 열기
+web_access_running_help|켤 때마다 비밀번호가 바뀝니다. 사용이 끝나면 Web Access를 끄세요.
+server_start_failed|서버를 시작하지 못했습니다: %1$s
+server_notification_title|Pliko가 네트워크에서 파일을 공유하고 있습니다
+server_channel|파일 서버
+network_drive|휴대폰을 네트워크 드라이브로 사용
+network_drive_desc|WebDAV와 FTP로 휴대폰 저장공간에 접근
+network_drive_help|같은 Wi-Fi 네트워크의 컴퓨터에서 휴대폰 저장공간이 네트워크 드라이브로 보입니다.
+network_drive_enable|휴대폰 저장공간 공유
+network_drive_connect|컴퓨터에서 연결
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|WebDAV 포트
+network_drive_ftp_port|FTP 포트
+network_drive_readonly|읽기 전용
+network_drive_new_password|새 비밀번호 생성
+network_drive_windows|Windows: 파일 탐색기 → 내 PC → 네트워크 드라이브 연결 → WebDAV 주소 입력. Linux: 파일 관리자에 dav://주소 입력. 또는 아무 FTP 클라이언트나 사용하세요.
+network_drive_smb_note|루트 없이 SMB로 공유할 수는 없습니다(Windows는 445 포트가 필요하지만 Android는 일반 앱이 이 포트를 열지 못하게 합니다). WebDAV는 Windows 파일 탐색기에서 비슷하게 작동합니다.
+sync|폴더 동기화
+sync_desc|폴더를 서버나 클라우드에 자동 복사
+sync_help|Pliko는 휴대폰의 폴더를 서버나 클라우드의 폴더와 백그라운드에서도 동기화합니다.
+sync_empty|동기화 없음
+sync_add|새 동기화
+sync_edit|동기화 편집
+sync_name|이름
+sync_folders|폴더
+sync_local_folder|휴대폰의 폴더
+sync_remote_folder|서버 / 클라우드의 폴더
+sync_choose|선택…
+sync_pick_local|휴대폰의 폴더
+sync_pick_remote|대상 폴더
+sync_local_only|휴대폰 저장공간의 폴더를 선택하세요
+sync_remote_only|네트워크 서버나 클라우드의 폴더를 선택하세요
+sync_direction|방향
+sync_upload|휴대폰 → 서버
+sync_download|서버 → 휴대폰
+sync_two_way|양방향
+sync_upload_help|휴대폰의 새 파일과 변경된 파일을 서버에 업로드합니다.
+sync_download_help|서버의 새 파일과 변경된 파일을 휴대폰으로 다운로드합니다.
+sync_two_way_help|양쪽의 변경과 삭제가 모두 반영됩니다. 파일이 양쪽에서 모두 바뀌면 이전 버전은 "(충돌)"로 저장됩니다.
+sync_interval|주기
+sync_manual|수동
+sync_wifi_only|Wi-Fi에서만
+sync_delete_extras|원본에 없는 파일 삭제
+sync_delete_extras_help|대상 폴더가 원본과 똑같은 사본이 됩니다
+sync_enabled|켜짐
+sync_now|지금 동기화
+sync_pause|일시중지
+sync_resume|재개
+sync_paused|일시중지됨
+sync_running|동기화 중…
+sync_never|아직 동기화하지 않음
+sync_result_ok|%1$s: 업로드 %2$d, 다운로드 %3$d, 삭제 %4$d
+sync_result_error|%1$s: 오류(%2$s)
+sync_conflicts|충돌: %1$d
+sync_errors|오류: %1$d
+sync_delete_title|"%1$s"을(를) 삭제할까요?
+sync_delete_message|동기화가 삭제됩니다. 두 폴더의 파일은 그대로 유지됩니다.
+storage_analysis|저장공간 분석
+storage_analysis_desc|공간을 차지하는 항목, 가장 큰 파일, 중복 파일
+analysis_help|Pliko가 내부 저장공간 전체를 검사해 가장 많은 공간을 차지하는 항목을 보여 줍니다.
+analysis_start|분석
+analysis_scanning|검사한 파일: %1$d
+analysis_rescan|다시 분석
+analysis_files|파일: %1$d
+analysis_text|텍스트
+analysis_top_folders|가장 큰 폴더
+analysis_largest|가장 큰 파일
+analysis_duplicates|중복 파일
+analysis_dup_help|내용이 똑같은 파일을 찾습니다(SHA-256 체크섬 비교).
+analysis_dup_find|중복 파일 찾기
+analysis_dup_checking|파일 비교 중…
+analysis_dup_none|중복 파일이 없습니다
+analysis_dup_summary|중복 그룹: %1$d · %2$s 확보 가능. 가장 오래된 사본을 제외한 모든 사본이 선택되었습니다.
+analysis_dup_delete|선택 항목 삭제(%1$d, %2$s)
+analysis_dup_deleted|삭제함: %1$d
+editor_unavailable|위치를 사용할 수 없습니다
+editor_saved|저장함
+editor_save_failed|저장하지 못했습니다: %1$s
+editor_not_found|찾을 수 없음
+editor_find|파일에서 찾기
+editor_prev|이전
+editor_next|다음
+editor_read_only|읽기 전용
+editor_undo|실행 취소
+editor_view|읽기 모드
+editor_edit|편집
+editor_preview|Markdown 미리보기
+editor_source|소스 텍스트 표시
+editor_wrap|줄 바꿈
+editor_no_wrap|줄 바꿈 안 함
+editor_font_bigger|글꼴 크게
+editor_font_smaller|글꼴 작게
+editor_open_failed|파일을 열지 못했습니다: %1$s
+editor_too_big|파일이 커서(1MB 초과) 읽기 전용으로 열었습니다.
+editor_truncated|파일이 매우 큽니다: 처음 8MB만 읽기 전용으로 표시합니다.
+editor_unsaved_title|변경사항을 저장할까요?
+editor_unsaved_text|파일에 저장하지 않은 변경사항이 있습니다.
+editor_discard|삭제
+transfer_channel|복사 및 이동
+transfer_done_channel|완료된 파일 작업
+transfer_notifications|파일 작업 알림
+transfer_notifications_desc|복사, 이동, 압축, 압축 풀기 진행 상황을 알림 표시줄에 표시
+notif_web_title|Web Access가 켜져 있습니다
+notif_web_text|주소: %1$s\n비밀번호: %2$s
+notif_drive_title|휴대폰이 네트워크 드라이브로 작동 중입니다
+notif_drive_login|사용자: %1$s · 비밀번호: %2$s
+notif_turn_off|끄기
+web_custom_password|사용자 지정 비밀번호
+web_custom_password_desc|켤 때마다 새 비밀번호 대신 고정 비밀번호 사용
+web_password_rules|4자 이상, 공백 없음
+web_access_running_help_custom|사용자 지정 비밀번호를 사용 중입니다. 사용이 끝나면 Web Access를 끄세요.
+web_tile|빠른 설정
+web_tile_help|알림 패널의 "Web Access" 타일을 한 번 탭하면 Web Access를 켜고 끌 수 있습니다. 타일을 길게 누르면 이 화면이 열립니다.
+web_tile_add|빠른 설정에 타일 추가
+web_tile_already|타일이 이미 추가되어 있습니다
+tile_on|켜짐
+tile_off|꺼짐
+intro_tagline|내 파일을 어디서나
+intro_every_launch|시작 애니메이션
+intro_every_launch_desc|앱을 새로 시작할 때마다 인트로 표시
+onboarding_files_title|파일 접근
+onboarding_files_text|Pliko가 파일을 표시, 복사, 이동, 정리하려면 모든 파일에 대한 접근 권한이 필요합니다. 설정에서 "모든 파일 관리 권한 허용"을 켜세요.
+onboarding_notifications_title|알림
+onboarding_notifications_text|복사와 이동 진행 상황, 그리고 Web Access나 네트워크 드라이브가 켜져 있을 때 주소와 비밀번호를 표시합니다.
+onboarding_allow|허용
+onboarding_not_now|나중에
+whats_new|새로운 기능
+whats_new_title|새로운 기능
+whats_new_version|버전 %1$s
+whats_new_close|시작하기
+cache_clear|캐시 지우기
+cache_auto_desc|휴대폰이 충전 중이고 사용하지 않을 때 일주일에 한 번 오래된 임시 파일이 자동으로 삭제됩니다
+cache_cleared|%1$s 확보함
+usb_drive|USB 드라이브
+volume_manage|저장장치 관리
+volume_unreadable|읽을 수 없음: 지원되지 않는 형식이거나 손상된 저장장치
+volume_format|포맷
+volume_removed|연결 해제됨
+volume_connected|연결됨
+volume_open|열기
+volume_eject|안전하게 꺼내기
+volume_eject_desc|꺼낸 후에는 저장장치를 안전하게 제거할 수 있습니다
+volume_eject_system|저장장치를 선택하고 "꺼내기"를 탭하세요
+volume_ejecting|꺼내는 중…
+volume_ejected|저장장치를 꺼냈습니다. 이제 제거할 수 있습니다.
+volume_not_found|저장장치를 찾을 수 없습니다
+volume_failed|실패: %1$s
+volume_format_title|포맷
+volume_format_none|루트나 Shizuku가 없으면 Android는 앱이 저장장치를 포맷하도록 허용하지 않습니다. 휴대폰의 저장공간 설정에서 할 수 있습니다: 카드나 USB 드라이브를 선택한 다음 ⋮ → 포맷. 시스템이 FAT32(32GB 이하) 또는 exFAT를 선택합니다. Shizuku가 있으면 Pliko에서 바로 포맷할 수 있고, 루트가 있으면 파일 시스템도 선택할 수 있습니다.
+volume_format_shizuku|Shizuku를 통하면 Android가 포맷합니다: 32GB 이하는 FAT32, 그보다 크면 exFAT. 다른 파일 시스템(NTFS, ext4)을 선택하려면 루트가 필요합니다.
+volume_format_root|루트가 있으면 파일 시스템을 선택할 수 있습니다. 목록에는 휴대폰이 만들 수 있는 파일 시스템이 표시됩니다.
+volume_open_settings|저장공간 설정 열기
+volume_fs_auto|자동
+volume_label|저장장치 이름
+volume_format_button|포맷
+volume_format_confirm_title|"%1$s"을(를) 포맷할까요?
+volume_format_confirm_text|저장장치의 모든 파일이 영구 삭제됩니다. 파일 시스템: %1$s.
+volume_formatting|포맷 중…
+volume_formatted|포맷함
+volume_attached|연결됨: %1$s
+fs_hint_auto|Android 설정과 동일: 32GB 이하는 FAT32, 그 이상은 exFAT. 휴대폰, 컴퓨터, TV에서 작동합니다.
+fs_hint_fat32|어디서나 작동하지만 파일 하나의 최대 크기는 4GB입니다.
+fs_hint_exfat|USB 메모리와 카드에 가장 적합: 큰 파일 지원, Windows, macOS, Linux와 대부분의 휴대폰에서 작동합니다.
+fs_hint_ntfs|Windows용. 많은 Android 휴대폰은 추가 앱 없이 NTFS를 읽지 못합니다.
+fs_hint_ext4|Linux용. Windows, macOS, Android에서는 일반 저장장치로 읽을 수 없습니다.
+cleaner_title|사진 삭제
+cleaner_review_title|삭제할 항목
+cleaner_progress|%1$d / %2$d · 삭제: %3$d
+cleaner_finish|완료
+cleaner_no_photos|사진 없음
+cleaner_keep|유지
+cleaner_delete|삭제
+cleaner_nothing|삭제할 사진을 선택하지 않았습니다
+cleaner_review_hint|탭하면 유지합니다. 길게 누르면 전체 화면으로 봅니다. 선택한 항목은 휴지통(최근 삭제됨)으로 이동하며 %1$s 동안 복원할 수 있습니다.
+cleaner_selected|삭제 대상으로 선택됨
+cleaner_unselected|유지됨
+cleaner_trash_button|휴지통으로 이동(%1$d, %2$s)
+cleaner_moved|휴지통으로 이동함: %1$d
+update_title|업데이트 가능
+update_size|크기: %1$s
+update_no_notes|이 릴리스에는 변경 내역이 없습니다.
+update_downloading_label|업데이트 다운로드 중
+cleaner_title_videos|동영상 삭제
+cleaner_no_videos|동영상 없음
+cleaner_nothing_videos|삭제할 동영상을 선택하지 않았습니다
+cleaner_tap_hint|사진을 탭하면 전체 화면으로 봅니다
+cleaner_tap_hint_video|동영상을 탭하면 재생합니다
+anim_section|애니메이션
+anim_enabled|애니메이션
+anim_style|애니메이션 스타일
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|살짝 확대되며 부드럽게 들어옵니다.
+anim_slide_desc|페이지 전체가 책장을 넘기듯 옆으로 밀립니다(기본값).
+anim_zoom_desc|새 화면이 가운데에서 커지고 이전 화면은 멀어집니다.
+anim_lift_desc|화면이 아래에서 부드럽게 올라옵니다.
+anim_classic_desc|이전 버전과 같은 단순한 크로스페이드입니다.
+anim_speed|애니메이션 속도
+anim_speed_value|×%1$s
+anim_slower|느리게
+anim_faster|빠르게
+editor_mode_view|보기
+editor_mode_edit|편집
+game_taps_left|%1$d번 더…
+game_title|파일 침공
+game_how|파일과 폴더가 공격해 옵니다! 손가락을 밀어 Pliko 우주선을 조종하세요. 손가락을 화면에 대고 있는 동안 우주선이 발사합니다.
+game_start|시작
+game_over|게임 오버
+game_final|점수: %1$d
+game_again|다시 하기
+game_level_clear|레벨 %1$d
+game_score|점수 %1$d
+game_level_best|레벨 %1$d · 최고 %2$d
+game_sound|소리
+crash_title|Pliko가 예기치 않게 종료되었습니다
+crash_text|죄송합니다! 오류 세부정보가 문제 해결에 도움이 됩니다. 복사하거나 바로 공유할 수 있습니다.
+crash_copy|복사
+crash_share|공유
+shizuku_start_first|Shizuku를 실행한 후 Pliko로 돌아오세요. Shizuku가 허용하면 스위치가 자동으로 켜집니다.
+archive_format|형식
+op_background|백그라운드에서
+network_drive_tile_label|네트워크 드라이브
+drive_tile|빠른 설정
+drive_tile_help|알림 패널의 "네트워크 드라이브" 타일을 한 번 탭하면 네트워크 드라이브를 켜고 끌 수 있습니다. 타일을 길게 누르면 이 화면이 열립니다.
+home|홈 화면
+trash_days_title|휴지통에서 영구 삭제까지
+drop_title|이동할까요, 복사할까요?
+drop_message|%1$s → "%2$s" 폴더
+web_idle_stopped|2시간 동안 사용하지 않아 Web Access를 껐습니다
+battery_section|배터리 절약
+server_power_saving|절전형 Web Access 및 네트워크 드라이브
+server_power_saving_desc|파일 전송 중에만 Wi-Fi 최대 성능, 그 사이에는 일반 모드
+web_auto_off|2시간 후 Web Access 끄기
+web_auto_off_desc|2시간 동안 아무도 사용하지 않으면
+sync_only_charging|충전 중에만 동기화
+sync_only_charging_desc|자동 폴더 동기화는 휴대폰이 충전기에 연결될 때까지 기다립니다. 수동 "지금 동기화"는 항상 작동합니다
+items_count#other|항목 %d개
+days_value#other|%d일
+days_after#other|%d일
+days_during#other|%d일
+language|언어
+language_system|시스템 언어
+language_system_desc|휴대폰 언어를 따름
+oauth_done|로그인했습니다. Pliko로 돌아가도 됩니다.
+oauth_failed|로그인하지 못했습니다. Pliko로 돌아가서 다시 시도하세요.
+trash_emptying|휴지통 비우는 중

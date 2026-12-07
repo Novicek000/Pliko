@@ -1,0 +1,578 @@
+tab_files|फ़ाइलें
+tab_recent|हाल की
+tab_tags|टैग
+search|खोजें
+settings|सेटिंग
+cancel|रद्द करें
+ok|ठीक है
+save|सहेजें
+create|बनाएं
+delete|मिटाएं
+more|और
+back|वापस
+close|बंद करें
+soon|जल्द ही
+soon_toast|यह सुविधा अगले किसी वर्शन में आएगी
+device_storage|डिवाइस स्टोरेज
+sd_card|SD कार्ड
+usb_storage|USB स्टोरेज
+cat_photos|फ़ोटो
+cat_videos|वीडियो
+cat_audio|ऑडियो
+cat_documents|दस्तावेज़
+cat_apk|APK
+cat_archives|आर्काइव
+sources|स्रोत
+src_downloads|डाउनलोड
+src_bluetooth|ब्लूटूथ
+private_safe|निजी तिजोरी
+recently_deleted|हाल ही में मिटाए गए
+locations|स्थान
+network|नेटवर्क
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|क्लाउड
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|सिस्टम
+system_files_desc|सिस्टम फ़ाइलें (सिर्फ़ पढ़ने के लिए)
+system_root|सिस्टम (Root)
+system_root_desc|रूट से एक्सेस और बदलाव
+web_access|Web Access
+web_access_desc|फ़ोन की फ़ाइलें PC के ब्राउज़र में बदलें
+items_total|कुल %1$s
+sort_date|बदलाव की तारीख
+sort_size|आकार
+sort_name|फ़ाइल का नाम
+sort_type|प्रकार
+menu_edit|बदलें
+menu_new_folder|नया फ़ोल्डर
+menu_split_view|स्प्लिट व्यू
+menu_close_split|स्प्लिट व्यू बंद करें
+grid_view|ग्रिड व्यू
+list_view|सूची व्यू
+selected_count|%1$d चुने गए
+select_items|आइटम चुनें
+select_all|सभी चुनें
+act_share|शेयर करें
+act_tag|टैग
+act_move|ले जाएं
+act_copy|कॉपी करें
+act_delete|मिटाएं
+act_more|और
+act_rename|नाम बदलें
+act_details|जानकारी
+act_open_with|इससे खोलें
+act_copy_other|दूसरे पैनल में कॉपी करें
+act_move_other|दूसरे पैनल में ले जाएं
+paste_here|यहां चिपकाएं
+move_here|यहां ले जाएं
+clipboard_copy|कॉपी हो रहे हैं: %1$d आइटम
+clipboard_move|ले जाए जा रहे हैं: %1$d आइटम
+empty_folder|कोई फ़ाइल नहीं
+access_denied|इस फ़ोल्डर का एक्सेस नहीं है
+folder_name|फ़ोल्डर का नाम
+file_name|फ़ाइल का नाम
+rename_title|नाम बदलें
+name_empty|नाम खाली नहीं हो सकता
+name_illegal|नाम में ये वर्ण नहीं हो सकते: / \\ : * ? \" < > |
+name_too_long|नाम बहुत लंबा है
+name_exists|इस नाम का आइटम पहले से मौजूद है
+delete_title_one|"%1$s" मिटाएं?
+delete_title_many|%1$d आइटम मिटाएं?
+delete_message|इसे पहले जैसा नहीं किया जा सकता।
+conflict_title|"%1$s" पहले से मौजूद है
+conflict_replace|बदलें
+conflict_keep_both|दोनों रखें
+conflict_skip|छोड़ें
+conflict_apply_all|सभी टकरावों पर लागू करें
+copying|कॉपी हो रहा है…
+moving|ले जाया जा रहा है…
+deleting|मिटाया जा रहा है…
+done_copy|चिपकाया गया
+done_move|ले जाया गया
+done_delete|मिटाया गया
+op_failed|नहीं हो सका: %1$s
+op_invalid_target|फ़ोल्डर को उसके अपने सबफ़ोल्डर में नहीं चिपकाया जा सकता
+no_app_to_open|इस फ़ाइल को खोलने के लिए कोई ऐप नहीं है
+details_name|नाम
+details_location|स्थान
+details_size|आकार
+details_date|तारीख
+details_items|आइटम
+search_hint|इस फ़ोल्डर और सबफ़ोल्डर में खोजें
+search_no_results|कोई नतीजा नहीं
+searching|खोजा जा रहा है…
+active_pane|सक्रिय पैनल
+today|आज
+yesterday|कल
+no_recent|कोई हाल की फ़ाइल नहीं
+recent_hint|पिछले 30 दिनों में जोड़ी गई फ़ाइलें यहां दिखेंगी।
+just_now|अभी
+minutes_ago|%1$d मिनट पहले
+hours_ago|%1$d घंटे पहले
+tag_important|ज़रूरी
+tag_work|काम
+tag_study|पढ़ाई
+tag_private|निजी
+new_tag|नया टैग
+tag_name|टैग का नाम
+add_to_tag|टैग में जोड़ें
+tag_added|"%1$s" में जोड़ा गया
+tag_empty|फ़ाइलें चुनें और उन्हें यहां जोड़ने के लिए "टैग" चुनें।
+tag_remove_file|टैग से हटाएं
+tag_delete|टैग मिटाएं
+tag_rename|टैग का नाम बदलें
+tag_pin|पिन करें
+tag_unpin|अनपिन करें
+show_hidden|छिपी फ़ाइलें दिखाएं
+show_safe_shortcut|निजी तिजोरी का शॉर्टकट दिखाएं
+appearance|रूप
+accent_color|एक्सेंट रंग
+custom_color|अपना रंग
+theme|थीम
+theme_system|सिस्टम
+theme_light|हल्की
+theme_dark|गहरी
+advanced_access|एडवांस एक्सेस
+shizuku|Shizuku
+shizuku_desc|पूरे Android फ़ोल्डर (data, obb, media) का एक्सेस, बदलाव के साथ
+root_access|Root
+root_desc|सिस्टम फ़ाइलों और पूरे Android फ़ोल्डर (data, obb, media) का पूरा एक्सेस, बदलाव भी
+updates|अपडेट
+check_updates|अपडेट देखें
+auto_check_updates|हफ़्ते में एक बार अपने-आप देखें
+version|वर्शन
+about|Pliko के बारे में
+about_text|Pliko एक फ़ाइल मैनेजर है जो नेटवर्क, क्लाउड और सिस्टम फ़ाइलों तक पहुंच देता है। इसका सोर्स कोड GitHub पर है।
+open_github|GitHub पर खोलें
+update_checking|देखा जा रहा है…
+update_latest|आपके पास नया वर्शन है
+update_available|वर्शन %1$s उपलब्ध है
+update_download|डाउनलोड करके इंस्टॉल करें
+update_later|बाद में
+update_downloading|डाउनलोड हो रहा है… %1$d%%
+update_error|अपडेट नहीं देखे जा सके
+update_no_apk|इस रिलीज़ में APK फ़ाइल नहीं है
+update_allow_install|Pliko को ऐप इंस्टॉल करने दें, फिर दोबारा कोशिश करें।
+perm_title|सभी फ़ाइलों का एक्सेस
+perm_text|फ़ोन की फ़ाइलें दिखाने, कॉपी करने, ले जाने और मिटाने के लिए Pliko को "सभी फ़ाइलों का एक्सेस" अनुमति चाहिए।
+perm_button|सेटिंग पर जाएं
+storage|स्टोरेज
+storage_free|%2$s में से %1$s खाली
+add_server|सर्वर जोड़ें
+add_cloud|क्लाउड खाता जोड़ें
+delete_message_trash|आइटम "हाल ही में मिटाए गए" में जाएंगे और %1$s बाद हमेशा के लिए मिट जाएंगे।
+done_trash|"हाल ही में मिटाए गए" में ले जाया गया
+show_password|पासवर्ड दिखाएं
+password|पासवर्ड
+password_optional|पासवर्ड (ज़रूरी नहीं)
+archive_password_title|पासवर्ड से सुरक्षित आर्काइव
+archive_password_message|"%1$s" का पासवर्ड डालें।
+archive_wrong_password|गलत पासवर्ड
+archive_error|आर्काइव नहीं खुल सका: %1$s
+compress_title|कंप्रेस करें
+compress|कंप्रेस करें
+archive_name|आर्काइव का नाम
+with_password_support|(पासवर्ड के साथ)
+extract|निकालें
+extract_all|सब निकालें
+extract_title|"%1$s" निकालें
+extract_to_folder|फ़ोल्डर "%1$s" में
+extract_here|यहीं (मौजूदा फ़ोल्डर)
+extract_pick|फ़ोल्डर चुनें…
+extracting|निकाला जा रहा है
+compressing|कंप्रेस हो रहा है
+downloading|डाउनलोड हो रहा है
+done_extract|निकाला गया
+done_compress|"%1$s" बनाया गया
+remote_saved|"%1$s" में बदलाव सहेजे गए
+moving_to_vault|तिजोरी में ले जाया जा रहा है
+done_vault|निजी तिजोरी में ले जाया गया
+edit|बदलें
+move|ले जाएं
+copy|कॉपी करें
+copied|कॉपी किया गया
+saved|सहेजा गया
+stop|रोकें
+options|विकल्प
+address|पता
+tools|टूल
+files_section|फ़ाइलें
+network_section|नेटवर्क और सर्वर
+load_failed|लोड नहीं हो सका
+no_subfolders|कोई सबफ़ोल्डर नहीं
+pick_this_folder|यह फ़ोल्डर चुनें
+location_unavailable|यह स्थान उपलब्ध नहीं है
+change_location|स्थान बदलें
+choose_location|स्थान चुनें
+no_browser|साइन-इन पेज खोलने के लिए कोई ब्राउज़र नहीं है
+no_wifi|वाई-फ़ाई कनेक्शन नहीं है। फ़ोन को उसी नेटवर्क से जोड़ें जिससे कंप्यूटर जुड़ा है।
+port_invalid|गलत सेटिंग (पोर्ट 1024–65535, अलग-अलग)
+archive_error_open|फ़ाइल नहीं खुल सकी
+delete_forever|हमेशा के लिए मिटाएं
+shizuku_hint|इस फ़ोल्डर के लिए Shizuku चाहिए। सेट करने के लिए टैप करें।
+shizuku_not_installed|Shizuku इंस्टॉल नहीं है · डाउनलोड करने के लिए टैप करें
+shizuku_not_running|Shizuku नहीं चल रहा · Shizuku खोलने के लिए टैप करें
+shizuku_no_permission|अनुमति नहीं है · अनुमति देने के लिए टैप करें
+shizuku_ready|Shizuku तैयार है
+root_checking|जांच हो रही है…
+root_unavailable|रूट एक्सेस (su) नहीं है या अनुमति नहीं मिली
+root_off|बंद
+root_enable_first|पहले सेटिंग में रूट एक्सेस चालू करें
+discovered_servers|नेटवर्क पर मिले
+discovery_searching|वाई-फ़ाई नेटवर्क पर सर्वर खोजे जा रहे हैं…
+discovery_none|कोई सर्वर नहीं मिला। आप पता खुद डाल सकते हैं।
+discovery_rescan|फिर से खोजें
+network_empty|कोई सर्वर नहीं
+network_help|SMB (Windows, NAS), FTP, SFTP या WebDAV सर्वर जोड़ें और उसकी फ़ाइलें फ़ोन स्टोरेज की तरह देखें।
+edit_server|सर्वर बदलें
+server_type|प्रकार
+server_host|सर्वर का पता
+server_host_missing|सर्वर का पता डालें
+server_port|पोर्ट
+server_name|नाम (ज़रूरी नहीं)
+server_path|शुरुआती फ़ोल्डर
+server_share_path|शेयर और फ़ोल्डर
+server_share_help|जैसे /Public. शेयर की सूची देखने के लिए "/" रहने दें।
+server_anonymous|बिना नाम के लॉगिन (गेस्ट)
+server_user|यूज़र
+server_domain|डोमेन / वर्कग्रुप (ज़रूरी नहीं)
+server_private_key|प्राइवेट की (ज़रूरी नहीं)
+server_private_key_help|की को PEM / OpenSSH फ़ॉर्मैट में चिपकाएं। की एन्क्रिप्टेड हो तो ऊपर का पासवर्ड उसे खोलता है।
+server_encoding|नामों की एन्कोडिंग
+server_active_mode|एक्टिव मोड
+server_implicit_tls|इंप्लिसिट TLS (पोर्ट 990)
+server_test|कनेक्शन जांचें
+server_testing|कनेक्ट हो रहा है…
+server_test_ok|कनेक्ट हो गया। फ़ोल्डर में आइटम: %1$d
+server_test_failed|कनेक्शन में गड़बड़ी: %1$s
+server_delete_title|"%1$s" मिटाएं?
+server_delete_message|सहेजा गया सर्वर Pliko से हटा दिया जाएगा। सर्वर की फ़ाइलें वैसी ही रहेंगी।
+cloud_accounts|खाते
+cloud_needs_key|ऐप की चाहिए
+cloud_waiting|ब्राउज़र में साइन इन करें…
+cloud_waiting_help|साइन इन करके एक्सेस देने के बाद आप अपने-आप Pliko पर लौट आएंगे।
+cloud_added|"%1$s" जोड़ा गया
+cloud_signin_failed|साइन इन नहीं हो सका: %1$s
+cloud_port_busy|पोर्ट 53682 कोई दूसरा ऐप इस्तेमाल कर रहा है। उसे बंद करके दोबारा कोशिश करें।
+cloud_quota|%2$s में से %1$s इस्तेमाल हुआ
+cloud_remove|साइन आउट करके हटाएं
+cloud_remove_title|खाता "%1$s" हटाएं?
+cloud_remove_message|Pliko साइन-इन की जानकारी भूल जाएगा। क्लाउड की फ़ाइलें वैसी ही रहेंगी।
+cloud_key_missing_title|%1$s की ऐप की नहीं है
+cloud_key_missing_message|इस वर्शन में इस सेवा की बिल्ट-इन की नहीं है। अपनी की "क्लाउड ऐप की" में डालें।
+cloud_keys|क्लाउड ऐप की
+cloud_keys_desc|आपके अपने Dropbox, Google और Microsoft ID
+cloud_keys_help|Dropbox, Google Drive और OneDrive के लिए रजिस्टर किया हुआ ऐप चाहिए। उसे सेवा के डेवलपर कंसोल में बनाएं और रीडायरेक्ट पता %1$s जोड़ें। खाली फ़ील्ड = ऐप में बिल्ट-इन की।
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|बिल्ट-इन
+cloud_server_url|सर्वर का पता
+cloud_owncloud_help|Nextcloud के लिए ऐप पासवर्ड इस्तेमाल करना सबसे अच्छा है (सेटिंग → सुरक्षा)।
+cloud_connect|कनेक्ट करें
+trash_help|आइटम %1$s बाद हमेशा के लिए मिट जाते हैं। इसे सेटिंग में बदला जा सकता है।
+trash_none|हाल ही में मिटाया गया कोई आइटम नहीं
+trash_empty|खाली करें
+trash_empty_confirm|सभी आइटम हमेशा के लिए मिटाएं? इसे पहले जैसा नहीं किया जा सकता।
+trash_restore|वापस लाएं
+trash_restored|वापस लाया गया
+trash_deleted|हमेशा के लिए मिटाया गया
+trash_setting|मिटाई गई फ़ाइलें "हाल ही में मिटाए गए" में ले जाएं
+trash_days_left#one|%1$d दिन
+trash_days_left#other|%1$d दिन
+trash_delete_confirm#one|%1$d आइटम हमेशा के लिए मिटाएं? इसे पहले जैसा नहीं किया जा सकता।
+trash_delete_confirm#other|%1$d आइटम हमेशा के लिए मिटाएं? इसे पहले जैसा नहीं किया जा सकता।
+move_to_vault|तिजोरी में ले जाएं
+move_to_vault_message|फ़ाइलें एन्क्रिप्ट होकर निजी तिजोरी में छिप जाएंगी। तिजोरी खोलने के बाद ही आप उन्हें देख पाएंगे।
+vault_setup_first|पहले निजी तिजोरी बनाएं
+vault_setup_intro|निजी तिजोरी फ़ाइलों को एन्क्रिप्ट (AES-256) करती है और दूसरे ऐप से छिपाती है।
+vault_setup_warning|पासवर्ड याद रखें। इसके बिना तिजोरी की फ़ाइलें वापस नहीं मिल सकतीं।
+vault_password|तिजोरी का पासवर्ड
+vault_password_repeat|पासवर्ड दोबारा डालें
+vault_password_short|कम से कम 4 वर्ण
+vault_password_mismatch|पासवर्ड मेल नहीं खाते
+vault_hint|संकेत (ज़रूरी नहीं)
+vault_create|तिजोरी बनाएं
+vault_creating|बनाई जा रही है…
+vault_enter_password|तिजोरी खोलने के लिए पासवर्ड डालें
+vault_wrong_password|गलत पासवर्ड।
+vault_hint_is|संकेत: %1$s
+vault_unlock|खोलें
+vault_use_fingerprint|फ़िंगरप्रिंट इस्तेमाल करें
+vault_bio_failed|फ़िंगरप्रिंट से नहीं खुल सका
+vault_all|सभी
+vault_other|अन्य
+vault_add|फ़ाइलें जोड़ें
+vault_added_copies|तिजोरी में कॉपी जोड़ी गईं। मूल फ़ाइलें अपनी जगह पर हैं।
+vault_lock|लॉक करें
+vault_empty|तिजोरी खाली है
+vault_empty_help|किसी भी फ़ोल्डर में फ़ाइलें चुनें और ⋮ → "तिजोरी में ले जाएं" चुनें।
+vault_open_failed|फ़ाइल नहीं खुल सकी
+vault_move_out|तिजोरी से बाहर निकालें
+vault_moved_out|तिजोरी से निकाला गया
+vault_delete_confirm|चुनी गई फ़ाइलें (%1$d) हमेशा के लिए मिटाएं? इसे पहले जैसा नहीं किया जा सकता।
+vault_fingerprint_on|फ़िंगरप्रिंट से खोलें
+vault_fingerprint_off|फ़िंगरप्रिंट बंद करें
+vault_fingerprint_enabled|फ़िंगरप्रिंट से खोलना चालू किया गया
+vault_change_password|पासवर्ड बदलें
+vault_old_password|मौजूदा पासवर्ड
+vault_new_password|नया पासवर्ड
+vault_password_changed|पासवर्ड बदला गया
+vault_destroy|तिजोरी मिटाएं
+vault_destroy_message|तिजोरी और उसमें एन्क्रिप्ट की गई सभी फ़ाइलें हमेशा के लिए मिट जाएंगी।
+web_access_help|फ़ोन की फ़ाइलें एक पेज पर शेयर करता है, जिसे आप उसी वाई-फ़ाई नेटवर्क के कंप्यूटर के ब्राउज़र में खोलते हैं। आप फ़ाइलें देख, डाउनलोड, अपलोड और बदल सकते हैं।
+web_access_enable|Web Access चालू करें
+web_access_open_on_pc|कंप्यूटर पर खोलें
+web_access_running_help|हर बार चालू करने पर पासवर्ड बदलता है। काम खत्म होने पर Web Access बंद करें।
+server_start_failed|सर्वर शुरू नहीं हो सका: %1$s
+server_notification_title|Pliko नेटवर्क पर फ़ाइलें शेयर कर रहा है
+server_channel|फ़ाइल सर्वर
+network_drive|फ़ोन को नेटवर्क ड्राइव बनाएं
+network_drive_desc|WebDAV और FTP से फ़ोन स्टोरेज का एक्सेस
+network_drive_help|उसी वाई-फ़ाई नेटवर्क का कंप्यूटर फ़ोन स्टोरेज को नेटवर्क ड्राइव की तरह देखेगा।
+network_drive_enable|फ़ोन स्टोरेज शेयर करें
+network_drive_connect|कंप्यूटर से कनेक्ट करें
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|WebDAV पोर्ट
+network_drive_ftp_port|FTP पोर्ट
+network_drive_readonly|सिर्फ़ पढ़ने के लिए
+network_drive_new_password|नया पासवर्ड बनाएं
+network_drive_windows|Windows: File Explorer → This PC → Map network drive → WebDAV पता डालें। Linux: फ़ाइल मैनेजर में dav://पता लिखें। या कोई भी FTP क्लाइंट इस्तेमाल करें।
+network_drive_smb_note|रूट के बिना SMB से शेयर करना मुमकिन नहीं है (Windows को पोर्ट 445 चाहिए, और Android आम ऐप को उसे खोलने नहीं देता)। WebDAV, Windows File Explorer में मिलते-जुलते तरीके से काम करता है।
+sync|फ़ोल्डर सिंक
+sync_desc|फ़ोल्डर की सर्वर या क्लाउड पर अपने-आप कॉपी
+sync_help|Pliko फ़ोन के फ़ोल्डर को सर्वर या क्लाउड के फ़ोल्डर से सिंक करता है, बैकग्राउंड में भी।
+sync_empty|कोई सिंक नहीं
+sync_add|नया सिंक
+sync_edit|सिंक बदलें
+sync_name|नाम
+sync_folders|फ़ोल्डर
+sync_local_folder|फ़ोन का फ़ोल्डर
+sync_remote_folder|सर्वर / क्लाउड का फ़ोल्डर
+sync_choose|चुनें…
+sync_pick_local|फ़ोन का फ़ोल्डर
+sync_pick_remote|लक्ष्य फ़ोल्डर
+sync_local_only|फ़ोन स्टोरेज में कोई फ़ोल्डर चुनें
+sync_remote_only|नेटवर्क सर्वर या क्लाउड में कोई फ़ोल्डर चुनें
+sync_direction|दिशा
+sync_upload|फ़ोन → सर्वर
+sync_download|सर्वर → फ़ोन
+sync_two_way|दोनों तरफ़
+sync_upload_help|फ़ोन की नई और बदली हुई फ़ाइलें सर्वर पर अपलोड होती हैं।
+sync_download_help|सर्वर की नई और बदली हुई फ़ाइलें फ़ोन पर डाउनलोड होती हैं।
+sync_two_way_help|दोनों तरफ़ के बदलाव और मिटाई गई फ़ाइलें आगे बढ़ाई जाती हैं। अगर कोई फ़ाइल दोनों जगह बदले, तो पुराना वर्शन "(टकराव)" के रूप में सहेजा जाता है।
+sync_interval|कितनी बार
+sync_manual|खुद से
+sync_wifi_only|सिर्फ़ वाई-फ़ाई पर
+sync_delete_extras|जो फ़ाइलें स्रोत में नहीं हैं उन्हें मिटाएं
+sync_delete_extras_help|लक्ष्य फ़ोल्डर स्रोत की हूबहू कॉपी होगा
+sync_enabled|चालू
+sync_now|अभी सिंक करें
+sync_pause|रोकें
+sync_resume|फिर शुरू करें
+sync_paused|रुका हुआ
+sync_running|सिंक हो रहा है…
+sync_never|अभी तक सिंक नहीं हुआ
+sync_result_ok|%1$s: %2$d अपलोड, %3$d डाउनलोड, %4$d मिटाए
+sync_result_error|%1$s: गड़बड़ी (%2$s)
+sync_conflicts|टकराव: %1$d
+sync_errors|गड़बड़ियां: %1$d
+sync_delete_title|"%1$s" मिटाएं?
+sync_delete_message|सिंक मिटा दिया जाएगा। दोनों फ़ोल्डर की फ़ाइलें वैसी ही रहेंगी।
+storage_analysis|स्टोरेज विश्लेषण
+storage_analysis_desc|क्या जगह घेर रहा है, सबसे बड़ी फ़ाइलें, डुप्लिकेट
+analysis_help|Pliko पूरा इंटरनल स्टोरेज जांचेगा और दिखाएगा कि सबसे ज़्यादा जगह क्या घेर रहा है।
+analysis_start|विश्लेषण करें
+analysis_scanning|जांची गई फ़ाइलें: %1$d
+analysis_rescan|फिर से विश्लेषण करें
+analysis_files|फ़ाइलें: %1$d
+analysis_text|टेक्स्ट
+analysis_top_folders|सबसे बड़े फ़ोल्डर
+analysis_largest|सबसे बड़ी फ़ाइलें
+analysis_duplicates|डुप्लिकेट
+analysis_dup_help|एक जैसी सामग्री वाली फ़ाइलें ढूंढता है (SHA-256 चेकसम की तुलना)।
+analysis_dup_find|डुप्लिकेट ढूंढें
+analysis_dup_checking|फ़ाइलों की तुलना हो रही है…
+analysis_dup_none|कोई डुप्लिकेट नहीं मिला
+analysis_dup_summary|डुप्लिकेट समूह: %1$d · %2$s खाली हो सकता है। सबसे पुरानी को छोड़कर सभी कॉपी चुनी गई हैं।
+analysis_dup_delete|चुने गए मिटाएं (%1$d, %2$s)
+analysis_dup_deleted|मिटाए गए: %1$d
+editor_unavailable|स्थान उपलब्ध नहीं है
+editor_saved|सहेजा गया
+editor_save_failed|सहेजा नहीं जा सका: %1$s
+editor_not_found|नहीं मिला
+editor_find|फ़ाइल में खोजें
+editor_prev|पिछला
+editor_next|अगला
+editor_read_only|सिर्फ़ पढ़ने के लिए
+editor_undo|पहले जैसा करें
+editor_view|पढ़ने का मोड
+editor_edit|बदलें
+editor_preview|Markdown झलक
+editor_source|सोर्स टेक्स्ट दिखाएं
+editor_wrap|लाइनें लपेटें
+editor_no_wrap|लाइनें न लपेटें
+editor_font_bigger|बड़ा फ़ॉन्ट
+editor_font_smaller|छोटा फ़ॉन्ट
+editor_open_failed|फ़ाइल नहीं खुल सकी: %1$s
+editor_too_big|फ़ाइल बड़ी है (1 MB से ज़्यादा), इसलिए सिर्फ़ पढ़ने के लिए खोली गई।
+editor_truncated|फ़ाइल बहुत बड़ी है: पहले 8 MB दिखाए गए हैं, सिर्फ़ पढ़ने के लिए।
+editor_unsaved_title|बदलाव सहेजें?
+editor_unsaved_text|फ़ाइल में बिना सहेजे बदलाव हैं।
+editor_discard|छोड़ दें
+transfer_channel|कॉपी करना और ले जाना
+transfer_done_channel|पूरे हुए फ़ाइल काम
+transfer_notifications|फ़ाइल कामों की सूचनाएं
+transfer_notifications_desc|सूचना बार में कॉपी करने, ले जाने, कंप्रेस करने और निकालने की प्रगति
+notif_web_title|Web Access चालू है
+notif_web_text|पता: %1$s\nपासवर्ड: %2$s
+notif_drive_title|फ़ोन नेटवर्क ड्राइव की तरह काम कर रहा है
+notif_drive_login|यूज़र: %1$s · पासवर्ड: %2$s
+notif_turn_off|बंद करें
+web_custom_password|अपना पासवर्ड
+web_custom_password_desc|हर बार नए पासवर्ड की जगह एक तय पासवर्ड
+web_password_rules|कम से कम 4 वर्ण, बिना स्पेस
+web_access_running_help_custom|आप अपना पासवर्ड इस्तेमाल कर रहे हैं। काम खत्म होने पर Web Access बंद करें।
+web_tile|क्विक सेटिंग
+web_tile_help|सूचना पैनल की "Web Access" टाइल एक टैप में Web Access चालू और बंद करती है। यह स्क्रीन खोलने के लिए टाइल को दबाकर रखें।
+web_tile_add|टाइल को क्विक सेटिंग में जोड़ें
+web_tile_already|टाइल पहले से जुड़ी है
+tile_on|चालू
+tile_off|बंद
+intro_tagline|आपकी फ़ाइलें, हर जगह
+intro_every_launch|शुरुआती ऐनिमेशन
+intro_every_launch_desc|हर बार ऐप नए सिरे से शुरू होने पर इंट्रो दिखाएं
+onboarding_files_title|फ़ाइलों का एक्सेस
+onboarding_files_text|फ़ाइलें दिखाने, कॉपी करने, ले जाने और व्यवस्थित करने के लिए Pliko को सभी फ़ाइलों का एक्सेस चाहिए। सेटिंग में "सभी फ़ाइलें मैनेज करने का एक्सेस दें" चालू करें।
+onboarding_notifications_title|सूचनाएं
+onboarding_notifications_text|हम कॉपी करने और ले जाने की प्रगति दिखाएंगे, और Web Access या नेटवर्क ड्राइव चालू रहने पर पता और पासवर्ड भी।
+onboarding_allow|अनुमति दें
+onboarding_not_now|अभी नहीं
+whats_new|नया क्या है
+whats_new_title|नया क्या है
+whats_new_version|वर्शन %1$s
+whats_new_close|शुरू करें
+cache_clear|कैश साफ़ करें
+cache_auto_desc|फ़ोन चार्ज हो रहा हो और इस्तेमाल न हो रहा हो, तब पुरानी अस्थायी फ़ाइलें हफ़्ते में एक बार अपने-आप मिट जाती हैं
+cache_cleared|%1$s खाली किया गया
+usb_drive|USB ड्राइव
+volume_manage|स्टोरेज मैनेज करें
+volume_unreadable|पढ़ा नहीं जा सकता: फ़ॉर्मैट काम नहीं करता या स्टोरेज खराब है
+volume_format|फ़ॉर्मैट करें
+volume_removed|डिस्कनेक्ट
+volume_connected|कनेक्ट
+volume_open|खोलें
+volume_eject|सुरक्षित रूप से निकालें
+volume_eject_desc|निकालने के बाद आप स्टोरेज को सुरक्षित रूप से हटा सकते हैं
+volume_eject_system|स्टोरेज चुनें और "निकालें" पर टैप करें
+volume_ejecting|निकाला जा रहा है…
+volume_ejected|स्टोरेज निकाला गया। अब आप इसे हटा सकते हैं।
+volume_not_found|स्टोरेज नहीं मिला
+volume_failed|नहीं हो सका: %1$s
+volume_format_title|फ़ॉर्मैट करना
+volume_format_none|रूट या Shizuku के बिना Android ऐप को स्टोरेज फ़ॉर्मैट नहीं करने देता। आप यह फ़ोन की स्टोरेज सेटिंग में कर सकते हैं: कार्ड या USB ड्राइव चुनें, फिर ⋮ → फ़ॉर्मैट। सिस्टम FAT32 (32 GB तक) या exFAT चुनता है। Shizuku से आप सीधे Pliko से फ़ॉर्मैट करते हैं, और रूट से फ़ाइल सिस्टम भी चुन सकते हैं।
+volume_format_shizuku|Shizuku से फ़ॉर्मैट Android करता है: 32 GB तक के लिए FAT32, बड़े के लिए exFAT। दूसरा फ़ाइल सिस्टम (NTFS, ext4) चुनने के लिए रूट चाहिए।
+volume_format_root|रूट से आप फ़ाइल सिस्टम चुन सकते हैं। सूची में वे हैं जो आपका फ़ोन बना सकता है।
+volume_open_settings|स्टोरेज सेटिंग खोलें
+volume_fs_auto|अपने-आप
+volume_label|स्टोरेज का नाम
+volume_format_button|फ़ॉर्मैट करें
+volume_format_confirm_title|"%1$s" फ़ॉर्मैट करें?
+volume_format_confirm_text|स्टोरेज की सभी फ़ाइलें हमेशा के लिए मिट जाएंगी। फ़ाइल सिस्टम: %1$s।
+volume_formatting|फ़ॉर्मैट हो रहा है…
+volume_formatted|फ़ॉर्मैट हो गया
+volume_attached|कनेक्ट हुआ: %1$s
+fs_hint_auto|Android सेटिंग की तरह: 32 GB तक FAT32, उससे ऊपर exFAT। फ़ोन, कंप्यूटर और टीवी पर चलता है।
+fs_hint_fat32|हर जगह चलता है, पर एक फ़ाइल ज़्यादा से ज़्यादा 4 GB की हो सकती है।
+fs_hint_exfat|पेन ड्राइव और कार्ड के लिए सबसे अच्छा: बड़ी फ़ाइलें, Windows, macOS, Linux और ज़्यादातर फ़ोन पर चलता है।
+fs_hint_ntfs|Windows के लिए। कई Android फ़ोन बिना अतिरिक्त ऐप के NTFS नहीं पढ़ते।
+fs_hint_ext4|Linux के लिए। Windows, macOS और Android इसे आम स्टोरेज की तरह नहीं पढ़ते।
+cleaner_title|फ़ोटो मिटाएं
+cleaner_review_title|मिटाने के लिए
+cleaner_progress|%2$d में से %1$d · मिटाने के लिए: %3$d
+cleaner_finish|पूरा करें
+cleaner_no_photos|कोई फ़ोटो नहीं
+cleaner_keep|रखें
+cleaner_delete|मिटाएं
+cleaner_nothing|मिटाने के लिए कोई फ़ोटो नहीं चुनी गई
+cleaner_review_hint|रखने के लिए टैप करें। पूरा देखने के लिए दबाकर रखें। चुने गए आइटम ट्रैश (हाल ही में मिटाए गए) में जाएंगे, जहां से उन्हें %1$s तक वापस लाया जा सकता है।
+cleaner_selected|मिटाने के लिए चुना गया
+cleaner_unselected|रहेगा
+cleaner_trash_button|ट्रैश में ले जाएं (%1$d, %2$s)
+cleaner_moved|ट्रैश में ले जाए गए: %1$d
+update_title|अपडेट उपलब्ध है
+update_size|आकार: %1$s
+update_no_notes|इस रिलीज़ में बदलावों का ब्योरा नहीं है।
+update_downloading_label|अपडेट डाउनलोड हो रहा है
+cleaner_title_videos|वीडियो मिटाएं
+cleaner_no_videos|कोई वीडियो नहीं
+cleaner_nothing_videos|मिटाने के लिए कोई वीडियो नहीं चुना गया
+cleaner_tap_hint|पूरा देखने के लिए फ़ोटो पर टैप करें
+cleaner_tap_hint_video|चलाने के लिए वीडियो पर टैप करें
+anim_section|ऐनिमेशन
+anim_enabled|ऐनिमेशन
+anim_style|ऐनिमेशन स्टाइल
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|हल्के ज़ूम के साथ आसानी से अंदर आना।
+anim_slide_desc|पूरा पेज बगल में खिसकता है, जैसे पन्ने पलटना (डिफ़ॉल्ट)।
+anim_zoom_desc|नई स्क्रीन बीच से बड़ी होती है, पिछली दूर जाती है।
+anim_lift_desc|स्क्रीन नीचे से धीरे से ऊपर आती है।
+anim_classic_desc|आसान फ़ेड, जैसे पिछले वर्शन में।
+anim_speed|ऐनिमेशन की रफ़्तार
+anim_speed_value|×%1$s
+anim_slower|धीमा
+anim_faster|तेज़
+editor_mode_view|देखें
+editor_mode_edit|बदलें
+game_taps_left|%1$d और…
+game_title|फ़ाइल हमला
+game_how|फ़ाइलें और फ़ोल्डर हमला कर रहे हैं! Pliko जहाज़ चलाने के लिए उंगली खिसकाएं। जब तक उंगली स्क्रीन पर है, जहाज़ गोली चलाता रहेगा।
+game_start|शुरू करें
+game_over|खेल खत्म
+game_final|स्कोर: %1$d
+game_again|फिर से खेलें
+game_level_clear|लेवल %1$d
+game_score|स्कोर %1$d
+game_level_best|लेवल %1$d · रिकॉर्ड %2$d
+game_sound|आवाज़
+crash_title|Pliko अचानक बंद हो गया
+crash_text|माफ़ करें! गड़बड़ी की जानकारी इसे ठीक करने में मदद करेगी। आप इसे कॉपी कर सकते हैं या सीधे शेयर कर सकते हैं।
+crash_copy|कॉपी करें
+crash_share|शेयर करें
+shizuku_start_first|Shizuku शुरू करें और Pliko पर लौटें। Shizuku अनुमति देते ही स्विच अपने-आप चालू हो जाएगा।
+archive_format|फ़ॉर्मैट
+op_background|बैकग्राउंड में
+network_drive_tile_label|नेटवर्क ड्राइव
+drive_tile|क्विक सेटिंग
+drive_tile_help|सूचना पैनल की "नेटवर्क ड्राइव" टाइल एक टैप में नेटवर्क ड्राइव चालू और बंद करती है। यह स्क्रीन खोलने के लिए टाइल को दबाकर रखें।
+home|होम स्क्रीन
+trash_days_title|ट्रैश से हमेशा के लिए मिटाएं, इतने समय बाद
+drop_title|ले जाएं या कॉपी करें?
+drop_message|%1$s फ़ोल्डर "%2$s" में
+web_idle_stopped|2 घंटे इस्तेमाल न होने पर Web Access बंद किया गया
+battery_section|बैटरी बचत
+server_power_saving|कम बिजली वाला Web Access और नेटवर्क ड्राइव
+server_power_saving_desc|पूरी वाई-फ़ाई पावर सिर्फ़ फ़ाइलें भेजते समय, बीच में सामान्य मोड
+web_auto_off|2 घंटे बाद Web Access बंद करें
+web_auto_off_desc|जब 2 घंटे तक कोई इसे इस्तेमाल न करे
+sync_only_charging|सिर्फ़ चार्ज होते समय सिंक करें
+sync_only_charging_desc|फ़ोल्डर का अपने-आप सिंक तब तक रुकता है जब तक फ़ोन चार्जर पर न हो। "अभी सिंक करें" हमेशा काम करता है
+items_count#one|%d आइटम
+items_count#other|%d आइटम
+days_value#one|%d दिन
+days_value#other|%d दिन
+days_after#one|%d दिन
+days_after#other|%d दिन
+days_during#one|%d दिन
+days_during#other|%d दिन
+language|भाषा
+language_system|सिस्टम की भाषा
+language_system_desc|फ़ोन की भाषा के हिसाब से
+oauth_done|साइन इन हो गया। आप Pliko पर लौट सकते हैं।
+oauth_failed|साइन इन नहीं हो सका। Pliko पर लौटकर दोबारा कोशिश करें।
+trash_emptying|ट्रैश खाली किया जा रहा है

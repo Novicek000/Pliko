@@ -1,0 +1,602 @@
+tab_files|الملفات
+tab_recent|الأخيرة
+tab_tags|الوسوم
+search|بحث
+settings|الإعدادات
+cancel|إلغاء
+ok|حسنًا
+save|حفظ
+create|إنشاء
+delete|حذف
+more|المزيد
+back|رجوع
+close|إغلاق
+soon|قريبًا
+soon_toast|ستتوفر هذه الميزة في إصدار قادم
+device_storage|مساحة تخزين الجهاز
+sd_card|بطاقة SD
+usb_storage|وحدة تخزين USB
+cat_photos|الصور
+cat_videos|الفيديوهات
+cat_audio|الصوت
+cat_documents|المستندات
+cat_apk|APK
+cat_archives|الأرشيفات
+sources|المصادر
+src_downloads|التنزيلات
+src_bluetooth|بلوتوث
+private_safe|الخزنة الخاصة
+recently_deleted|المحذوفة مؤخرًا
+locations|المواقع
+network|الشبكة
+network_desc|FTP، SMB، SFTP، WebDAV
+cloud|السحابة
+cloud_desc|Dropbox، Google Drive، OneDrive، ownCloud
+system_files|النظام
+system_files_desc|ملفات النظام (للقراءة فقط)
+system_root|النظام (Root)
+system_root_desc|الوصول والتعديل عبر الروت
+web_access|Web Access
+web_access_desc|عدّل ملفات الهاتف في متصفح الكمبيوتر
+items_total|الإجمالي %1$s
+sort_date|تاريخ التعديل
+sort_size|الحجم
+sort_name|اسم الملف
+sort_type|النوع
+menu_edit|تعديل
+menu_new_folder|مجلد جديد
+menu_split_view|عرض مقسّم
+menu_close_split|إغلاق العرض المقسّم
+grid_view|عرض شبكي
+list_view|عرض قائمة
+selected_count|تم تحديد %1$d
+select_items|تحديد العناصر
+select_all|تحديد الكل
+act_share|مشاركة
+act_tag|وسم
+act_move|نقل
+act_copy|نسخ
+act_delete|حذف
+act_more|المزيد
+act_rename|إعادة تسمية
+act_details|التفاصيل
+act_open_with|فتح باستخدام
+act_copy_other|نسخ إلى اللوحة الأخرى
+act_move_other|نقل إلى اللوحة الأخرى
+paste_here|لصق هنا
+move_here|نقل إلى هنا
+clipboard_copy|جارٍ النسخ: %1$d عنصر
+clipboard_move|جارٍ النقل: %1$d عنصر
+empty_folder|لا توجد ملفات
+access_denied|لا يوجد وصول إلى هذا المجلد
+folder_name|اسم المجلد
+file_name|اسم الملف
+rename_title|إعادة تسمية
+name_empty|لا يمكن أن يكون الاسم فارغًا
+name_illegal|لا يمكن أن يحتوي الاسم على: / \\ : * ? \" < > |
+name_too_long|الاسم طويل جدًا
+name_exists|يوجد عنصر بهذا الاسم بالفعل
+delete_title_one|حذف «%1$s»؟
+delete_title_many|حذف %1$d من العناصر؟
+delete_message|لا يمكن التراجع عن هذا الإجراء.
+conflict_title|«%1$s» موجود بالفعل
+conflict_replace|استبدال
+conflict_keep_both|الاحتفاظ بالاثنين
+conflict_skip|تخطي
+conflict_apply_all|تطبيق على كل التعارضات
+copying|جارٍ النسخ…
+moving|جارٍ النقل…
+deleting|جارٍ الحذف…
+done_copy|تم اللصق
+done_move|تم النقل
+done_delete|تم الحذف
+op_failed|فشلت العملية: %1$s
+op_invalid_target|لا يمكن لصق مجلد داخل مجلد فرعي منه
+no_app_to_open|لا يوجد تطبيق يمكنه فتح هذا الملف
+details_name|الاسم
+details_location|الموقع
+details_size|الحجم
+details_date|التاريخ
+details_items|العناصر
+search_hint|البحث في هذا المجلد ومجلداته الفرعية
+search_no_results|لا توجد نتائج
+searching|جارٍ البحث…
+active_pane|اللوحة النشطة
+today|اليوم
+yesterday|أمس
+no_recent|لا توجد ملفات حديثة
+recent_hint|ستظهر هنا الملفات المضافة خلال آخر 30 يومًا.
+just_now|الآن
+minutes_ago|قبل %1$d د
+hours_ago|قبل %1$d س
+tag_important|مهم
+tag_work|العمل
+tag_study|الدراسة
+tag_private|شخصي
+new_tag|وسم جديد
+tag_name|اسم الوسم
+add_to_tag|إضافة إلى وسم
+tag_added|تمت الإضافة إلى «%1$s»
+tag_empty|حدّد ملفات واختر «وسم» لإضافتها هنا.
+tag_remove_file|إزالة من الوسم
+tag_delete|حذف الوسم
+tag_rename|إعادة تسمية الوسم
+tag_pin|تثبيت
+tag_unpin|إلغاء التثبيت
+show_hidden|إظهار الملفات المخفية
+show_safe_shortcut|إظهار اختصار الخزنة الخاصة
+appearance|المظهر
+accent_color|لون التمييز
+custom_color|لون مخصص
+theme|السمة
+theme_system|النظام
+theme_light|فاتح
+theme_dark|داكن
+advanced_access|وصول متقدم
+shizuku|Shizuku
+shizuku_desc|الوصول إلى مجلد Android بالكامل (data وobb وmedia) مع التعديل
+root_access|Root
+root_desc|وصول كامل إلى ملفات النظام ومجلد Android بالكامل (data وobb وmedia)، بما في ذلك التعديل
+updates|التحديثات
+check_updates|التحقق من التحديثات
+auto_check_updates|التحقق تلقائيًا مرة في الأسبوع
+version|الإصدار
+about|حول Pliko
+about_text|Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub.
+open_github|فتح على GitHub
+update_checking|جارٍ التحقق…
+update_latest|لديك أحدث إصدار
+update_available|الإصدار %1$s متاح
+update_download|تنزيل وتثبيت
+update_later|لاحقًا
+update_downloading|جارٍ التنزيل… %1$d%%
+update_error|تعذّر التحقق من التحديثات
+update_no_apk|لا يحتوي هذا الإصدار على ملف APK
+update_allow_install|اسمح لـ Pliko بتثبيت التطبيقات ثم أعد المحاولة.
+perm_title|الوصول إلى كل الملفات
+perm_text|يحتاج Pliko إلى إذن «الوصول إلى كل الملفات» لعرض الملفات ونسخها ونقلها وحذفها على هاتفك.
+perm_button|الانتقال إلى الإعدادات
+storage|التخزين
+storage_free|%1$s متاحة من %2$s
+add_server|إضافة خادم
+add_cloud|إضافة حساب سحابي
+delete_message_trash|ستنتقل العناصر إلى «المحذوفة مؤخرًا» وستُحذف نهائيًا بعد %1$s.
+done_trash|نُقلت إلى «المحذوفة مؤخرًا»
+show_password|إظهار كلمة المرور
+password|كلمة المرور
+password_optional|كلمة المرور (اختيارية)
+archive_password_title|أرشيف محمي بكلمة مرور
+archive_password_message|أدخل كلمة مرور «%1$s».
+archive_wrong_password|كلمة مرور غير صحيحة
+archive_error|تعذّر فتح الأرشيف: %1$s
+compress_title|ضغط
+compress|ضغط
+archive_name|اسم الأرشيف
+with_password_support|(مع كلمة مرور)
+extract|استخراج
+extract_all|استخراج الكل
+extract_title|استخراج «%1$s»
+extract_to_folder|إلى المجلد «%1$s»
+extract_here|هنا (المجلد الحالي)
+extract_pick|اختيار مجلد…
+extracting|جارٍ الاستخراج
+compressing|جارٍ الضغط
+downloading|جارٍ التنزيل
+done_extract|تم الاستخراج
+done_compress|تم إنشاء «%1$s»
+remote_saved|حُفظت التغييرات في «%1$s»
+moving_to_vault|جارٍ النقل إلى الخزنة
+done_vault|نُقل إلى الخزنة الخاصة
+edit|تعديل
+move|نقل
+copy|نسخ
+copied|تم النسخ
+saved|تم الحفظ
+stop|إيقاف
+options|خيارات
+address|العنوان
+tools|الأدوات
+files_section|الملفات
+network_section|الشبكة والخوادم
+load_failed|تعذّر التحميل
+no_subfolders|لا توجد مجلدات فرعية
+pick_this_folder|اختيار هذا المجلد
+location_unavailable|هذا الموقع غير متاح
+change_location|تغيير الموقع
+choose_location|اختيار موقع
+no_browser|لا يوجد متصفح لفتح صفحة تسجيل الدخول
+no_wifi|لا يوجد اتصال Wi-Fi. وصّل الهاتف بنفس شبكة الكمبيوتر.
+port_invalid|إعدادات غير صالحة (المنافذ 1024–65535 ومختلفة عن بعضها)
+archive_error_open|تعذّر فتح الملف
+delete_forever|حذف نهائي
+shizuku_hint|يتطلب هذا المجلد Shizuku. انقر لإعداده.
+shizuku_not_installed|Shizuku غير مثبت · انقر للتنزيل
+shizuku_not_running|Shizuku لا يعمل · انقر لفتح Shizuku
+shizuku_no_permission|لا يوجد إذن · انقر للسماح
+shizuku_ready|Shizuku جاهز
+root_checking|جارٍ التحقق…
+root_unavailable|لا يوجد وصول روت (su) أو رُفض الإذن
+root_off|متوقف
+root_enable_first|فعّل وصول الروت في الإعدادات أولًا
+discovered_servers|موجودة على الشبكة
+discovery_searching|جارٍ البحث عن خوادم على شبكة Wi-Fi…
+discovery_none|لم يُعثر على خوادم. يمكنك إدخال العنوان يدويًا.
+discovery_rescan|البحث مجددًا
+network_empty|لا توجد خوادم
+network_help|أضف خادم SMB (Windows، NAS) أو FTP أو SFTP أو WebDAV لتصفح ملفاته مثل مساحة تخزين الهاتف.
+edit_server|تعديل الخادم
+server_type|النوع
+server_host|عنوان الخادم
+server_host_missing|أدخل عنوان الخادم
+server_port|المنفذ
+server_name|الاسم (اختياري)
+server_path|مجلد البداية
+server_share_path|المشاركة والمجلد
+server_share_help|مثل /Public. اترك «/» لرؤية قائمة المشاركات.
+server_anonymous|تسجيل دخول مجهول (ضيف)
+server_user|المستخدم
+server_domain|النطاق / مجموعة العمل (اختياري)
+server_private_key|المفتاح الخاص (اختياري)
+server_private_key_help|الصق المفتاح بتنسيق PEM / OpenSSH. كلمة المرور أعلاه تفتح المفتاح إذا كان مشفّرًا.
+server_encoding|ترميز الأسماء
+server_active_mode|الوضع النشط
+server_implicit_tls|TLS ضمني (المنفذ 990)
+server_test|اختبار الاتصال
+server_testing|جارٍ الاتصال…
+server_test_ok|تم الاتصال. العناصر في المجلد: %1$d
+server_test_failed|خطأ في الاتصال: %1$s
+server_delete_title|حذف «%1$s»؟
+server_delete_message|ستتم إزالة الخادم المحفوظ من Pliko. تبقى الملفات على الخادم دون تغيير.
+cloud_accounts|الحسابات
+cloud_needs_key|يتطلب مفتاح تطبيق
+cloud_waiting|سجّل الدخول في المتصفح…
+cloud_waiting_help|بعد تسجيل الدخول والسماح بالوصول ستعود إلى Pliko تلقائيًا.
+cloud_added|تمت إضافة «%1$s»
+cloud_signin_failed|فشل تسجيل الدخول: %1$s
+cloud_port_busy|المنفذ 53682 يستخدمه تطبيق آخر. أغلقه وأعد المحاولة.
+cloud_quota|مستخدم %1$s من %2$s
+cloud_remove|تسجيل الخروج والإزالة
+cloud_remove_title|إزالة الحساب «%1$s»؟
+cloud_remove_message|سينسى Pliko بيانات تسجيل الدخول. تبقى الملفات في السحابة دون تغيير.
+cloud_key_missing_title|لا يوجد مفتاح تطبيق %1$s
+cloud_key_missing_message|لا يحتوي هذا الإصدار على مفتاح مدمج لهذه الخدمة. أدخل مفتاحك الخاص في «مفاتيح تطبيقات السحابة».
+cloud_keys|مفاتيح تطبيقات السحابة
+cloud_keys_desc|معرّفاتك الخاصة لـ Dropbox وGoogle وMicrosoft
+cloud_keys_help|يتطلب Dropbox وGoogle Drive وOneDrive تطبيقًا مسجّلًا. أنشئه في وحدة تحكم المطوّرين للخدمة وأضف عنوان إعادة التوجيه %1$s. حقل فارغ = المفتاح المدمج في التطبيق.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|مدمج
+cloud_server_url|عنوان الخادم
+cloud_owncloud_help|في Nextcloud يُفضّل استخدام كلمة مرور تطبيق (الإعدادات ← الأمان).
+cloud_connect|اتصال
+trash_help|تُحذف العناصر نهائيًا بعد %1$s. يمكنك تغيير ذلك في الإعدادات.
+trash_none|لا توجد عناصر محذوفة مؤخرًا
+trash_empty|إفراغ
+trash_empty_confirm|حذف كل العناصر نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+trash_restore|استعادة
+trash_restored|تمت الاستعادة
+trash_deleted|حُذف نهائيًا
+trash_setting|نقل الملفات المحذوفة إلى «المحذوفة مؤخرًا»
+trash_days_left#zero|%1$d يوم
+trash_days_left#one|يوم واحد
+trash_days_left#two|يومان
+trash_days_left#few|%1$d أيام
+trash_days_left#many|%1$d يومًا
+trash_days_left#other|%1$d يوم
+trash_delete_confirm#zero|حذف %1$d عنصر نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+trash_delete_confirm#one|حذف عنصر واحد نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+trash_delete_confirm#two|حذف عنصرين نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+trash_delete_confirm#few|حذف %1$d عناصر نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+trash_delete_confirm#many|حذف %1$d عنصرًا نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+trash_delete_confirm#other|حذف %1$d عنصر نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+move_to_vault|نقل إلى الخزنة
+move_to_vault_message|سيتم تشفير الملفات وإخفاؤها في الخزنة الخاصة. لن تراها إلا بعد فتح الخزنة.
+vault_setup_first|أنشئ الخزنة الخاصة أولًا
+vault_setup_intro|تشفّر الخزنة الخاصة الملفات (AES-256) وتخفيها عن التطبيقات الأخرى.
+vault_setup_warning|تذكّر كلمة المرور. بدونها لا يمكن استعادة الملفات من الخزنة.
+vault_password|كلمة مرور الخزنة
+vault_password_repeat|أعد كتابة كلمة المرور
+vault_password_short|4 أحرف على الأقل
+vault_password_mismatch|كلمتا المرور غير متطابقتين
+vault_hint|تلميح (اختياري)
+vault_create|إنشاء الخزنة
+vault_creating|جارٍ الإنشاء…
+vault_enter_password|أدخل كلمة المرور لفتح الخزنة
+vault_wrong_password|كلمة مرور غير صحيحة.
+vault_hint_is|التلميح: %1$s
+vault_unlock|فتح
+vault_use_fingerprint|استخدام البصمة
+vault_bio_failed|تعذّر الفتح بالبصمة
+vault_all|الكل
+vault_other|أخرى
+vault_add|إضافة ملفات
+vault_added_copies|أُضيفت نسخ إلى الخزنة. بقيت الملفات الأصلية في مكانها.
+vault_lock|قفل
+vault_empty|الخزنة فارغة
+vault_empty_help|حدّد ملفات في أي مجلد واختر ⋮ ← «نقل إلى الخزنة».
+vault_open_failed|تعذّر فتح الملف
+vault_move_out|إخراج من الخزنة
+vault_moved_out|أُخرج من الخزنة
+vault_delete_confirm|حذف الملفات المحددة (%1$d) نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.
+vault_fingerprint_on|الفتح بالبصمة
+vault_fingerprint_off|إيقاف البصمة
+vault_fingerprint_enabled|تم تفعيل الفتح بالبصمة
+vault_change_password|تغيير كلمة المرور
+vault_old_password|كلمة المرور الحالية
+vault_new_password|كلمة المرور الجديدة
+vault_password_changed|تم تغيير كلمة المرور
+vault_destroy|حذف الخزنة
+vault_destroy_message|سيتم حذف الخزنة وكل الملفات المشفّرة فيها نهائيًا.
+web_access_help|يشارك ملفات الهاتف على صفحة تفتحها في متصفح كمبيوتر على نفس شبكة Wi-Fi. يمكنك تصفح الملفات وتنزيلها ورفعها وتعديلها.
+web_access_enable|تشغيل Web Access
+web_access_open_on_pc|الفتح على الكمبيوتر
+web_access_running_help|تتغير كلمة المرور في كل مرة تشغّله. أوقف Web Access عند الانتهاء.
+server_start_failed|تعذّر تشغيل الخادم: %1$s
+server_notification_title|يشارك Pliko الملفات على الشبكة
+server_channel|خادم الملفات
+network_drive|الهاتف كمحرك أقراص شبكي
+network_drive_desc|الوصول إلى تخزين الهاتف عبر WebDAV وFTP
+network_drive_help|سيرى الكمبيوتر على نفس شبكة Wi-Fi تخزين الهاتف كمحرك أقراص شبكي.
+network_drive_enable|مشاركة تخزين الهاتف
+network_drive_connect|الاتصال من كمبيوتر
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|منفذ WebDAV
+network_drive_ftp_port|منفذ FTP
+network_drive_readonly|للقراءة فقط
+network_drive_new_password|إنشاء كلمة مرور جديدة
+network_drive_windows|Windows: مستكشف الملفات ← هذا الكمبيوتر ← تعيين محرك أقراص شبكة ← أدخل عنوان WebDAV. Linux: اكتب dav://العنوان في مدير الملفات. أو استخدم أي عميل FTP.
+network_drive_smb_note|المشاركة عبر SMB غير ممكنة بدون روت (يحتاج Windows إلى المنفذ 445، ولا يسمح Android للتطبيقات العادية بفتحه). يعمل WebDAV بشكل مشابه في مستكشف ملفات Windows.
+sync|مزامنة المجلدات
+sync_desc|نسخة تلقائية من مجلد إلى خادم أو إلى السحابة
+sync_help|يزامن Pliko مجلدًا على الهاتف مع مجلد على خادم أو في السحابة، وفي الخلفية أيضًا.
+sync_empty|لا توجد مزامنات
+sync_add|مزامنة جديدة
+sync_edit|تعديل المزامنة
+sync_name|الاسم
+sync_folders|المجلدات
+sync_local_folder|مجلد على الهاتف
+sync_remote_folder|مجلد على الخادم / في السحابة
+sync_choose|اختيار…
+sync_pick_local|مجلد على الهاتف
+sync_pick_remote|المجلد الهدف
+sync_local_only|اختر مجلدًا في تخزين الهاتف
+sync_remote_only|اختر مجلدًا على خادم شبكة أو في السحابة
+sync_direction|الاتجاه
+sync_upload|الهاتف ← الخادم
+sync_download|الخادم ← الهاتف
+sync_two_way|ثنائية الاتجاه
+sync_upload_help|تُرفع الملفات الجديدة والمعدّلة من الهاتف إلى الخادم.
+sync_download_help|تُنزَّل الملفات الجديدة والمعدّلة من الخادم إلى الهاتف.
+sync_two_way_help|تُنقل التغييرات وعمليات الحذف من الجانبين. إذا تغيّر ملف في المكانين، تُحفظ النسخة الأقدم باسم «(تعارض)».
+sync_interval|كم مرة
+sync_manual|يدويًا
+sync_wifi_only|عبر Wi-Fi فقط
+sync_delete_extras|حذف الملفات غير الموجودة في المصدر
+sync_delete_extras_help|سيكون المجلد الهدف نسخة طبق الأصل من المصدر
+sync_enabled|مفعّلة
+sync_now|المزامنة الآن
+sync_pause|إيقاف مؤقت
+sync_resume|استئناف
+sync_paused|متوقفة مؤقتًا
+sync_running|جارٍ المزامنة…
+sync_never|لم تتم المزامنة بعد
+sync_result_ok|%1$s: رُفع %2$d، نُزّل %3$d، حُذف %4$d
+sync_result_error|%1$s: خطأ (%2$s)
+sync_conflicts|التعارضات: %1$d
+sync_errors|الأخطاء: %1$d
+sync_delete_title|حذف «%1$s»؟
+sync_delete_message|ستُحذف المزامنة. تبقى الملفات في المجلدين دون تغيير.
+storage_analysis|تحليل التخزين
+storage_analysis_desc|ما الذي يشغل المساحة، أكبر الملفات، المكررات
+analysis_help|سيفحص Pliko التخزين الداخلي بالكامل ويعرض ما يشغل أكبر مساحة.
+analysis_start|تحليل
+analysis_scanning|الملفات المفحوصة: %1$d
+analysis_rescan|التحليل مجددًا
+analysis_files|الملفات: %1$d
+analysis_text|نص
+analysis_top_folders|أكبر المجلدات
+analysis_largest|أكبر الملفات
+analysis_duplicates|المكررات
+analysis_dup_help|يبحث عن الملفات ذات المحتوى المتطابق (بمقارنة قيم SHA-256).
+analysis_dup_find|البحث عن المكررات
+analysis_dup_checking|جارٍ مقارنة الملفات…
+analysis_dup_none|لم يُعثر على مكررات
+analysis_dup_summary|مجموعات المكررات: %1$d · يمكن تحرير %2$s. تم تحديد كل النسخ ما عدا الأقدم.
+analysis_dup_delete|حذف المحدد (%1$d، %2$s)
+analysis_dup_deleted|تم الحذف: %1$d
+editor_unavailable|الموقع غير متاح
+editor_saved|تم الحفظ
+editor_save_failed|تعذّر الحفظ: %1$s
+editor_not_found|غير موجود
+editor_find|البحث في الملف
+editor_prev|السابق
+editor_next|التالي
+editor_read_only|للقراءة فقط
+editor_undo|تراجع
+editor_view|وضع القراءة
+editor_edit|تعديل
+editor_preview|معاينة Markdown
+editor_source|عرض النص المصدري
+editor_wrap|التفاف الأسطر
+editor_no_wrap|بدون التفاف الأسطر
+editor_font_bigger|خط أكبر
+editor_font_smaller|خط أصغر
+editor_open_failed|تعذّر فتح الملف: %1$s
+editor_too_big|الملف كبير (أكثر من 1 ميغابايت)، لذا فُتح للقراءة فقط.
+editor_truncated|الملف كبير جدًا: تُعرض أول 8 ميغابايت للقراءة فقط.
+editor_unsaved_title|حفظ التغييرات؟
+editor_unsaved_text|يحتوي الملف على تغييرات غير محفوظة.
+editor_discard|تجاهل
+transfer_channel|النسخ والنقل
+transfer_done_channel|عمليات الملفات المكتملة
+transfer_notifications|إشعارات عمليات الملفات
+transfer_notifications_desc|تقدّم النسخ والنقل والضغط والاستخراج في شريط الإشعارات
+notif_web_title|Web Access قيد التشغيل
+notif_web_text|العنوان: %1$s\nكلمة المرور: %2$s
+notif_drive_title|يعمل الهاتف كمحرك أقراص شبكي
+notif_drive_login|المستخدم: %1$s · كلمة المرور: %2$s
+notif_turn_off|إيقاف
+web_custom_password|كلمة مرور مخصصة
+web_custom_password_desc|كلمة مرور ثابتة بدلًا من كلمة جديدة في كل مرة
+web_password_rules|4 أحرف على الأقل، بدون مسافات
+web_access_running_help_custom|أنت تستخدم كلمة مرور مخصصة. أوقف Web Access عند الانتهاء.
+web_tile|الإعدادات السريعة
+web_tile_help|مربع «Web Access» في لوحة الإشعارات يشغّل Web Access ويوقفه بنقرة واحدة. اضغط مطولًا على المربع لفتح هذه الشاشة.
+web_tile_add|إضافة المربع إلى الإعدادات السريعة
+web_tile_already|المربع مضاف بالفعل
+tile_on|مفعّل
+tile_off|متوقف
+intro_tagline|ملفاتك في كل مكان
+intro_every_launch|رسوم البدء المتحركة
+intro_every_launch_desc|عرض المقدمة في كل مرة يبدأ فيها التطبيق من جديد
+onboarding_files_title|الوصول إلى الملفات
+onboarding_files_text|يحتاج Pliko إلى الوصول إلى كل الملفات لعرضها ونسخها ونقلها وتنظيمها. في الإعدادات، فعّل «السماح بالوصول لإدارة كل الملفات».
+onboarding_notifications_title|الإشعارات
+onboarding_notifications_text|سنعرض تقدّم النسخ والنقل، والعنوان وكلمة المرور أثناء تشغيل Web Access أو محرك الأقراص الشبكي.
+onboarding_allow|سماح
+onboarding_not_now|ليس الآن
+whats_new|الجديد
+whats_new_title|الجديد
+whats_new_version|الإصدار %1$s
+whats_new_close|لنبدأ
+cache_clear|مسح ذاكرة التخزين المؤقت
+cache_auto_desc|تُحذف الملفات المؤقتة القديمة تلقائيًا مرة أسبوعيًا أثناء شحن الهاتف وعدم استخدامه
+cache_cleared|تم تحرير %1$s
+usb_drive|محرك USB
+volume_manage|إدارة الوسيط
+volume_unreadable|تتعذّر القراءة: تنسيق غير مدعوم أو وسيط تالف
+volume_format|تهيئة
+volume_removed|غير متصل
+volume_connected|متصل
+volume_open|فتح
+volume_eject|إخراج آمن
+volume_eject_desc|بعد الإخراج يمكنك إزالة الوسيط بأمان
+volume_eject_system|اختر الوسيط وانقر «إخراج»
+volume_ejecting|جارٍ الإخراج…
+volume_ejected|تم إخراج الوسيط. يمكنك إزالته الآن.
+volume_not_found|لم يُعثر على الوسيط
+volume_failed|فشلت العملية: %1$s
+volume_format_title|التهيئة
+volume_format_none|بدون روت أو Shizuku لا يسمح Android للتطبيقات بتهيئة الوسائط. يمكنك ذلك من إعدادات تخزين الهاتف: اختر البطاقة أو محرك USB ثم ⋮ ← تهيئة. يختار النظام FAT32 (حتى 32 غيغابايت) أو exFAT. مع Shizuku تهيّئ مباشرة من Pliko، ومع الروت يمكنك أيضًا اختيار نظام الملفات.
+volume_format_shizuku|مع Shizuku يتولى Android التهيئة: FAT32 للوسائط حتى 32 غيغابايت، وexFAT للأكبر. اختيار نظام ملفات آخر (NTFS، ext4) يتطلب الروت.
+volume_format_root|مع الروت يمكنك اختيار نظام الملفات. تعرض القائمة الأنظمة التي يستطيع هاتفك إنشاءها.
+volume_open_settings|فتح إعدادات التخزين
+volume_fs_auto|تلقائي
+volume_label|اسم الوسيط
+volume_format_button|تهيئة
+volume_format_confirm_title|تهيئة «%1$s»؟
+volume_format_confirm_text|ستُحذف كل الملفات على الوسيط نهائيًا. نظام الملفات: %1$s.
+volume_formatting|جارٍ التهيئة…
+volume_formatted|تمت التهيئة
+volume_attached|متصل: %1$s
+fs_hint_auto|كما في إعدادات Android: FAT32 حتى 32 غيغابايت، وexFAT لما فوق. يعمل على الهواتف والكمبيوترات والتلفزيونات.
+fs_hint_fat32|يعمل في كل مكان، لكن حجم الملف الواحد لا يتجاوز 4 غيغابايت.
+fs_hint_exfat|الأفضل لذاكرات USB والبطاقات: ملفات كبيرة، ويعمل على Windows وmacOS وLinux ومعظم الهواتف.
+fs_hint_ntfs|لنظام Windows. كثير من هواتف Android لا تقرأ NTFS بدون تطبيقات إضافية.
+fs_hint_ext4|لنظام Linux. لن يقرأه Windows وmacOS وAndroid كوسيط عادي.
+cleaner_title|حذف الصور
+cleaner_review_title|للحذف
+cleaner_progress|%1$d من %2$d · للحذف: %3$d
+cleaner_finish|إنهاء
+cleaner_no_photos|لا توجد صور
+cleaner_keep|إبقاء
+cleaner_delete|حذف
+cleaner_nothing|لم يتم تحديد أي صور للحذف
+cleaner_review_hint|انقر للإبقاء. اضغط مطولًا للعرض الكامل. ستنتقل العناصر المحددة إلى سلة المحذوفات (المحذوفة مؤخرًا)، ويمكن استعادتها خلال %1$s.
+cleaner_selected|محدد للحذف
+cleaner_unselected|يبقى
+cleaner_trash_button|نقل إلى سلة المحذوفات (%1$d، %2$s)
+cleaner_moved|نُقل إلى سلة المحذوفات: %1$d
+update_title|يتوفر تحديث
+update_size|الحجم: %1$s
+update_no_notes|لا يحتوي هذا الإصدار على ملاحظات التغييرات.
+update_downloading_label|جارٍ تنزيل التحديث
+cleaner_title_videos|حذف الفيديوهات
+cleaner_no_videos|لا توجد فيديوهات
+cleaner_nothing_videos|لم يتم تحديد أي فيديوهات للحذف
+cleaner_tap_hint|انقر على صورة لعرضها كاملة
+cleaner_tap_hint_video|انقر على فيديو لتشغيله
+anim_section|الرسوم المتحركة
+anim_enabled|الرسوم المتحركة
+anim_style|نمط الرسوم المتحركة
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|انزلاق سلس مع تكبير خفيف.
+anim_slide_desc|تنزلق الصفحة كلها جانبًا كتقليب الأوراق (الافتراضي).
+anim_zoom_desc|تكبر الشاشة الجديدة من المنتصف وتبتعد السابقة.
+anim_lift_desc|ترتفع الشاشة بلطف من الأسفل.
+anim_classic_desc|تلاشٍ بسيط كما في الإصدارات السابقة.
+anim_speed|سرعة الرسوم المتحركة
+anim_speed_value|×%1$s
+anim_slower|أبطأ
+anim_faster|أسرع
+editor_mode_view|عرض
+editor_mode_edit|تعديل
+game_taps_left|بقي %1$d…
+game_title|غزو الملفات
+game_how|الملفات والمجلدات تهاجم! حرّك إصبعك لقيادة سفينة Pliko. طالما إصبعك على الشاشة، تطلق السفينة النار.
+game_start|ابدأ
+game_over|انتهت اللعبة
+game_final|النتيجة: %1$d
+game_again|العب مجددًا
+game_level_clear|المستوى %1$d
+game_score|النقاط %1$d
+game_level_best|المستوى %1$d · الرقم القياسي %2$d
+game_sound|الصوت
+crash_title|أُغلق Pliko بشكل غير متوقع
+crash_text|نعتذر! ستساعد تفاصيل الخطأ في إصلاحه. يمكنك نسخها أو مشاركتها مباشرة.
+crash_copy|نسخ
+crash_share|مشاركة
+shizuku_start_first|شغّل Shizuku ثم عُد إلى Pliko. سيتفعّل المفتاح تلقائيًا بعد أن يمنح Shizuku الإذن.
+archive_format|التنسيق
+op_background|في الخلفية
+network_drive_tile_label|محرك أقراص شبكي
+drive_tile|الإعدادات السريعة
+drive_tile_help|مربع «محرك أقراص شبكي» في لوحة الإشعارات يشغّل محرك الأقراص الشبكي ويوقفه بنقرة واحدة. اضغط مطولًا على المربع لفتح هذه الشاشة.
+home|الشاشة الرئيسية
+trash_days_title|الحذف النهائي من سلة المحذوفات بعد
+drop_title|نقل أم نسخ؟
+drop_message|%1$s إلى المجلد «%2$s»
+web_idle_stopped|أُوقف Web Access بعد ساعتين بلا استخدام
+battery_section|توفير البطارية
+server_power_saving|Web Access ومحرك أقراص شبكي موفّران للطاقة
+server_power_saving_desc|طاقة Wi-Fi كاملة فقط أثناء نقل الملفات، والوضع العادي بين ذلك
+web_auto_off|إيقاف Web Access بعد ساعتين
+web_auto_off_desc|عندما لا يستخدمه أحد لمدة ساعتين
+sync_only_charging|المزامنة أثناء الشحن فقط
+sync_only_charging_desc|تنتظر مزامنة المجلدات التلقائية حتى يوضع الهاتف على الشاحن. تعمل «المزامنة الآن» اليدوية دائمًا
+items_count#zero|%d عنصر
+items_count#one|عنصر واحد
+items_count#two|عنصران
+items_count#few|%d عناصر
+items_count#many|%d عنصرًا
+items_count#other|%d عنصر
+days_value#zero|%d يوم
+days_value#one|يوم واحد
+days_value#two|يومين
+days_value#few|%d أيام
+days_value#many|%d يومًا
+days_value#other|%d يوم
+days_after#zero|%d يوم
+days_after#one|يوم واحد
+days_after#two|يومين
+days_after#few|%d أيام
+days_after#many|%d يومًا
+days_after#other|%d يوم
+days_during#zero|%d يوم
+days_during#one|يوم واحد
+days_during#two|يومين
+days_during#few|%d أيام
+days_during#many|%d يومًا
+days_during#other|%d يوم
+language|اللغة
+language_system|لغة النظام
+language_system_desc|تتبع لغة الهاتف
+oauth_done|تم تسجيل الدخول. يمكنك العودة إلى Pliko.
+oauth_failed|فشل تسجيل الدخول. عُد إلى Pliko وأعد المحاولة.
+trash_emptying|جارٍ إفراغ سلة المحذوفات
