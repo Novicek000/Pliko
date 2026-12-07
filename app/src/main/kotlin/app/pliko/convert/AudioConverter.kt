@@ -234,9 +234,9 @@ object AudioConverter {
         private fun release(stopMuxer: Boolean) {
             runCatching { enc.stop() }
             enc.release()
-            if (muxer != null) {
-                if (stopMuxer && track >= 0) muxer.stop()
-                runCatching { muxer.release() }
+            muxer?.let { m ->
+                if (stopMuxer && track >= 0) m.stop()
+                runCatching { m.release() }
             }
             raw?.close()
         }

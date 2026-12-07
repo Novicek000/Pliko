@@ -41,7 +41,7 @@ object VideoConverter {
         val scale = shortSide > 0 && sourceShort > shortSide
         try {
             withContext(Dispatchers.Main) {
-                suspendCancellableCoroutine { cont ->
+                suspendCancellableCoroutine<Unit> { cont ->
                     val handler = Handler(Looper.getMainLooper())
                     val holder = ProgressHolder()
                     lateinit var poll: Runnable

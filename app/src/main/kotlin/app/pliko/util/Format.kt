@@ -4,6 +4,7 @@ import android.content.Context
 import app.pliko.R
 import app.pliko.core.fs.FileEntry
 import app.pliko.core.fs.SizeFormat
+import app.pliko.core.progress.Eta
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -29,7 +30,7 @@ object Format {
 
     /** "2 min 10 s" for a remaining time (rounded by [app.pliko.core.progress.Eta.parts]). */
     fun duration(context: Context, ms: Long): String {
-        val (h, m, s) = app.pliko.core.progress.Eta.parts(ms)
+        val (h, m, s) = Eta.parts(ms)
         return when {
             h > 0 -> context.getString(R.string.eta_h_m, h.toInt(), m.toInt())
             m > 0 && s > 0 -> context.getString(R.string.eta_m_s, m.toInt(), s.toInt())
