@@ -48,10 +48,10 @@ class UpdateChecker(private val context: Context) {
     val currentVersion: String = BuildConfig.VERSION_NAME
     private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
 
-    /** Automatic checks run at most once a week; a manual check in Settings is always allowed. */
-    fun autoCheckDue(now: Long = System.currentTimeMillis()): Boolean {
+    /** Automatic checks run at most once per [intervalHours] (set in Settings, weekly by default); a manual check is always allowed. */
+    fun autoCheckDue(now: Long = System.currentTimeMillis(), intervalHours: Int = DEFAULT_INTERVAL_HOURS): Boolean {
         val last = prefs.getLong(KEY_LAST_AUTO, 0L)
-        return last == 0L || now < last || now - last >= AUTO_INTERVAL_MS
+        return last == 0L || now < last || now - last >= intervalHours.coerceAtLeast(1) * HOUR_MS
     }
 
     /** Called only after the server answered, so a check without network is retried at the next start. */
@@ -61,7 +61,10 @@ class UpdateChecker(private val context: Context) {
 
     companion object {
         private const val KEY_LAST_AUTO = "last_auto_check"
-        const val AUTO_INTERVAL_MS = 7L * 24 * 60 * 60 * 1000
+        private const val HOUR_MS = 60L * 60 * 1000
+        /** Choices of the Settings slider, in hours: 12 h, 1, 2, 5, 7 and 14 days. */
+        val INTERVAL_HOURS = listOf(12, 24, 48, 120, 168, 336)
+        const val DEFAULT_INTERVAL_HOURS = 168
     }
 
     suspend fun check(): UpdateResult = withContext(Dispatchers.IO) {

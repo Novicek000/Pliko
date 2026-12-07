@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Sistem dosyalarına ve tüm Android klasörüne (data, obb, media) düzenleme dahil tam erişim
 updates|Güncellemeler
 check_updates|Güncellemeleri denetle
-auto_check_updates|Haftada bir otomatik denetle
+auto_check_updates|Otomatik denetle
+update_interval_title|Sıklık
+update_every_12h|12 saatte bir
+update_every_day|Her gün
+update_every_2d|2 günde bir
+update_every_5d|5 günde bir
+update_every_week|Haftada bir
+update_every_2w|2 haftada bir
 version|Sürüm
 about|Pliko hakkında
 about_text|Pliko; ağ, bulut ve sistem dosyalarına erişimi olan bir dosya yöneticisidir. Kaynak kodu GitHub'da.

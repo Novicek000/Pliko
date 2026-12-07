@@ -139,7 +139,14 @@ root_access|Root
 root_desc|完全访问系统文件和整个 Android 文件夹（data、obb、media），包括编辑
 updates|更新
 check_updates|检查更新
-auto_check_updates|每周自动检查一次
+auto_check_updates|自动检查
+update_interval_title|频率
+update_every_12h|每 12 小时
+update_every_day|每天
+update_every_2d|每 2 天
+update_every_5d|每 5 天
+update_every_week|每周
+update_every_2w|每 2 周
 version|版本
 about|关于 Pliko
 about_text|Pliko 是一款可访问网络、云端和系统文件的文件管理器。源代码托管在 GitHub 上。

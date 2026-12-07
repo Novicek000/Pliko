@@ -142,7 +142,14 @@
     <string name="root_desc">Повний доступ до системних файлів і всієї папки Android (data, obb, media), включно з редагуванням</string>
     <string name="updates">Оновлення</string>
     <string name="check_updates">Перевірити оновлення</string>
-    <string name="auto_check_updates">Перевіряти автоматично раз на тиждень</string>
+    <string name="auto_check_updates">Перевіряти автоматично</string>
+    <string name="update_interval_title">Частота</string>
+    <string name="update_every_12h">Кожні 12 годин</string>
+    <string name="update_every_day">Щодня</string>
+    <string name="update_every_2d">Кожні 2 дні</string>
+    <string name="update_every_5d">Кожні 5 днів</string>
+    <string name="update_every_week">Щотижня</string>
+    <string name="update_every_2w">Кожні 2 тижні</string>
     <string name="version">Версія</string>
     <string name="about">Про Pliko</string>
     <string name="about_text">Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub.</string>

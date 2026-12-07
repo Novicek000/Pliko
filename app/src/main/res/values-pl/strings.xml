@@ -142,7 +142,14 @@
     <string name="root_desc">Pełny dostęp do plików systemowych i całego folderu Android (data, obb, media), także edycja</string>
     <string name="updates">Aktualizacje</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
-    <string name="auto_check_updates">Sprawdzaj automatycznie raz w tygodniu</string>
+    <string name="auto_check_updates">Sprawdzaj automatycznie</string>
+    <string name="update_interval_title">Częstotliwość</string>
+    <string name="update_every_12h">Co 12 godzin</string>
+    <string name="update_every_day">Codziennie</string>
+    <string name="update_every_2d">Co 2 dni</string>
+    <string name="update_every_5d">Co 5 dni</string>
+    <string name="update_every_week">Co tydzień</string>
+    <string name="update_every_2w">Co 2 tygodnie</string>
     <string name="version">Wersja</string>
     <string name="about">Pliko – informacje</string>
     <string name="about_text">Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.</string>

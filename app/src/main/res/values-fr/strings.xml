@@ -142,7 +142,14 @@
     <string name="root_desc">Accès complet aux fichiers système et à tout le dossier Android (data, obb, media), modification comprise</string>
     <string name="updates">Mises à jour</string>
     <string name="check_updates">Rechercher des mises à jour</string>
-    <string name="auto_check_updates">Vérifier automatiquement une fois par semaine</string>
+    <string name="auto_check_updates">Vérifier automatiquement</string>
+    <string name="update_interval_title">Fréquence</string>
+    <string name="update_every_12h">Toutes les 12 heures</string>
+    <string name="update_every_day">Tous les jours</string>
+    <string name="update_every_2d">Tous les 2 jours</string>
+    <string name="update_every_5d">Tous les 5 jours</string>
+    <string name="update_every_week">Chaque semaine</string>
+    <string name="update_every_2w">Toutes les 2 semaines</string>
     <string name="version">Version</string>
     <string name="about">À propos de Pliko</string>
     <string name="about_text">Pliko est un gestionnaire de fichiers avec accès au réseau, au cloud et aux fichiers système. Le code source est sur GitHub.</string>

@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Akses penuh ke file sistem dan seluruh folder Android (data, obb, media), termasuk pengeditan
 updates|Pembaruan
 check_updates|Periksa pembaruan
-auto_check_updates|Periksa otomatis seminggu sekali
+auto_check_updates|Periksa otomatis
+update_interval_title|Frekuensi
+update_every_12h|Setiap 12 jam
+update_every_day|Setiap hari
+update_every_2d|Setiap 2 hari
+update_every_5d|Setiap 5 hari
+update_every_week|Setiap minggu
+update_every_2w|Setiap 2 minggu
 version|Versi
 about|Tentang Pliko
 about_text|Pliko adalah pengelola file dengan akses ke jaringan, cloud, dan file sistem. Kode sumbernya ada di GitHub.

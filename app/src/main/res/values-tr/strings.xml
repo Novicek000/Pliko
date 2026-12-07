@@ -142,7 +142,14 @@
     <string name="root_desc">Sistem dosyalarına ve tüm Android klasörüne (data, obb, media) düzenleme dahil tam erişim</string>
     <string name="updates">Güncellemeler</string>
     <string name="check_updates">Güncellemeleri denetle</string>
-    <string name="auto_check_updates">Haftada bir otomatik denetle</string>
+    <string name="auto_check_updates">Otomatik denetle</string>
+    <string name="update_interval_title">Sıklık</string>
+    <string name="update_every_12h">12 saatte bir</string>
+    <string name="update_every_day">Her gün</string>
+    <string name="update_every_2d">2 günde bir</string>
+    <string name="update_every_5d">5 günde bir</string>
+    <string name="update_every_week">Haftada bir</string>
+    <string name="update_every_2w">2 haftada bir</string>
     <string name="version">Sürüm</string>
     <string name="about">Pliko hakkında</string>
     <string name="about_text">Pliko; ağ, bulut ve sistem dosyalarına erişimi olan bir dosya yöneticisidir. Kaynak kodu GitHub\'da.</string>

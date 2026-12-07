@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Acesso total aos arquivos do sistema e a toda a pasta Android (data, obb, media), inclusive edição
 updates|Atualizações
 check_updates|Verificar atualizações
-auto_check_updates|Verificar automaticamente uma vez por semana
+auto_check_updates|Verificar automaticamente
+update_interval_title|Frequência
+update_every_12h|A cada 12 horas
+update_every_day|Diariamente
+update_every_2d|A cada 2 dias
+update_every_5d|A cada 5 dias
+update_every_week|Semanalmente
+update_every_2w|A cada 2 semanas
 version|Versão
 about|Sobre o Pliko
 about_text|O Pliko é um gerenciador de arquivos com acesso à rede, à nuvem e aos arquivos do sistema. O código-fonte está no GitHub.

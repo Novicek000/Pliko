@@ -142,7 +142,14 @@
     <string name="root_desc">Volledige toegang tot systeembestanden en de hele Android-map (data, obb, media), ook bewerken</string>
     <string name="updates">Updates</string>
     <string name="check_updates">Controleren op updates</string>
-    <string name="auto_check_updates">Eén keer per week automatisch controleren</string>
+    <string name="auto_check_updates">Automatisch controleren</string>
+    <string name="update_interval_title">Frequentie</string>
+    <string name="update_every_12h">Elke 12 uur</string>
+    <string name="update_every_day">Dagelijks</string>
+    <string name="update_every_2d">Elke 2 dagen</string>
+    <string name="update_every_5d">Elke 5 dagen</string>
+    <string name="update_every_week">Wekelijks</string>
+    <string name="update_every_2w">Elke 2 weken</string>
     <string name="version">Versie</string>
     <string name="about">Over Pliko</string>
     <string name="about_text">Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub.</string>

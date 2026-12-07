@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Full access to system files and the whole Android folder (data, obb, media), including editing
 updates|Updates
 check_updates|Check for updates
-auto_check_updates|Check automatically once a week
+auto_check_updates|Check automatically
+update_interval_title|Frequency
+update_every_12h|Every 12 hours
+update_every_day|Daily
+update_every_2d|Every 2 days
+update_every_5d|Every 5 days
+update_every_week|Weekly
+update_every_2w|Every 2 weeks
 version|Version
 about|About Pliko
 about_text|Pliko is a file manager with access to network, cloud and system files. The source code is on GitHub.

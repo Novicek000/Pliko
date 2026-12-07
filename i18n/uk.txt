@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Повний доступ до системних файлів і всієї папки Android (data, obb, media), включно з редагуванням
 updates|Оновлення
 check_updates|Перевірити оновлення
-auto_check_updates|Перевіряти автоматично раз на тиждень
+auto_check_updates|Перевіряти автоматично
+update_interval_title|Частота
+update_every_12h|Кожні 12 годин
+update_every_day|Щодня
+update_every_2d|Кожні 2 дні
+update_every_5d|Кожні 5 днів
+update_every_week|Щотижня
+update_every_2w|Кожні 2 тижні
 version|Версія
 about|Про Pliko
 about_text|Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub.

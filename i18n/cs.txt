@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Plný přístup k systémovým souborům a celé složce Android (data, obb, media) včetně úprav
 updates|Aktualizace
 check_updates|Zkontrolovat aktualizace
-auto_check_updates|Kontrolovat automaticky jednou týdně
+auto_check_updates|Kontrolovat automaticky
+update_interval_title|Frekvence
+update_every_12h|Každých 12 hodin
+update_every_day|Denně
+update_every_2d|Každé 2 dny
+update_every_5d|Každých 5 dní
+update_every_week|Týdně
+update_every_2w|Každé 2 týdny
 version|Verze
 about|O aplikaci Pliko
 about_text|Pliko je správce souborů s přístupem k síti, cloudu a systémovým souborům. Zdrojový kód je na GitHubu.

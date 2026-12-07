@@ -390,7 +390,47 @@ fun SettingsScreen() {
                     },
                     showDivider = true,
                 )
-                SwitchRow(stringResource(R.string.auto_check_updates), s.autoCheckUpdates) { v -> scope.launch { container.settings.setAutoCheckUpdates(v) } }
+                SwitchRow(stringResource(R.string.auto_check_updates), s.autoCheckUpdates, divider = s.autoCheckUpdates) { v -> scope.launch { container.settings.setAutoCheckUpdates(v) } }
+                if (s.autoCheckUpdates) {
+                    // How often the automatic check may run: 12 h, daily, 2 days, 5 days, weekly, 2 weeks.
+                    val hourOptions = app.pliko.data.UpdateChecker.INTERVAL_HOURS
+                    val intervalLabels = listOf(
+                        R.string.update_every_12h, R.string.update_every_day, R.string.update_every_2d,
+                        R.string.update_every_5d, R.string.update_every_week, R.string.update_every_2w,
+                    )
+                    var intervalIndex by remember(s.updateIntervalHours) {
+                        mutableStateOf(hourOptions.indexOf(s.updateIntervalHours).takeIf { it >= 0 } ?: hourOptions.indexOf(app.pliko.data.UpdateChecker.DEFAULT_INTERVAL_HOURS))
+                    }
+                    androidx.compose.foundation.layout.Column(Modifier.padding(top = 12.dp, bottom = 4.dp)) {
+                        androidx.compose.foundation.layout.Row(
+                            Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                stringResource(R.string.update_interval_title), color = Pliko.colors.text,
+                                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                stringResource(intervalLabels[intervalIndex]), color = Pliko.colors.accent,
+                                style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.testTag("update_interval_value"),
+                            )
+                        }
+                        androidx.compose.material3.Slider(
+                            value = intervalIndex.toFloat(),
+                            onValueChange = { intervalIndex = it.roundToInt().coerceIn(0, hourOptions.lastIndex) },
+                            onValueChangeFinished = { scope.launch { container.settings.setUpdateIntervalHours(hourOptions[intervalIndex]) } },
+                            valueRange = 0f..hourOptions.lastIndex.toFloat(),
+                            steps = hourOptions.size - 2,
+                            colors = androidx.compose.material3.SliderDefaults.colors(
+                                thumbColor = Pliko.colors.accent, activeTrackColor = Pliko.colors.accent,
+                                inactiveTrackColor = Pliko.colors.search,
+                                activeTickColor = Pliko.colors.onAccent.copy(alpha = 0.6f), inactiveTickColor = Pliko.colors.textSecondary.copy(alpha = 0.5f),
+                            ),
+                            modifier = Modifier.padding(horizontal = 14.dp).testTag("update_interval"),
+                        )
+                    }
+                }
             }
 
             Spacer(Modifier.height(12.dp))

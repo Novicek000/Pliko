@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Volledige toegang tot systeembestanden en de hele Android-map (data, obb, media), ook bewerken
 updates|Updates
 check_updates|Controleren op updates
-auto_check_updates|Eén keer per week automatisch controleren
+auto_check_updates|Automatisch controleren
+update_interval_title|Frequentie
+update_every_12h|Elke 12 uur
+update_every_day|Dagelijks
+update_every_2d|Elke 2 dagen
+update_every_5d|Elke 5 dagen
+update_every_week|Wekelijks
+update_every_2w|Elke 2 weken
 version|Versie
 about|Over Pliko
 about_text|Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub.

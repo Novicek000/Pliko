@@ -142,7 +142,14 @@
     <string name="root_desc">وصول كامل إلى ملفات النظام ومجلد Android بالكامل (data وobb وmedia)، بما في ذلك التعديل</string>
     <string name="updates">التحديثات</string>
     <string name="check_updates">التحقق من التحديثات</string>
-    <string name="auto_check_updates">التحقق تلقائيًا مرة في الأسبوع</string>
+    <string name="auto_check_updates">التحقق تلقائيًا</string>
+    <string name="update_interval_title">التكرار</string>
+    <string name="update_every_12h">كل 12 ساعة</string>
+    <string name="update_every_day">يوميًا</string>
+    <string name="update_every_2d">كل يومين</string>
+    <string name="update_every_5d">كل 5 أيام</string>
+    <string name="update_every_week">أسبوعيًا</string>
+    <string name="update_every_2w">كل أسبوعين</string>
     <string name="version">الإصدار</string>
     <string name="about">حول Pliko</string>
     <string name="about_text">Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub.</string>

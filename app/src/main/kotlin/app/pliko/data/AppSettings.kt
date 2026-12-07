@@ -26,6 +26,8 @@ data class Settings(
     val gridView: Boolean = false,
     val sort: SortOrder = SortOrder(),
     val autoCheckUpdates: Boolean = true,
+    /** Minimum hours between automatic update checks (one of UpdateChecker.INTERVAL_HOURS). */
+    val updateIntervalHours: Int = UpdateChecker.DEFAULT_INTERVAL_HOURS,
     val useShizuku: Boolean = false,
     val rootEnabled: Boolean = false,
     val trashEnabled: Boolean = true,
@@ -74,6 +76,7 @@ class AppSettings(private val context: Context) {
         val sortField = stringPreferencesKey("sort_field")
         val sortAsc = booleanPreferencesKey("sort_asc")
         val autoUpdates = booleanPreferencesKey("auto_updates")
+        val updateInterval = intPreferencesKey("update_interval_hours")
         val useShizuku = booleanPreferencesKey("use_shizuku")
         val root = booleanPreferencesKey("root_enabled")
         val trash = booleanPreferencesKey("trash_enabled")
@@ -115,6 +118,7 @@ class AppSettings(private val context: Context) {
                 ascending = p[Keys.sortAsc] ?: true,
             ),
             autoCheckUpdates = p[Keys.autoUpdates] ?: true,
+            updateIntervalHours = p[Keys.updateInterval] ?: UpdateChecker.DEFAULT_INTERVAL_HOURS,
             useShizuku = p[Keys.useShizuku] ?: false,
             rootEnabled = p[Keys.root] ?: false,
             trashEnabled = p[Keys.trash] ?: true,
@@ -158,6 +162,7 @@ class AppSettings(private val context: Context) {
         it[Keys.sortAsc] = order.ascending
     }
     suspend fun setAutoCheckUpdates(v: Boolean) = context.dataStore.edit { it[Keys.autoUpdates] = v }
+    suspend fun setUpdateIntervalHours(v: Int) = context.dataStore.edit { it[Keys.updateInterval] = v }
     suspend fun setUseShizuku(v: Boolean) = context.dataStore.edit { it[Keys.useShizuku] = v }
     suspend fun setRootEnabled(v: Boolean) = context.dataStore.edit { it[Keys.root] = v }
     suspend fun setTrashEnabled(v: Boolean) = context.dataStore.edit { it[Keys.trash] = v }

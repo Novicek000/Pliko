@@ -139,7 +139,14 @@ root_access|Root
 root_desc|Pełny dostęp do plików systemowych i całego folderu Android (data, obb, media), także edycja
 updates|Aktualizacje
 check_updates|Sprawdź aktualizacje
-auto_check_updates|Sprawdzaj automatycznie raz w tygodniu
+auto_check_updates|Sprawdzaj automatycznie
+update_interval_title|Częstotliwość
+update_every_12h|Co 12 godzin
+update_every_day|Codziennie
+update_every_2d|Co 2 dni
+update_every_5d|Co 5 dni
+update_every_week|Co tydzień
+update_every_2w|Co 2 tygodnie
 version|Wersja
 about|Pliko – informacje
 about_text|Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.

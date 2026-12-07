@@ -139,7 +139,14 @@ root_access|Root
 root_desc|وصول كامل إلى ملفات النظام ومجلد Android بالكامل (data وobb وmedia)، بما في ذلك التعديل
 updates|التحديثات
 check_updates|التحقق من التحديثات
-auto_check_updates|التحقق تلقائيًا مرة في الأسبوع
+auto_check_updates|التحقق تلقائيًا
+update_interval_title|التكرار
+update_every_12h|كل 12 ساعة
+update_every_day|يوميًا
+update_every_2d|كل يومين
+update_every_5d|كل 5 أيام
+update_every_week|أسبوعيًا
+update_every_2w|كل أسبوعين
 version|الإصدار
 about|حول Pliko
 about_text|Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub.

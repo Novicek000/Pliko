@@ -142,7 +142,14 @@
     <string name="root_desc">सिस्टम फ़ाइलों और पूरे Android फ़ोल्डर (data, obb, media) का पूरा एक्सेस, बदलाव भी</string>
     <string name="updates">अपडेट</string>
     <string name="check_updates">अपडेट देखें</string>
-    <string name="auto_check_updates">हफ़्ते में एक बार अपने-आप देखें</string>
+    <string name="auto_check_updates">अपने-आप देखें</string>
+    <string name="update_interval_title">कितनी बार</string>
+    <string name="update_every_12h">हर 12 घंटे</string>
+    <string name="update_every_day">रोज़</string>
+    <string name="update_every_2d">हर 2 दिन</string>
+    <string name="update_every_5d">हर 5 दिन</string>
+    <string name="update_every_week">हर हफ़्ते</string>
+    <string name="update_every_2w">हर 2 हफ़्ते</string>
     <string name="version">वर्शन</string>
     <string name="about">Pliko के बारे में</string>
     <string name="about_text">Pliko एक फ़ाइल मैनेजर है जो नेटवर्क, क्लाउड और सिस्टम फ़ाइलों तक पहुंच देता है। इसका सोर्स कोड GitHub पर है।</string>
