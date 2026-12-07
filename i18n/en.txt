@@ -575,3 +575,4 @@ language_system|System default
 language_system_desc|Follows the phone's language
 oauth_done|Signed in. You can go back to Pliko.
 oauth_failed|Sign-in failed. Go back to Pliko and try again.
+trash_emptying|Emptying trash

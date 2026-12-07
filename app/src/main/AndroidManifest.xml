@@ -90,6 +90,11 @@
             android:foregroundServiceType="dataSync" />
 
         <service
+            android:name=".transfer.TrashEmptyService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
             android:name=".server.WebAccessTileService"
             android:exported="true"
             android:icon="@drawable/ic_tile_web"

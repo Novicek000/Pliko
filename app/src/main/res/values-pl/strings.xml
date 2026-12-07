@@ -602,4 +602,5 @@
     <string name="language_system_desc">Zgodnie z językiem telefonu</string>
     <string name="oauth_done">Zalogowano. Możesz wrócić do aplikacji Pliko.</string>
     <string name="oauth_failed">Logowanie nie powiodło się. Wróć do aplikacji Pliko i spróbuj ponownie.</string>
+    <string name="trash_emptying">Opróżnianie kosza</string>
 </resources>

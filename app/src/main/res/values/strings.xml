@@ -591,4 +591,5 @@
     <string name="language_system_desc">Follows the phone\'s language</string>
     <string name="oauth_done">Signed in. You can go back to Pliko.</string>
     <string name="oauth_failed">Sign-in failed. Go back to Pliko and try again.</string>
+    <string name="trash_emptying">Emptying trash</string>
 </resources>

@@ -112,12 +112,11 @@ fun TrashScreen() {
                 if (items.isNotEmpty()) {
                     TextButton(onClick = {
                         confirmText = context.getString(R.string.trash_empty_confirm)
+                        // The list empties right away; the files are deleted in the background
+                        // (progress bar in the notification, no message at the end).
                         confirm = {
-                            busy = true
-                            scope.launch {
-                                withContext(Dispatchers.IO) { container.trash.empty() }
-                                busy = false
-                            }
+                            selected.clear()
+                            container.trash.emptyInBackground(context)
                         }
                     }) { Text(stringResource(R.string.trash_empty), color = Red) }
                 }

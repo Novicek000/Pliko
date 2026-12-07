@@ -1,0 +1,578 @@
+tab_files|Dateien
+tab_recent|Zuletzt
+tab_tags|Tags
+search|Suchen
+settings|Einstellungen
+cancel|Abbrechen
+ok|OK
+save|Speichern
+create|Erstellen
+delete|Löschen
+more|Mehr
+back|Zurück
+close|Schließen
+soon|Demnächst
+soon_toast|Diese Funktion kommt in einer der nächsten Versionen
+device_storage|Gerätespeicher
+sd_card|SD-Karte
+usb_storage|USB-Speicher
+cat_photos|Fotos
+cat_videos|Videos
+cat_audio|Audio
+cat_documents|Dokumente
+cat_apk|APK
+cat_archives|Archive
+sources|Quellen
+src_downloads|Downloads
+src_bluetooth|Bluetooth
+private_safe|Privater Tresor
+recently_deleted|Zuletzt gelöscht
+locations|Orte
+network|Netzwerk
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Cloud
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|System
+system_files_desc|Systemdateien (nur lesen)
+system_root|System (Root)
+system_root_desc|Zugriff und Bearbeitung mit Root
+web_access|Web Access
+web_access_desc|Dateien des Handys im Browser am PC bearbeiten
+items_total|%1$s insgesamt
+sort_date|Änderungsdatum
+sort_size|Größe
+sort_name|Dateiname
+sort_type|Typ
+menu_edit|Bearbeiten
+menu_new_folder|Neuer Ordner
+menu_split_view|Geteilte Ansicht
+menu_close_split|Geteilte Ansicht schließen
+grid_view|Rasteransicht
+list_view|Listenansicht
+selected_count|%1$d ausgewählt
+select_items|Elemente auswählen
+select_all|Alle auswählen
+act_share|Teilen
+act_tag|Tag
+act_move|Verschieben
+act_copy|Kopieren
+act_delete|Löschen
+act_more|Mehr
+act_rename|Umbenennen
+act_details|Details
+act_open_with|Öffnen mit
+act_copy_other|In anderen Bereich kopieren
+act_move_other|In anderen Bereich verschieben
+paste_here|Hier einfügen
+move_here|Hierher verschieben
+clipboard_copy|Kopieren: %1$d Elemente
+clipboard_move|Verschieben: %1$d Elemente
+empty_folder|Keine Dateien
+access_denied|Kein Zugriff auf diesen Ordner
+folder_name|Ordnername
+file_name|Dateiname
+rename_title|Umbenennen
+name_empty|Der Name darf nicht leer sein
+name_illegal|Der Name darf diese Zeichen nicht enthalten: / \\ : * ? \" < > |
+name_too_long|Der Name ist zu lang
+name_exists|Ein Element mit diesem Namen existiert bereits
+delete_title_one|„%1$s“ löschen?
+delete_title_many|%1$d Elemente löschen?
+delete_message|Dies kann nicht rückgängig gemacht werden.
+conflict_title|„%1$s“ existiert bereits
+conflict_replace|Ersetzen
+conflict_keep_both|Beide behalten
+conflict_skip|Überspringen
+conflict_apply_all|Auf alle Konflikte anwenden
+copying|Kopieren…
+moving|Verschieben…
+deleting|Löschen…
+done_copy|Eingefügt
+done_move|Verschoben
+done_delete|Gelöscht
+op_failed|Fehlgeschlagen: %1$s
+op_invalid_target|Ein Ordner kann nicht in seinen eigenen Unterordner eingefügt werden
+no_app_to_open|Keine App kann diese Datei öffnen
+details_name|Name
+details_location|Ort
+details_size|Größe
+details_date|Datum
+details_items|Elemente
+search_hint|In diesem Ordner und Unterordnern suchen
+search_no_results|Keine Ergebnisse
+searching|Suche läuft…
+active_pane|Aktiver Bereich
+today|Heute
+yesterday|Gestern
+no_recent|Keine zuletzt verwendeten Dateien
+recent_hint|Hier erscheinen Dateien, die in den letzten 30 Tagen hinzugefügt wurden.
+just_now|Gerade eben
+minutes_ago|vor %1$d Min.
+hours_ago|vor %1$d Std.
+tag_important|Wichtig
+tag_work|Arbeit
+tag_study|Studium
+tag_private|Privat
+new_tag|Neuer Tag
+tag_name|Tag-Name
+add_to_tag|Zu Tag hinzufügen
+tag_added|Zu „%1$s“ hinzugefügt
+tag_empty|Wähle Dateien aus und tippe auf „Tag“, um sie hier hinzuzufügen.
+tag_remove_file|Aus Tag entfernen
+tag_delete|Tag löschen
+tag_rename|Tag umbenennen
+tag_pin|Anheften
+tag_unpin|Lösen
+show_hidden|Versteckte Dateien anzeigen
+show_safe_shortcut|Verknüpfung zum privaten Tresor anzeigen
+appearance|Darstellung
+accent_color|Akzentfarbe
+custom_color|Eigene Farbe
+theme|Design
+theme_system|System
+theme_light|Hell
+theme_dark|Dunkel
+advanced_access|Erweiterter Zugriff
+shizuku|Shizuku
+shizuku_desc|Zugriff auf den gesamten Android-Ordner (data, obb, media) mit Bearbeitung
+root_access|Root
+root_desc|Voller Zugriff auf Systemdateien und den gesamten Android-Ordner (data, obb, media), auch zum Bearbeiten
+updates|Updates
+check_updates|Nach Updates suchen
+auto_check_updates|Einmal pro Woche automatisch prüfen
+version|Version
+about|Über Pliko
+about_text|Pliko ist ein Dateimanager mit Zugriff auf Netzwerk, Cloud und Systemdateien. Der Quellcode ist auf GitHub.
+open_github|Auf GitHub öffnen
+update_checking|Wird geprüft…
+update_latest|Du hast die neueste Version
+update_available|Version %1$s ist verfügbar
+update_download|Herunterladen und installieren
+update_later|Später
+update_downloading|Wird heruntergeladen… %1$d%%
+update_error|Updates konnten nicht geprüft werden
+update_no_apk|Diese Version enthält keine APK-Datei
+update_allow_install|Erlaube Pliko, Apps zu installieren, und versuche es dann erneut.
+perm_title|Zugriff auf alle Dateien
+perm_text|Pliko braucht die Berechtigung „Zugriff auf alle Dateien“, um Dateien auf deinem Handy anzuzeigen, zu kopieren, zu verschieben und zu löschen.
+perm_button|Zu den Einstellungen
+storage|Speicher
+storage_free|%1$s von %2$s frei
+add_server|Server hinzufügen
+add_cloud|Cloud-Konto hinzufügen
+delete_message_trash|Die Elemente kommen in „Zuletzt gelöscht“ und werden nach %1$s endgültig gelöscht.
+done_trash|In „Zuletzt gelöscht“ verschoben
+show_password|Passwort anzeigen
+password|Passwort
+password_optional|Passwort (optional)
+archive_password_title|Passwortgeschütztes Archiv
+archive_password_message|Gib das Passwort für „%1$s“ ein.
+archive_wrong_password|Falsches Passwort
+archive_error|Archiv kann nicht geöffnet werden: %1$s
+compress_title|Komprimieren
+compress|Komprimieren
+archive_name|Archivname
+with_password_support|(mit Passwort)
+extract|Entpacken
+extract_all|Alles entpacken
+extract_title|„%1$s“ entpacken
+extract_to_folder|In Ordner „%1$s“
+extract_here|Hier (aktueller Ordner)
+extract_pick|Ordner wählen…
+extracting|Entpacken
+compressing|Komprimieren
+downloading|Herunterladen
+done_extract|Entpackt
+done_compress|„%1$s“ erstellt
+remote_saved|Änderungen in „%1$s“ gespeichert
+moving_to_vault|In den Tresor verschieben
+done_vault|In den privaten Tresor verschoben
+edit|Bearbeiten
+move|Verschieben
+copy|Kopieren
+copied|Kopiert
+saved|Gespeichert
+stop|Stopp
+options|Optionen
+address|Adresse
+tools|Werkzeuge
+files_section|Dateien
+network_section|Netzwerk und Server
+load_failed|Laden fehlgeschlagen
+no_subfolders|Keine Unterordner
+pick_this_folder|Diesen Ordner wählen
+location_unavailable|Dieser Ort ist nicht verfügbar
+change_location|Ort ändern
+choose_location|Ort wählen
+no_browser|Kein Browser zum Öffnen der Anmeldeseite
+no_wifi|Keine WLAN-Verbindung. Verbinde das Handy mit demselben Netzwerk wie den Computer.
+port_invalid|Ungültige Einstellungen (Ports 1024–65535, voneinander verschieden)
+archive_error_open|Die Datei konnte nicht geöffnet werden
+delete_forever|Endgültig löschen
+shizuku_hint|Dieser Ordner benötigt Shizuku. Tippe zum Einrichten.
+shizuku_not_installed|Shizuku ist nicht installiert · tippe zum Herunterladen
+shizuku_not_running|Shizuku läuft nicht · tippe, um Shizuku zu öffnen
+shizuku_no_permission|Keine Berechtigung · tippe zum Erlauben
+shizuku_ready|Shizuku bereit
+root_checking|wird geprüft…
+root_unavailable|Kein Root-Zugriff (su) oder Berechtigung verweigert
+root_off|aus
+root_enable_first|Aktiviere zuerst den Root-Zugriff in den Einstellungen
+discovered_servers|Im Netzwerk gefunden
+discovery_searching|Suche nach Servern im WLAN…
+discovery_none|Keine Server gefunden. Du kannst die Adresse manuell eingeben.
+discovery_rescan|Erneut suchen
+network_empty|Keine Server
+network_help|Füge einen SMB- (Windows, NAS), FTP-, SFTP- oder WebDAV-Server hinzu, um seine Dateien wie den Handyspeicher zu durchsuchen.
+edit_server|Server bearbeiten
+server_type|Typ
+server_host|Serveradresse
+server_host_missing|Gib die Serveradresse ein
+server_port|Port
+server_name|Name (optional)
+server_path|Startordner
+server_share_path|Freigabe und Ordner
+server_share_help|Z. B. /Public. Lass „/“ stehen, um die Liste der Freigaben zu sehen.
+server_anonymous|Anonyme Anmeldung (Gast)
+server_user|Benutzer
+server_domain|Domäne / Arbeitsgruppe (optional)
+server_private_key|Privater Schlüssel (optional)
+server_private_key_help|Füge den Schlüssel im PEM- / OpenSSH-Format ein. Das Passwort oben entsperrt den Schlüssel, falls er verschlüsselt ist.
+server_encoding|Kodierung der Namen
+server_active_mode|Aktiver Modus
+server_implicit_tls|Implizites TLS (Port 990)
+server_test|Verbindung testen
+server_testing|Verbinden…
+server_test_ok|Verbunden. Elemente im Ordner: %1$d
+server_test_failed|Verbindungsfehler: %1$s
+server_delete_title|„%1$s“ löschen?
+server_delete_message|Der gespeicherte Server wird aus Pliko entfernt. Die Dateien auf dem Server bleiben unverändert.
+cloud_accounts|Konten
+cloud_needs_key|Benötigt einen App-Schlüssel
+cloud_waiting|Im Browser anmelden…
+cloud_waiting_help|Nach der Anmeldung und Freigabe kehrst du automatisch zu Pliko zurück.
+cloud_added|„%1$s“ hinzugefügt
+cloud_signin_failed|Anmeldung fehlgeschlagen: %1$s
+cloud_port_busy|Port 53682 wird von einer anderen App verwendet. Schließe sie und versuche es erneut.
+cloud_quota|%1$s von %2$s belegt
+cloud_remove|Abmelden und entfernen
+cloud_remove_title|Konto „%1$s“ entfernen?
+cloud_remove_message|Pliko vergisst die Anmeldedaten. Die Dateien in der Cloud bleiben unverändert.
+cloud_key_missing_title|Kein App-Schlüssel für %1$s
+cloud_key_missing_message|Diese Version hat keinen eingebauten Schlüssel für diesen Dienst. Gib deinen eigenen Schlüssel unter „Cloud-App-Schlüssel“ ein.
+cloud_keys|Cloud-App-Schlüssel
+cloud_keys_desc|Eigene IDs für Dropbox, Google und Microsoft
+cloud_keys_help|Dropbox, Google Drive und OneDrive erfordern eine registrierte App. Erstelle sie in der Entwicklerkonsole des Dienstes und füge die Weiterleitungsadresse %1$s hinzu. Leeres Feld = in die App eingebauter Schlüssel.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|eingebaut
+cloud_server_url|Serveradresse
+cloud_owncloud_help|Für Nextcloud verwendest du am besten ein App-Passwort (Einstellungen → Sicherheit).
+cloud_connect|Verbinden
+trash_help|Elemente werden nach %1$s endgültig gelöscht. Das kannst du in den Einstellungen ändern.
+trash_none|Keine zuletzt gelöschten Elemente
+trash_empty|Leeren
+trash_empty_confirm|Alle Elemente endgültig löschen? Dies kann nicht rückgängig gemacht werden.
+trash_restore|Wiederherstellen
+trash_restored|Wiederhergestellt
+trash_deleted|Endgültig gelöscht
+trash_setting|Gelöschte Dateien nach „Zuletzt gelöscht“ verschieben
+trash_days_left#one|%1$d Tag
+trash_days_left#other|%1$d Tage
+trash_delete_confirm#one|%1$d Element endgültig löschen? Dies kann nicht rückgängig gemacht werden.
+trash_delete_confirm#other|%1$d Elemente endgültig löschen? Dies kann nicht rückgängig gemacht werden.
+move_to_vault|In den Tresor verschieben
+move_to_vault_message|Die Dateien werden verschlüsselt und im privaten Tresor versteckt. Du siehst sie erst, wenn du den Tresor entsperrst.
+vault_setup_first|Erstelle zuerst den privaten Tresor
+vault_setup_intro|Der private Tresor verschlüsselt Dateien (AES-256) und versteckt sie vor anderen Apps.
+vault_setup_warning|Merke dir das Passwort. Ohne es lassen sich die Dateien im Tresor nicht wiederherstellen.
+vault_password|Tresor-Passwort
+vault_password_repeat|Passwort wiederholen
+vault_password_short|Mindestens 4 Zeichen
+vault_password_mismatch|Die Passwörter stimmen nicht überein
+vault_hint|Hinweis (optional)
+vault_create|Tresor erstellen
+vault_creating|Wird erstellt…
+vault_enter_password|Gib das Passwort ein, um den Tresor zu öffnen
+vault_wrong_password|Falsches Passwort.
+vault_hint_is|Hinweis: %1$s
+vault_unlock|Öffnen
+vault_use_fingerprint|Fingerabdruck verwenden
+vault_bio_failed|Entsperren mit Fingerabdruck fehlgeschlagen
+vault_all|Alle
+vault_other|Andere
+vault_add|Dateien hinzufügen
+vault_added_copies|Kopien wurden zum Tresor hinzugefügt. Die Originale sind an ihrem Platz geblieben.
+vault_lock|Sperren
+vault_empty|Der Tresor ist leer
+vault_empty_help|Wähle Dateien in einem beliebigen Ordner aus und tippe auf ⋮ → „In den Tresor verschieben“.
+vault_open_failed|Die Datei konnte nicht geöffnet werden
+vault_move_out|Aus dem Tresor verschieben
+vault_moved_out|Aus dem Tresor verschoben
+vault_delete_confirm|Ausgewählte Dateien (%1$d) endgültig löschen? Dies kann nicht rückgängig gemacht werden.
+vault_fingerprint_on|Mit Fingerabdruck entsperren
+vault_fingerprint_off|Fingerabdruck ausschalten
+vault_fingerprint_enabled|Entsperren mit Fingerabdruck aktiviert
+vault_change_password|Passwort ändern
+vault_old_password|Aktuelles Passwort
+vault_new_password|Neues Passwort
+vault_password_changed|Passwort geändert
+vault_destroy|Tresor löschen
+vault_destroy_message|Der Tresor und alle darin verschlüsselten Dateien werden endgültig gelöscht.
+web_access_help|Gibt die Dateien deines Handys auf einer Seite frei, die du im Browser eines Computers im selben WLAN öffnest. Du kannst Dateien durchsuchen, herunterladen, hochladen und bearbeiten.
+web_access_enable|Web Access einschalten
+web_access_open_on_pc|Auf dem Computer öffnen
+web_access_running_help|Das Passwort ändert sich bei jedem Einschalten. Schalte Web Access aus, wenn du fertig bist.
+server_start_failed|Server konnte nicht gestartet werden: %1$s
+server_notification_title|Pliko gibt Dateien im Netzwerk frei
+server_channel|Dateiserver
+network_drive|Handy als Netzlaufwerk
+network_drive_desc|Zugriff auf den Handyspeicher über WebDAV und FTP
+network_drive_help|Ein Computer im selben WLAN sieht den Handyspeicher als Netzlaufwerk.
+network_drive_enable|Handyspeicher freigeben
+network_drive_connect|Vom Computer verbinden
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|WebDAV-Port
+network_drive_ftp_port|FTP-Port
+network_drive_readonly|Nur lesen
+network_drive_new_password|Neues Passwort erzeugen
+network_drive_windows|Windows: Explorer → Dieser PC → Netzlaufwerk verbinden → WebDAV-Adresse eingeben. Linux: im Dateimanager dav://adresse eingeben. Oder einen beliebigen FTP-Client verwenden.
+network_drive_smb_note|Freigabe über SMB ist ohne Root nicht möglich (Windows braucht Port 445, und Android erlaubt normalen Apps nicht, ihn zu öffnen). WebDAV funktioniert im Windows-Explorer ähnlich.
+sync|Ordner-Synchronisierung
+sync_desc|Automatische Kopie eines Ordners auf einen Server oder in die Cloud
+sync_help|Pliko synchronisiert einen Ordner auf dem Handy mit einem Ordner auf einem Server oder in der Cloud, auch im Hintergrund.
+sync_empty|Keine Synchronisierungen
+sync_add|Neue Synchronisierung
+sync_edit|Synchronisierung bearbeiten
+sync_name|Name
+sync_folders|Ordner
+sync_local_folder|Ordner auf dem Handy
+sync_remote_folder|Ordner auf dem Server / in der Cloud
+sync_choose|Wählen…
+sync_pick_local|Ordner auf dem Handy
+sync_pick_remote|Zielordner
+sync_local_only|Wähle einen Ordner im Handyspeicher
+sync_remote_only|Wähle einen Ordner auf einem Netzwerkserver oder in der Cloud
+sync_direction|Richtung
+sync_upload|Handy → Server
+sync_download|Server → Handy
+sync_two_way|Beidseitig
+sync_upload_help|Neue und geänderte Dateien vom Handy werden auf den Server hochgeladen.
+sync_download_help|Neue und geänderte Dateien vom Server werden aufs Handy heruntergeladen.
+sync_two_way_help|Änderungen und Löschungen auf beiden Seiten werden übernommen. Wenn sich eine Datei an beiden Orten ändert, wird die ältere Version als „(Konflikt)“ gespeichert.
+sync_interval|Wie oft
+sync_manual|Manuell
+sync_wifi_only|Nur über WLAN
+sync_delete_extras|Dateien löschen, die in der Quelle fehlen
+sync_delete_extras_help|Der Zielordner wird eine exakte Kopie der Quelle
+sync_enabled|Aktiv
+sync_now|Jetzt synchronisieren
+sync_pause|Pausieren
+sync_resume|Fortsetzen
+sync_paused|pausiert
+sync_running|Synchronisierung…
+sync_never|Noch nicht synchronisiert
+sync_result_ok|%1$s: %2$d hochgeladen, %3$d heruntergeladen, %4$d gelöscht
+sync_result_error|%1$s: Fehler (%2$s)
+sync_conflicts|Konflikte: %1$d
+sync_errors|Fehler: %1$d
+sync_delete_title|„%1$s“ löschen?
+sync_delete_message|Die Synchronisierung wird gelöscht. Die Dateien in beiden Ordnern bleiben unverändert.
+storage_analysis|Speicheranalyse
+storage_analysis_desc|Was Platz belegt, größte Dateien, Duplikate
+analysis_help|Pliko prüft den gesamten internen Speicher und zeigt, was am meisten Platz belegt.
+analysis_start|Analysieren
+analysis_scanning|Geprüfte Dateien: %1$d
+analysis_rescan|Erneut analysieren
+analysis_files|Dateien: %1$d
+analysis_text|Text
+analysis_top_folders|Größte Ordner
+analysis_largest|Größte Dateien
+analysis_duplicates|Duplikate
+analysis_dup_help|Findet Dateien mit identischem Inhalt (Vergleich der SHA-256-Prüfsummen).
+analysis_dup_find|Duplikate finden
+analysis_dup_checking|Dateien werden verglichen…
+analysis_dup_none|Keine Duplikate gefunden
+analysis_dup_summary|Duplikatgruppen: %1$d · %2$s freizugeben. Alle Kopien außer der ältesten sind ausgewählt.
+analysis_dup_delete|Ausgewählte löschen (%1$d, %2$s)
+analysis_dup_deleted|Gelöscht: %1$d
+editor_unavailable|Der Ort ist nicht verfügbar
+editor_saved|Gespeichert
+editor_save_failed|Speichern fehlgeschlagen: %1$s
+editor_not_found|Nicht gefunden
+editor_find|In Datei suchen
+editor_prev|Vorheriges
+editor_next|Nächstes
+editor_read_only|nur lesen
+editor_undo|Rückgängig
+editor_view|Lesemodus
+editor_edit|Bearbeiten
+editor_preview|Markdown-Vorschau
+editor_source|Quelltext anzeigen
+editor_wrap|Zeilen umbrechen
+editor_no_wrap|Zeilen nicht umbrechen
+editor_font_bigger|Größere Schrift
+editor_font_smaller|Kleinere Schrift
+editor_open_failed|Datei konnte nicht geöffnet werden: %1$s
+editor_too_big|Die Datei ist groß (über 1 MB) und wurde daher schreibgeschützt geöffnet.
+editor_truncated|Die Datei ist sehr groß: Es werden die ersten 8 MB angezeigt, schreibgeschützt.
+editor_unsaved_title|Änderungen speichern?
+editor_unsaved_text|Die Datei hat nicht gespeicherte Änderungen.
+editor_discard|Verwerfen
+transfer_channel|Kopieren und Verschieben
+transfer_done_channel|Abgeschlossene Dateivorgänge
+transfer_notifications|Benachrichtigungen zu Dateivorgängen
+transfer_notifications_desc|Fortschritt beim Kopieren, Verschieben, Packen und Entpacken in der Benachrichtigungsleiste
+notif_web_title|Web Access ist eingeschaltet
+notif_web_text|Adresse: %1$s\nPasswort: %2$s
+notif_drive_title|Handy arbeitet als Netzlaufwerk
+notif_drive_login|Benutzer: %1$s · Passwort: %2$s
+notif_turn_off|Ausschalten
+web_custom_password|Eigenes Passwort
+web_custom_password_desc|Festes Passwort statt eines neuen bei jedem Einschalten
+web_password_rules|Mindestens 4 Zeichen, keine Leerzeichen
+web_access_running_help_custom|Du verwendest ein eigenes Passwort. Schalte Web Access aus, wenn du fertig bist.
+web_tile|Schnelleinstellungen
+web_tile_help|Die Kachel „Web Access“ im Benachrichtigungsfeld schaltet Web Access mit einem Tippen ein und aus. Halte die Kachel gedrückt, um diesen Bildschirm zu öffnen.
+web_tile_add|Kachel zu den Schnelleinstellungen hinzufügen
+web_tile_already|Die Kachel ist bereits hinzugefügt
+tile_on|Ein
+tile_off|Aus
+intro_tagline|Deine Dateien, überall
+intro_every_launch|Startanimation
+intro_every_launch_desc|Intro bei jedem Neustart der App zeigen
+onboarding_files_title|Dateizugriff
+onboarding_files_text|Pliko braucht Zugriff auf alle Dateien, um sie anzuzeigen, zu kopieren, zu verschieben und zu ordnen. Aktiviere in den Einstellungen „Verwaltung aller Dateien erlauben“.
+onboarding_notifications_title|Benachrichtigungen
+onboarding_notifications_text|Wir zeigen den Fortschritt beim Kopieren und Verschieben sowie Adresse und Passwort, solange Web Access oder das Netzlaufwerk aktiv ist.
+onboarding_allow|Erlauben
+onboarding_not_now|Nicht jetzt
+whats_new|Neuigkeiten
+whats_new_title|Neuigkeiten
+whats_new_version|Version %1$s
+whats_new_close|Los geht's
+cache_clear|Cache leeren
+cache_auto_desc|Alte temporäre Dateien werden einmal pro Woche automatisch gelöscht, wenn das Handy lädt und nicht benutzt wird
+cache_cleared|%1$s freigegeben
+usb_drive|USB-Laufwerk
+volume_manage|Speichermedium verwalten
+volume_unreadable|Nicht lesbar: nicht unterstütztes Format oder beschädigtes Medium
+volume_format|Formatieren
+volume_removed|Getrennt
+volume_connected|Verbunden
+volume_open|Öffnen
+volume_eject|Sicher auswerfen
+volume_eject_desc|Nach dem Auswerfen kannst du das Medium sicher entfernen
+volume_eject_system|Wähle das Medium und tippe auf „Auswerfen“
+volume_ejecting|Wird ausgeworfen…
+volume_ejected|Medium ausgeworfen. Du kannst es entfernen.
+volume_not_found|Medium nicht gefunden
+volume_failed|Fehlgeschlagen: %1$s
+volume_format_title|Formatieren
+volume_format_none|Ohne Root oder Shizuku erlaubt Android Apps nicht, Speichermedien zu formatieren. Das geht in den Speichereinstellungen des Handys: Karte oder USB-Laufwerk wählen, dann ⋮ → Formatieren. Das System wählt FAT32 (bis 32 GB) oder exFAT. Mit Shizuku formatierst du direkt in Pliko, mit Root kannst du auch das Dateisystem wählen.
+volume_format_shizuku|Mit Shizuku formatiert Android selbst: FAT32 für Medien bis 32 GB, exFAT für größere. Ein anderes Dateisystem (NTFS, ext4) erfordert Root.
+volume_format_root|Mit Root kannst du das Dateisystem wählen. Die Liste zeigt die, die dein Handy erstellen kann.
+volume_open_settings|Speichereinstellungen öffnen
+volume_fs_auto|Automatisch
+volume_label|Name des Mediums
+volume_format_button|Formatieren
+volume_format_confirm_title|„%1$s“ formatieren?
+volume_format_confirm_text|Alle Dateien auf dem Medium werden endgültig gelöscht. Dateisystem: %1$s.
+volume_formatting|Wird formatiert…
+volume_formatted|Formatiert
+volume_attached|Verbunden: %1$s
+fs_hint_auto|Wie in den Android-Einstellungen: FAT32 bis 32 GB, darüber exFAT. Funktioniert mit Handys, Computern und Fernsehern.
+fs_hint_fat32|Funktioniert überall, aber eine einzelne Datei darf höchstens 4 GB groß sein.
+fs_hint_exfat|Am besten für USB-Sticks und Karten: große Dateien, funktioniert unter Windows, macOS, Linux und auf den meisten Handys.
+fs_hint_ntfs|Für Windows. Viele Android-Handys können NTFS ohne zusätzliche Apps nicht lesen.
+fs_hint_ext4|Für Linux. Windows, macOS und Android lesen es nicht als normales Medium.
+cleaner_title|Fotos löschen
+cleaner_review_title|Zum Löschen
+cleaner_progress|%1$d von %2$d · zum Löschen: %3$d
+cleaner_finish|Fertig
+cleaner_no_photos|Keine Fotos
+cleaner_keep|BEHALTEN
+cleaner_delete|LÖSCHEN
+cleaner_nothing|Keine Fotos zum Löschen ausgewählt
+cleaner_review_hint|Tippen zum Behalten. Gedrückt halten für die Vollansicht. Ausgewählte kommen in den Papierkorb (Zuletzt gelöscht) und lassen sich %1$s lang wiederherstellen.
+cleaner_selected|Zum Löschen ausgewählt
+cleaner_unselected|Bleibt
+cleaner_trash_button|In den Papierkorb (%1$d, %2$s)
+cleaner_moved|In den Papierkorb verschoben: %1$d
+update_title|Update verfügbar
+update_size|Größe: %1$s
+update_no_notes|Diese Version hat keine Änderungsnotizen.
+update_downloading_label|Update wird heruntergeladen
+cleaner_title_videos|Videos löschen
+cleaner_no_videos|Keine Videos
+cleaner_nothing_videos|Keine Videos zum Löschen ausgewählt
+cleaner_tap_hint|Tippe auf ein Foto, um es ganz zu sehen
+cleaner_tap_hint_video|Tippe auf ein Video, um es abzuspielen
+anim_section|Animationen
+anim_enabled|Animationen
+anim_style|Animationsstil
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Sanftes Einschieben mit leichtem Zoom.
+anim_slide_desc|Die ganze Seite gleitet zur Seite, wie beim Umblättern (Standard).
+anim_zoom_desc|Der neue Bildschirm wächst aus der Mitte, der vorherige entfernt sich.
+anim_lift_desc|Der Bildschirm hebt sich sanft von unten.
+anim_classic_desc|Einfaches Überblenden, wie in früheren Versionen.
+anim_speed|Animationsgeschwindigkeit
+anim_speed_value|×%1$s
+anim_slower|Langsamer
+anim_faster|Schneller
+editor_mode_view|Ansicht
+editor_mode_edit|Bearbeiten
+game_taps_left|noch %1$d…
+game_title|Datei-Invasion
+game_how|Dateien und Ordner greifen an! Wische mit dem Finger, um das Pliko-Schiff zu steuern. Solange dein Finger auf dem Bildschirm bleibt, schießt das Schiff.
+game_start|Start
+game_over|Spiel vorbei
+game_final|Punkte: %1$d
+game_again|Nochmal spielen
+game_level_clear|Level %1$d
+game_score|Punkte %1$d
+game_level_best|Level %1$d · Rekord %2$d
+game_sound|Ton
+crash_title|Pliko wurde unerwartet beendet
+crash_text|Entschuldigung! Die Fehlerdetails helfen, das Problem zu beheben. Du kannst sie kopieren oder direkt teilen.
+crash_copy|Kopieren
+crash_share|Teilen
+shizuku_start_first|Starte Shizuku und kehre zu Pliko zurück. Der Schalter geht von selbst an, sobald Shizuku die Erlaubnis erteilt.
+archive_format|Format
+op_background|Im Hintergrund
+network_drive_tile_label|Netzlaufwerk
+drive_tile|Schnelleinstellungen
+drive_tile_help|Die Kachel „Netzlaufwerk“ im Benachrichtigungsfeld schaltet das Netzlaufwerk mit einem Tippen ein und aus. Halte die Kachel gedrückt, um diesen Bildschirm zu öffnen.
+home|Startbildschirm
+trash_days_title|Endgültig aus dem Papierkorb löschen nach
+drop_title|Verschieben oder kopieren?
+drop_message|%1$s in Ordner „%2$s“
+web_idle_stopped|Web Access nach 2 Stunden ohne Nutzung ausgeschaltet
+battery_section|Akku sparen
+server_power_saving|Sparsamer Web Access und Netzlaufwerk
+server_power_saving_desc|Volle WLAN-Leistung nur während der Dateiübertragung, dazwischen normaler Modus
+web_auto_off|Web Access nach 2 Stunden ausschalten
+web_auto_off_desc|Wenn ihn 2 Stunden lang niemand nutzt
+sync_only_charging|Nur beim Laden synchronisieren
+sync_only_charging_desc|Die automatische Ordner-Synchronisierung wartet, bis das Handy am Ladegerät hängt. Manuelles „Jetzt synchronisieren“ funktioniert immer
+items_count#one|%d Element
+items_count#other|%d Elemente
+days_value#one|%d Tag
+days_value#other|%d Tagen
+days_after#one|%d Tag
+days_after#other|%d Tagen
+days_during#one|%d Tag
+days_during#other|%d Tage
+language|Sprache
+language_system|Systemsprache
+language_system_desc|Folgt der Sprache des Handys
+oauth_done|Angemeldet. Du kannst zu Pliko zurückkehren.
+oauth_failed|Anmeldung fehlgeschlagen. Kehre zu Pliko zurück und versuche es erneut.
+trash_emptying|Papierkorb wird geleert

@@ -120,6 +120,52 @@ class Trash(
         save()
     }
 
+    /**
+     * "Empty" that feels instant: every item leaves the list right away and its file is moved
+     * (a quick rename) into [PURGE_DIR] next to it. Returns what is left to delete, which the
+     * caller does in the background with [deleteDetached]. Leftovers (the app was killed meanwhile)
+     * are found again by [pendingPurge].
+     */
+    @Synchronized
+    fun detachAll(): List<File> {
+        val out = items.mapNotNull { item ->
+            val f = File(item.trashPath)
+            if (!f.exists()) return@mapNotNull null
+            val purge = File(f.parentFile, PURGE_DIR).apply { mkdirs() }
+            val target = File(purge, f.name)
+            if (f.renameTo(target)) target else f
+        }
+        items = emptyList()
+        save()
+        return out
+    }
+
+    companion object {
+        const val TRASH_DIR = ".PlikoTrash"
+        const val PURGE_DIR = ".purge"
+
+        /** Files still waiting in the purge folders of these volume roots. */
+        fun pendingPurge(volumeRoots: List<String>): List<File> =
+            volumeRoots.flatMap { File(File(it, TRASH_DIR), PURGE_DIR).listFiles()?.toList().orEmpty() }
+
+        /** Number of files and folders under [roots], for a progress bar. */
+        fun countEntries(roots: List<File>): Int = roots.sumOf { r -> r.walkBottomUp().count() }
+
+        /** Deletes [roots] one entry at a time, reporting (done, total) every ~100 entries. */
+        fun deleteDetached(roots: List<File>, total: Int = countEntries(roots), onProgress: (Int, Int) -> Unit = { _, _ -> }) {
+            var done = 0
+            for (r in roots) {
+                r.walkBottomUp().forEach { f ->
+                    f.delete()
+                    done++
+                    if (done % 100 == 0) onProgress(done, total)
+                }
+                r.parentFile?.takeIf { it.name == PURGE_DIR && it.list()?.isEmpty() == true }?.delete()
+            }
+            onProgress(total, total)
+        }
+    }
+
     /** Removes items older than the retention period. Returns how many were purged. */
     @Synchronized
     fun purgeExpired(now: Long = System.currentTimeMillis()): Int {
@@ -138,7 +184,4 @@ class Trash(
         return ((left + 24L * 60 * 60 * 1000 - 1) / (24L * 60 * 60 * 1000)).toInt().coerceAtLeast(0)
     }
 
-    companion object {
-        const val TRASH_DIR = ".PlikoTrash"
-    }
 }

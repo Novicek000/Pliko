@@ -587,3 +587,4 @@ language_system|Systemowy
 language_system_desc|Zgodnie z językiem telefonu
 oauth_done|Zalogowano. Możesz wrócić do aplikacji Pliko.
 oauth_failed|Logowanie nie powiodło się. Wróć do aplikacji Pliko i spróbuj ponownie.
+trash_emptying|Opróżnianie kosza

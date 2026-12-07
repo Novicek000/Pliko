@@ -28,7 +28,22 @@ class TrashRepository(context: Context) {
     fun restore(item: TrashItem): File? = trash.restore(item).also { refresh() }
     fun deleteForever(item: TrashItem) = trash.deleteForever(item).also { refresh() }
     fun empty() = trash.empty().also { refresh() }
-    fun purgeExpired(): Int = trash.purgeExpired().also { refresh() }
+
+    /** "Empty" button: the list is empty at once, the files are deleted by [app.pliko.transfer.TrashEmptyService]. */
+    fun emptyInBackground(context: Context) {
+        trash.detachAll()
+        refresh()
+        app.pliko.transfer.TrashEmptyService.start(context)
+    }
+
+    /** Files of emptied trashes not deleted yet (also leftovers after the app was killed). */
+    fun pendingPurge(): List<File> =
+        Trash.pendingPurge(runCatching { storage.volumes() }.getOrDefault(emptyList()).map { it.path })
+    fun purgeExpired(): Int = trash.purgeExpired().also {
+        refresh()
+        // Finish an emptying that was interrupted (app killed while deleting).
+        pendingPurge().takeIf { p -> p.isNotEmpty() }?.let { p -> Trash.deleteDetached(p) }
+    }
     fun daysLeft(item: TrashItem) = trash.daysLeft(item)
 
     /** How long items stay in "Ostatnio usunięte" (Settings: 1–90 days). */

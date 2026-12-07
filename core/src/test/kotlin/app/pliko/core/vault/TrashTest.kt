@@ -37,4 +37,24 @@ class TrashTest {
         assertTrue(reloaded.list().isEmpty())
         assertFalse(File(volume, Trash.TRASH_DIR).listFiles()!!.any { it.isDirectory })
     }
+
+    @Test fun emptyRightAwayThenDeleteInBackground() {
+        val volume = tmp.newFolder("sd2")
+        val trash = Trash(File(tmp.root, "trash2.json"), { volume.absolutePath })
+        val dir = File(volume, "Big").apply { mkdirs() }
+        repeat(250) { File(dir, "f$it").writeText("x") }
+        assertTrue(trash.moveToTrash(dir))
+        assertTrue(trash.moveToTrash(File(volume, "one.txt").apply { writeText("1") }))
+        val pending = trash.detachAll()
+        assertTrue(trash.list().isEmpty())
+        assertEquals(2, pending.size)
+        assertEquals(2, Trash.pendingPurge(listOf(volume.absolutePath)).size)
+        val total = Trash.countEntries(pending)
+        assertEquals(252, total)
+        var last = 0
+        Trash.deleteDetached(pending, total) { done, _ -> last = done }
+        assertEquals(total, last)
+        assertTrue(Trash.pendingPurge(listOf(volume.absolutePath)).isEmpty())
+        assertFalse(File(volume, Trash.TRASH_DIR + "/" + Trash.PURGE_DIR).exists())
+    }
 }
