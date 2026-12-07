@@ -1,0 +1,589 @@
+tab_files|Pliki
+tab_recent|Ostatnie
+tab_tags|Znacznik
+search|Szukaj
+settings|Ustawienia
+cancel|Anuluj
+ok|OK
+save|Zapisz
+create|Utwórz
+delete|Usuń
+more|Więcej
+back|Wstecz
+close|Zamknij
+soon|Wkrótce
+soon_toast|Ta funkcja pojawi się w kolejnej wersji
+device_storage|Pamięć urządzenia
+sd_card|Karta SD
+usb_storage|Pamięć USB
+cat_photos|Zdjęcia
+cat_videos|Filmy
+cat_audio|Audio
+cat_documents|Dokumenty
+cat_apk|APK
+cat_archives|Archiwa
+sources|Źródła
+src_downloads|Pobrane
+src_bluetooth|Bluetooth
+private_safe|Prywatny sejf
+recently_deleted|Ostatnio usunięte
+locations|Lokalizacje
+network|Sieć
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Chmura
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|System
+system_files_desc|Pliki systemowe (tylko odczyt)
+system_root|System (Root)
+system_root_desc|Dostęp i edycja przez root
+web_access|Web Access
+web_access_desc|Edytuj pliki telefonu w przeglądarce na PC
+items_total|%1$s łącznie
+sort_date|Data modyfikacji
+sort_size|Rozmiar
+sort_name|Nazwa pliku
+sort_type|Typ
+menu_edit|Edytuj
+menu_new_folder|Nowy folder
+menu_split_view|Podziel widok
+menu_close_split|Zamknij podział widoku
+grid_view|Widok siatki
+list_view|Widok listy
+selected_count|%1$d wybrane
+select_items|Wybierz elementy
+select_all|Zaznacz wszystko
+act_share|Udostępnij
+act_tag|Znacznik
+act_move|Przenieś
+act_copy|Kopiuj
+act_delete|Usuń
+act_more|Więcej
+act_rename|Zmień nazwę
+act_details|Szczegóły
+act_open_with|Otwórz za pomocą
+act_copy_other|Kopiuj do drugiego panelu
+act_move_other|Przenieś do drugiego panelu
+paste_here|Wklej tutaj
+move_here|Przenieś tutaj
+clipboard_copy|Kopiowanie: %1$d el.
+clipboard_move|Przenoszenie: %1$d el.
+empty_folder|Brak plików
+access_denied|Brak dostępu do tego folderu
+folder_name|Nazwa folderu
+file_name|Nazwa pliku
+rename_title|Zmień nazwę
+name_empty|Nazwa nie może być pusta
+name_illegal|Nazwa nie może zawierać znaków: / \\ : * ? \" < > |
+name_too_long|Nazwa jest za długa
+name_exists|Element o tej nazwie już istnieje
+delete_title_one|Usunąć „%1$s”?
+delete_title_many|Usunąć %1$d elementy?
+delete_message|Tej operacji nie można cofnąć.
+conflict_title|„%1$s” już istnieje
+conflict_replace|Zastąp
+conflict_keep_both|Zachowaj oba
+conflict_skip|Pomiń
+conflict_apply_all|Zastosuj do wszystkich konfliktów
+copying|Kopiowanie…
+moving|Przenoszenie…
+deleting|Usuwanie…
+done_copy|Wklejono
+done_move|Przeniesiono
+done_delete|Usunięto
+op_failed|Nie udało się: %1$s
+op_invalid_target|Nie można wkleić folderu do jego własnego podfolderu
+no_app_to_open|Brak aplikacji do otwarcia tego pliku
+details_name|Nazwa
+details_location|Lokalizacja
+details_size|Rozmiar
+details_date|Data
+details_items|Elementy
+search_hint|Szukaj w tym folderze i podfolderach
+search_no_results|Brak wyników
+searching|Wyszukiwanie…
+active_pane|Aktywny panel
+today|Dzisiaj
+yesterday|Wczoraj
+no_recent|Brak ostatnich plików
+recent_hint|Tutaj pojawią się pliki dodane w ciągu ostatnich 30 dni.
+just_now|Teraz
+minutes_ago|%1$d min temu
+hours_ago|%1$d godz. temu
+tag_important|Ważne
+tag_work|Praca
+tag_study|Nauka
+tag_private|Życie prywatne
+new_tag|Nowy znacznik
+tag_name|Nazwa znacznika
+add_to_tag|Dodaj do znacznika
+tag_added|Dodano do „%1$s”
+tag_empty|Zaznacz pliki i wybierz „Znacznik”, aby dodać je tutaj.
+tag_remove_file|Usuń ze znacznika
+tag_delete|Usuń znacznik
+tag_rename|Zmień nazwę znacznika
+tag_pin|Przypnij
+tag_unpin|Odepnij
+show_hidden|Wyświetlaj pliki ukryte
+show_safe_shortcut|Pokaż skrót do Prywatnego sejfu
+appearance|Wygląd
+accent_color|Kolor akcentu
+custom_color|Własny kolor
+theme|Motyw
+theme_system|Systemowy
+theme_light|Jasny
+theme_dark|Ciemny
+advanced_access|Dostęp zaawansowany
+shizuku|Shizuku
+shizuku_desc|Dostęp do całego folderu Android (data, obb, media) z edycją
+root_access|Root
+root_desc|Pełny dostęp do plików systemowych i całego folderu Android (data, obb, media), także edycja
+updates|Aktualizacje
+check_updates|Sprawdź aktualizacje
+auto_check_updates|Sprawdzaj automatycznie raz w tygodniu
+version|Wersja
+about|Pliko – informacje
+about_text|Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.
+open_github|Otwórz na GitHubie
+update_checking|Sprawdzanie…
+update_latest|Masz najnowszą wersję
+update_available|Dostępna wersja %1$s
+update_download|Pobierz i zainstaluj
+update_later|Później
+update_downloading|Pobieranie… %1$d%%
+update_error|Nie udało się sprawdzić aktualizacji
+update_no_apk|Wydanie nie zawiera pliku APK
+update_allow_install|Zezwól Pliko na instalowanie aplikacji, a potem spróbuj ponownie.
+perm_title|Dostęp do wszystkich plików
+perm_text|Pliko potrzebuje uprawnienia „Dostęp do wszystkich plików”, aby wyświetlać, kopiować, przenosić i usuwać pliki na telefonie.
+perm_button|Przejdź do ustawień
+storage|Pamięć
+storage_free|Wolne %1$s z %2$s
+add_server|Dodaj serwer
+add_cloud|Dodaj konto w chmurze
+delete_message_trash|Elementy trafią do „Ostatnio usuniętych” i zostaną trwale usunięte po %1$s.
+done_trash|Przeniesiono do „Ostatnio usuniętych”
+show_password|Pokaż hasło
+password|Hasło
+password_optional|Hasło (opcjonalnie)
+archive_password_title|Archiwum chronione hasłem
+archive_password_message|Wpisz hasło do „%1$s”.
+archive_wrong_password|Nieprawidłowe hasło
+archive_error|Nie można otworzyć archiwum: %1$s
+compress_title|Kompresuj
+compress|Kompresuj
+archive_name|Nazwa archiwum
+with_password_support|(z hasłem)
+extract|Wypakuj
+extract_all|Wypakuj wszystko
+extract_title|Wypakuj „%1$s”
+extract_to_folder|Do folderu „%1$s”
+extract_here|Tutaj (bieżący folder)
+extract_pick|Wybierz folder…
+extracting|Wypakowywanie
+compressing|Kompresowanie
+downloading|Pobieranie
+done_extract|Wypakowano
+done_compress|Utworzono „%1$s”
+remote_saved|Zapisano zmiany w „%1$s”
+moving_to_vault|Przenoszenie do sejfu
+done_vault|Przeniesiono do sejfu prywatnego
+edit|Edytuj
+move|Przenieś
+copy|Kopiuj
+copied|Skopiowano
+saved|Zapisano
+stop|Zatrzymaj
+options|Opcje
+address|Adres
+tools|Narzędzia
+files_section|Pliki
+network_section|Sieć i serwery
+load_failed|Nie udało się wczytać
+no_subfolders|Brak podfolderów
+pick_this_folder|Wybierz ten folder
+location_unavailable|Ta lokalizacja jest niedostępna
+change_location|Zmień lokalizację
+choose_location|Wybierz lokalizację
+no_browser|Brak przeglądarki do otwarcia strony logowania
+no_wifi|Brak połączenia Wi-Fi. Połącz telefon z tą samą siecią co komputer.
+port_invalid|Nieprawidłowe ustawienia (porty 1024–65535, różne od siebie)
+archive_error_open|Nie udało się otworzyć pliku
+delete_forever|Usuń trwale
+shizuku_hint|Ten folder wymaga Shizuku. Dotknij, aby skonfigurować.
+shizuku_not_installed|Shizuku nie jest zainstalowane · dotknij, aby pobrać
+shizuku_not_running|Shizuku nie działa · dotknij, aby otworzyć Shizuku
+shizuku_no_permission|Brak uprawnienia · dotknij, aby zezwolić
+shizuku_ready|Shizuku gotowe
+root_checking|sprawdzanie…
+root_unavailable|Brak dostępu root (su) albo odmówiono uprawnienia
+root_off|wyłączone
+root_enable_first|Najpierw włącz dostęp root w ustawieniach
+discovered_servers|Wykryte w sieci
+discovery_searching|Szukanie serwerów w sieci Wi-Fi…
+discovery_none|Nie znaleziono serwerów. Możesz wpisać adres ręcznie.
+discovery_rescan|Szukaj ponownie
+network_empty|Brak serwerów
+network_help|Dodaj serwer SMB (Windows, NAS), FTP, SFTP lub WebDAV, aby przeglądać jego pliki jak pamięć telefonu.
+edit_server|Edytuj serwer
+server_type|Typ
+server_host|Adres serwera
+server_host_missing|Podaj adres serwera
+server_port|Port
+server_name|Nazwa (opcjonalnie)
+server_path|Folder startowy
+server_share_path|Udział i folder
+server_share_help|Np. /Publiczne. Zostaw „/”, aby zobaczyć listę udziałów.
+server_anonymous|Logowanie anonimowe (gość)
+server_user|Użytkownik
+server_domain|Domena / grupa robocza (opcjonalnie)
+server_private_key|Klucz prywatny (opcjonalnie)
+server_private_key_help|Wklej klucz w formacie PEM / OpenSSH. Hasło powyżej odblokowuje klucz, jeśli jest zaszyfrowany.
+server_encoding|Kodowanie nazw
+server_active_mode|Tryb aktywny
+server_implicit_tls|Niejawny TLS (port 990)
+server_test|Testuj połączenie
+server_testing|Łączenie…
+server_test_ok|Połączono. Elementów w folderze: %1$d
+server_test_failed|Błąd połączenia: %1$s
+server_delete_title|Usunąć „%1$s”?
+server_delete_message|Zapisany serwer zostanie usunięty z Pliko. Pliki na serwerze pozostaną bez zmian.
+cloud_accounts|Konta
+cloud_needs_key|Wymaga klucza aplikacji
+cloud_waiting|Zaloguj się w przeglądarce…
+cloud_waiting_help|Po zalogowaniu i zezwoleniu na dostęp wrócisz automatycznie do Pliko.
+cloud_added|Dodano „%1$s”
+cloud_signin_failed|Logowanie nie powiodło się: %1$s
+cloud_port_busy|Port 53682 jest zajęty przez inną aplikację. Zamknij ją i spróbuj ponownie.
+cloud_quota|Zajęte %1$s z %2$s
+cloud_remove|Wyloguj i usuń
+cloud_remove_title|Usunąć konto „%1$s”?
+cloud_remove_message|Pliko zapomni dane logowania. Pliki w chmurze pozostaną bez zmian.
+cloud_key_missing_title|Brak klucza aplikacji %1$s
+cloud_key_missing_message|Ta wersja nie ma wbudowanego klucza dla tej usługi. Wpisz własny klucz w „Klucze aplikacji chmury”.
+cloud_keys|Klucze aplikacji chmury
+cloud_keys_desc|Własne identyfikatory Dropbox, Google i Microsoft
+cloud_keys_help|Dropbox, Google Drive i OneDrive wymagają zarejestrowanej aplikacji. Utwórz ją w konsoli dewelopera danej usługi i dodaj adres przekierowania %1$s. Puste pole = klucz wbudowany w aplikację.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|wbudowany
+cloud_server_url|Adres serwera
+cloud_owncloud_help|Dla Nextcloud najlepiej użyć hasła aplikacji (Ustawienia → Bezpieczeństwo).
+cloud_connect|Połącz
+trash_help|Elementy są usuwane na stałe po %1$s. Czas zmienisz w Ustawieniach.
+trash_none|Brak ostatnio usuniętych elementów
+trash_empty|Opróżnij
+trash_empty_confirm|Usunąć trwale wszystkie elementy? Tej operacji nie można cofnąć.
+trash_restore|Przywróć
+trash_restored|Przywrócono
+trash_deleted|Usunięto trwale
+trash_setting|Przenoś usunięte pliki do „Ostatnio usunięte”
+trash_days_left#one|%1$d dzień
+trash_days_left#few|%1$d dni
+trash_days_left#many|%1$d dni
+trash_days_left#other|%1$d dnia
+trash_delete_confirm#one|Usunąć trwale %1$d element? Tej operacji nie można cofnąć.
+trash_delete_confirm#few|Usunąć trwale %1$d elementy? Tej operacji nie można cofnąć.
+trash_delete_confirm#many|Usunąć trwale %1$d elementów? Tej operacji nie można cofnąć.
+trash_delete_confirm#other|Usunąć trwale %1$d elementu? Tej operacji nie można cofnąć.
+move_to_vault|Przenieś do sejfu
+move_to_vault_message|Pliki zostaną zaszyfrowane i ukryte w sejfie prywatnym. Zobaczysz je tylko po odblokowaniu sejfu.
+vault_setup_first|Najpierw utwórz sejf prywatny
+vault_setup_intro|Sejf prywatny szyfruje pliki (AES-256) i ukrywa je przed innymi aplikacjami.
+vault_setup_warning|Zapamiętaj hasło. Bez niego nie da się odzyskać plików z sejfu.
+vault_password|Hasło sejfu
+vault_password_repeat|Powtórz hasło
+vault_password_short|Co najmniej 4 znaki
+vault_password_mismatch|Hasła się różnią
+vault_hint|Podpowiedź (opcjonalnie)
+vault_create|Utwórz sejf
+vault_creating|Tworzenie…
+vault_enter_password|Wpisz hasło, aby otworzyć sejf
+vault_wrong_password|Nieprawidłowe hasło.
+vault_hint_is|Podpowiedź: %1$s
+vault_unlock|Otwórz
+vault_use_fingerprint|Użyj odcisku palca
+vault_bio_failed|Nie udało się odblokować odciskiem palca
+vault_all|Wszystko
+vault_other|Inne
+vault_add|Dodaj pliki
+vault_added_copies|Dodano kopie do sejfu. Oryginały pozostały na miejscu.
+vault_lock|Zablokuj
+vault_empty|Sejf jest pusty
+vault_empty_help|Zaznacz pliki w dowolnym folderze i wybierz ⋮ → „Przenieś do sejfu”.
+vault_open_failed|Nie udało się otworzyć pliku
+vault_move_out|Przenieś z sejfu
+vault_moved_out|Przeniesiono z sejfu
+vault_delete_confirm|Usunąć trwale wybrane pliki (%1$d)? Tej operacji nie można cofnąć.
+vault_fingerprint_on|Odblokowuj odciskiem palca
+vault_fingerprint_off|Wyłącz odcisk palca
+vault_fingerprint_enabled|Włączono odblokowanie odciskiem palca
+vault_change_password|Zmień hasło
+vault_old_password|Obecne hasło
+vault_new_password|Nowe hasło
+vault_password_changed|Zmieniono hasło
+vault_destroy|Usuń sejf
+vault_destroy_message|Sejf i wszystkie zaszyfrowane w nim pliki zostaną trwale usunięte.
+web_access_help|Udostępnia pliki telefonu na stronie, którą otworzysz w przeglądarce komputera w tej samej sieci Wi-Fi. Możesz przeglądać, pobierać, wysyłać i edytować pliki.
+web_access_enable|Włącz Web Access
+web_access_open_on_pc|Otwórz na komputerze
+web_access_running_help|Hasło zmienia się przy każdym włączeniu. Wyłącz Web Access, gdy skończysz.
+server_start_failed|Nie udało się uruchomić serwera: %1$s
+server_notification_title|Pliko udostępnia pliki w sieci
+server_channel|Serwer plików
+network_drive|Telefon jako dysk sieciowy
+network_drive_desc|Dostęp do pamięci telefonu przez WebDAV i FTP
+network_drive_help|Komputer w tej samej sieci Wi-Fi zobaczy pamięć telefonu jako dysk sieciowy.
+network_drive_enable|Udostępniaj pamięć telefonu
+network_drive_connect|Połącz z komputera
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|Port WebDAV
+network_drive_ftp_port|Port FTP
+network_drive_readonly|Tylko do odczytu
+network_drive_new_password|Wygeneruj nowe hasło
+network_drive_windows|Windows: Eksplorator → Ten komputer → Mapuj dysk sieciowy → wpisz adres WebDAV. Linux: w menedżerze plików wpisz dav://adres. Albo użyj dowolnego klienta FTP.
+network_drive_smb_note|Udostępnianie przez SMB nie jest możliwe bez roota (Windows wymaga portu 445, a Android nie pozwala go otworzyć zwykłym aplikacjom). WebDAV działa w Eksploratorze Windows podobnie.
+sync|Synchronizacja folderów
+sync_desc|Automatyczna kopia folderu na serwer lub do chmury
+sync_help|Pliko synchronizuje folder telefonu z folderem na serwerze lub w chmurze, także w tle.
+sync_empty|Brak synchronizacji
+sync_add|Nowa synchronizacja
+sync_edit|Edytuj synchronizację
+sync_name|Nazwa
+sync_folders|Foldery
+sync_local_folder|Folder w telefonie
+sync_remote_folder|Folder na serwerze / w chmurze
+sync_choose|Wybierz…
+sync_pick_local|Folder w telefonie
+sync_pick_remote|Folder docelowy
+sync_local_only|Wybierz folder w pamięci telefonu
+sync_remote_only|Wybierz folder na serwerze sieciowym lub w chmurze
+sync_direction|Kierunek
+sync_upload|Telefon → serwer
+sync_download|Serwer → telefon
+sync_two_way|Dwukierunkowa
+sync_upload_help|Nowe i zmienione pliki z telefonu są wysyłane na serwer.
+sync_download_help|Nowe i zmienione pliki z serwera są pobierane do telefonu.
+sync_two_way_help|Zmiany i usunięcia po obu stronach są przenoszone. Gdy plik zmieni się w obu miejscach, starsza wersja zostaje zapisana jako „(konflikt)”.
+sync_interval|Jak często
+sync_manual|Ręcznie
+sync_wifi_only|Tylko przez Wi-Fi
+sync_delete_extras|Usuwaj pliki, których nie ma w źródle
+sync_delete_extras_help|Folder docelowy będzie dokładną kopią źródła
+sync_enabled|Włączona
+sync_now|Synchronizuj teraz
+sync_pause|Wstrzymaj
+sync_resume|Wznów
+sync_paused|wstrzymana
+sync_running|Synchronizacja…
+sync_never|Jeszcze nie synchronizowano
+sync_result_ok|%1$s: wysłano %2$d, pobrano %3$d, usunięto %4$d
+sync_result_error|%1$s: błąd (%2$s)
+sync_conflicts|konflikty: %1$d
+sync_errors|błędy: %1$d
+sync_delete_title|Usunąć „%1$s”?
+sync_delete_message|Synchronizacja zostanie usunięta. Pliki w obu folderach pozostaną bez zmian.
+storage_analysis|Analiza pamięci
+storage_analysis_desc|Co zajmuje miejsce, największe pliki, duplikaty
+analysis_help|Pliko sprawdzi całą pamięć wewnętrzną i pokaże, co zajmuje najwięcej miejsca.
+analysis_start|Analizuj
+analysis_scanning|Sprawdzono plików: %1$d
+analysis_rescan|Analizuj ponownie
+analysis_files|plików: %1$d
+analysis_text|Tekst
+analysis_top_folders|Największe foldery
+analysis_largest|Największe pliki
+analysis_duplicates|Duplikaty
+analysis_dup_help|Wyszukuje pliki o identycznej zawartości (porównanie sum SHA-256).
+analysis_dup_find|Znajdź duplikaty
+analysis_dup_checking|Porównywanie plików…
+analysis_dup_none|Nie znaleziono duplikatów
+analysis_dup_summary|Grupy duplikatów: %1$d · do odzyskania %2$s. Zaznaczono wszystkie kopie oprócz najstarszej.
+analysis_dup_delete|Usuń zaznaczone (%1$d, %2$s)
+analysis_dup_deleted|Usunięto: %1$d
+editor_unavailable|Lokalizacja jest niedostępna
+editor_saved|Zapisano
+editor_save_failed|Nie udało się zapisać: %1$s
+editor_not_found|Nie znaleziono
+editor_find|Znajdź w pliku
+editor_prev|Poprzedni
+editor_next|Następny
+editor_read_only|tylko odczyt
+editor_undo|Cofnij
+editor_view|Tryb czytania
+editor_edit|Edytuj
+editor_preview|Podgląd Markdown
+editor_source|Pokaż tekst źródłowy
+editor_wrap|Zawijaj wiersze
+editor_no_wrap|Nie zawijaj wierszy
+editor_font_bigger|Większa czcionka
+editor_font_smaller|Mniejsza czcionka
+editor_open_failed|Nie udało się otworzyć pliku: %1$s
+editor_too_big|Plik jest duży (ponad 1 MB), więc otwarto go tylko do odczytu.
+editor_truncated|Plik jest bardzo duży: pokazano pierwsze 8 MB, tylko do odczytu.
+editor_unsaved_title|Zapisać zmiany?
+editor_unsaved_text|Plik ma niezapisane zmiany.
+editor_discard|Odrzuć
+transfer_channel|Kopiowanie i przenoszenie
+transfer_done_channel|Zakończone operacje na plikach
+transfer_notifications|Powiadomienia o operacjach na plikach
+transfer_notifications_desc|Postęp kopiowania, przenoszenia, pakowania i rozpakowywania na pasku powiadomień
+notif_web_title|Web Access jest włączony
+notif_web_text|Adres: %1$s\nHasło: %2$s
+notif_drive_title|Telefon działa jako dysk sieciowy
+notif_drive_login|Użytkownik: %1$s · hasło: %2$s
+notif_turn_off|Wyłącz
+web_custom_password|Własne hasło
+web_custom_password_desc|Stałe hasło zamiast nowego przy każdym włączeniu
+web_password_rules|Co najmniej 4 znaki, bez spacji
+web_access_running_help_custom|Używasz własnego hasła. Wyłącz Web Access, gdy skończysz.
+web_tile|Szybkie ustawienia
+web_tile_help|Kafelek „Web Access” w panelu powiadomień włącza i wyłącza Web Access jednym dotknięciem. Przytrzymaj kafelek, aby otworzyć ten ekran.
+web_tile_add|Dodaj kafelek do szybkich ustawień
+web_tile_already|Kafelek jest już dodany
+tile_on|Włączony
+tile_off|Wyłączony
+intro_tagline|Twoje pliki, wszędzie
+intro_every_launch|Animacja przy uruchamianiu
+intro_every_launch_desc|Pokazuj intro za każdym razem, gdy aplikacja startuje od nowa
+onboarding_files_title|Dostęp do plików
+onboarding_files_text|Pliko potrzebuje dostępu do wszystkich plików, aby je wyświetlać, kopiować, przenosić i porządkować. W ustawieniach włącz „Zezwalaj na zarządzanie wszystkimi plikami”.
+onboarding_notifications_title|Powiadomienia
+onboarding_notifications_text|Pokażemy postęp kopiowania i przenoszenia oraz adres i hasło, gdy działa Web Access albo telefon jako dysk sieciowy.
+onboarding_allow|Zezwól
+onboarding_not_now|Nie teraz
+whats_new|Co nowego
+whats_new_title|Co nowego
+whats_new_version|Wersja %1$s
+whats_new_close|Zaczynamy
+cache_clear|Wyczyść pamięć podręczną
+cache_auto_desc|Stare pliki tymczasowe usuwają się same raz w tygodniu, gdy telefon się ładuje i nie jest używany
+cache_cleared|Zwolniono %1$s
+usb_drive|Dysk USB
+volume_manage|Zarządzaj nośnikiem
+volume_unreadable|Nie można odczytać: nieobsługiwany format lub uszkodzony nośnik
+volume_format|Formatuj
+volume_removed|Odłączony
+volume_connected|Podłączony
+volume_open|Otwórz
+volume_eject|Wysuń bezpiecznie
+volume_eject_desc|Po wysunięciu można bezpiecznie wyjąć nośnik
+volume_eject_system|Wybierz nośnik i dotknij „Wysuń”
+volume_ejecting|Wysuwanie…
+volume_ejected|Nośnik wysunięty. Możesz go wyjąć.
+volume_not_found|Nie znaleziono nośnika
+volume_failed|Nie udało się: %1$s
+volume_format_title|Formatowanie
+volume_format_none|Bez roota i Shizuku Android nie pozwala aplikacjom formatować nośników. Zrobisz to w ustawieniach pamięci telefonu: wybierz kartę lub dysk USB, potem ⋮ → Formatuj. System sam wybierze FAT32 (do 32 GB) albo exFAT. Z Shizuku formatujesz prosto z Pliko, a z rootem możesz też wybrać system plików.
+volume_format_shizuku|Przez Shizuku formatuje system Android: FAT32 dla nośników do 32 GB, exFAT dla większych. Wybór innego systemu plików (NTFS, ext4) wymaga roota.
+volume_format_root|Z rootem możesz wybrać system plików. Na liście są te, które Twój telefon potrafi utworzyć.
+volume_open_settings|Otwórz ustawienia pamięci
+volume_fs_auto|Automatycznie
+volume_label|Nazwa nośnika
+volume_format_button|Formatuj
+volume_format_confirm_title|Sformatować „%1$s”?
+volume_format_confirm_text|Wszystkie pliki na nośniku zostaną trwale usunięte. System plików: %1$s.
+volume_formatting|Formatowanie…
+volume_formatted|Sformatowano
+volume_attached|Podłączono: %1$s
+fs_hint_auto|Jak w ustawieniach Androida: FAT32 do 32 GB, exFAT powyżej. Działa w telefonach, komputerach i telewizorach.
+fs_hint_fat32|Działa wszędzie, ale pojedynczy plik może mieć najwyżej 4 GB.
+fs_hint_exfat|Najlepszy do pendrive’ów i kart: duże pliki, działa w Windows, macOS, Linux i większości telefonów.
+fs_hint_ntfs|Dla Windows. Wiele telefonów z Androidem nie odczyta NTFS bez dodatkowych aplikacji.
+fs_hint_ext4|Dla Linuksa. Windows, macOS i Android nie odczytają go jako zwykłego nośnika.
+cleaner_title|Usuń zdjęcia
+cleaner_review_title|Do usunięcia
+cleaner_progress|%1$d z %2$d · do usunięcia: %3$d
+cleaner_finish|Zakończ
+cleaner_no_photos|Brak zdjęć
+cleaner_keep|ZOSTAW
+cleaner_delete|USUŃ
+cleaner_nothing|Nie wybrano żadnych zdjęć do usunięcia
+cleaner_review_hint|Dotknij, aby zostawić. Przytrzymaj, aby zobaczyć w całości. Zaznaczone trafią do kosza (Ostatnio usunięte), skąd można je przywrócić przez %1$s.
+cleaner_selected|Zaznaczone do usunięcia
+cleaner_unselected|Zostaje
+cleaner_trash_button|Przenieś do kosza (%1$d, %2$s)
+cleaner_moved|Przeniesiono do kosza: %1$d
+update_title|Dostępna aktualizacja
+update_size|Rozmiar: %1$s
+update_no_notes|To wydanie nie ma opisu zmian.
+update_downloading_label|Pobieranie aktualizacji
+cleaner_title_videos|Usuń filmy
+cleaner_no_videos|Brak filmów
+cleaner_nothing_videos|Nie wybrano żadnych filmów do usunięcia
+cleaner_tap_hint|Dotknij zdjęcia, aby zobaczyć je w całości
+cleaner_tap_hint_video|Dotknij filmu, aby go odtworzyć
+anim_section|Animacje
+anim_enabled|Animacje
+anim_style|Styl animacji
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Płynne wsunięcie z lekkim przybliżeniem.
+anim_slide_desc|Cała strona przesuwa się w bok, jak kartki (domyślna).
+anim_zoom_desc|Nowy ekran wyrasta ze środka, poprzedni się oddala.
+anim_lift_desc|Ekran delikatnie unosi się od dołu.
+anim_classic_desc|Proste przenikanie, jak w poprzednich wersjach.
+anim_speed|Prędkość animacji
+anim_speed_value|×%1$s
+anim_slower|Wolniej
+anim_faster|Szybciej
+editor_mode_view|Podgląd
+editor_mode_edit|Edycja
+game_taps_left|jeszcze %1$d…
+game_title|Plikowa inwazja
+game_how|Pliki i foldery ruszyły do ataku! Przesuwaj palcem, żeby sterować statkiem Pliko. Dopóki trzymasz palec, statek strzela.
+game_start|Start
+game_over|Koniec gry
+game_final|Wynik: %1$d
+game_again|Zagraj jeszcze raz
+game_level_clear|Poziom %1$d
+game_score|Wynik %1$d
+game_level_best|Poziom %1$d · rekord %2$d
+game_sound|Dźwięk
+crash_title|Pliko zamknęło się nieoczekiwanie
+crash_text|Przepraszamy! Szczegóły błędu pomogą go naprawić. Możesz je skopiować albo od razu udostępnić.
+crash_copy|Kopiuj
+crash_share|Udostępnij
+shizuku_start_first|Uruchom Shizuku i wróć do Pliko. Przełącznik włączy się sam, gdy Shizuku da zgodę.
+archive_format|Format
+op_background|W tle
+network_drive_tile_label|Dysk sieciowy
+drive_tile|Szybkie ustawienia
+drive_tile_help|Kafelek „Dysk sieciowy” w panelu powiadomień włącza i wyłącza dysk sieciowy jednym dotknięciem. Przytrzymaj kafelek, aby otworzyć ten ekran.
+home|Ekran główny
+trash_days_title|Usuwaj z kosza na stałe po
+drop_title|Przenieść czy skopiować?
+drop_message|%1$s do folderu „%2$s”
+web_idle_stopped|Web Access wyłączony po 2 godzinach bez użycia
+battery_section|Oszczędzanie baterii
+server_power_saving|Oszczędny Web Access i dysk sieciowy
+server_power_saving_desc|Pełna moc Wi-Fi tylko podczas przesyłania plików, w przerwach zwykły tryb
+web_auto_off|Wyłączaj Web Access po 2 godzinach
+web_auto_off_desc|Gdy przez 2 godziny nikt z niego nie korzysta
+sync_only_charging|Synchronizuj tylko podczas ładowania
+sync_only_charging_desc|Automatyczna synchronizacja folderów czeka, aż telefon będzie na ładowarce. Ręczne „Synchronizuj teraz” działa zawsze
+items_count#one|%d element
+items_count#few|%d elementy
+items_count#many|%d elementów
+items_count#other|%d elementu
+days_value#one|%d dniu
+days_value#few|%d dniach
+days_value#many|%d dniach
+days_value#other|%d dnia
+days_after#one|%d dniu
+days_after#few|%d dniach
+days_after#many|%d dniach
+days_after#other|%d dnia
+days_during#one|%d dzień
+days_during#few|%d dni
+days_during#many|%d dni
+days_during#other|%d dnia
+language|Język
+language_system|Systemowy
+language_system_desc|Zgodnie z językiem telefonu
+oauth_done|Zalogowano. Możesz wrócić do aplikacji Pliko.
+oauth_failed|Logowanie nie powiodło się. Wróć do aplikacji Pliko i spróbuj ponownie.

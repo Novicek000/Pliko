@@ -19,4 +19,13 @@ object TestPrep {
         val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(cmd)
         return android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.readBytes().decodeToString() }
     }
+
+    /** Screenshot for the CI artifacts (pulled from /sdcard/Download/pliko-ci). */
+    fun screenshot(name: String) {
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        android.os.SystemClock.sleep(400)
+        val bmp = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        val dir = java.io.File("/sdcard/Download/pliko-ci").apply { mkdirs() }
+        java.io.FileOutputStream(java.io.File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
+    }
 }

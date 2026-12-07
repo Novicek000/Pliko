@@ -18,7 +18,7 @@ object CrashLog {
                     append("Pliko ").append(BuildConfig.VERSION_NAME).append('\n')
                     append("Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append("), ")
                     append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n')
-                    append("Wątek: ").append(thread.name).append('\n')
+                    append("Thread: ").append(thread.name).append('\n')
                     append(java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT).format(java.util.Date())).append("\n\n")
                     append(error.stackTraceToString().take(60_000))
                 }

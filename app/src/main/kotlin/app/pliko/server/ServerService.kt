@@ -21,6 +21,10 @@ import app.pliko.R
 /** Keeps the process alive (with a notification) while Web Access or the network drive runs. */
 class ServerService : Service() {
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.pliko.i18n.AppLanguage.wrap(newBase))
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

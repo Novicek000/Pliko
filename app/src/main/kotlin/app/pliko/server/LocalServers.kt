@@ -46,7 +46,9 @@ class LocalServers(private val context: Context, private val container: AppConta
     private val random = SecureRandom()
     private val prefs = context.getSharedPreferences("servers", Context.MODE_PRIVATE)
 
-    val loopbackHandler = LoopbackHandler()
+    val loopbackHandler = LoopbackHandler().apply {
+        oauthMessage = { ok -> context.getString(if (ok) app.pliko.R.string.oauth_done else app.pliko.R.string.oauth_failed) }
+    }
     private var loopback: HttpServer? = null
     private var web: HttpServer? = null
     private var dav: HttpServer? = null

@@ -46,13 +46,19 @@ class LoopbackHandler : HttpHandler {
             val waiter = oauthWaiters.remove(state)
             waiter?.complete(request.query)
             val ok = waiter != null && request.query.containsKey("code")
-            return HttpResponse.html(OAUTH_PAGE.replace("{msg}", if (ok) "Zalogowano. Możesz wrócić do aplikacji Pliko." else "Logowanie nie powiodło się. Wróć do aplikacji Pliko i spróbuj ponownie."))
+            return HttpResponse.html(OAUTH_PAGE.replace("{msg}", oauthMessage(ok)))
         }
         return HttpResponse.text(404, "Not found")
     }
 
+    /** Text on the page shown in the browser after signing in (set by the app in its own language). */
+    @Volatile
+    var oauthMessage: (ok: Boolean) -> String = { ok ->
+        if (ok) "Signed in. You can go back to Pliko." else "Sign-in failed. Go back to Pliko and try again."
+    }
+
     companion object {
-        private val OAUTH_PAGE = """<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        private val OAUTH_PAGE = """<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pliko</title><style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:90vh;margin:0;background:#f2f2f7;color:#111}
 @media(prefers-color-scheme:dark){body{background:#000;color:#eee}}div{text-align:center;padding:24px;font-size:18px}</style>
 <div><p style="font-size:42px;margin:0">📁</p><p>{msg}</p></div><script>setTimeout(function(){location.href='pliko://oauth'},600)</script></html>"""

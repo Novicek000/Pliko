@@ -54,11 +54,21 @@ object ReleaseNotesRepository {
     fun available(context: Context): List<String> =
         runCatching { context.assets.list("changelog")?.toList().orEmpty() }.getOrDefault(emptyList())
             .filter { it.endsWith(".md") }.map { it.removeSuffix(".md") }
+            .filter { it.substringAfterLast('.').all(Char::isDigit) } // skip translations like 2.2.0.en
 
-    fun load(context: Context, version: String): ReleaseNotes? = runCatching {
-        val text = context.assets.open("changelog/$version.md").bufferedReader().use { it.readText() }
-        ReleaseNotes(version, Changelog.parse(text))
-    }.getOrNull()
+    /**
+     * "2.2.0.md" is Polish; "2.2.0.en.md" etc. are translations. A Polish UI reads the Polish file,
+     * other languages their own file, then English, then Polish.
+     */
+    fun load(context: Context, version: String): ReleaseNotes? {
+        val lang = context.resources.configuration.locales[0]?.language.orEmpty()
+        val names = if (lang == "pl") listOf("$version.md") else listOf("$version.$lang.md", "$version.en.md", "$version.md")
+        for (name in names) {
+            val text = runCatching { context.assets.open("changelog/$name").bufferedReader().use { it.readText() } }.getOrNull()
+            if (text != null) return ReleaseNotes(version, Changelog.parse(text))
+        }
+        return null
+    }
 
     /** Notes to show after an update; empty when there is nothing new. */
     fun sinceLastSeen(context: Context, lastSeen: String?): List<ReleaseNotes> =

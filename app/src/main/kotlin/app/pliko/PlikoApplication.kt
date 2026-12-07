@@ -39,6 +39,10 @@ class PlikoApplication : Application(), ImageLoaderFactory {
     lateinit var container: AppContainer
         private set
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.pliko.i18n.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate() {
         super.onCreate()
         app.pliko.util.CrashLog.install(this)

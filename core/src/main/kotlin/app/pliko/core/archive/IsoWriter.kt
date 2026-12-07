@@ -35,7 +35,7 @@ class IsoWriter(private val volumeName: String) {
 
     /** Adds a file or folder at [path] ("a/b/c.txt"); missing parent folders are created. */
     fun add(path: String, isDirectory: Boolean, size: Long, lastModified: Long, open: (() -> InputStream)?) {
-        if (!isDirectory && size >= MAX_FILE) throw IOException("Plik większy niż 4 GB nie mieści się w ISO: $path")
+        if (!isDirectory && size >= MAX_FILE) throw IOException("A file over 4 GB does not fit in ISO: $path")
         val parts = path.trim('/').split('/').filter { it.isNotEmpty() }
         if (parts.isEmpty()) return
         var dir = root

@@ -35,6 +35,7 @@ sealed interface Screen {
     data class CategoryList(val category: Category) : Screen
     data class TagFiles(val tagId: String) : Screen
     data object Settings : Screen
+    data object Language : Screen
     data object Network : Screen
     data class ServerEdit(val id: String?) : Screen
     data object Cloud : Screen

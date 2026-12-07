@@ -23,6 +23,10 @@ import kotlinx.coroutines.launch
 
 /** Foreground service showing the progress of a running file operation. */
 class TransferService : Service() {
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.pliko.i18n.AppLanguage.wrap(newBase))
+    }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var watcher: Job? = null
 

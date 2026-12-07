@@ -18,6 +18,10 @@ import kotlinx.coroutines.withContext
 
 /** Quick Settings tile that turns the phone-as-network-drive servers (WebDAV/FTP) on and off. */
 class NetworkDriveTileService : TileService() {
+
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.pliko.i18n.AppLanguage.wrap(newBase))
+    }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var listening: Job? = null
 

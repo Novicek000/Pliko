@@ -101,6 +101,15 @@ fun SettingsScreen() {
 
             SectionHeader(stringResource(R.string.appearance))
             CardGroup {
+                ListRow(
+                    title = stringResource(R.string.language),
+                    subtitle = app.pliko.i18n.AppLanguage.currentName(context) ?: stringResource(R.string.language_system),
+                    onClick = { navigator.push(Screen.Language) },
+                    modifier = Modifier.testTag("settings_language"),
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            CardGroup {
                 Column(Modifier.padding(20.dp)) {
                     Text(stringResource(R.string.accent_color), color = Pliko.colors.text, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(14.dp))
@@ -472,7 +481,7 @@ private fun AnimationSettings(s: app.pliko.data.Settings, onChange: (app.pliko.d
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.anim_speed), color = colors.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.anim_speed_value, java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols(java.util.Locale("pl"))).format(speed)), color = colors.accent, style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.anim_speed_value, java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols(app.pliko.util.Format.locale)).format(speed)), color = colors.accent, style = MaterialTheme.typography.bodyMedium)
         }
         Slider(
             value = speed,

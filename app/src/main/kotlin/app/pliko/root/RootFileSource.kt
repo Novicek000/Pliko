@@ -105,7 +105,7 @@ class RootFileSource(override val id: String = "root") : FileSource {
             "d=${q(dir)}; cd \"\$d\" && for f in .* *; do [ \"\$f\" = . ] || [ \"\$f\" = .. ] || [ ! -e \"\$f\" -a ! -L \"\$f\" ] || " +
                 "stat -L -c '%s|%Y|%f|%n' \"\$d/\$f\" 2>/dev/null || stat -c '%s|%Y|%f|%n' \"\$d/\$f\"; done",
         )
-        if (code != 0 && out.isBlank()) throw FileSourceException("Root: " + err.lineSequence().firstOrNull().orEmpty().ifBlank { "brak dostępu do $dir" })
+        if (code != 0 && out.isBlank()) throw FileSourceException("Root: " + err.lineSequence().firstOrNull().orEmpty().ifBlank { "access denied: $dir" })
         return out.lineSequence().filter { it.isNotBlank() }.mapNotNull(::parse).toList()
     }
 

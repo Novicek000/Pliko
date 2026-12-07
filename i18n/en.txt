@@ -1,0 +1,577 @@
+tab_files|Files
+tab_recent|Recent
+tab_tags|Tags
+search|Search
+settings|Settings
+cancel|Cancel
+ok|OK
+save|Save
+create|Create
+delete|Delete
+more|More
+back|Back
+close|Close
+soon|Coming soon
+soon_toast|This feature is coming in a future version
+device_storage|Device storage
+sd_card|SD card
+usb_storage|USB storage
+cat_photos|Photos
+cat_videos|Videos
+cat_audio|Audio
+cat_documents|Documents
+cat_apk|APK
+cat_archives|Archives
+sources|Sources
+src_downloads|Downloads
+src_bluetooth|Bluetooth
+private_safe|Private safe
+recently_deleted|Recently deleted
+locations|Locations
+network|Network
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Cloud
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|System
+system_files_desc|System files (read only)
+system_root|System (Root)
+system_root_desc|Access and edit with root
+web_access|Web Access
+web_access_desc|Edit phone files in a browser on your PC
+items_total|%1$s in total
+sort_date|Date modified
+sort_size|Size
+sort_name|File name
+sort_type|Type
+menu_edit|Edit
+menu_new_folder|New folder
+menu_split_view|Split view
+menu_close_split|Close split view
+grid_view|Grid view
+list_view|List view
+selected_count|%1$d selected
+select_items|Select items
+select_all|Select all
+act_share|Share
+act_tag|Tag
+act_move|Move
+act_copy|Copy
+act_delete|Delete
+act_more|More
+act_rename|Rename
+act_details|Details
+act_open_with|Open with
+act_copy_other|Copy to other pane
+act_move_other|Move to other pane
+paste_here|Paste here
+move_here|Move here
+clipboard_copy|Copying: %1$d items
+clipboard_move|Moving: %1$d items
+empty_folder|No files
+access_denied|No access to this folder
+folder_name|Folder name
+file_name|File name
+rename_title|Rename
+name_empty|Name cannot be empty
+name_illegal|Name cannot contain: / \\ : * ? \" < > |
+name_too_long|Name is too long
+name_exists|An item with this name already exists
+delete_title_one|Delete "%1$s"?
+delete_title_many|Delete %1$d items?
+delete_message|This cannot be undone.
+conflict_title|"%1$s" already exists
+conflict_replace|Replace
+conflict_keep_both|Keep both
+conflict_skip|Skip
+conflict_apply_all|Apply to all conflicts
+copying|Copying…
+moving|Moving…
+deleting|Deleting…
+done_copy|Pasted
+done_move|Moved
+done_delete|Deleted
+op_failed|Failed: %1$s
+op_invalid_target|Cannot paste a folder into its own subfolder
+no_app_to_open|No app can open this file
+details_name|Name
+details_location|Location
+details_size|Size
+details_date|Date
+details_items|Items
+search_hint|Search this folder and subfolders
+search_no_results|No results
+searching|Searching…
+active_pane|Active pane
+today|Today
+yesterday|Yesterday
+no_recent|No recent files
+recent_hint|Files added in the last 30 days will appear here.
+just_now|Just now
+minutes_ago|%1$d min ago
+hours_ago|%1$d h ago
+tag_important|Important
+tag_work|Work
+tag_study|Study
+tag_private|Personal
+new_tag|New tag
+tag_name|Tag name
+add_to_tag|Add to tag
+tag_added|Added to "%1$s"
+tag_empty|Select files and choose "Tag" to add them here.
+tag_remove_file|Remove from tag
+tag_delete|Delete tag
+tag_rename|Rename tag
+tag_pin|Pin
+tag_unpin|Unpin
+show_hidden|Show hidden files
+show_safe_shortcut|Show Private safe shortcut
+appearance|Appearance
+accent_color|Accent color
+custom_color|Custom color
+theme|Theme
+theme_system|System
+theme_light|Light
+theme_dark|Dark
+advanced_access|Advanced access
+shizuku|Shizuku
+shizuku_desc|Access to the whole Android folder (data, obb, media) with editing
+root_access|Root
+root_desc|Full access to system files and the whole Android folder (data, obb, media), including editing
+updates|Updates
+check_updates|Check for updates
+auto_check_updates|Check automatically once a week
+version|Version
+about|About Pliko
+about_text|Pliko is a file manager with access to network, cloud and system files. The source code is on GitHub.
+open_github|Open on GitHub
+update_checking|Checking…
+update_latest|You have the latest version
+update_available|Version %1$s is available
+update_download|Download and install
+update_later|Later
+update_downloading|Downloading… %1$d%%
+update_error|Could not check for updates
+update_no_apk|This release has no APK file
+update_allow_install|Allow Pliko to install apps, then try again.
+perm_title|Access to all files
+perm_text|Pliko needs the "All files access" permission to show, copy, move and delete files on your phone.
+perm_button|Go to settings
+storage|Storage
+storage_free|%1$s free of %2$s
+add_server|Add server
+add_cloud|Add cloud account
+delete_message_trash|Items will go to "Recently deleted" and will be deleted permanently after %1$s.
+done_trash|Moved to "Recently deleted"
+show_password|Show password
+password|Password
+password_optional|Password (optional)
+archive_password_title|Password-protected archive
+archive_password_message|Enter the password for "%1$s".
+archive_wrong_password|Wrong password
+archive_error|Cannot open archive: %1$s
+compress_title|Compress
+compress|Compress
+archive_name|Archive name
+with_password_support|(with password)
+extract|Extract
+extract_all|Extract all
+extract_title|Extract "%1$s"
+extract_to_folder|To folder "%1$s"
+extract_here|Here (current folder)
+extract_pick|Choose folder…
+extracting|Extracting
+compressing|Compressing
+downloading|Downloading
+done_extract|Extracted
+done_compress|Created "%1$s"
+remote_saved|Saved changes to "%1$s"
+moving_to_vault|Moving to safe
+done_vault|Moved to private safe
+edit|Edit
+move|Move
+copy|Copy
+copied|Copied
+saved|Saved
+stop|Stop
+options|Options
+address|Address
+tools|Tools
+files_section|Files
+network_section|Network and servers
+load_failed|Could not load
+no_subfolders|No subfolders
+pick_this_folder|Choose this folder
+location_unavailable|This location is unavailable
+change_location|Change location
+choose_location|Choose location
+no_browser|No browser to open the sign-in page
+no_wifi|No Wi-Fi connection. Connect the phone to the same network as your computer.
+port_invalid|Invalid settings (ports 1024–65535, different from each other)
+archive_error_open|Could not open the file
+delete_forever|Delete permanently
+shizuku_hint|This folder requires Shizuku. Tap to set it up.
+shizuku_not_installed|Shizuku is not installed · tap to download
+shizuku_not_running|Shizuku is not running · tap to open Shizuku
+shizuku_no_permission|No permission · tap to allow
+shizuku_ready|Shizuku ready
+root_checking|checking…
+root_unavailable|No root access (su) or permission denied
+root_off|off
+root_enable_first|Turn on root access in settings first
+discovered_servers|Found on the network
+discovery_searching|Searching for servers on the Wi-Fi network…
+discovery_none|No servers found. You can enter the address manually.
+discovery_rescan|Search again
+network_empty|No servers
+network_help|Add an SMB (Windows, NAS), FTP, SFTP or WebDAV server to browse its files like phone storage.
+edit_server|Edit server
+server_type|Type
+server_host|Server address
+server_host_missing|Enter the server address
+server_port|Port
+server_name|Name (optional)
+server_path|Start folder
+server_share_path|Share and folder
+server_share_help|E.g. /Public. Leave "/" to see the list of shares.
+server_anonymous|Anonymous login (guest)
+server_user|User
+server_domain|Domain / workgroup (optional)
+server_private_key|Private key (optional)
+server_private_key_help|Paste the key in PEM / OpenSSH format. The password above unlocks the key if it is encrypted.
+server_encoding|Name encoding
+server_active_mode|Active mode
+server_implicit_tls|Implicit TLS (port 990)
+server_test|Test connection
+server_testing|Connecting…
+server_test_ok|Connected. Items in folder: %1$d
+server_test_failed|Connection error: %1$s
+server_delete_title|Delete "%1$s"?
+server_delete_message|The saved server will be removed from Pliko. Files on the server stay unchanged.
+cloud_accounts|Accounts
+cloud_needs_key|Requires an app key
+cloud_waiting|Sign in in the browser…
+cloud_waiting_help|After you sign in and allow access, you will return to Pliko automatically.
+cloud_added|Added "%1$s"
+cloud_signin_failed|Sign-in failed: %1$s
+cloud_port_busy|Port 53682 is used by another app. Close it and try again.
+cloud_quota|%1$s of %2$s used
+cloud_remove|Sign out and remove
+cloud_remove_title|Remove account "%1$s"?
+cloud_remove_message|Pliko will forget the sign-in data. Files in the cloud stay unchanged.
+cloud_key_missing_title|No %1$s app key
+cloud_key_missing_message|This version has no built-in key for this service. Enter your own key in "Cloud app keys".
+cloud_keys|Cloud app keys
+cloud_keys_desc|Your own Dropbox, Google and Microsoft IDs
+cloud_keys_help|Dropbox, Google Drive and OneDrive require a registered app. Create one in the service's developer console and add the redirect address %1$s. Empty field = key built into the app.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|built-in
+cloud_server_url|Server address
+cloud_owncloud_help|For Nextcloud it is best to use an app password (Settings → Security).
+cloud_connect|Connect
+trash_help|Items are deleted permanently after %1$s. You can change this in Settings.
+trash_none|No recently deleted items
+trash_empty|Empty
+trash_empty_confirm|Delete all items permanently? This cannot be undone.
+trash_restore|Restore
+trash_restored|Restored
+trash_deleted|Deleted permanently
+trash_setting|Move deleted files to "Recently deleted"
+trash_days_left#one|%1$d day
+trash_days_left#other|%1$d days
+trash_delete_confirm#one|Permanently delete %1$d item? This cannot be undone.
+trash_delete_confirm#other|Permanently delete %1$d items? This cannot be undone.
+move_to_vault|Move to safe
+move_to_vault_message|The files will be encrypted and hidden in the private safe. You will only see them after unlocking the safe.
+vault_setup_first|Create the private safe first
+vault_setup_intro|The private safe encrypts files (AES-256) and hides them from other apps.
+vault_setup_warning|Remember the password. Without it, files in the safe cannot be recovered.
+vault_password|Safe password
+vault_password_repeat|Repeat password
+vault_password_short|At least 4 characters
+vault_password_mismatch|Passwords do not match
+vault_hint|Hint (optional)
+vault_create|Create safe
+vault_creating|Creating…
+vault_enter_password|Enter the password to open the safe
+vault_wrong_password|Wrong password.
+vault_hint_is|Hint: %1$s
+vault_unlock|Open
+vault_use_fingerprint|Use fingerprint
+vault_bio_failed|Could not unlock with fingerprint
+vault_all|All
+vault_other|Other
+vault_add|Add files
+vault_added_copies|Copies were added to the safe. The originals stayed in place.
+vault_lock|Lock
+vault_empty|The safe is empty
+vault_empty_help|Select files in any folder and choose ⋮ → "Move to safe".
+vault_open_failed|Could not open the file
+vault_move_out|Move out of safe
+vault_moved_out|Moved out of safe
+vault_delete_confirm|Permanently delete the selected files (%1$d)? This cannot be undone.
+vault_fingerprint_on|Unlock with fingerprint
+vault_fingerprint_off|Turn off fingerprint
+vault_fingerprint_enabled|Fingerprint unlock turned on
+vault_change_password|Change password
+vault_old_password|Current password
+vault_new_password|New password
+vault_password_changed|Password changed
+vault_destroy|Delete safe
+vault_destroy_message|The safe and all files encrypted in it will be deleted permanently.
+web_access_help|Shares your phone files on a page you open in a browser on a computer in the same Wi-Fi network. You can browse, download, upload and edit files.
+web_access_enable|Turn on Web Access
+web_access_open_on_pc|Open on your computer
+web_access_running_help|The password changes every time you turn it on. Turn off Web Access when you are done.
+server_start_failed|Could not start the server: %1$s
+server_notification_title|Pliko is sharing files on the network
+server_channel|File server
+network_drive|Phone as network drive
+network_drive_desc|Access phone storage over WebDAV and FTP
+network_drive_help|A computer in the same Wi-Fi network will see the phone storage as a network drive.
+network_drive_enable|Share phone storage
+network_drive_connect|Connect from a computer
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|WebDAV port
+network_drive_ftp_port|FTP port
+network_drive_readonly|Read only
+network_drive_new_password|Generate a new password
+network_drive_windows|Windows: File Explorer → This PC → Map network drive → enter the WebDAV address. Linux: type dav://address in the file manager. Or use any FTP client.
+network_drive_smb_note|Sharing over SMB is not possible without root (Windows needs port 445, and Android does not let regular apps open it). WebDAV works in Windows File Explorer in a similar way.
+sync|Folder sync
+sync_desc|Automatic copy of a folder to a server or the cloud
+sync_help|Pliko syncs a phone folder with a folder on a server or in the cloud, also in the background.
+sync_empty|No syncs
+sync_add|New sync
+sync_edit|Edit sync
+sync_name|Name
+sync_folders|Folders
+sync_local_folder|Folder on the phone
+sync_remote_folder|Folder on the server / in the cloud
+sync_choose|Choose…
+sync_pick_local|Folder on the phone
+sync_pick_remote|Target folder
+sync_local_only|Choose a folder in phone storage
+sync_remote_only|Choose a folder on a network server or in the cloud
+sync_direction|Direction
+sync_upload|Phone → server
+sync_download|Server → phone
+sync_two_way|Two-way
+sync_upload_help|New and changed files from the phone are uploaded to the server.
+sync_download_help|New and changed files from the server are downloaded to the phone.
+sync_two_way_help|Changes and deletions on both sides are carried over. When a file changes in both places, the older version is saved as "(conflict)".
+sync_interval|How often
+sync_manual|Manually
+sync_wifi_only|Wi-Fi only
+sync_delete_extras|Delete files that are not in the source
+sync_delete_extras_help|The target folder will be an exact copy of the source
+sync_enabled|On
+sync_now|Sync now
+sync_pause|Pause
+sync_resume|Resume
+sync_paused|paused
+sync_running|Syncing…
+sync_never|Not synced yet
+sync_result_ok|%1$s: uploaded %2$d, downloaded %3$d, deleted %4$d
+sync_result_error|%1$s: error (%2$s)
+sync_conflicts|conflicts: %1$d
+sync_errors|errors: %1$d
+sync_delete_title|Delete "%1$s"?
+sync_delete_message|The sync will be deleted. Files in both folders stay unchanged.
+storage_analysis|Storage analysis
+storage_analysis_desc|What takes up space, largest files, duplicates
+analysis_help|Pliko will check all internal storage and show what takes up the most space.
+analysis_start|Analyze
+analysis_scanning|Files checked: %1$d
+analysis_rescan|Analyze again
+analysis_files|files: %1$d
+analysis_text|Text
+analysis_top_folders|Largest folders
+analysis_largest|Largest files
+analysis_duplicates|Duplicates
+analysis_dup_help|Finds files with identical content (compares SHA-256 checksums).
+analysis_dup_find|Find duplicates
+analysis_dup_checking|Comparing files…
+analysis_dup_none|No duplicates found
+analysis_dup_summary|Duplicate groups: %1$d · %2$s can be freed. All copies except the oldest are selected.
+analysis_dup_delete|Delete selected (%1$d, %2$s)
+analysis_dup_deleted|Deleted: %1$d
+editor_unavailable|The location is unavailable
+editor_saved|Saved
+editor_save_failed|Could not save: %1$s
+editor_not_found|Not found
+editor_find|Find in file
+editor_prev|Previous
+editor_next|Next
+editor_read_only|read only
+editor_undo|Undo
+editor_view|Reading mode
+editor_edit|Edit
+editor_preview|Markdown preview
+editor_source|Show source text
+editor_wrap|Wrap lines
+editor_no_wrap|Don't wrap lines
+editor_font_bigger|Larger font
+editor_font_smaller|Smaller font
+editor_open_failed|Could not open the file: %1$s
+editor_too_big|The file is large (over 1 MB), so it was opened read only.
+editor_truncated|The file is very large: showing the first 8 MB, read only.
+editor_unsaved_title|Save changes?
+editor_unsaved_text|The file has unsaved changes.
+editor_discard|Discard
+transfer_channel|Copying and moving
+transfer_done_channel|Finished file operations
+transfer_notifications|File operation notifications
+transfer_notifications_desc|Progress of copying, moving, compressing and extracting in the notification bar
+notif_web_title|Web Access is on
+notif_web_text|Address: %1$s\nPassword: %2$s
+notif_drive_title|Phone is working as a network drive
+notif_drive_login|User: %1$s · password: %2$s
+notif_turn_off|Turn off
+web_custom_password|Custom password
+web_custom_password_desc|A fixed password instead of a new one each time
+web_password_rules|At least 4 characters, no spaces
+web_access_running_help_custom|You are using a custom password. Turn off Web Access when you are done.
+web_tile|Quick settings
+web_tile_help|The "Web Access" tile in the notification panel turns Web Access on and off with one tap. Long-press the tile to open this screen.
+web_tile_add|Add tile to quick settings
+web_tile_already|The tile is already added
+tile_on|On
+tile_off|Off
+intro_tagline|Your files, everywhere
+intro_every_launch|Launch animation
+intro_every_launch_desc|Show the intro every time the app starts fresh
+onboarding_files_title|File access
+onboarding_files_text|Pliko needs access to all files to show, copy, move and organize them. In settings, turn on "Allow access to manage all files".
+onboarding_notifications_title|Notifications
+onboarding_notifications_text|We will show the progress of copying and moving, and the address and password while Web Access or the network drive is on.
+onboarding_allow|Allow
+onboarding_not_now|Not now
+whats_new|What's new
+whats_new_title|What's new
+whats_new_version|Version %1$s
+whats_new_close|Let's go
+cache_clear|Clear cache
+cache_auto_desc|Old temporary files are removed automatically once a week while the phone is charging and not in use
+cache_cleared|Freed %1$s
+usb_drive|USB drive
+volume_manage|Manage storage
+volume_unreadable|Cannot read: unsupported format or damaged media
+volume_format|Format
+volume_removed|Disconnected
+volume_connected|Connected
+volume_open|Open
+volume_eject|Safely eject
+volume_eject_desc|After ejecting, you can safely remove the media
+volume_eject_system|Choose the media and tap "Eject"
+volume_ejecting|Ejecting…
+volume_ejected|Media ejected. You can remove it.
+volume_not_found|Media not found
+volume_failed|Failed: %1$s
+volume_format_title|Formatting
+volume_format_none|Without root or Shizuku, Android does not let apps format storage. You can do it in your phone's storage settings: choose the card or USB drive, then ⋮ → Format. The system picks FAT32 (up to 32 GB) or exFAT. With Shizuku you can format right from Pliko, and with root you can also choose the file system.
+volume_format_shizuku|With Shizuku, Android does the formatting: FAT32 for media up to 32 GB, exFAT for larger. Choosing another file system (NTFS, ext4) requires root.
+volume_format_root|With root you can choose the file system. The list shows the ones your phone can create.
+volume_open_settings|Open storage settings
+volume_fs_auto|Automatic
+volume_label|Media name
+volume_format_button|Format
+volume_format_confirm_title|Format "%1$s"?
+volume_format_confirm_text|All files on the media will be deleted permanently. File system: %1$s.
+volume_formatting|Formatting…
+volume_formatted|Formatted
+volume_attached|Connected: %1$s
+fs_hint_auto|Like Android settings: FAT32 up to 32 GB, exFAT above. Works on phones, computers and TVs.
+fs_hint_fat32|Works everywhere, but a single file can be at most 4 GB.
+fs_hint_exfat|Best for flash drives and cards: large files, works on Windows, macOS, Linux and most phones.
+fs_hint_ntfs|For Windows. Many Android phones cannot read NTFS without extra apps.
+fs_hint_ext4|For Linux. Windows, macOS and Android will not read it as regular media.
+cleaner_title|Delete photos
+cleaner_review_title|To delete
+cleaner_progress|%1$d of %2$d · to delete: %3$d
+cleaner_finish|Finish
+cleaner_no_photos|No photos
+cleaner_keep|KEEP
+cleaner_delete|DELETE
+cleaner_nothing|No photos selected for deletion
+cleaner_review_hint|Tap to keep. Long-press to see in full. Selected items go to the trash (Recently deleted), where they can be restored for %1$s.
+cleaner_selected|Selected for deletion
+cleaner_unselected|Keeping
+cleaner_trash_button|Move to trash (%1$d, %2$s)
+cleaner_moved|Moved to trash: %1$d
+update_title|Update available
+update_size|Size: %1$s
+update_no_notes|This release has no change notes.
+update_downloading_label|Downloading update
+cleaner_title_videos|Delete videos
+cleaner_no_videos|No videos
+cleaner_nothing_videos|No videos selected for deletion
+cleaner_tap_hint|Tap a photo to see it in full
+cleaner_tap_hint_video|Tap a video to play it
+anim_section|Animations
+anim_enabled|Animations
+anim_style|Animation style
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Smooth slide-in with a slight zoom.
+anim_slide_desc|The whole page slides sideways, like turning pages (default).
+anim_zoom_desc|The new screen grows from the center, the previous one moves away.
+anim_lift_desc|The screen gently rises from the bottom.
+anim_classic_desc|A simple crossfade, like in earlier versions.
+anim_speed|Animation speed
+anim_speed_value|×%1$s
+anim_slower|Slower
+anim_faster|Faster
+editor_mode_view|View
+editor_mode_edit|Edit
+game_taps_left|%1$d more…
+game_title|File Invasion
+game_how|Files and folders are attacking! Slide your finger to steer the Pliko ship. The ship fires as long as you keep your finger down.
+game_start|Start
+game_over|Game over
+game_final|Score: %1$d
+game_again|Play again
+game_level_clear|Level %1$d
+game_score|Score %1$d
+game_level_best|Level %1$d · best %2$d
+game_sound|Sound
+crash_title|Pliko closed unexpectedly
+crash_text|Sorry! The error details will help fix it. You can copy them or share them right away.
+crash_copy|Copy
+crash_share|Share
+shizuku_start_first|Start Shizuku and come back to Pliko. The switch turns on by itself once Shizuku grants permission.
+archive_format|Format
+op_background|In background
+network_drive_tile_label|Network drive
+drive_tile|Quick settings
+drive_tile_help|The "Network drive" tile in the notification panel turns the network drive on and off with one tap. Long-press the tile to open this screen.
+home|Home screen
+trash_days_title|Delete from trash permanently after
+drop_title|Move or copy?
+drop_message|%1$s to folder "%2$s"
+web_idle_stopped|Web Access turned off after 2 hours without use
+battery_section|Battery saving
+server_power_saving|Power-saving Web Access and network drive
+server_power_saving_desc|Full Wi-Fi power only while transferring files, normal mode in between
+web_auto_off|Turn off Web Access after 2 hours
+web_auto_off_desc|When nobody has used it for 2 hours
+sync_only_charging|Sync only while charging
+sync_only_charging_desc|Automatic folder sync waits until the phone is on the charger. Manual "Sync now" always works
+items_count#one|%d item
+items_count#other|%d items
+days_value#one|%d day
+days_value#other|%d days
+days_after#one|%d day
+days_after#other|%d days
+days_during#one|%d day
+days_during#other|%d days
+language|Language
+language_system|System default
+language_system_desc|Follows the phone's language
+oauth_done|Signed in. You can go back to Pliko.
+oauth_failed|Sign-in failed. Go back to Pliko and try again.

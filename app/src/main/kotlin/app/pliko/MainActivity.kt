@@ -104,6 +104,10 @@ class MainActivity : FragmentActivity() {
         if (intent.action == Intent.ACTION_VIEW && data.scheme != "pliko") pendingView.value = data
     }
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(app.pliko.i18n.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) takeViewIntent(intent)
@@ -288,6 +292,7 @@ private fun App(
                     is Screen.CategoryList -> CategoryScreen(screen)
                     is Screen.TagFiles -> TagFilesScreen(screen)
                     Screen.Settings -> app.pliko.ui.components.ReadableWidth { SettingsScreen() }
+                    Screen.Language -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.settings.LanguageScreen() }
                     Screen.Network -> app.pliko.ui.components.ReadableWidth { NetworkScreen() }
                     is Screen.ServerEdit -> app.pliko.ui.components.ReadableWidth { ServerEditScreen(screen) }
                     Screen.Cloud -> app.pliko.ui.components.ReadableWidth { CloudScreen() }
