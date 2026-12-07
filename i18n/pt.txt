@@ -1,0 +1,584 @@
+tab_files|Arquivos
+tab_recent|Recentes
+tab_tags|Marcadores
+search|Pesquisar
+settings|Configurações
+cancel|Cancelar
+ok|OK
+save|Salvar
+create|Criar
+delete|Excluir
+more|Mais
+back|Voltar
+close|Fechar
+soon|Em breve
+soon_toast|Este recurso chegará em uma próxima versão
+device_storage|Armazenamento do dispositivo
+sd_card|Cartão SD
+usb_storage|Armazenamento USB
+cat_photos|Fotos
+cat_videos|Vídeos
+cat_audio|Áudio
+cat_documents|Documentos
+cat_apk|APK
+cat_archives|Arquivos compactados
+sources|Origens
+src_downloads|Downloads
+src_bluetooth|Bluetooth
+private_safe|Cofre privado
+recently_deleted|Excluídos recentemente
+locations|Locais
+network|Rede
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Nuvem
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|Sistema
+system_files_desc|Arquivos do sistema (somente leitura)
+system_root|Sistema (Root)
+system_root_desc|Acesso e edição com root
+web_access|Web Access
+web_access_desc|Edite os arquivos do celular no navegador do PC
+items_total|%1$s no total
+sort_date|Data de modificação
+sort_size|Tamanho
+sort_name|Nome do arquivo
+sort_type|Tipo
+menu_edit|Editar
+menu_new_folder|Nova pasta
+menu_split_view|Tela dividida
+menu_close_split|Fechar tela dividida
+grid_view|Visualização em grade
+list_view|Visualização em lista
+selected_count|%1$d selecionados
+select_items|Selecionar itens
+select_all|Selecionar tudo
+act_share|Compartilhar
+act_tag|Marcador
+act_move|Mover
+act_copy|Copiar
+act_delete|Excluir
+act_more|Mais
+act_rename|Renomear
+act_details|Detalhes
+act_open_with|Abrir com
+act_copy_other|Copiar para o outro painel
+act_move_other|Mover para o outro painel
+paste_here|Colar aqui
+move_here|Mover para cá
+clipboard_copy|Copiando: %1$d itens
+clipboard_move|Movendo: %1$d itens
+empty_folder|Nenhum arquivo
+access_denied|Sem acesso a esta pasta
+folder_name|Nome da pasta
+file_name|Nome do arquivo
+rename_title|Renomear
+name_empty|O nome não pode ficar vazio
+name_illegal|O nome não pode conter: / \\ : * ? \" < > |
+name_too_long|O nome é longo demais
+name_exists|Já existe um item com este nome
+delete_title_one|Excluir "%1$s"?
+delete_title_many|Excluir %1$d itens?
+delete_message|Esta ação não pode ser desfeita.
+conflict_title|"%1$s" já existe
+conflict_replace|Substituir
+conflict_keep_both|Manter os dois
+conflict_skip|Pular
+conflict_apply_all|Aplicar a todos os conflitos
+copying|Copiando…
+moving|Movendo…
+deleting|Excluindo…
+done_copy|Colado
+done_move|Movido
+done_delete|Excluído
+op_failed|Falhou: %1$s
+op_invalid_target|Não é possível colar uma pasta dentro da sua própria subpasta
+no_app_to_open|Nenhum app pode abrir este arquivo
+details_name|Nome
+details_location|Local
+details_size|Tamanho
+details_date|Data
+details_items|Itens
+search_hint|Pesquisar nesta pasta e nas subpastas
+search_no_results|Nenhum resultado
+searching|Pesquisando…
+active_pane|Painel ativo
+today|Hoje
+yesterday|Ontem
+no_recent|Nenhum arquivo recente
+recent_hint|Os arquivos adicionados nos últimos 30 dias aparecerão aqui.
+just_now|Agora
+minutes_ago|há %1$d min
+hours_ago|há %1$d h
+tag_important|Importante
+tag_work|Trabalho
+tag_study|Estudos
+tag_private|Vida pessoal
+new_tag|Novo marcador
+tag_name|Nome do marcador
+add_to_tag|Adicionar ao marcador
+tag_added|Adicionado a "%1$s"
+tag_empty|Selecione arquivos e escolha "Marcador" para adicioná-los aqui.
+tag_remove_file|Remover do marcador
+tag_delete|Excluir marcador
+tag_rename|Renomear marcador
+tag_pin|Fixar
+tag_unpin|Desafixar
+show_hidden|Mostrar arquivos ocultos
+show_safe_shortcut|Mostrar atalho do cofre privado
+appearance|Aparência
+accent_color|Cor de destaque
+custom_color|Cor personalizada
+theme|Tema
+theme_system|Sistema
+theme_light|Claro
+theme_dark|Escuro
+advanced_access|Acesso avançado
+shizuku|Shizuku
+shizuku_desc|Acesso a toda a pasta Android (data, obb, media) com edição
+root_access|Root
+root_desc|Acesso total aos arquivos do sistema e a toda a pasta Android (data, obb, media), inclusive edição
+updates|Atualizações
+check_updates|Verificar atualizações
+auto_check_updates|Verificar automaticamente uma vez por semana
+version|Versão
+about|Sobre o Pliko
+about_text|O Pliko é um gerenciador de arquivos com acesso à rede, à nuvem e aos arquivos do sistema. O código-fonte está no GitHub.
+open_github|Abrir no GitHub
+update_checking|Verificando…
+update_latest|Você tem a versão mais recente
+update_available|Versão %1$s disponível
+update_download|Baixar e instalar
+update_later|Mais tarde
+update_downloading|Baixando… %1$d%%
+update_error|Não foi possível verificar atualizações
+update_no_apk|Esta versão não contém um arquivo APK
+update_allow_install|Permita que o Pliko instale apps e tente novamente.
+perm_title|Acesso a todos os arquivos
+perm_text|O Pliko precisa da permissão "Acesso a todos os arquivos" para mostrar, copiar, mover e excluir arquivos no celular.
+perm_button|Ir para as configurações
+storage|Armazenamento
+storage_free|%1$s livres de %2$s
+add_server|Adicionar servidor
+add_cloud|Adicionar conta na nuvem
+delete_message_trash|Os itens irão para "Excluídos recentemente" e serão excluídos permanentemente após %1$s.
+done_trash|Movido para "Excluídos recentemente"
+show_password|Mostrar senha
+password|Senha
+password_optional|Senha (opcional)
+archive_password_title|Arquivo protegido por senha
+archive_password_message|Digite a senha de "%1$s".
+archive_wrong_password|Senha incorreta
+archive_error|Não é possível abrir o arquivo compactado: %1$s
+compress_title|Compactar
+compress|Compactar
+archive_name|Nome do arquivo compactado
+with_password_support|(com senha)
+extract|Extrair
+extract_all|Extrair tudo
+extract_title|Extrair "%1$s"
+extract_to_folder|Para a pasta "%1$s"
+extract_here|Aqui (pasta atual)
+extract_pick|Escolher pasta…
+extracting|Extraindo
+compressing|Compactando
+downloading|Baixando
+done_extract|Extraído
+done_compress|"%1$s" criado
+remote_saved|Alterações salvas em "%1$s"
+moving_to_vault|Movendo para o cofre
+done_vault|Movido para o cofre privado
+edit|Editar
+move|Mover
+copy|Copiar
+copied|Copiado
+saved|Salvo
+stop|Parar
+options|Opções
+address|Endereço
+tools|Ferramentas
+files_section|Arquivos
+network_section|Rede e servidores
+load_failed|Falha ao carregar
+no_subfolders|Nenhuma subpasta
+pick_this_folder|Escolher esta pasta
+location_unavailable|Este local não está disponível
+change_location|Mudar local
+choose_location|Escolher local
+no_browser|Nenhum navegador para abrir a página de login
+no_wifi|Sem conexão Wi-Fi. Conecte o celular à mesma rede do computador.
+port_invalid|Configurações inválidas (portas 1024–65535, diferentes entre si)
+archive_error_open|Não foi possível abrir o arquivo
+delete_forever|Excluir permanentemente
+shizuku_hint|Esta pasta requer o Shizuku. Toque para configurar.
+shizuku_not_installed|O Shizuku não está instalado · toque para baixar
+shizuku_not_running|O Shizuku não está em execução · toque para abrir o Shizuku
+shizuku_no_permission|Sem permissão · toque para permitir
+shizuku_ready|Shizuku pronto
+root_checking|verificando…
+root_unavailable|Sem acesso root (su) ou permissão negada
+root_off|desativado
+root_enable_first|Primeiro ative o acesso root nas configurações
+discovered_servers|Encontrados na rede
+discovery_searching|Procurando servidores na rede Wi-Fi…
+discovery_none|Nenhum servidor encontrado. Você pode digitar o endereço manualmente.
+discovery_rescan|Procurar novamente
+network_empty|Nenhum servidor
+network_help|Adicione um servidor SMB (Windows, NAS), FTP, SFTP ou WebDAV para navegar pelos arquivos dele como no armazenamento do celular.
+edit_server|Editar servidor
+server_type|Tipo
+server_host|Endereço do servidor
+server_host_missing|Digite o endereço do servidor
+server_port|Porta
+server_name|Nome (opcional)
+server_path|Pasta inicial
+server_share_path|Compartilhamento e pasta
+server_share_help|Ex.: /Publico. Deixe "/" para ver a lista de compartilhamentos.
+server_anonymous|Login anônimo (convidado)
+server_user|Usuário
+server_domain|Domínio / grupo de trabalho (opcional)
+server_private_key|Chave privada (opcional)
+server_private_key_help|Cole a chave no formato PEM / OpenSSH. A senha acima desbloqueia a chave se ela estiver criptografada.
+server_encoding|Codificação dos nomes
+server_active_mode|Modo ativo
+server_implicit_tls|TLS implícito (porta 990)
+server_test|Testar conexão
+server_testing|Conectando…
+server_test_ok|Conectado. Itens na pasta: %1$d
+server_test_failed|Erro de conexão: %1$s
+server_delete_title|Excluir "%1$s"?
+server_delete_message|O servidor salvo será removido do Pliko. Os arquivos no servidor não serão alterados.
+cloud_accounts|Contas
+cloud_needs_key|Requer uma chave de app
+cloud_waiting|Faça login no navegador…
+cloud_waiting_help|Depois de fazer login e permitir o acesso, você voltará ao Pliko automaticamente.
+cloud_added|"%1$s" adicionado
+cloud_signin_failed|Falha no login: %1$s
+cloud_port_busy|A porta 53682 está sendo usada por outro app. Feche-o e tente novamente.
+cloud_quota|%1$s usados de %2$s
+cloud_remove|Sair e remover
+cloud_remove_title|Remover a conta "%1$s"?
+cloud_remove_message|O Pliko vai esquecer os dados de login. Os arquivos na nuvem não serão alterados.
+cloud_key_missing_title|Sem chave de app do %1$s
+cloud_key_missing_message|Esta versão não tem uma chave integrada para este serviço. Digite sua própria chave em "Chaves de app da nuvem".
+cloud_keys|Chaves de app da nuvem
+cloud_keys_desc|Seus próprios IDs do Dropbox, Google e Microsoft
+cloud_keys_help|Dropbox, Google Drive e OneDrive exigem um app registrado. Crie-o no console de desenvolvedor do serviço e adicione o endereço de redirecionamento %1$s. Campo vazio = chave integrada ao app.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|integrada
+cloud_server_url|Endereço do servidor
+cloud_owncloud_help|No Nextcloud, é melhor usar uma senha de app (Configurações → Segurança).
+cloud_connect|Conectar
+trash_help|Os itens são excluídos permanentemente após %1$s. Você pode mudar isso nas Configurações.
+trash_none|Nenhum item excluído recentemente
+trash_empty|Esvaziar
+trash_empty_confirm|Excluir todos os itens permanentemente? Esta ação não pode ser desfeita.
+trash_restore|Restaurar
+trash_restored|Restaurado
+trash_deleted|Excluído permanentemente
+trash_setting|Mover arquivos excluídos para "Excluídos recentemente"
+trash_days_left#one|%1$d dia
+trash_days_left#many|%1$d dias
+trash_days_left#other|%1$d dias
+trash_delete_confirm#one|Excluir %1$d item permanentemente? Esta ação não pode ser desfeita.
+trash_delete_confirm#many|Excluir %1$d itens permanentemente? Esta ação não pode ser desfeita.
+trash_delete_confirm#other|Excluir %1$d itens permanentemente? Esta ação não pode ser desfeita.
+move_to_vault|Mover para o cofre
+move_to_vault_message|Os arquivos serão criptografados e ocultados no cofre privado. Você só os verá depois de desbloquear o cofre.
+vault_setup_first|Primeiro crie o cofre privado
+vault_setup_intro|O cofre privado criptografa arquivos (AES-256) e os oculta de outros apps.
+vault_setup_warning|Lembre-se da senha. Sem ela, não é possível recuperar os arquivos do cofre.
+vault_password|Senha do cofre
+vault_password_repeat|Repita a senha
+vault_password_short|Pelo menos 4 caracteres
+vault_password_mismatch|As senhas não coincidem
+vault_hint|Dica (opcional)
+vault_create|Criar cofre
+vault_creating|Criando…
+vault_enter_password|Digite a senha para abrir o cofre
+vault_wrong_password|Senha incorreta.
+vault_hint_is|Dica: %1$s
+vault_unlock|Abrir
+vault_use_fingerprint|Usar impressão digital
+vault_bio_failed|Não foi possível desbloquear com a impressão digital
+vault_all|Tudo
+vault_other|Outros
+vault_add|Adicionar arquivos
+vault_added_copies|Cópias foram adicionadas ao cofre. Os originais continuam no lugar.
+vault_lock|Bloquear
+vault_empty|O cofre está vazio
+vault_empty_help|Selecione arquivos em qualquer pasta e escolha ⋮ → "Mover para o cofre".
+vault_open_failed|Não foi possível abrir o arquivo
+vault_move_out|Tirar do cofre
+vault_moved_out|Retirado do cofre
+vault_delete_confirm|Excluir permanentemente os arquivos selecionados (%1$d)? Esta ação não pode ser desfeita.
+vault_fingerprint_on|Desbloquear com impressão digital
+vault_fingerprint_off|Desativar impressão digital
+vault_fingerprint_enabled|Desbloqueio por impressão digital ativado
+vault_change_password|Alterar senha
+vault_old_password|Senha atual
+vault_new_password|Nova senha
+vault_password_changed|Senha alterada
+vault_destroy|Excluir cofre
+vault_destroy_message|O cofre e todos os arquivos criptografados nele serão excluídos permanentemente.
+web_access_help|Compartilha os arquivos do celular em uma página que você abre no navegador de um computador na mesma rede Wi-Fi. Você pode navegar, baixar, enviar e editar arquivos.
+web_access_enable|Ativar Web Access
+web_access_open_on_pc|Abrir no computador
+web_access_running_help|A senha muda toda vez que você ativa. Desative o Web Access quando terminar.
+server_start_failed|Não foi possível iniciar o servidor: %1$s
+server_notification_title|O Pliko está compartilhando arquivos na rede
+server_channel|Servidor de arquivos
+network_drive|Celular como unidade de rede
+network_drive_desc|Acesso ao armazenamento do celular por WebDAV e FTP
+network_drive_help|Um computador na mesma rede Wi-Fi verá o armazenamento do celular como uma unidade de rede.
+network_drive_enable|Compartilhar o armazenamento do celular
+network_drive_connect|Conectar de um computador
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|Porta WebDAV
+network_drive_ftp_port|Porta FTP
+network_drive_readonly|Somente leitura
+network_drive_new_password|Gerar nova senha
+network_drive_windows|Windows: Explorador de Arquivos → Este Computador → Mapear unidade de rede → digite o endereço WebDAV. Linux: digite dav://endereço no gerenciador de arquivos. Ou use qualquer cliente FTP.
+network_drive_smb_note|Compartilhar por SMB não é possível sem root (o Windows precisa da porta 445, e o Android não deixa apps comuns abri-la). O WebDAV funciona de forma parecida no Explorador do Windows.
+sync|Sincronização de pastas
+sync_desc|Cópia automática de uma pasta para um servidor ou para a nuvem
+sync_help|O Pliko sincroniza uma pasta do celular com uma pasta em um servidor ou na nuvem, também em segundo plano.
+sync_empty|Nenhuma sincronização
+sync_add|Nova sincronização
+sync_edit|Editar sincronização
+sync_name|Nome
+sync_folders|Pastas
+sync_local_folder|Pasta no celular
+sync_remote_folder|Pasta no servidor / na nuvem
+sync_choose|Escolher…
+sync_pick_local|Pasta no celular
+sync_pick_remote|Pasta de destino
+sync_local_only|Escolha uma pasta no armazenamento do celular
+sync_remote_only|Escolha uma pasta em um servidor de rede ou na nuvem
+sync_direction|Direção
+sync_upload|Celular → servidor
+sync_download|Servidor → celular
+sync_two_way|Bidirecional
+sync_upload_help|Arquivos novos e alterados do celular são enviados para o servidor.
+sync_download_help|Arquivos novos e alterados do servidor são baixados para o celular.
+sync_two_way_help|Alterações e exclusões dos dois lados são levadas para o outro. Se um arquivo mudar nos dois lugares, a versão mais antiga é salva como "(conflito)".
+sync_interval|Com que frequência
+sync_manual|Manualmente
+sync_wifi_only|Somente por Wi-Fi
+sync_delete_extras|Excluir arquivos que não estão na origem
+sync_delete_extras_help|A pasta de destino será uma cópia exata da origem
+sync_enabled|Ativada
+sync_now|Sincronizar agora
+sync_pause|Pausar
+sync_resume|Retomar
+sync_paused|pausada
+sync_running|Sincronizando…
+sync_never|Ainda não sincronizado
+sync_result_ok|%1$s: %2$d enviados, %3$d baixados, %4$d excluídos
+sync_result_error|%1$s: erro (%2$s)
+sync_conflicts|conflitos: %1$d
+sync_errors|erros: %1$d
+sync_delete_title|Excluir "%1$s"?
+sync_delete_message|A sincronização será excluída. Os arquivos nas duas pastas não serão alterados.
+storage_analysis|Análise do armazenamento
+storage_analysis_desc|O que ocupa espaço, maiores arquivos, duplicados
+analysis_help|O Pliko vai verificar todo o armazenamento interno e mostrar o que ocupa mais espaço.
+analysis_start|Analisar
+analysis_scanning|Arquivos verificados: %1$d
+analysis_rescan|Analisar novamente
+analysis_files|arquivos: %1$d
+analysis_text|Texto
+analysis_top_folders|Maiores pastas
+analysis_largest|Maiores arquivos
+analysis_duplicates|Duplicados
+analysis_dup_help|Encontra arquivos com conteúdo idêntico (compara somas SHA-256).
+analysis_dup_find|Encontrar duplicados
+analysis_dup_checking|Comparando arquivos…
+analysis_dup_none|Nenhum duplicado encontrado
+analysis_dup_summary|Grupos de duplicados: %1$d · %2$s para liberar. Todas as cópias exceto a mais antiga estão selecionadas.
+analysis_dup_delete|Excluir selecionados (%1$d, %2$s)
+analysis_dup_deleted|Excluídos: %1$d
+editor_unavailable|O local não está disponível
+editor_saved|Salvo
+editor_save_failed|Não foi possível salvar: %1$s
+editor_not_found|Não encontrado
+editor_find|Localizar no arquivo
+editor_prev|Anterior
+editor_next|Próximo
+editor_read_only|somente leitura
+editor_undo|Desfazer
+editor_view|Modo de leitura
+editor_edit|Editar
+editor_preview|Prévia do Markdown
+editor_source|Mostrar texto-fonte
+editor_wrap|Quebrar linhas
+editor_no_wrap|Não quebrar linhas
+editor_font_bigger|Fonte maior
+editor_font_smaller|Fonte menor
+editor_open_failed|Não foi possível abrir o arquivo: %1$s
+editor_too_big|O arquivo é grande (mais de 1 MB), por isso foi aberto somente para leitura.
+editor_truncated|O arquivo é muito grande: mostrando os primeiros 8 MB, somente leitura.
+editor_unsaved_title|Salvar alterações?
+editor_unsaved_text|O arquivo tem alterações não salvas.
+editor_discard|Descartar
+transfer_channel|Copiar e mover
+transfer_done_channel|Operações com arquivos concluídas
+transfer_notifications|Notificações de operações com arquivos
+transfer_notifications_desc|Progresso de cópia, movimentação, compactação e extração na barra de notificações
+notif_web_title|O Web Access está ativado
+notif_web_text|Endereço: %1$s\nSenha: %2$s
+notif_drive_title|O celular está funcionando como unidade de rede
+notif_drive_login|Usuário: %1$s · senha: %2$s
+notif_turn_off|Desativar
+web_custom_password|Senha própria
+web_custom_password_desc|Uma senha fixa em vez de uma nova a cada ativação
+web_password_rules|Pelo menos 4 caracteres, sem espaços
+web_access_running_help_custom|Você está usando uma senha própria. Desative o Web Access quando terminar.
+web_tile|Configurações rápidas
+web_tile_help|O bloco "Web Access" no painel de notificações ativa e desativa o Web Access com um toque. Toque e segure o bloco para abrir esta tela.
+web_tile_add|Adicionar bloco às configurações rápidas
+web_tile_already|O bloco já foi adicionado
+tile_on|Ativado
+tile_off|Desativado
+intro_tagline|Seus arquivos, em qualquer lugar
+intro_every_launch|Animação de abertura
+intro_every_launch_desc|Mostrar a intro sempre que o app for aberto do zero
+onboarding_files_title|Acesso aos arquivos
+onboarding_files_text|O Pliko precisa de acesso a todos os arquivos para mostrá-los, copiá-los, movê-los e organizá-los. Nas configurações, ative "Permitir acesso para gerenciar todos os arquivos".
+onboarding_notifications_title|Notificações
+onboarding_notifications_text|Mostraremos o progresso das cópias e movimentações, além do endereço e da senha enquanto o Web Access ou a unidade de rede estiverem ativos.
+onboarding_allow|Permitir
+onboarding_not_now|Agora não
+whats_new|Novidades
+whats_new_title|Novidades
+whats_new_version|Versão %1$s
+whats_new_close|Vamos lá
+cache_clear|Limpar cache
+cache_auto_desc|Arquivos temporários antigos são excluídos sozinhos uma vez por semana, quando o celular está carregando e sem uso
+cache_cleared|%1$s liberados
+usb_drive|Unidade USB
+volume_manage|Gerenciar mídia
+volume_unreadable|Não é possível ler: formato incompatível ou mídia danificada
+volume_format|Formatar
+volume_removed|Desconectado
+volume_connected|Conectado
+volume_open|Abrir
+volume_eject|Ejetar com segurança
+volume_eject_desc|Depois de ejetar, você pode remover a mídia com segurança
+volume_eject_system|Escolha a mídia e toque em "Ejetar"
+volume_ejecting|Ejetando…
+volume_ejected|Mídia ejetada. Você já pode removê-la.
+volume_not_found|Mídia não encontrada
+volume_failed|Falhou: %1$s
+volume_format_title|Formatação
+volume_format_none|Sem root ou Shizuku, o Android não deixa apps formatarem mídias. Você pode fazer isso nas configurações de armazenamento do celular: escolha o cartão ou a unidade USB e depois ⋮ → Formatar. O sistema escolhe FAT32 (até 32 GB) ou exFAT. Com o Shizuku você formata direto pelo Pliko, e com root também pode escolher o sistema de arquivos.
+volume_format_shizuku|Com o Shizuku, quem formata é o Android: FAT32 para mídias de até 32 GB, exFAT para as maiores. Escolher outro sistema de arquivos (NTFS, ext4) requer root.
+volume_format_root|Com root você pode escolher o sistema de arquivos. A lista mostra os que seu celular consegue criar.
+volume_open_settings|Abrir configurações de armazenamento
+volume_fs_auto|Automático
+volume_label|Nome da mídia
+volume_format_button|Formatar
+volume_format_confirm_title|Formatar "%1$s"?
+volume_format_confirm_text|Todos os arquivos da mídia serão excluídos permanentemente. Sistema de arquivos: %1$s.
+volume_formatting|Formatando…
+volume_formatted|Formatado
+volume_attached|Conectado: %1$s
+fs_hint_auto|Como nas configurações do Android: FAT32 até 32 GB, exFAT acima disso. Funciona em celulares, computadores e TVs.
+fs_hint_fat32|Funciona em todo lugar, mas cada arquivo pode ter no máximo 4 GB.
+fs_hint_exfat|O melhor para pen drives e cartões: arquivos grandes, funciona no Windows, macOS, Linux e na maioria dos celulares.
+fs_hint_ntfs|Para Windows. Muitos celulares Android não leem NTFS sem apps extras.
+fs_hint_ext4|Para Linux. Windows, macOS e Android não o leem como mídia comum.
+cleaner_title|Excluir fotos
+cleaner_review_title|Para excluir
+cleaner_progress|%1$d de %2$d · para excluir: %3$d
+cleaner_finish|Concluir
+cleaner_no_photos|Nenhuma foto
+cleaner_keep|MANTER
+cleaner_delete|EXCLUIR
+cleaner_nothing|Nenhuma foto selecionada para exclusão
+cleaner_review_hint|Toque para manter. Toque e segure para ver inteira. Os selecionados vão para a lixeira (Excluídos recentemente), de onde podem ser restaurados por %1$s.
+cleaner_selected|Selecionado para exclusão
+cleaner_unselected|Fica
+cleaner_trash_button|Mover para a lixeira (%1$d, %2$s)
+cleaner_moved|Movidos para a lixeira: %1$d
+update_title|Atualização disponível
+update_size|Tamanho: %1$s
+update_no_notes|Esta versão não tem notas de alterações.
+update_downloading_label|Baixando atualização
+cleaner_title_videos|Excluir vídeos
+cleaner_no_videos|Nenhum vídeo
+cleaner_nothing_videos|Nenhum vídeo selecionado para exclusão
+cleaner_tap_hint|Toque em uma foto para vê-la inteira
+cleaner_tap_hint_video|Toque em um vídeo para reproduzi-lo
+anim_section|Animações
+anim_enabled|Animações
+anim_style|Estilo de animação
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Entrada suave com um leve zoom.
+anim_slide_desc|A página inteira desliza para o lado, como ao virar folhas (padrão).
+anim_zoom_desc|A nova tela cresce a partir do centro, a anterior se afasta.
+anim_lift_desc|A tela sobe suavemente de baixo.
+anim_classic_desc|Uma transição simples, como nas versões anteriores.
+anim_speed|Velocidade das animações
+anim_speed_value|×%1$s
+anim_slower|Mais lenta
+anim_faster|Mais rápida
+editor_mode_view|Visualizar
+editor_mode_edit|Editar
+game_taps_left|mais %1$d…
+game_title|Invasão de arquivos
+game_how|Arquivos e pastas estão atacando! Deslize o dedo para pilotar a nave do Pliko. Enquanto o dedo estiver na tela, a nave atira.
+game_start|Começar
+game_over|Fim de jogo
+game_final|Pontuação: %1$d
+game_again|Jogar de novo
+game_level_clear|Nível %1$d
+game_score|Pontos %1$d
+game_level_best|Nível %1$d · recorde %2$d
+game_sound|Som
+crash_title|O Pliko fechou inesperadamente
+crash_text|Desculpe! Os detalhes do erro vão ajudar a corrigi-lo. Você pode copiá-los ou compartilhá-los diretamente.
+crash_copy|Copiar
+crash_share|Compartilhar
+shizuku_start_first|Inicie o Shizuku e volte ao Pliko. O botão será ativado sozinho quando o Shizuku der permissão.
+archive_format|Formato
+op_background|Em segundo plano
+network_drive_tile_label|Unidade de rede
+drive_tile|Configurações rápidas
+drive_tile_help|O bloco "Unidade de rede" no painel de notificações ativa e desativa a unidade de rede com um toque. Toque e segure o bloco para abrir esta tela.
+home|Tela inicial
+trash_days_title|Excluir da lixeira permanentemente após
+drop_title|Mover ou copiar?
+drop_message|%1$s para a pasta "%2$s"
+web_idle_stopped|Web Access desativado após 2 horas sem uso
+battery_section|Economia de bateria
+server_power_saving|Web Access e unidade de rede econômicos
+server_power_saving_desc|Potência máxima do Wi-Fi só durante a transferência de arquivos, modo normal no intervalo
+web_auto_off|Desativar o Web Access após 2 horas
+web_auto_off_desc|Quando ninguém o usa por 2 horas
+sync_only_charging|Sincronizar só durante o carregamento
+sync_only_charging_desc|A sincronização automática espera até o celular estar no carregador. "Sincronizar agora" funciona sempre
+items_count#one|%d item
+items_count#many|%d itens
+items_count#other|%d itens
+days_value#one|%d dia
+days_value#many|%d dias
+days_value#other|%d dias
+days_after#one|%d dia
+days_after#many|%d dias
+days_after#other|%d dias
+days_during#one|%d dia
+days_during#many|%d dias
+days_during#other|%d dias
+language|Idioma
+language_system|Idioma do sistema
+language_system_desc|Segue o idioma do celular
+oauth_done|Login feito. Você pode voltar ao Pliko.
+oauth_failed|Falha no login. Volte ao Pliko e tente novamente.
+trash_emptying|Esvaziando a lixeira

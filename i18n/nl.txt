@@ -1,0 +1,578 @@
+tab_files|Bestanden
+tab_recent|Recent
+tab_tags|Labels
+search|Zoeken
+settings|Instellingen
+cancel|Annuleren
+ok|OK
+save|Opslaan
+create|Maken
+delete|Verwijderen
+more|Meer
+back|Terug
+close|Sluiten
+soon|Binnenkort
+soon_toast|Deze functie komt in een volgende versie
+device_storage|Apparaatopslag
+sd_card|SD-kaart
+usb_storage|USB-opslag
+cat_photos|Foto's
+cat_videos|Video's
+cat_audio|Audio
+cat_documents|Documenten
+cat_apk|APK
+cat_archives|Archieven
+sources|Bronnen
+src_downloads|Downloads
+src_bluetooth|Bluetooth
+private_safe|Privékluis
+recently_deleted|Recent verwijderd
+locations|Locaties
+network|Netwerk
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Cloud
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|Systeem
+system_files_desc|Systeembestanden (alleen-lezen)
+system_root|Systeem (Root)
+system_root_desc|Toegang en bewerken met root
+web_access|Web Access
+web_access_desc|Bewerk telefoonbestanden in de browser op je pc
+items_total|%1$s in totaal
+sort_date|Wijzigingsdatum
+sort_size|Grootte
+sort_name|Bestandsnaam
+sort_type|Type
+menu_edit|Bewerken
+menu_new_folder|Nieuwe map
+menu_split_view|Gesplitste weergave
+menu_close_split|Gesplitste weergave sluiten
+grid_view|Rasterweergave
+list_view|Lijstweergave
+selected_count|%1$d geselecteerd
+select_items|Items selecteren
+select_all|Alles selecteren
+act_share|Delen
+act_tag|Label
+act_move|Verplaatsen
+act_copy|Kopiëren
+act_delete|Verwijderen
+act_more|Meer
+act_rename|Naam wijzigen
+act_details|Details
+act_open_with|Openen met
+act_copy_other|Kopiëren naar ander paneel
+act_move_other|Verplaatsen naar ander paneel
+paste_here|Hier plakken
+move_here|Hierheen verplaatsen
+clipboard_copy|Kopiëren: %1$d items
+clipboard_move|Verplaatsen: %1$d items
+empty_folder|Geen bestanden
+access_denied|Geen toegang tot deze map
+folder_name|Mapnaam
+file_name|Bestandsnaam
+rename_title|Naam wijzigen
+name_empty|De naam mag niet leeg zijn
+name_illegal|De naam mag deze tekens niet bevatten: / \\ : * ? \" < > |
+name_too_long|De naam is te lang
+name_exists|Er bestaat al een item met deze naam
+delete_title_one|"%1$s" verwijderen?
+delete_title_many|%1$d items verwijderen?
+delete_message|Dit kan niet ongedaan worden gemaakt.
+conflict_title|"%1$s" bestaat al
+conflict_replace|Vervangen
+conflict_keep_both|Beide behouden
+conflict_skip|Overslaan
+conflict_apply_all|Toepassen op alle conflicten
+copying|Kopiëren…
+moving|Verplaatsen…
+deleting|Verwijderen…
+done_copy|Geplakt
+done_move|Verplaatst
+done_delete|Verwijderd
+op_failed|Mislukt: %1$s
+op_invalid_target|Een map kan niet in zijn eigen submap worden geplakt
+no_app_to_open|Geen app kan dit bestand openen
+details_name|Naam
+details_location|Locatie
+details_size|Grootte
+details_date|Datum
+details_items|Items
+search_hint|Zoeken in deze map en submappen
+search_no_results|Geen resultaten
+searching|Zoeken…
+active_pane|Actief paneel
+today|Vandaag
+yesterday|Gisteren
+no_recent|Geen recente bestanden
+recent_hint|Bestanden die in de afgelopen 30 dagen zijn toegevoegd, verschijnen hier.
+just_now|Zojuist
+minutes_ago|%1$d min geleden
+hours_ago|%1$d uur geleden
+tag_important|Belangrijk
+tag_work|Werk
+tag_study|Studie
+tag_private|Privé
+new_tag|Nieuw label
+tag_name|Labelnaam
+add_to_tag|Aan label toevoegen
+tag_added|Toegevoegd aan "%1$s"
+tag_empty|Selecteer bestanden en kies "Label" om ze hier toe te voegen.
+tag_remove_file|Uit label verwijderen
+tag_delete|Label verwijderen
+tag_rename|Naam van label wijzigen
+tag_pin|Vastzetten
+tag_unpin|Losmaken
+show_hidden|Verborgen bestanden tonen
+show_safe_shortcut|Snelkoppeling naar privékluis tonen
+appearance|Weergave
+accent_color|Accentkleur
+custom_color|Eigen kleur
+theme|Thema
+theme_system|Systeem
+theme_light|Licht
+theme_dark|Donker
+advanced_access|Geavanceerde toegang
+shizuku|Shizuku
+shizuku_desc|Toegang tot de hele Android-map (data, obb, media) met bewerken
+root_access|Root
+root_desc|Volledige toegang tot systeembestanden en de hele Android-map (data, obb, media), ook bewerken
+updates|Updates
+check_updates|Controleren op updates
+auto_check_updates|Eén keer per week automatisch controleren
+version|Versie
+about|Over Pliko
+about_text|Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub.
+open_github|Openen op GitHub
+update_checking|Controleren…
+update_latest|Je hebt de nieuwste versie
+update_available|Versie %1$s is beschikbaar
+update_download|Downloaden en installeren
+update_later|Later
+update_downloading|Downloaden… %1$d%%
+update_error|Kan niet controleren op updates
+update_no_apk|Deze release bevat geen APK-bestand
+update_allow_install|Sta Pliko toe apps te installeren en probeer het opnieuw.
+perm_title|Toegang tot alle bestanden
+perm_text|Pliko heeft de toestemming "Toegang tot alle bestanden" nodig om bestanden op je telefoon te tonen, kopiëren, verplaatsen en verwijderen.
+perm_button|Naar instellingen
+storage|Opslag
+storage_free|%1$s vrij van %2$s
+add_server|Server toevoegen
+add_cloud|Cloudaccount toevoegen
+delete_message_trash|De items gaan naar "Recent verwijderd" en worden na %1$s definitief verwijderd.
+done_trash|Verplaatst naar "Recent verwijderd"
+show_password|Wachtwoord tonen
+password|Wachtwoord
+password_optional|Wachtwoord (optioneel)
+archive_password_title|Archief met wachtwoord
+archive_password_message|Voer het wachtwoord voor "%1$s" in.
+archive_wrong_password|Onjuist wachtwoord
+archive_error|Kan archief niet openen: %1$s
+compress_title|Comprimeren
+compress|Comprimeren
+archive_name|Archiefnaam
+with_password_support|(met wachtwoord)
+extract|Uitpakken
+extract_all|Alles uitpakken
+extract_title|"%1$s" uitpakken
+extract_to_folder|Naar map "%1$s"
+extract_here|Hier (huidige map)
+extract_pick|Map kiezen…
+extracting|Uitpakken
+compressing|Comprimeren
+downloading|Downloaden
+done_extract|Uitgepakt
+done_compress|"%1$s" gemaakt
+remote_saved|Wijzigingen in "%1$s" opgeslagen
+moving_to_vault|Naar de kluis verplaatsen
+done_vault|Verplaatst naar de privékluis
+edit|Bewerken
+move|Verplaatsen
+copy|Kopiëren
+copied|Gekopieerd
+saved|Opgeslagen
+stop|Stoppen
+options|Opties
+address|Adres
+tools|Hulpmiddelen
+files_section|Bestanden
+network_section|Netwerk en servers
+load_failed|Laden mislukt
+no_subfolders|Geen submappen
+pick_this_folder|Deze map kiezen
+location_unavailable|Deze locatie is niet beschikbaar
+change_location|Locatie wijzigen
+choose_location|Locatie kiezen
+no_browser|Geen browser om de inlogpagina te openen
+no_wifi|Geen wifi-verbinding. Verbind de telefoon met hetzelfde netwerk als de computer.
+port_invalid|Ongeldige instellingen (poorten 1024–65535, verschillend van elkaar)
+archive_error_open|Kan het bestand niet openen
+delete_forever|Definitief verwijderen
+shizuku_hint|Deze map heeft Shizuku nodig. Tik om het in te stellen.
+shizuku_not_installed|Shizuku is niet geïnstalleerd · tik om te downloaden
+shizuku_not_running|Shizuku draait niet · tik om Shizuku te openen
+shizuku_no_permission|Geen toestemming · tik om toe te staan
+shizuku_ready|Shizuku gereed
+root_checking|controleren…
+root_unavailable|Geen roottoegang (su) of toestemming geweigerd
+root_off|uit
+root_enable_first|Schakel eerst roottoegang in bij de instellingen
+discovered_servers|Gevonden in het netwerk
+discovery_searching|Zoeken naar servers in het wifi-netwerk…
+discovery_none|Geen servers gevonden. Je kunt het adres handmatig invoeren.
+discovery_rescan|Opnieuw zoeken
+network_empty|Geen servers
+network_help|Voeg een SMB- (Windows, NAS), FTP-, SFTP- of WebDAV-server toe om de bestanden te bekijken zoals je telefoonopslag.
+edit_server|Server bewerken
+server_type|Type
+server_host|Serveradres
+server_host_missing|Voer het serveradres in
+server_port|Poort
+server_name|Naam (optioneel)
+server_path|Startmap
+server_share_path|Share en map
+server_share_help|Bijv. /Openbaar. Laat "/" staan om de lijst met shares te zien.
+server_anonymous|Anoniem inloggen (gast)
+server_user|Gebruiker
+server_domain|Domein / werkgroep (optioneel)
+server_private_key|Privésleutel (optioneel)
+server_private_key_help|Plak de sleutel in PEM- / OpenSSH-indeling. Het wachtwoord hierboven ontgrendelt de sleutel als die versleuteld is.
+server_encoding|Codering van namen
+server_active_mode|Actieve modus
+server_implicit_tls|Impliciete TLS (poort 990)
+server_test|Verbinding testen
+server_testing|Verbinden…
+server_test_ok|Verbonden. Items in map: %1$d
+server_test_failed|Verbindingsfout: %1$s
+server_delete_title|"%1$s" verwijderen?
+server_delete_message|De opgeslagen server wordt uit Pliko verwijderd. De bestanden op de server blijven ongewijzigd.
+cloud_accounts|Accounts
+cloud_needs_key|Vereist een app-sleutel
+cloud_waiting|Log in via de browser…
+cloud_waiting_help|Na het inloggen en toestaan van toegang ga je automatisch terug naar Pliko.
+cloud_added|"%1$s" toegevoegd
+cloud_signin_failed|Inloggen mislukt: %1$s
+cloud_port_busy|Poort 53682 wordt door een andere app gebruikt. Sluit die app en probeer het opnieuw.
+cloud_quota|%1$s van %2$s gebruikt
+cloud_remove|Uitloggen en verwijderen
+cloud_remove_title|Account "%1$s" verwijderen?
+cloud_remove_message|Pliko vergeet de inloggegevens. Bestanden in de cloud blijven ongewijzigd.
+cloud_key_missing_title|Geen %1$s-app-sleutel
+cloud_key_missing_message|Deze versie heeft geen ingebouwde sleutel voor deze dienst. Voer je eigen sleutel in bij "Cloud-app-sleutels".
+cloud_keys|Cloud-app-sleutels
+cloud_keys_desc|Je eigen Dropbox-, Google- en Microsoft-ID's
+cloud_keys_help|Dropbox, Google Drive en OneDrive vereisen een geregistreerde app. Maak die aan in de ontwikkelaarsconsole van de dienst en voeg het doorstuuradres %1$s toe. Leeg veld = sleutel ingebouwd in de app.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|ingebouwd
+cloud_server_url|Serveradres
+cloud_owncloud_help|Voor Nextcloud kun je het beste een app-wachtwoord gebruiken (Instellingen → Beveiliging).
+cloud_connect|Verbinden
+trash_help|Items worden na %1$s definitief verwijderd. Je kunt dit wijzigen in Instellingen.
+trash_none|Geen recent verwijderde items
+trash_empty|Legen
+trash_empty_confirm|Alle items definitief verwijderen? Dit kan niet ongedaan worden gemaakt.
+trash_restore|Terugzetten
+trash_restored|Teruggezet
+trash_deleted|Definitief verwijderd
+trash_setting|Verwijderde bestanden naar "Recent verwijderd" verplaatsen
+trash_days_left#one|%1$d dag
+trash_days_left#other|%1$d dagen
+trash_delete_confirm#one|%1$d item definitief verwijderen? Dit kan niet ongedaan worden gemaakt.
+trash_delete_confirm#other|%1$d items definitief verwijderen? Dit kan niet ongedaan worden gemaakt.
+move_to_vault|Naar de kluis verplaatsen
+move_to_vault_message|De bestanden worden versleuteld en verborgen in de privékluis. Je ziet ze pas weer na het ontgrendelen van de kluis.
+vault_setup_first|Maak eerst de privékluis aan
+vault_setup_intro|De privékluis versleutelt bestanden (AES-256) en verbergt ze voor andere apps.
+vault_setup_warning|Onthoud het wachtwoord. Zonder wachtwoord kunnen bestanden in de kluis niet worden hersteld.
+vault_password|Kluiswachtwoord
+vault_password_repeat|Herhaal wachtwoord
+vault_password_short|Minstens 4 tekens
+vault_password_mismatch|De wachtwoorden komen niet overeen
+vault_hint|Hint (optioneel)
+vault_create|Kluis maken
+vault_creating|Maken…
+vault_enter_password|Voer het wachtwoord in om de kluis te openen
+vault_wrong_password|Onjuist wachtwoord.
+vault_hint_is|Hint: %1$s
+vault_unlock|Openen
+vault_use_fingerprint|Vingerafdruk gebruiken
+vault_bio_failed|Ontgrendelen met vingerafdruk mislukt
+vault_all|Alles
+vault_other|Overig
+vault_add|Bestanden toevoegen
+vault_added_copies|Er zijn kopieën aan de kluis toegevoegd. De originelen staan nog op hun plek.
+vault_lock|Vergrendelen
+vault_empty|De kluis is leeg
+vault_empty_help|Selecteer bestanden in een willekeurige map en kies ⋮ → "Naar de kluis verplaatsen".
+vault_open_failed|Kan het bestand niet openen
+vault_move_out|Uit de kluis halen
+vault_moved_out|Uit de kluis gehaald
+vault_delete_confirm|Geselecteerde bestanden (%1$d) definitief verwijderen? Dit kan niet ongedaan worden gemaakt.
+vault_fingerprint_on|Ontgrendelen met vingerafdruk
+vault_fingerprint_off|Vingerafdruk uitschakelen
+vault_fingerprint_enabled|Ontgrendelen met vingerafdruk ingeschakeld
+vault_change_password|Wachtwoord wijzigen
+vault_old_password|Huidig wachtwoord
+vault_new_password|Nieuw wachtwoord
+vault_password_changed|Wachtwoord gewijzigd
+vault_destroy|Kluis verwijderen
+vault_destroy_message|De kluis en alle versleutelde bestanden erin worden definitief verwijderd.
+web_access_help|Deelt de bestanden van je telefoon op een pagina die je opent in de browser van een computer in hetzelfde wifi-netwerk. Je kunt bestanden bekijken, downloaden, uploaden en bewerken.
+web_access_enable|Web Access inschakelen
+web_access_open_on_pc|Openen op de computer
+web_access_running_help|Het wachtwoord verandert bij elke keer inschakelen. Schakel Web Access uit als je klaar bent.
+server_start_failed|Kan de server niet starten: %1$s
+server_notification_title|Pliko deelt bestanden in het netwerk
+server_channel|Bestandsserver
+network_drive|Telefoon als netwerkschijf
+network_drive_desc|Toegang tot telefoonopslag via WebDAV en FTP
+network_drive_help|Een computer in hetzelfde wifi-netwerk ziet de telefoonopslag als netwerkschijf.
+network_drive_enable|Telefoonopslag delen
+network_drive_connect|Verbinden vanaf een computer
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|WebDAV-poort
+network_drive_ftp_port|FTP-poort
+network_drive_readonly|Alleen-lezen
+network_drive_new_password|Nieuw wachtwoord genereren
+network_drive_windows|Windows: Verkenner → Deze pc → Netwerkverbinding maken → voer het WebDAV-adres in. Linux: typ dav://adres in de bestandsbeheerder. Of gebruik een willekeurige FTP-client.
+network_drive_smb_note|Delen via SMB is niet mogelijk zonder root (Windows heeft poort 445 nodig en Android laat gewone apps die niet openen). WebDAV werkt op een vergelijkbare manier in Windows Verkenner.
+sync|Mappen synchroniseren
+sync_desc|Automatische kopie van een map naar een server of de cloud
+sync_help|Pliko synchroniseert een map op de telefoon met een map op een server of in de cloud, ook op de achtergrond.
+sync_empty|Geen synchronisaties
+sync_add|Nieuwe synchronisatie
+sync_edit|Synchronisatie bewerken
+sync_name|Naam
+sync_folders|Mappen
+sync_local_folder|Map op de telefoon
+sync_remote_folder|Map op de server / in de cloud
+sync_choose|Kiezen…
+sync_pick_local|Map op de telefoon
+sync_pick_remote|Doelmap
+sync_local_only|Kies een map in de telefoonopslag
+sync_remote_only|Kies een map op een netwerkserver of in de cloud
+sync_direction|Richting
+sync_upload|Telefoon → server
+sync_download|Server → telefoon
+sync_two_way|Tweerichtings
+sync_upload_help|Nieuwe en gewijzigde bestanden van de telefoon worden naar de server geüpload.
+sync_download_help|Nieuwe en gewijzigde bestanden van de server worden naar de telefoon gedownload.
+sync_two_way_help|Wijzigingen en verwijderingen aan beide kanten worden overgenomen. Als een bestand op beide plekken verandert, wordt de oudere versie opgeslagen als "(conflict)".
+sync_interval|Hoe vaak
+sync_manual|Handmatig
+sync_wifi_only|Alleen via wifi
+sync_delete_extras|Bestanden verwijderen die niet in de bron staan
+sync_delete_extras_help|De doelmap wordt een exacte kopie van de bron
+sync_enabled|Aan
+sync_now|Nu synchroniseren
+sync_pause|Pauzeren
+sync_resume|Hervatten
+sync_paused|gepauzeerd
+sync_running|Synchroniseren…
+sync_never|Nog niet gesynchroniseerd
+sync_result_ok|%1$s: %2$d geüpload, %3$d gedownload, %4$d verwijderd
+sync_result_error|%1$s: fout (%2$s)
+sync_conflicts|conflicten: %1$d
+sync_errors|fouten: %1$d
+sync_delete_title|"%1$s" verwijderen?
+sync_delete_message|De synchronisatie wordt verwijderd. Bestanden in beide mappen blijven ongewijzigd.
+storage_analysis|Opslaganalyse
+storage_analysis_desc|Wat ruimte inneemt, grootste bestanden, duplicaten
+analysis_help|Pliko controleert alle interne opslag en laat zien wat de meeste ruimte inneemt.
+analysis_start|Analyseren
+analysis_scanning|Gecontroleerde bestanden: %1$d
+analysis_rescan|Opnieuw analyseren
+analysis_files|bestanden: %1$d
+analysis_text|Tekst
+analysis_top_folders|Grootste mappen
+analysis_largest|Grootste bestanden
+analysis_duplicates|Duplicaten
+analysis_dup_help|Zoekt bestanden met identieke inhoud (vergelijkt SHA-256-controlesommen).
+analysis_dup_find|Duplicaten zoeken
+analysis_dup_checking|Bestanden vergelijken…
+analysis_dup_none|Geen duplicaten gevonden
+analysis_dup_summary|Duplicaatgroepen: %1$d · %2$s vrij te maken. Alle kopieën behalve de oudste zijn geselecteerd.
+analysis_dup_delete|Geselecteerde verwijderen (%1$d, %2$s)
+analysis_dup_deleted|Verwijderd: %1$d
+editor_unavailable|De locatie is niet beschikbaar
+editor_saved|Opgeslagen
+editor_save_failed|Opslaan mislukt: %1$s
+editor_not_found|Niet gevonden
+editor_find|Zoeken in bestand
+editor_prev|Vorige
+editor_next|Volgende
+editor_read_only|alleen-lezen
+editor_undo|Ongedaan maken
+editor_view|Leesmodus
+editor_edit|Bewerken
+editor_preview|Markdown-voorbeeld
+editor_source|Brontekst tonen
+editor_wrap|Regels omlopen
+editor_no_wrap|Regels niet omlopen
+editor_font_bigger|Groter lettertype
+editor_font_smaller|Kleiner lettertype
+editor_open_failed|Kan het bestand niet openen: %1$s
+editor_too_big|Het bestand is groot (meer dan 1 MB) en is daarom alleen-lezen geopend.
+editor_truncated|Het bestand is erg groot: de eerste 8 MB worden getoond, alleen-lezen.
+editor_unsaved_title|Wijzigingen opslaan?
+editor_unsaved_text|Het bestand heeft niet-opgeslagen wijzigingen.
+editor_discard|Negeren
+transfer_channel|Kopiëren en verplaatsen
+transfer_done_channel|Voltooide bestandsbewerkingen
+transfer_notifications|Meldingen over bestandsbewerkingen
+transfer_notifications_desc|Voortgang van kopiëren, verplaatsen, inpakken en uitpakken in de meldingenbalk
+notif_web_title|Web Access staat aan
+notif_web_text|Adres: %1$s\nWachtwoord: %2$s
+notif_drive_title|Telefoon werkt als netwerkschijf
+notif_drive_login|Gebruiker: %1$s · wachtwoord: %2$s
+notif_turn_off|Uitschakelen
+web_custom_password|Eigen wachtwoord
+web_custom_password_desc|Een vast wachtwoord in plaats van elke keer een nieuw
+web_password_rules|Minstens 4 tekens, geen spaties
+web_access_running_help_custom|Je gebruikt een eigen wachtwoord. Schakel Web Access uit als je klaar bent.
+web_tile|Snelle instellingen
+web_tile_help|De tegel "Web Access" in het meldingenpaneel schakelt Web Access met één tik in en uit. Houd de tegel ingedrukt om dit scherm te openen.
+web_tile_add|Tegel aan snelle instellingen toevoegen
+web_tile_already|De tegel is al toegevoegd
+tile_on|Aan
+tile_off|Uit
+intro_tagline|Je bestanden, overal
+intro_every_launch|Startanimatie
+intro_every_launch_desc|De intro tonen telkens als de app opnieuw start
+onboarding_files_title|Toegang tot bestanden
+onboarding_files_text|Pliko heeft toegang tot alle bestanden nodig om ze te tonen, kopiëren, verplaatsen en ordenen. Schakel in de instellingen "Toegang tot beheer van alle bestanden toestaan" in.
+onboarding_notifications_title|Meldingen
+onboarding_notifications_text|We tonen de voortgang van kopiëren en verplaatsen, en het adres en wachtwoord zolang Web Access of de netwerkschijf aan staat.
+onboarding_allow|Toestaan
+onboarding_not_now|Niet nu
+whats_new|Wat is er nieuw
+whats_new_title|Wat is er nieuw
+whats_new_version|Versie %1$s
+whats_new_close|Aan de slag
+cache_clear|Cache wissen
+cache_auto_desc|Oude tijdelijke bestanden worden één keer per week automatisch verwijderd als de telefoon oplaadt en niet in gebruik is
+cache_cleared|%1$s vrijgemaakt
+usb_drive|USB-schijf
+volume_manage|Opslagmedium beheren
+volume_unreadable|Kan niet lezen: niet-ondersteunde indeling of beschadigd medium
+volume_format|Formatteren
+volume_removed|Losgekoppeld
+volume_connected|Verbonden
+volume_open|Openen
+volume_eject|Veilig uitwerpen
+volume_eject_desc|Na het uitwerpen kun je het medium veilig verwijderen
+volume_eject_system|Kies het medium en tik op "Uitwerpen"
+volume_ejecting|Uitwerpen…
+volume_ejected|Medium uitgeworpen. Je kunt het verwijderen.
+volume_not_found|Medium niet gevonden
+volume_failed|Mislukt: %1$s
+volume_format_title|Formatteren
+volume_format_none|Zonder root of Shizuku laat Android apps geen opslagmedia formatteren. Je kunt dit doen in de opslaginstellingen van je telefoon: kies de kaart of USB-schijf en daarna ⋮ → Formatteren. Het systeem kiest FAT32 (tot 32 GB) of exFAT. Met Shizuku formatteer je direct vanuit Pliko en met root kun je ook het bestandssysteem kiezen.
+volume_format_shizuku|Met Shizuku formatteert Android zelf: FAT32 voor media tot 32 GB, exFAT voor grotere. Een ander bestandssysteem (NTFS, ext4) kiezen vereist root.
+volume_format_root|Met root kun je het bestandssysteem kiezen. De lijst toont de systemen die je telefoon kan maken.
+volume_open_settings|Opslaginstellingen openen
+volume_fs_auto|Automatisch
+volume_label|Naam van het medium
+volume_format_button|Formatteren
+volume_format_confirm_title|"%1$s" formatteren?
+volume_format_confirm_text|Alle bestanden op het medium worden definitief verwijderd. Bestandssysteem: %1$s.
+volume_formatting|Formatteren…
+volume_formatted|Geformatteerd
+volume_attached|Verbonden: %1$s
+fs_hint_auto|Zoals in de Android-instellingen: FAT32 tot 32 GB, daarboven exFAT. Werkt op telefoons, computers en tv's.
+fs_hint_fat32|Werkt overal, maar een enkel bestand mag maximaal 4 GB zijn.
+fs_hint_exfat|Het beste voor usb-sticks en kaarten: grote bestanden, werkt op Windows, macOS, Linux en de meeste telefoons.
+fs_hint_ntfs|Voor Windows. Veel Android-telefoons kunnen NTFS niet lezen zonder extra apps.
+fs_hint_ext4|Voor Linux. Windows, macOS en Android lezen het niet als normaal medium.
+cleaner_title|Foto's verwijderen
+cleaner_review_title|Te verwijderen
+cleaner_progress|%1$d van %2$d · te verwijderen: %3$d
+cleaner_finish|Klaar
+cleaner_no_photos|Geen foto's
+cleaner_keep|HOUDEN
+cleaner_delete|VERWIJDEREN
+cleaner_nothing|Geen foto's geselecteerd om te verwijderen
+cleaner_review_hint|Tik om te houden. Houd ingedrukt om volledig te bekijken. Geselecteerde items gaan naar de prullenbak (Recent verwijderd), waar ze %1$s lang kunnen worden teruggezet.
+cleaner_selected|Geselecteerd om te verwijderen
+cleaner_unselected|Blijft
+cleaner_trash_button|Naar prullenbak (%1$d, %2$s)
+cleaner_moved|Naar prullenbak verplaatst: %1$d
+update_title|Update beschikbaar
+update_size|Grootte: %1$s
+update_no_notes|Deze release heeft geen wijzigingsnotities.
+update_downloading_label|Update downloaden
+cleaner_title_videos|Video's verwijderen
+cleaner_no_videos|Geen video's
+cleaner_nothing_videos|Geen video's geselecteerd om te verwijderen
+cleaner_tap_hint|Tik op een foto om hem volledig te zien
+cleaner_tap_hint_video|Tik op een video om hem af te spelen
+anim_section|Animaties
+anim_enabled|Animaties
+anim_style|Animatiestijl
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Vloeiend inschuiven met een lichte zoom.
+anim_slide_desc|De hele pagina schuift opzij, zoals bladzijden omslaan (standaard).
+anim_zoom_desc|Het nieuwe scherm groeit vanuit het midden, het vorige verdwijnt naar achteren.
+anim_lift_desc|Het scherm komt zachtjes van onderen omhoog.
+anim_classic_desc|Een eenvoudige overvloeier, zoals in eerdere versies.
+anim_speed|Animatiesnelheid
+anim_speed_value|×%1$s
+anim_slower|Langzamer
+anim_faster|Sneller
+editor_mode_view|Bekijken
+editor_mode_edit|Bewerken
+game_taps_left|nog %1$d…
+game_title|Bestandsinvasie
+game_how|Bestanden en mappen vallen aan! Veeg met je vinger om het Pliko-schip te besturen. Zolang je vinger op het scherm blijft, schiet het schip.
+game_start|Start
+game_over|Game over
+game_final|Score: %1$d
+game_again|Opnieuw spelen
+game_level_clear|Level %1$d
+game_score|Score %1$d
+game_level_best|Level %1$d · record %2$d
+game_sound|Geluid
+crash_title|Pliko is onverwacht gesloten
+crash_text|Sorry! De foutdetails helpen om het probleem op te lossen. Je kunt ze kopiëren of direct delen.
+crash_copy|Kopiëren
+crash_share|Delen
+shizuku_start_first|Start Shizuku en ga terug naar Pliko. De schakelaar gaat vanzelf aan zodra Shizuku toestemming geeft.
+archive_format|Indeling
+op_background|Op de achtergrond
+network_drive_tile_label|Netwerkschijf
+drive_tile|Snelle instellingen
+drive_tile_help|De tegel "Netwerkschijf" in het meldingenpaneel schakelt de netwerkschijf met één tik in en uit. Houd de tegel ingedrukt om dit scherm te openen.
+home|Startscherm
+trash_days_title|Definitief uit prullenbak verwijderen na
+drop_title|Verplaatsen of kopiëren?
+drop_message|%1$s naar map "%2$s"
+web_idle_stopped|Web Access uitgeschakeld na 2 uur zonder gebruik
+battery_section|Batterijbesparing
+server_power_saving|Zuinige Web Access en netwerkschijf
+server_power_saving_desc|Volledig wifi-vermogen alleen tijdens bestandsoverdracht, daartussen normale modus
+web_auto_off|Web Access na 2 uur uitschakelen
+web_auto_off_desc|Als niemand het 2 uur lang gebruikt
+sync_only_charging|Alleen synchroniseren tijdens opladen
+sync_only_charging_desc|Automatische mapsynchronisatie wacht tot de telefoon aan de lader ligt. Handmatig "Nu synchroniseren" werkt altijd
+items_count#one|%d item
+items_count#other|%d items
+days_value#one|%d dag
+days_value#other|%d dagen
+days_after#one|%d dag
+days_after#other|%d dagen
+days_during#one|%d dag
+days_during#other|%d dagen
+language|Taal
+language_system|Systeemtaal
+language_system_desc|Volgt de taal van de telefoon
+oauth_done|Ingelogd. Je kunt teruggaan naar Pliko.
+oauth_failed|Inloggen mislukt. Ga terug naar Pliko en probeer het opnieuw.
+trash_emptying|Prullenbak legen
