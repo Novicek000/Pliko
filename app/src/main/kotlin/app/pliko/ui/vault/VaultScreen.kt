@@ -227,7 +227,9 @@ private fun VaultUnlock() {
             PrimaryButton(stringResource(R.string.vault_unlock), enabled = pw.isNotEmpty() && !busy, onClick = {
                 busy = true
                 scope.launch {
-                    val ok = withContext(Dispatchers.Default) { vault.unlock(pw) }
+                    // Key derivation off the main thread, state update on it (Compose state must not change mid-frame from a worker).
+                    val ok = withContext(Dispatchers.Default) { vault.vault.unlock(pw.toCharArray()) }
+                    vault.refresh()
                     busy = false
                     if (!ok) wrong = true
                 }

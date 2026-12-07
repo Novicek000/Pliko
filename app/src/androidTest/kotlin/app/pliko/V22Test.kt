@@ -17,7 +17,8 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class V22Test {
     companion object {
-        const val DIR = "/sdcard/AAC_Pliko22"
+        // Real volume path: the trash only accepts files under a storage volume root, not /sdcard.
+        val DIR: String get() = File(android.os.Environment.getExternalStorageDirectory(), "AAC_Pliko22").absolutePath
 
         @JvmStatic
         @BeforeClass
@@ -54,7 +55,7 @@ class V22Test {
         assertTrue(trash.items.value.isEmpty())
         // The files go away in the background.
         rule.waitUntil(60_000) { trash.pendingPurge().isEmpty() }
-        assertTrue(File("/sdcard", Trash.TRASH_DIR).listFiles().orEmpty().none { it.name != ".nomedia" })
+        assertTrue(File(android.os.Environment.getExternalStorageDirectory(), Trash.TRASH_DIR).listFiles().orEmpty().none { it.name != ".nomedia" })
         File(DIR).deleteRecursively()
     }
 }
