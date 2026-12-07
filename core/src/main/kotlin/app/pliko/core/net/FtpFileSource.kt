@@ -89,7 +89,33 @@ class FtpFileSource(private val config: ServerConfig) : FileSource {
         isDirectory = f.isDirectory,
         size = if (f.isDirectory) 0 else f.size.coerceAtLeast(0),
         lastModified = f.timestamp?.timeInMillis ?: 0L,
+        permissions = permissionsOf(f),
     )
+
+    /** rwx bits from the listing (LIST "-rwxr-xr-x" or MLSD "UNIX.mode"), -1 when the server sends none. */
+    private fun permissionsOf(f: FTPFile): Int {
+        f.rawListing?.let { raw ->
+            Regex("""(?i)unix\.mode=0?([0-7]{3,4});""").find(raw)?.let { return it.groupValues[1].toInt(8) and 0x1FF }
+        }
+        var mode = 0
+        var any = false
+        val groups = intArrayOf(FTPFile.USER_ACCESS, FTPFile.GROUP_ACCESS, FTPFile.WORLD_ACCESS)
+        val perms = intArrayOf(FTPFile.READ_PERMISSION, FTPFile.WRITE_PERMISSION, FTPFile.EXECUTE_PERMISSION)
+        for ((gi, g) in groups.withIndex()) for ((pi, p) in perms.withIndex()) {
+            if (f.hasPermission(g, p)) { mode = mode or (1 shl (8 - gi * 3 - pi)); any = true }
+        }
+        // MLSD without UNIX.mode reports nothing useful: unknown rather than "000".
+        return if (any || (f.rawListing?.firstOrNull() in setOf('-', 'd', 'l'))) mode else -1
+    }
+
+    override val supportsPermissions: Boolean get() = true
+
+    override fun setPermissions(path: String, mode: Int) = withClient { c ->
+        val octal = Integer.toOctalString(mode and 0xFFF).padStart(3, '0')
+        if (!c.sendSiteCommand("CHMOD $octal ${PathUtils.normalize(path)}")) {
+            throw FileSourceException("FTP CHMOD: ${c.replyString.trim()}")
+        }
+    }
 
     /**
      * Lists a folder by changing into it first and listing "here". Some servers ignore the path

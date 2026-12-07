@@ -622,4 +622,19 @@
     <string name="convert_audio_only">(alleen geluid)</string>
     <string name="done_convert_many">Bestanden gemaakt: %1$d</string>
     <string name="convert_failed">Kan niet converteren: %1$s</string>
+    <string name="act_permissions">Rechten</string>
+    <string name="perm_owner">Eigenaar</string>
+    <string name="perm_group">Groep</string>
+    <string name="perm_others">Anderen</string>
+    <string name="perm_read">Lezen</string>
+    <string name="perm_write">Schrijven</string>
+    <string name="perm_exec">Uitvoeren</string>
+    <string name="perm_numeric">Numerieke waarde</string>
+    <string name="perm_recursive">Ook de inhoud van mappen</string>
+    <string name="perm_target_all">Bestanden en mappen</string>
+    <string name="perm_target_files">Alleen bestanden</string>
+    <string name="perm_target_folders">Alleen mappen</string>
+    <string name="perm_apply">Toepassen</string>
+    <string name="changing_permissions">Rechten wijzigen</string>
+    <string name="done_permissions">Rechten ingesteld op %1$s</string>
 </resources>

@@ -631,3 +631,18 @@ convert_pdf_pages|(كل صفحة على حدة)
 convert_audio_only|(الصوت فقط)
 done_convert_many|الملفات المُنشأة: %1$d
 convert_failed|تعذّر التحويل: %1$s
+act_permissions|الأذونات
+perm_owner|المالك
+perm_group|المجموعة
+perm_others|الآخرون
+perm_read|قراءة
+perm_write|كتابة
+perm_exec|تنفيذ
+perm_numeric|القيمة الرقمية
+perm_recursive|محتوى المجلدات أيضًا
+perm_target_all|الملفات والمجلدات
+perm_target_files|الملفات فقط
+perm_target_folders|المجلدات فقط
+perm_apply|تطبيق
+changing_permissions|جارٍ تغيير الأذونات
+done_permissions|تم ضبط الأذونات على %1$s

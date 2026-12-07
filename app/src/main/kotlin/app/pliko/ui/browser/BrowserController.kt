@@ -447,6 +447,39 @@ class BrowserController(
         }
     }
 
+    // ------------------------------------------------------------------ permissions
+
+    /** chmod on FTP / SFTP, optionally into folders. */
+    fun setPermissions(
+        source: FileSource,
+        items: List<FileEntry>,
+        mode: Int,
+        recursive: Boolean,
+        target: app.pliko.core.fs.PermissionTarget,
+        onDone: () -> Unit,
+    ) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
+            operation = OperationUi(R.string.changing_permissions, null, items.firstOrNull()?.name ?: "")
+            try {
+                val failed = withContext(Dispatchers.IO) {
+                    app.pliko.core.fs.Permissions.apply(source, items, mode, recursive, target) { name, done ->
+                        // Total is unknown when going into folders; without that, a plain fraction.
+                        operation = OperationUi(R.string.changing_permissions, if (recursive) null else done.toFloat() / items.size, name)
+                    }
+                }
+                if (failed.isEmpty()) toast(R.string.done_permissions, app.pliko.core.fs.Permissions.octal(mode))
+                else toast(R.string.op_failed, failed.take(5).joinToString { "${it.first}: ${it.second}" })
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                toast(R.string.op_failed, e.message ?: "")
+            } finally {
+                operation = null
+                onDone()
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ convert
 
     /** Converts [items] of [source] to [target]; results go next to them in [targetDir]. */

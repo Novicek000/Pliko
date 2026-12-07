@@ -616,4 +616,19 @@
     <string name="convert_audio_only">(소리만)</string>
     <string name="done_convert_many">만든 파일: %1$d</string>
     <string name="convert_failed">변환하지 못했습니다: %1$s</string>
+    <string name="act_permissions">권한</string>
+    <string name="perm_owner">소유자</string>
+    <string name="perm_group">그룹</string>
+    <string name="perm_others">기타</string>
+    <string name="perm_read">읽기</string>
+    <string name="perm_write">쓰기</string>
+    <string name="perm_exec">실행</string>
+    <string name="perm_numeric">숫자 값</string>
+    <string name="perm_recursive">폴더 내용에도 적용</string>
+    <string name="perm_target_all">파일 및 폴더</string>
+    <string name="perm_target_files">파일만</string>
+    <string name="perm_target_folders">폴더만</string>
+    <string name="perm_apply">적용</string>
+    <string name="changing_permissions">권한 변경 중</string>
+    <string name="done_permissions">권한을 %1$s(으)로 설정했습니다</string>
 </resources>

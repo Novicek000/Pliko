@@ -88,7 +88,12 @@ class SftpFileSource(private val config: ServerConfig) : FileSource {
         isDirectory = a.isDir,
         size = if (a.isDir) 0 else a.size,
         lastModified = a.mTime * 1000L,
+        permissions = a.permissions and 0x1FF,
     )
+
+    override val supportsPermissions: Boolean get() = true
+
+    override fun setPermissions(path: String, mode: Int) = withChannel { ch -> ch.chmod(mode and 0xFFF, PathUtils.normalize(path)) }
 
     override fun list(path: String): List<FileEntry> = withChannel { ch ->
         val dir = PathUtils.normalize(path)

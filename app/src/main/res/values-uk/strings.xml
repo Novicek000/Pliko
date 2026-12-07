@@ -634,4 +634,19 @@
     <string name="convert_audio_only">(лише звук)</string>
     <string name="done_convert_many">Створено файлів: %1$d</string>
     <string name="convert_failed">Не вдалося конвертувати: %1$s</string>
+    <string name="act_permissions">Дозволи</string>
+    <string name="perm_owner">Власник</string>
+    <string name="perm_group">Група</string>
+    <string name="perm_others">Інші</string>
+    <string name="perm_read">Читання</string>
+    <string name="perm_write">Запис</string>
+    <string name="perm_exec">Виконання</string>
+    <string name="perm_numeric">Числове значення</string>
+    <string name="perm_recursive">Також вміст папок</string>
+    <string name="perm_target_all">Файли й папки</string>
+    <string name="perm_target_files">Лише файли</string>
+    <string name="perm_target_folders">Лише папки</string>
+    <string name="perm_apply">Застосувати</string>
+    <string name="changing_permissions">Зміна дозволів</string>
+    <string name="done_permissions">Дозволи встановлено: %1$s</string>
 </resources>

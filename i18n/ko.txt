@@ -601,3 +601,18 @@ convert_pdf_pages|(페이지별로 따로)
 convert_audio_only|(소리만)
 done_convert_many|만든 파일: %1$d
 convert_failed|변환하지 못했습니다: %1$s
+act_permissions|권한
+perm_owner|소유자
+perm_group|그룹
+perm_others|기타
+perm_read|읽기
+perm_write|쓰기
+perm_exec|실행
+perm_numeric|숫자 값
+perm_recursive|폴더 내용에도 적용
+perm_target_all|파일 및 폴더
+perm_target_files|파일만
+perm_target_folders|폴더만
+perm_apply|적용
+changing_permissions|권한 변경 중
+done_permissions|권한을 %1$s(으)로 설정했습니다

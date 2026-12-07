@@ -601,3 +601,18 @@ convert_pdf_pages|（每页单独保存）
 convert_audio_only|（仅声音）
 done_convert_many|已创建文件：%1$d
 convert_failed|无法转换：%1$s
+act_permissions|权限
+perm_owner|所有者
+perm_group|组
+perm_others|其他
+perm_read|读取
+perm_write|写入
+perm_exec|执行
+perm_numeric|数值
+perm_recursive|同时应用到文件夹内容
+perm_target_all|文件和文件夹
+perm_target_files|仅文件
+perm_target_folders|仅文件夹
+perm_apply|应用
+changing_permissions|正在更改权限
+done_permissions|权限已设为 %1$s

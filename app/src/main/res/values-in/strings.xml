@@ -616,4 +616,19 @@
     <string name="convert_audio_only">(hanya suara)</string>
     <string name="done_convert_many">File dibuat: %1$d</string>
     <string name="convert_failed">Gagal mengonversi: %1$s</string>
+    <string name="act_permissions">Izin</string>
+    <string name="perm_owner">Pemilik</string>
+    <string name="perm_group">Grup</string>
+    <string name="perm_others">Lainnya</string>
+    <string name="perm_read">Baca</string>
+    <string name="perm_write">Tulis</string>
+    <string name="perm_exec">Jalankan</string>
+    <string name="perm_numeric">Nilai angka</string>
+    <string name="perm_recursive">Juga isi folder</string>
+    <string name="perm_target_all">File dan folder</string>
+    <string name="perm_target_files">Hanya file</string>
+    <string name="perm_target_folders">Hanya folder</string>
+    <string name="perm_apply">Terapkan</string>
+    <string name="changing_permissions">Mengubah izin</string>
+    <string name="done_permissions">Izin diatur ke %1$s</string>
 </resources>

@@ -607,3 +607,18 @@ convert_pdf_pages|(हर पेज अलग)
 convert_audio_only|(सिर्फ़ आवाज़)
 done_convert_many|बनाई गई फ़ाइलें: %1$d
 convert_failed|बदला नहीं जा सका: %1$s
+act_permissions|अनुमतियां
+perm_owner|मालिक
+perm_group|समूह
+perm_others|अन्य
+perm_read|पढ़ना
+perm_write|लिखना
+perm_exec|चलाना
+perm_numeric|संख्यात्मक मान
+perm_recursive|फ़ोल्डरों की सामग्री भी
+perm_target_all|फ़ाइलें और फ़ोल्डर
+perm_target_files|सिर्फ़ फ़ाइलें
+perm_target_folders|सिर्फ़ फ़ोल्डर
+perm_apply|लागू करें
+changing_permissions|अनुमतियां बदली जा रही हैं
+done_permissions|अनुमतियां %1$s पर सेट की गईं

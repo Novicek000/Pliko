@@ -616,4 +616,19 @@
     <string name="convert_audio_only">（音声のみ）</string>
     <string name="done_convert_many">作成したファイル: %1$d</string>
     <string name="convert_failed">変換できませんでした: %1$s</string>
+    <string name="act_permissions">アクセス権</string>
+    <string name="perm_owner">所有者</string>
+    <string name="perm_group">グループ</string>
+    <string name="perm_others">その他</string>
+    <string name="perm_read">読み取り</string>
+    <string name="perm_write">書き込み</string>
+    <string name="perm_exec">実行</string>
+    <string name="perm_numeric">数値</string>
+    <string name="perm_recursive">フォルダの中身にも適用</string>
+    <string name="perm_target_all">ファイルとフォルダ</string>
+    <string name="perm_target_files">ファイルのみ</string>
+    <string name="perm_target_folders">フォルダのみ</string>
+    <string name="perm_apply">適用</string>
+    <string name="changing_permissions">アクセス権を変更中</string>
+    <string name="done_permissions">アクセス権を %1$s に設定しました</string>
 </resources>

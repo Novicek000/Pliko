@@ -634,4 +634,19 @@
     <string name="convert_audio_only">(jen zvuk)</string>
     <string name="done_convert_many">Vytvořeno souborů: %1$d</string>
     <string name="convert_failed">Převod se nezdařil: %1$s</string>
+    <string name="act_permissions">Oprávnění</string>
+    <string name="perm_owner">Vlastník</string>
+    <string name="perm_group">Skupina</string>
+    <string name="perm_others">Ostatní</string>
+    <string name="perm_read">Čtení</string>
+    <string name="perm_write">Zápis</string>
+    <string name="perm_exec">Spouštění</string>
+    <string name="perm_numeric">Číselná hodnota</string>
+    <string name="perm_recursive">Také obsah složek</string>
+    <string name="perm_target_all">Soubory a složky</string>
+    <string name="perm_target_files">Jen soubory</string>
+    <string name="perm_target_folders">Jen složky</string>
+    <string name="perm_apply">Použít</string>
+    <string name="changing_permissions">Změna oprávnění</string>
+    <string name="done_permissions">Oprávnění nastavena na %1$s</string>
 </resources>

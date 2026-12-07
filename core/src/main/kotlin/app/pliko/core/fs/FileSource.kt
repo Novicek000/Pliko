@@ -40,6 +40,12 @@ interface FileSource {
     /** Sets the modification time if the source supports it (used by folder sync). */
     fun setLastModified(path: String, time: Long): Boolean = false
 
+    /** True when [setPermissions] works (FTP, SFTP: like "chmod"). */
+    val supportsPermissions: Boolean get() = false
+
+    /** Sets Unix permissions ([mode] like 0755) of one file or folder. */
+    fun setPermissions(path: String, mode: Int): Unit = throw UnsupportedOperationException("chmod")
+
     /** Releases network connections etc. The source stays usable and reconnects on demand. */
     fun close() {}
 }

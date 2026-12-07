@@ -601,3 +601,18 @@ convert_pdf_pages|(setiap halaman terpisah)
 convert_audio_only|(hanya suara)
 done_convert_many|File dibuat: %1$d
 convert_failed|Gagal mengonversi: %1$s
+act_permissions|Izin
+perm_owner|Pemilik
+perm_group|Grup
+perm_others|Lainnya
+perm_read|Baca
+perm_write|Tulis
+perm_exec|Jalankan
+perm_numeric|Nilai angka
+perm_recursive|Juga isi folder
+perm_target_all|File dan folder
+perm_target_files|Hanya file
+perm_target_folders|Hanya folder
+perm_apply|Terapkan
+changing_permissions|Mengubah izin
+done_permissions|Izin diatur ke %1$s

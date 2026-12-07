@@ -601,3 +601,18 @@ convert_pdf_pages|（ページごとに保存）
 convert_audio_only|（音声のみ）
 done_convert_many|作成したファイル: %1$d
 convert_failed|変換できませんでした: %1$s
+act_permissions|アクセス権
+perm_owner|所有者
+perm_group|グループ
+perm_others|その他
+perm_read|読み取り
+perm_write|書き込み
+perm_exec|実行
+perm_numeric|数値
+perm_recursive|フォルダの中身にも適用
+perm_target_all|ファイルとフォルダ
+perm_target_files|ファイルのみ
+perm_target_folders|フォルダのみ
+perm_apply|適用
+changing_permissions|アクセス権を変更中
+done_permissions|アクセス権を %1$s に設定しました

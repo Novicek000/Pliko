@@ -646,4 +646,19 @@
     <string name="convert_audio_only">(الصوت فقط)</string>
     <string name="done_convert_many">الملفات المُنشأة: %1$d</string>
     <string name="convert_failed">تعذّر التحويل: %1$s</string>
+    <string name="act_permissions">الأذونات</string>
+    <string name="perm_owner">المالك</string>
+    <string name="perm_group">المجموعة</string>
+    <string name="perm_others">الآخرون</string>
+    <string name="perm_read">قراءة</string>
+    <string name="perm_write">كتابة</string>
+    <string name="perm_exec">تنفيذ</string>
+    <string name="perm_numeric">القيمة الرقمية</string>
+    <string name="perm_recursive">محتوى المجلدات أيضًا</string>
+    <string name="perm_target_all">الملفات والمجلدات</string>
+    <string name="perm_target_files">الملفات فقط</string>
+    <string name="perm_target_folders">المجلدات فقط</string>
+    <string name="perm_apply">تطبيق</string>
+    <string name="changing_permissions">جارٍ تغيير الأذونات</string>
+    <string name="done_permissions">تم ضبط الأذونات على %1$s</string>
 </resources>

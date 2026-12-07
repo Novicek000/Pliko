@@ -9,6 +9,8 @@ import org.apache.sshd.server.SshServer
 import org.apache.sshd.server.keyprovider.SimpleGeneratorHostKeyProvider
 import org.apache.sshd.sftp.server.SftpSubsystemFactory
 import org.junit.Rule
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.net.InetAddress
@@ -81,6 +83,40 @@ class NetworkSourcesTest {
         try {
             val src = SftpFileSource(ServerConfig("t", ServerType.SFTP, "t", "127.0.0.1", sshd.port, "adrian", "tajne"))
             SourceContract.run(src, "/", tmp.newFolder("scratch"))
+            src.close()
+        } finally {
+            sshd.stop(true)
+        }
+    }
+
+    @Test fun sftpPermissions() = kotlinx.coroutines.runBlocking {
+        val root = tmp.newFolder("sftpperm")
+        java.io.File(root, "dir/sub").mkdirs()
+        java.io.File(root, "dir/a.txt").writeText("a")
+        java.io.File(root, "dir/sub/b.txt").writeText("b")
+        val sshd = SshServer.setUpDefaultServer().apply {
+            port = 0
+            host = "127.0.0.1"
+            keyPairProvider = SimpleGeneratorHostKeyProvider(tmp.newFile("hostkey2.ser").toPath())
+            setPasswordAuthenticator { u, p, _ -> u == "adrian" && p == "tajne" }
+            subsystemFactories = listOf(SftpSubsystemFactory())
+            fileSystemFactory = VirtualFileSystemFactory(root.toPath())
+        }
+        sshd.start()
+        try {
+            val src = SftpFileSource(ServerConfig("t", ServerType.SFTP, "t", "127.0.0.1", sshd.port, "adrian", "tajne"))
+            assertTrue(src.supportsPermissions)
+            val dir = src.stat("/dir")!!
+            // Only files inside, recursively.
+            val failed = app.pliko.core.fs.Permissions.apply(src, listOf(dir), 0b111_000_000, recursive = true, target = app.pliko.core.fs.PermissionTarget.FILES_ONLY)
+            assertEquals(emptyList<Pair<String, String>>(), failed)
+            assertEquals("700", app.pliko.core.fs.Permissions.octal(src.stat("/dir/a.txt")!!.permissions))
+            assertEquals("700", app.pliko.core.fs.Permissions.octal(src.stat("/dir/sub/b.txt")!!.permissions))
+            // Folders untouched.
+            assertTrue(src.stat("/dir/sub")!!.permissions != 0b111_000_000)
+            // Single file, 644.
+            app.pliko.core.fs.Permissions.apply(src, listOf(src.stat("/dir/a.txt")!!), "644".toInt(8), recursive = false)
+            assertEquals("rw-r--r--", app.pliko.core.fs.Permissions.symbolic(src.stat("/dir/a.txt")!!.permissions))
             src.close()
         } finally {
             sshd.stop(true)

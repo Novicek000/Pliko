@@ -607,3 +607,18 @@ convert_pdf_pages|(elke pagina apart)
 convert_audio_only|(alleen geluid)
 done_convert_many|Bestanden gemaakt: %1$d
 convert_failed|Kan niet converteren: %1$s
+act_permissions|Rechten
+perm_owner|Eigenaar
+perm_group|Groep
+perm_others|Anderen
+perm_read|Lezen
+perm_write|Schrijven
+perm_exec|Uitvoeren
+perm_numeric|Numerieke waarde
+perm_recursive|Ook de inhoud van mappen
+perm_target_all|Bestanden en mappen
+perm_target_files|Alleen bestanden
+perm_target_folders|Alleen mappen
+perm_apply|Toepassen
+changing_permissions|Rechten wijzigen
+done_permissions|Rechten ingesteld op %1$s

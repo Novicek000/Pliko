@@ -11,6 +11,7 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.layout.Column
@@ -216,6 +217,7 @@ private fun operationIcon(@androidx.annotation.StringRes title: Int) = when (tit
     R.string.compressing -> androidx.compose.material.icons.Icons.Default.Archive
     R.string.testing_archive -> androidx.compose.material.icons.Icons.Default.Verified
     R.string.converting -> androidx.compose.material.icons.Icons.Default.Autorenew
+    R.string.changing_permissions -> androidx.compose.material.icons.Icons.Default.Lock
     R.string.deleting -> androidx.compose.material.icons.Icons.Default.Delete
     R.string.downloading -> androidx.compose.material.icons.Icons.Default.Download
     R.string.moving -> androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove

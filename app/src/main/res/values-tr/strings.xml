@@ -622,4 +622,19 @@
     <string name="convert_audio_only">(yalnızca ses)</string>
     <string name="done_convert_many">Oluşturulan dosya: %1$d</string>
     <string name="convert_failed">Dönüştürülemedi: %1$s</string>
+    <string name="act_permissions">İzinler</string>
+    <string name="perm_owner">Sahip</string>
+    <string name="perm_group">Grup</string>
+    <string name="perm_others">Diğerleri</string>
+    <string name="perm_read">Okuma</string>
+    <string name="perm_write">Yazma</string>
+    <string name="perm_exec">Çalıştırma</string>
+    <string name="perm_numeric">Sayısal değer</string>
+    <string name="perm_recursive">Klasörlerin içeriği de</string>
+    <string name="perm_target_all">Dosyalar ve klasörler</string>
+    <string name="perm_target_files">Yalnızca dosyalar</string>
+    <string name="perm_target_folders">Yalnızca klasörler</string>
+    <string name="perm_apply">Uygula</string>
+    <string name="changing_permissions">İzinler değiştiriliyor</string>
+    <string name="done_permissions">İzinler %1$s olarak ayarlandı</string>
 </resources>

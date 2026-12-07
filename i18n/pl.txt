@@ -619,3 +619,18 @@ convert_pdf_pages|(każda strona osobno)
 convert_audio_only|(tylko dźwięk)
 done_convert_many|Utworzono plików: %1$d
 convert_failed|Nie udało się przekonwertować: %1$s
+act_permissions|Uprawnienia
+perm_owner|Właściciel
+perm_group|Grupa
+perm_others|Inni
+perm_read|Odczyt
+perm_write|Zapis
+perm_exec|Wykonanie
+perm_numeric|Wartość liczbowa
+perm_recursive|Także zawartość folderów
+perm_target_all|Pliki i foldery
+perm_target_files|Tylko pliki
+perm_target_folders|Tylko foldery
+perm_apply|Zastosuj
+changing_permissions|Zmiana uprawnień
+done_permissions|Ustawiono uprawnienia %1$s

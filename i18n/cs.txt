@@ -619,3 +619,18 @@ convert_pdf_pages|(každá stránka zvlášť)
 convert_audio_only|(jen zvuk)
 done_convert_many|Vytvořeno souborů: %1$d
 convert_failed|Převod se nezdařil: %1$s
+act_permissions|Oprávnění
+perm_owner|Vlastník
+perm_group|Skupina
+perm_others|Ostatní
+perm_read|Čtení
+perm_write|Zápis
+perm_exec|Spouštění
+perm_numeric|Číselná hodnota
+perm_recursive|Také obsah složek
+perm_target_all|Soubory a složky
+perm_target_files|Jen soubory
+perm_target_folders|Jen složky
+perm_apply|Použít
+changing_permissions|Změna oprávnění
+done_permissions|Oprávnění nastavena na %1$s

@@ -607,3 +607,18 @@ convert_pdf_pages|(her sayfa ayrı)
 convert_audio_only|(yalnızca ses)
 done_convert_many|Oluşturulan dosya: %1$d
 convert_failed|Dönüştürülemedi: %1$s
+act_permissions|İzinler
+perm_owner|Sahip
+perm_group|Grup
+perm_others|Diğerleri
+perm_read|Okuma
+perm_write|Yazma
+perm_exec|Çalıştırma
+perm_numeric|Sayısal değer
+perm_recursive|Klasörlerin içeriği de
+perm_target_all|Dosyalar ve klasörler
+perm_target_files|Yalnızca dosyalar
+perm_target_folders|Yalnızca klasörler
+perm_apply|Uygula
+changing_permissions|İzinler değiştiriliyor
+done_permissions|İzinler %1$s olarak ayarlandı

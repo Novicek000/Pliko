@@ -616,4 +616,19 @@
     <string name="convert_audio_only">（仅声音）</string>
     <string name="done_convert_many">已创建文件：%1$d</string>
     <string name="convert_failed">无法转换：%1$s</string>
+    <string name="act_permissions">权限</string>
+    <string name="perm_owner">所有者</string>
+    <string name="perm_group">组</string>
+    <string name="perm_others">其他</string>
+    <string name="perm_read">读取</string>
+    <string name="perm_write">写入</string>
+    <string name="perm_exec">执行</string>
+    <string name="perm_numeric">数值</string>
+    <string name="perm_recursive">同时应用到文件夹内容</string>
+    <string name="perm_target_all">文件和文件夹</string>
+    <string name="perm_target_files">仅文件</string>
+    <string name="perm_target_folders">仅文件夹</string>
+    <string name="perm_apply">应用</string>
+    <string name="changing_permissions">正在更改权限</string>
+    <string name="done_permissions">权限已设为 %1$s</string>
 </resources>

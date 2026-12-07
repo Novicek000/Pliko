@@ -622,4 +622,19 @@
     <string name="convert_audio_only">(सिर्फ़ आवाज़)</string>
     <string name="done_convert_many">बनाई गई फ़ाइलें: %1$d</string>
     <string name="convert_failed">बदला नहीं जा सका: %1$s</string>
+    <string name="act_permissions">अनुमतियां</string>
+    <string name="perm_owner">मालिक</string>
+    <string name="perm_group">समूह</string>
+    <string name="perm_others">अन्य</string>
+    <string name="perm_read">पढ़ना</string>
+    <string name="perm_write">लिखना</string>
+    <string name="perm_exec">चलाना</string>
+    <string name="perm_numeric">संख्यात्मक मान</string>
+    <string name="perm_recursive">फ़ोल्डरों की सामग्री भी</string>
+    <string name="perm_target_all">फ़ाइलें और फ़ोल्डर</string>
+    <string name="perm_target_files">सिर्फ़ फ़ाइलें</string>
+    <string name="perm_target_folders">सिर्फ़ फ़ोल्डर</string>
+    <string name="perm_apply">लागू करें</string>
+    <string name="changing_permissions">अनुमतियां बदली जा रही हैं</string>
+    <string name="done_permissions">अनुमतियां %1$s पर सेट की गईं</string>
 </resources>

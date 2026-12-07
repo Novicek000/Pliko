@@ -14,6 +14,8 @@ data class FileEntry(
     /** Number of children for directories, or -1 when unknown. */
     val childCount: Int = -1,
     val isHidden: Boolean = name.startsWith("."),
+    /** Unix permission bits (0..0777, e.g. 0755), or -1 when the source does not report them. */
+    val permissions: Int = -1,
 ) {
     val extension: String
         get() = if (isDirectory) "" else name.substringAfterLast('.', "").lowercase()

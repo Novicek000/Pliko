@@ -613,3 +613,18 @@ convert_pdf_pages|(chaque page séparément)
 convert_audio_only|(son uniquement)
 done_convert_many|Fichiers créés : %1$d
 convert_failed|Conversion impossible : %1$s
+act_permissions|Permissions
+perm_owner|Propriétaire
+perm_group|Groupe
+perm_others|Autres
+perm_read|Lecture
+perm_write|Écriture
+perm_exec|Exécution
+perm_numeric|Valeur numérique
+perm_recursive|Aussi le contenu des dossiers
+perm_target_all|Fichiers et dossiers
+perm_target_files|Fichiers uniquement
+perm_target_folders|Dossiers uniquement
+perm_apply|Appliquer
+changing_permissions|Modification des permissions
+done_permissions|Permissions définies sur %1$s

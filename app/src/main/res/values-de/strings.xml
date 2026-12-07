@@ -622,4 +622,19 @@
     <string name="convert_audio_only">(nur Ton)</string>
     <string name="done_convert_many">Erstellte Dateien: %1$d</string>
     <string name="convert_failed">Konvertierung fehlgeschlagen: %1$s</string>
+    <string name="act_permissions">Berechtigungen</string>
+    <string name="perm_owner">Besitzer</string>
+    <string name="perm_group">Gruppe</string>
+    <string name="perm_others">Andere</string>
+    <string name="perm_read">Lesen</string>
+    <string name="perm_write">Schreiben</string>
+    <string name="perm_exec">Ausführen</string>
+    <string name="perm_numeric">Zahlenwert</string>
+    <string name="perm_recursive">Auch Ordnerinhalte</string>
+    <string name="perm_target_all">Dateien und Ordner</string>
+    <string name="perm_target_files">Nur Dateien</string>
+    <string name="perm_target_folders">Nur Ordner</string>
+    <string name="perm_apply">Anwenden</string>
+    <string name="changing_permissions">Berechtigungen werden geändert</string>
+    <string name="done_permissions">Berechtigungen auf %1$s gesetzt</string>
 </resources>
