@@ -1,0 +1,590 @@
+tab_files|Файли
+tab_recent|Нещодавні
+tab_tags|Мітки
+search|Пошук
+settings|Налаштування
+cancel|Скасувати
+ok|OK
+save|Зберегти
+create|Створити
+delete|Видалити
+more|Більше
+back|Назад
+close|Закрити
+soon|Незабаром
+soon_toast|Ця функція з'явиться в одній із наступних версій
+device_storage|Пам'ять пристрою
+sd_card|SD-карта
+usb_storage|USB-накопичувач
+cat_photos|Фото
+cat_videos|Відео
+cat_audio|Аудіо
+cat_documents|Документи
+cat_apk|APK
+cat_archives|Архіви
+sources|Джерела
+src_downloads|Завантаження
+src_bluetooth|Bluetooth
+private_safe|Приватний сейф
+recently_deleted|Нещодавно видалені
+locations|Розташування
+network|Мережа
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Хмара
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|Система
+system_files_desc|Системні файли (лише читання)
+system_root|Система (Root)
+system_root_desc|Доступ і редагування через root
+web_access|Web Access
+web_access_desc|Редагуйте файли телефона в браузері на ПК
+items_total|Усього %1$s
+sort_date|Дата зміни
+sort_size|Розмір
+sort_name|Назва файлу
+sort_type|Тип
+menu_edit|Редагувати
+menu_new_folder|Нова папка
+menu_split_view|Розділити екран
+menu_close_split|Закрити розділений екран
+grid_view|Сітка
+list_view|Список
+selected_count|Вибрано: %1$d
+select_items|Вибрати елементи
+select_all|Вибрати все
+act_share|Поділитися
+act_tag|Мітка
+act_move|Перемістити
+act_copy|Копіювати
+act_delete|Видалити
+act_more|Більше
+act_rename|Перейменувати
+act_details|Відомості
+act_open_with|Відкрити за допомогою
+act_copy_other|Копіювати в іншу панель
+act_move_other|Перемістити в іншу панель
+paste_here|Вставити сюди
+move_here|Перемістити сюди
+clipboard_copy|Копіювання: %1$d ел.
+clipboard_move|Переміщення: %1$d ел.
+empty_folder|Немає файлів
+access_denied|Немає доступу до цієї папки
+folder_name|Назва папки
+file_name|Назва файлу
+rename_title|Перейменувати
+name_empty|Назва не може бути порожньою
+name_illegal|Назва не може містити символи: / \\ : * ? \" < > |
+name_too_long|Назва задовга
+name_exists|Елемент із такою назвою вже існує
+delete_title_one|Видалити «%1$s»?
+delete_title_many|Видалити елементи (%1$d)?
+delete_message|Цю дію не можна скасувати.
+conflict_title|«%1$s» вже існує
+conflict_replace|Замінити
+conflict_keep_both|Залишити обидва
+conflict_skip|Пропустити
+conflict_apply_all|Застосувати до всіх конфліктів
+copying|Копіювання…
+moving|Переміщення…
+deleting|Видалення…
+done_copy|Вставлено
+done_move|Переміщено
+done_delete|Видалено
+op_failed|Не вдалося: %1$s
+op_invalid_target|Не можна вставити папку в її власну підпапку
+no_app_to_open|Немає застосунку, щоб відкрити цей файл
+details_name|Назва
+details_location|Розташування
+details_size|Розмір
+details_date|Дата
+details_items|Елементи
+search_hint|Шукати в цій папці та підпапках
+search_no_results|Нічого не знайдено
+searching|Пошук…
+active_pane|Активна панель
+today|Сьогодні
+yesterday|Учора
+no_recent|Немає нещодавніх файлів
+recent_hint|Тут з'являться файли, додані за останні 30 днів.
+just_now|Щойно
+minutes_ago|%1$d хв тому
+hours_ago|%1$d год тому
+tag_important|Важливе
+tag_work|Робота
+tag_study|Навчання
+tag_private|Особисте
+new_tag|Нова мітка
+tag_name|Назва мітки
+add_to_tag|Додати до мітки
+tag_added|Додано до «%1$s»
+tag_empty|Виберіть файли й натисніть «Мітка», щоб додати їх сюди.
+tag_remove_file|Прибрати з мітки
+tag_delete|Видалити мітку
+tag_rename|Перейменувати мітку
+tag_pin|Закріпити
+tag_unpin|Відкріпити
+show_hidden|Показувати приховані файли
+show_safe_shortcut|Показувати ярлик приватного сейфа
+appearance|Вигляд
+accent_color|Колір акценту
+custom_color|Власний колір
+theme|Тема
+theme_system|Системна
+theme_light|Світла
+theme_dark|Темна
+advanced_access|Розширений доступ
+shizuku|Shizuku
+shizuku_desc|Доступ до всієї папки Android (data, obb, media) з редагуванням
+root_access|Root
+root_desc|Повний доступ до системних файлів і всієї папки Android (data, obb, media), включно з редагуванням
+updates|Оновлення
+check_updates|Перевірити оновлення
+auto_check_updates|Перевіряти автоматично раз на тиждень
+version|Версія
+about|Про Pliko
+about_text|Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub.
+open_github|Відкрити на GitHub
+update_checking|Перевірка…
+update_latest|У вас найновіша версія
+update_available|Доступна версія %1$s
+update_download|Завантажити й установити
+update_later|Пізніше
+update_downloading|Завантаження… %1$d%%
+update_error|Не вдалося перевірити оновлення
+update_no_apk|Цей випуск не містить файлу APK
+update_allow_install|Дозвольте Pliko встановлювати застосунки й спробуйте ще раз.
+perm_title|Доступ до всіх файлів
+perm_text|Pliko потрібен дозвіл «Доступ до всіх файлів», щоб показувати, копіювати, переміщувати й видаляти файли на телефоні.
+perm_button|Перейти до налаштувань
+storage|Пам'ять
+storage_free|Вільно %1$s з %2$s
+add_server|Додати сервер
+add_cloud|Додати хмарний обліковий запис
+delete_message_trash|Елементи потраплять до «Нещодавно видалених» і будуть остаточно видалені через %1$s.
+done_trash|Переміщено до «Нещодавно видалених»
+show_password|Показати пароль
+password|Пароль
+password_optional|Пароль (необов'язково)
+archive_password_title|Архів, захищений паролем
+archive_password_message|Введіть пароль до «%1$s».
+archive_wrong_password|Неправильний пароль
+archive_error|Не вдається відкрити архів: %1$s
+compress_title|Стиснути
+compress|Стиснути
+archive_name|Назва архіву
+with_password_support|(з паролем)
+extract|Розпакувати
+extract_all|Розпакувати все
+extract_title|Розпакувати «%1$s»
+extract_to_folder|У папку «%1$s»
+extract_here|Сюди (поточна папка)
+extract_pick|Вибрати папку…
+extracting|Розпакування
+compressing|Стиснення
+downloading|Завантаження
+done_extract|Розпаковано
+done_compress|Створено «%1$s»
+remote_saved|Зміни в «%1$s» збережено
+moving_to_vault|Переміщення до сейфа
+done_vault|Переміщено до приватного сейфа
+edit|Редагувати
+move|Перемістити
+copy|Копіювати
+copied|Скопійовано
+saved|Збережено
+stop|Зупинити
+options|Параметри
+address|Адреса
+tools|Інструменти
+files_section|Файли
+network_section|Мережа й сервери
+load_failed|Не вдалося завантажити
+no_subfolders|Немає підпапок
+pick_this_folder|Вибрати цю папку
+location_unavailable|Це розташування недоступне
+change_location|Змінити розташування
+choose_location|Вибрати розташування
+no_browser|Немає браузера, щоб відкрити сторінку входу
+no_wifi|Немає підключення Wi-Fi. Підключіть телефон до тієї ж мережі, що й комп'ютер.
+port_invalid|Неправильні налаштування (порти 1024–65535, різні між собою)
+archive_error_open|Не вдалося відкрити файл
+delete_forever|Видалити остаточно
+shizuku_hint|Ця папка потребує Shizuku. Торкніться, щоб налаштувати.
+shizuku_not_installed|Shizuku не встановлено · торкніться, щоб завантажити
+shizuku_not_running|Shizuku не запущено · торкніться, щоб відкрити Shizuku
+shizuku_no_permission|Немає дозволу · торкніться, щоб дозволити
+shizuku_ready|Shizuku готовий
+root_checking|перевірка…
+root_unavailable|Немає root-доступу (su) або дозвіл відхилено
+root_off|вимкнено
+root_enable_first|Спершу ввімкніть root-доступ у налаштуваннях
+discovered_servers|Знайдено в мережі
+discovery_searching|Пошук серверів у мережі Wi-Fi…
+discovery_none|Серверів не знайдено. Можна ввести адресу вручну.
+discovery_rescan|Шукати знову
+network_empty|Немає серверів
+network_help|Додайте сервер SMB (Windows, NAS), FTP, SFTP або WebDAV, щоб переглядати його файли як пам'ять телефона.
+edit_server|Редагувати сервер
+server_type|Тип
+server_host|Адреса сервера
+server_host_missing|Введіть адресу сервера
+server_port|Порт
+server_name|Назва (необов'язково)
+server_path|Початкова папка
+server_share_path|Спільний ресурс і папка
+server_share_help|Напр. /Public. Залиште «/», щоб побачити список спільних ресурсів.
+server_anonymous|Анонімний вхід (гість)
+server_user|Користувач
+server_domain|Домен / робоча група (необов'язково)
+server_private_key|Приватний ключ (необов'язково)
+server_private_key_help|Вставте ключ у форматі PEM / OpenSSH. Пароль вище розблоковує ключ, якщо він зашифрований.
+server_encoding|Кодування назв
+server_active_mode|Активний режим
+server_implicit_tls|Неявний TLS (порт 990)
+server_test|Перевірити з'єднання
+server_testing|Підключення…
+server_test_ok|Підключено. Елементів у папці: %1$d
+server_test_failed|Помилка з'єднання: %1$s
+server_delete_title|Видалити «%1$s»?
+server_delete_message|Збережений сервер буде видалено з Pliko. Файли на сервері залишаться без змін.
+cloud_accounts|Облікові записи
+cloud_needs_key|Потрібен ключ застосунку
+cloud_waiting|Увійдіть у браузері…
+cloud_waiting_help|Після входу й надання доступу ви автоматично повернетеся до Pliko.
+cloud_added|Додано «%1$s»
+cloud_signin_failed|Не вдалося ввійти: %1$s
+cloud_port_busy|Порт 53682 зайнятий іншим застосунком. Закрийте його й спробуйте ще раз.
+cloud_quota|Використано %1$s з %2$s
+cloud_remove|Вийти й видалити
+cloud_remove_title|Видалити обліковий запис «%1$s»?
+cloud_remove_message|Pliko забуде дані для входу. Файли в хмарі залишаться без змін.
+cloud_key_missing_title|Немає ключа застосунку %1$s
+cloud_key_missing_message|Ця версія не має вбудованого ключа для цього сервісу. Введіть власний ключ у «Ключі хмарних застосунків».
+cloud_keys|Ключі хмарних застосунків
+cloud_keys_desc|Власні ідентифікатори Dropbox, Google і Microsoft
+cloud_keys_help|Dropbox, Google Drive і OneDrive потребують зареєстрованого застосунку. Створіть його в консолі розробника сервісу й додайте адресу переспрямування %1$s. Порожнє поле = ключ, вбудований у застосунок.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|вбудований
+cloud_server_url|Адреса сервера
+cloud_owncloud_help|Для Nextcloud найкраще використати пароль застосунку (Налаштування → Безпека).
+cloud_connect|Підключити
+trash_help|Елементи видаляються остаточно через %1$s. Час можна змінити в Налаштуваннях.
+trash_none|Немає нещодавно видалених елементів
+trash_empty|Очистити
+trash_empty_confirm|Остаточно видалити всі елементи? Цю дію не можна скасувати.
+trash_restore|Відновити
+trash_restored|Відновлено
+trash_deleted|Видалено остаточно
+trash_setting|Переміщувати видалені файли до «Нещодавно видалених»
+trash_days_left#one|%1$d день
+trash_days_left#few|%1$d дні
+trash_days_left#many|%1$d днів
+trash_days_left#other|%1$d дня
+trash_delete_confirm#one|Остаточно видалити %1$d елемент? Цю дію не можна скасувати.
+trash_delete_confirm#few|Остаточно видалити %1$d елементи? Цю дію не можна скасувати.
+trash_delete_confirm#many|Остаточно видалити %1$d елементів? Цю дію не можна скасувати.
+trash_delete_confirm#other|Остаточно видалити %1$d елемента? Цю дію не можна скасувати.
+move_to_vault|Перемістити до сейфа
+move_to_vault_message|Файли буде зашифровано й приховано в приватному сейфі. Ви побачите їх лише після розблокування сейфа.
+vault_setup_first|Спершу створіть приватний сейф
+vault_setup_intro|Приватний сейф шифрує файли (AES-256) і приховує їх від інших застосунків.
+vault_setup_warning|Запам'ятайте пароль. Без нього файли із сейфа не відновити.
+vault_password|Пароль сейфа
+vault_password_repeat|Повторіть пароль
+vault_password_short|Щонайменше 4 символи
+vault_password_mismatch|Паролі не збігаються
+vault_hint|Підказка (необов'язково)
+vault_create|Створити сейф
+vault_creating|Створення…
+vault_enter_password|Введіть пароль, щоб відкрити сейф
+vault_wrong_password|Неправильний пароль.
+vault_hint_is|Підказка: %1$s
+vault_unlock|Відкрити
+vault_use_fingerprint|Використати відбиток пальця
+vault_bio_failed|Не вдалося розблокувати відбитком пальця
+vault_all|Усе
+vault_other|Інше
+vault_add|Додати файли
+vault_added_copies|До сейфа додано копії. Оригінали залишилися на місці.
+vault_lock|Заблокувати
+vault_empty|Сейф порожній
+vault_empty_help|Виберіть файли в будь-якій папці й натисніть ⋮ → «Перемістити до сейфа».
+vault_open_failed|Не вдалося відкрити файл
+vault_move_out|Перемістити із сейфа
+vault_moved_out|Переміщено із сейфа
+vault_delete_confirm|Остаточно видалити вибрані файли (%1$d)? Цю дію не можна скасувати.
+vault_fingerprint_on|Розблоковувати відбитком пальця
+vault_fingerprint_off|Вимкнути відбиток пальця
+vault_fingerprint_enabled|Розблокування відбитком пальця ввімкнено
+vault_change_password|Змінити пароль
+vault_old_password|Поточний пароль
+vault_new_password|Новий пароль
+vault_password_changed|Пароль змінено
+vault_destroy|Видалити сейф
+vault_destroy_message|Сейф і всі зашифровані в ньому файли буде остаточно видалено.
+web_access_help|Відкриває доступ до файлів телефона на сторінці, яку ви відкриваєте в браузері комп'ютера в тій самій мережі Wi-Fi. Можна переглядати, завантажувати, надсилати й редагувати файли.
+web_access_enable|Увімкнути Web Access
+web_access_open_on_pc|Відкрити на комп'ютері
+web_access_running_help|Пароль змінюється під час кожного ввімкнення. Вимкніть Web Access, коли закінчите.
+server_start_failed|Не вдалося запустити сервер: %1$s
+server_notification_title|Pliko надає доступ до файлів у мережі
+server_channel|Файловий сервер
+network_drive|Телефон як мережевий диск
+network_drive_desc|Доступ до пам'яті телефона через WebDAV і FTP
+network_drive_help|Комп'ютер у тій самій мережі Wi-Fi бачитиме пам'ять телефона як мережевий диск.
+network_drive_enable|Надати доступ до пам'яті телефона
+network_drive_connect|Підключитися з комп'ютера
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|Порт WebDAV
+network_drive_ftp_port|Порт FTP
+network_drive_readonly|Лише читання
+network_drive_new_password|Згенерувати новий пароль
+network_drive_windows|Windows: Провідник → Цей ПК → Підключити мережевий диск → введіть адресу WebDAV. Linux: у файловому менеджері введіть dav://адреса. Або скористайтеся будь-яким FTP-клієнтом.
+network_drive_smb_note|Спільний доступ через SMB неможливий без root (Windows потребує порту 445, а Android не дозволяє звичайним застосункам його відкрити). WebDAV у Провіднику Windows працює схоже.
+sync|Синхронізація папок
+sync_desc|Автоматична копія папки на сервер або в хмару
+sync_help|Pliko синхронізує папку на телефоні з папкою на сервері або в хмарі, також у фоновому режимі.
+sync_empty|Немає синхронізацій
+sync_add|Нова синхронізація
+sync_edit|Редагувати синхронізацію
+sync_name|Назва
+sync_folders|Папки
+sync_local_folder|Папка на телефоні
+sync_remote_folder|Папка на сервері / в хмарі
+sync_choose|Вибрати…
+sync_pick_local|Папка на телефоні
+sync_pick_remote|Цільова папка
+sync_local_only|Виберіть папку в пам'яті телефона
+sync_remote_only|Виберіть папку на мережевому сервері або в хмарі
+sync_direction|Напрямок
+sync_upload|Телефон → сервер
+sync_download|Сервер → телефон
+sync_two_way|Двостороння
+sync_upload_help|Нові й змінені файли з телефона надсилаються на сервер.
+sync_download_help|Нові й змінені файли із сервера завантажуються на телефон.
+sync_two_way_help|Зміни й видалення з обох боків переносяться. Якщо файл змінився в обох місцях, старіша версія зберігається як «(конфлікт)».
+sync_interval|Як часто
+sync_manual|Вручну
+sync_wifi_only|Лише через Wi-Fi
+sync_delete_extras|Видаляти файли, яких немає в джерелі
+sync_delete_extras_help|Цільова папка стане точною копією джерела
+sync_enabled|Увімкнено
+sync_now|Синхронізувати зараз
+sync_pause|Призупинити
+sync_resume|Відновити
+sync_paused|призупинено
+sync_running|Синхронізація…
+sync_never|Ще не синхронізовано
+sync_result_ok|%1$s: надіслано %2$d, завантажено %3$d, видалено %4$d
+sync_result_error|%1$s: помилка (%2$s)
+sync_conflicts|конфлікти: %1$d
+sync_errors|помилки: %1$d
+sync_delete_title|Видалити «%1$s»?
+sync_delete_message|Синхронізацію буде видалено. Файли в обох папках залишаться без змін.
+storage_analysis|Аналіз пам'яті
+storage_analysis_desc|Що займає місце, найбільші файли, дублікати
+analysis_help|Pliko перевірить усю внутрішню пам'ять і покаже, що займає найбільше місця.
+analysis_start|Аналізувати
+analysis_scanning|Перевірено файлів: %1$d
+analysis_rescan|Аналізувати знову
+analysis_files|файлів: %1$d
+analysis_text|Текст
+analysis_top_folders|Найбільші папки
+analysis_largest|Найбільші файли
+analysis_duplicates|Дублікати
+analysis_dup_help|Шукає файли з однаковим вмістом (порівнює суми SHA-256).
+analysis_dup_find|Знайти дублікати
+analysis_dup_checking|Порівняння файлів…
+analysis_dup_none|Дублікатів не знайдено
+analysis_dup_summary|Груп дублікатів: %1$d · можна звільнити %2$s. Вибрано всі копії, крім найстарішої.
+analysis_dup_delete|Видалити вибрані (%1$d, %2$s)
+analysis_dup_deleted|Видалено: %1$d
+editor_unavailable|Розташування недоступне
+editor_saved|Збережено
+editor_save_failed|Не вдалося зберегти: %1$s
+editor_not_found|Не знайдено
+editor_find|Знайти у файлі
+editor_prev|Попереднє
+editor_next|Наступне
+editor_read_only|лише читання
+editor_undo|Скасувати
+editor_view|Режим читання
+editor_edit|Редагувати
+editor_preview|Попередній перегляд Markdown
+editor_source|Показати вихідний текст
+editor_wrap|Переносити рядки
+editor_no_wrap|Не переносити рядки
+editor_font_bigger|Більший шрифт
+editor_font_smaller|Менший шрифт
+editor_open_failed|Не вдалося відкрити файл: %1$s
+editor_too_big|Файл великий (понад 1 МБ), тому його відкрито лише для читання.
+editor_truncated|Файл дуже великий: показано перші 8 МБ, лише для читання.
+editor_unsaved_title|Зберегти зміни?
+editor_unsaved_text|У файлі є незбережені зміни.
+editor_discard|Відхилити
+transfer_channel|Копіювання й переміщення
+transfer_done_channel|Завершені операції з файлами
+transfer_notifications|Сповіщення про операції з файлами
+transfer_notifications_desc|Хід копіювання, переміщення, пакування й розпакування на панелі сповіщень
+notif_web_title|Web Access увімкнено
+notif_web_text|Адреса: %1$s\nПароль: %2$s
+notif_drive_title|Телефон працює як мережевий диск
+notif_drive_login|Користувач: %1$s · пароль: %2$s
+notif_turn_off|Вимкнути
+web_custom_password|Власний пароль
+web_custom_password_desc|Постійний пароль замість нового під час кожного ввімкнення
+web_password_rules|Щонайменше 4 символи, без пробілів
+web_access_running_help_custom|Ви використовуєте власний пароль. Вимкніть Web Access, коли закінчите.
+web_tile|Швидкі налаштування
+web_tile_help|Плитка «Web Access» на панелі сповіщень вмикає й вимикає Web Access одним дотиком. Утримуйте плитку, щоб відкрити цей екран.
+web_tile_add|Додати плитку до швидких налаштувань
+web_tile_already|Плитку вже додано
+tile_on|Увімкнено
+tile_off|Вимкнено
+intro_tagline|Ваші файли — всюди
+intro_every_launch|Анімація запуску
+intro_every_launch_desc|Показувати інтро під час кожного нового запуску застосунку
+onboarding_files_title|Доступ до файлів
+onboarding_files_text|Pliko потрібен доступ до всіх файлів, щоб показувати, копіювати, переміщувати й упорядковувати їх. У налаштуваннях увімкніть «Дозволити доступ до керування всіма файлами».
+onboarding_notifications_title|Сповіщення
+onboarding_notifications_text|Ми показуватимемо хід копіювання й переміщення, а також адресу й пароль, коли працює Web Access або мережевий диск.
+onboarding_allow|Дозволити
+onboarding_not_now|Не зараз
+whats_new|Що нового
+whats_new_title|Що нового
+whats_new_version|Версія %1$s
+whats_new_close|Почнімо
+cache_clear|Очистити кеш
+cache_auto_desc|Старі тимчасові файли видаляються самі раз на тиждень, коли телефон заряджається й не використовується
+cache_cleared|Звільнено %1$s
+usb_drive|USB-диск
+volume_manage|Керувати носієм
+volume_unreadable|Не вдається прочитати: непідтримуваний формат або пошкоджений носій
+volume_format|Форматувати
+volume_removed|Від'єднано
+volume_connected|Під'єднано
+volume_open|Відкрити
+volume_eject|Безпечно вилучити
+volume_eject_desc|Після вилучення носій можна безпечно від'єднати
+volume_eject_system|Виберіть носій і торкніться «Вилучити»
+volume_ejecting|Вилучення…
+volume_ejected|Носій вилучено. Його можна від'єднати.
+volume_not_found|Носій не знайдено
+volume_failed|Не вдалося: %1$s
+volume_format_title|Форматування
+volume_format_none|Без root і Shizuku Android не дозволяє застосункам форматувати носії. Це можна зробити в налаштуваннях пам'яті телефона: виберіть карту або USB-диск, потім ⋮ → Форматувати. Система сама вибере FAT32 (до 32 ГБ) або exFAT. Із Shizuku форматування доступне прямо в Pliko, а з root можна вибрати й файлову систему.
+volume_format_shizuku|Через Shizuku форматує система Android: FAT32 для носіїв до 32 ГБ, exFAT для більших. Вибір іншої файлової системи (NTFS, ext4) потребує root.
+volume_format_root|З root можна вибрати файлову систему. У списку ті, які ваш телефон уміє створювати.
+volume_open_settings|Відкрити налаштування пам'яті
+volume_fs_auto|Автоматично
+volume_label|Назва носія
+volume_format_button|Форматувати
+volume_format_confirm_title|Форматувати «%1$s»?
+volume_format_confirm_text|Усі файли на носії буде остаточно видалено. Файлова система: %1$s.
+volume_formatting|Форматування…
+volume_formatted|Відформатовано
+volume_attached|Під'єднано: %1$s
+fs_hint_auto|Як у налаштуваннях Android: FAT32 до 32 ГБ, вище — exFAT. Працює в телефонах, комп'ютерах і телевізорах.
+fs_hint_fat32|Працює всюди, але один файл може мати щонайбільше 4 ГБ.
+fs_hint_exfat|Найкраще для флешок і карт: великі файли, працює у Windows, macOS, Linux і більшості телефонів.
+fs_hint_ntfs|Для Windows. Багато телефонів з Android не читають NTFS без додаткових застосунків.
+fs_hint_ext4|Для Linux. Windows, macOS і Android не прочитають його як звичайний носій.
+cleaner_title|Видалити фото
+cleaner_review_title|До видалення
+cleaner_progress|%1$d з %2$d · до видалення: %3$d
+cleaner_finish|Завершити
+cleaner_no_photos|Немає фото
+cleaner_keep|ЗАЛИШИТИ
+cleaner_delete|ВИДАЛИТИ
+cleaner_nothing|Не вибрано жодного фото для видалення
+cleaner_review_hint|Торкніться, щоб залишити. Утримуйте, щоб переглянути повністю. Вибрані потраплять у кошик (Нещодавно видалені), звідки їх можна відновити протягом %1$s.
+cleaner_selected|Вибрано для видалення
+cleaner_unselected|Залишається
+cleaner_trash_button|Перемістити в кошик (%1$d, %2$s)
+cleaner_moved|Переміщено в кошик: %1$d
+update_title|Доступне оновлення
+update_size|Розмір: %1$s
+update_no_notes|Цей випуск не має опису змін.
+update_downloading_label|Завантаження оновлення
+cleaner_title_videos|Видалити відео
+cleaner_no_videos|Немає відео
+cleaner_nothing_videos|Не вибрано жодного відео для видалення
+cleaner_tap_hint|Торкніться фото, щоб переглянути його повністю
+cleaner_tap_hint_video|Торкніться відео, щоб відтворити його
+anim_section|Анімації
+anim_enabled|Анімації
+anim_style|Стиль анімації
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Плавна поява з легким наближенням.
+anim_slide_desc|Уся сторінка зсувається вбік, як аркуші (типово).
+anim_zoom_desc|Новий екран виростає з центру, попередній віддаляється.
+anim_lift_desc|Екран м'яко піднімається знизу.
+anim_classic_desc|Просте перетікання, як у попередніх версіях.
+anim_speed|Швидкість анімації
+anim_speed_value|×%1$s
+anim_slower|Повільніше
+anim_faster|Швидше
+editor_mode_view|Перегляд
+editor_mode_edit|Редагування
+game_taps_left|ще %1$d…
+game_title|Файлове вторгнення
+game_how|Файли й папки атакують! Проводьте пальцем, щоб керувати кораблем Pliko. Поки палець на екрані, корабель стріляє.
+game_start|Старт
+game_over|Гру завершено
+game_final|Рахунок: %1$d
+game_again|Грати ще раз
+game_level_clear|Рівень %1$d
+game_score|Рахунок %1$d
+game_level_best|Рівень %1$d · рекорд %2$d
+game_sound|Звук
+crash_title|Pliko неочікувано закрився
+crash_text|Перепрошуємо! Деталі помилки допоможуть її виправити. Їх можна скопіювати або одразу поділитися ними.
+crash_copy|Копіювати
+crash_share|Поділитися
+shizuku_start_first|Запустіть Shizuku й поверніться до Pliko. Перемикач увімкнеться сам, щойно Shizuku надасть дозвіл.
+archive_format|Формат
+op_background|У фоні
+network_drive_tile_label|Мережевий диск
+drive_tile|Швидкі налаштування
+drive_tile_help|Плитка «Мережевий диск» на панелі сповіщень вмикає й вимикає мережевий диск одним дотиком. Утримуйте плитку, щоб відкрити цей екран.
+home|Головний екран
+trash_days_title|Остаточно видаляти з кошика через
+drop_title|Перемістити чи копіювати?
+drop_message|%1$s у папку «%2$s»
+web_idle_stopped|Web Access вимкнено після 2 годин без використання
+battery_section|Економія заряду
+server_power_saving|Ощадний Web Access і мережевий диск
+server_power_saving_desc|Повна потужність Wi-Fi лише під час передавання файлів, у перервах звичайний режим
+web_auto_off|Вимикати Web Access через 2 години
+web_auto_off_desc|Коли ним ніхто не користується 2 години
+sync_only_charging|Синхронізувати лише під час заряджання
+sync_only_charging_desc|Автоматична синхронізація папок чекає, доки телефон буде на зарядці. Ручне «Синхронізувати зараз» працює завжди
+items_count#one|%d елемент
+items_count#few|%d елементи
+items_count#many|%d елементів
+items_count#other|%d елемента
+days_value#one|%d день
+days_value#few|%d дні
+days_value#many|%d днів
+days_value#other|%d дня
+days_after#one|%d день
+days_after#few|%d дні
+days_after#many|%d днів
+days_after#other|%d дня
+days_during#one|%d дня
+days_during#few|%d днів
+days_during#many|%d днів
+days_during#other|%d дня
+language|Мова
+language_system|Мова системи
+language_system_desc|Як у телефоні
+oauth_done|Вхід виконано. Можна повернутися до Pliko.
+oauth_failed|Не вдалося ввійти. Поверніться до Pliko й спробуйте ще раз.
+trash_emptying|Очищення кошика

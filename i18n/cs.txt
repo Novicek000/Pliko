@@ -1,0 +1,590 @@
+tab_files|Soubory
+tab_recent|Nedávné
+tab_tags|Štítky
+search|Hledat
+settings|Nastavení
+cancel|Zrušit
+ok|OK
+save|Uložit
+create|Vytvořit
+delete|Smazat
+more|Více
+back|Zpět
+close|Zavřít
+soon|Brzy
+soon_toast|Tato funkce přibude v některé z dalších verzí
+device_storage|Úložiště zařízení
+sd_card|Karta SD
+usb_storage|Úložiště USB
+cat_photos|Fotky
+cat_videos|Videa
+cat_audio|Zvuk
+cat_documents|Dokumenty
+cat_apk|APK
+cat_archives|Archivy
+sources|Zdroje
+src_downloads|Stažené
+src_bluetooth|Bluetooth
+private_safe|Soukromý trezor
+recently_deleted|Nedávno smazané
+locations|Umístění
+network|Síť
+network_desc|FTP, SMB, SFTP, WebDAV
+cloud|Cloud
+cloud_desc|Dropbox, Google Drive, OneDrive, ownCloud
+system_files|Systém
+system_files_desc|Systémové soubory (jen pro čtení)
+system_root|Systém (Root)
+system_root_desc|Přístup a úpravy přes root
+web_access|Web Access
+web_access_desc|Upravujte soubory telefonu v prohlížeči na PC
+items_total|celkem %1$s
+sort_date|Datum změny
+sort_size|Velikost
+sort_name|Název souboru
+sort_type|Typ
+menu_edit|Upravit
+menu_new_folder|Nová složka
+menu_split_view|Rozdělit zobrazení
+menu_close_split|Zavřít rozdělené zobrazení
+grid_view|Mřížka
+list_view|Seznam
+selected_count|Vybráno: %1$d
+select_items|Vybrat položky
+select_all|Vybrat vše
+act_share|Sdílet
+act_tag|Štítek
+act_move|Přesunout
+act_copy|Kopírovat
+act_delete|Smazat
+act_more|Více
+act_rename|Přejmenovat
+act_details|Podrobnosti
+act_open_with|Otevřít pomocí
+act_copy_other|Kopírovat do druhého panelu
+act_move_other|Přesunout do druhého panelu
+paste_here|Vložit sem
+move_here|Přesunout sem
+clipboard_copy|Kopírování: %1$d pol.
+clipboard_move|Přesouvání: %1$d pol.
+empty_folder|Žádné soubory
+access_denied|K této složce nemáte přístup
+folder_name|Název složky
+file_name|Název souboru
+rename_title|Přejmenovat
+name_empty|Název nesmí být prázdný
+name_illegal|Název nesmí obsahovat znaky: / \\ : * ? \" < > |
+name_too_long|Název je příliš dlouhý
+name_exists|Položka s tímto názvem už existuje
+delete_title_one|Smazat „%1$s“?
+delete_title_many|Smazat položky (%1$d)?
+delete_message|Tuto akci nelze vrátit.
+conflict_title|„%1$s“ už existuje
+conflict_replace|Nahradit
+conflict_keep_both|Ponechat obě
+conflict_skip|Přeskočit
+conflict_apply_all|Použít pro všechny konflikty
+copying|Kopírování…
+moving|Přesouvání…
+deleting|Mazání…
+done_copy|Vloženo
+done_move|Přesunuto
+done_delete|Smazáno
+op_failed|Nezdařilo se: %1$s
+op_invalid_target|Složku nelze vložit do její vlastní podsložky
+no_app_to_open|Žádná aplikace neumí tento soubor otevřít
+details_name|Název
+details_location|Umístění
+details_size|Velikost
+details_date|Datum
+details_items|Položky
+search_hint|Hledat v této složce a podsložkách
+search_no_results|Žádné výsledky
+searching|Hledání…
+active_pane|Aktivní panel
+today|Dnes
+yesterday|Včera
+no_recent|Žádné nedávné soubory
+recent_hint|Zde se zobrazí soubory přidané za posledních 30 dní.
+just_now|Teď
+minutes_ago|před %1$d min
+hours_ago|před %1$d h
+tag_important|Důležité
+tag_work|Práce
+tag_study|Studium
+tag_private|Soukromé
+new_tag|Nový štítek
+tag_name|Název štítku
+add_to_tag|Přidat ke štítku
+tag_added|Přidáno do „%1$s“
+tag_empty|Vyberte soubory a zvolte „Štítek“, aby se sem přidaly.
+tag_remove_file|Odebrat ze štítku
+tag_delete|Smazat štítek
+tag_rename|Přejmenovat štítek
+tag_pin|Připnout
+tag_unpin|Odepnout
+show_hidden|Zobrazovat skryté soubory
+show_safe_shortcut|Zobrazit zástupce soukromého trezoru
+appearance|Vzhled
+accent_color|Barva zvýraznění
+custom_color|Vlastní barva
+theme|Motiv
+theme_system|Systémový
+theme_light|Světlý
+theme_dark|Tmavý
+advanced_access|Pokročilý přístup
+shizuku|Shizuku
+shizuku_desc|Přístup k celé složce Android (data, obb, media) s úpravami
+root_access|Root
+root_desc|Plný přístup k systémovým souborům a celé složce Android (data, obb, media) včetně úprav
+updates|Aktualizace
+check_updates|Zkontrolovat aktualizace
+auto_check_updates|Kontrolovat automaticky jednou týdně
+version|Verze
+about|O aplikaci Pliko
+about_text|Pliko je správce souborů s přístupem k síti, cloudu a systémovým souborům. Zdrojový kód je na GitHubu.
+open_github|Otevřít na GitHubu
+update_checking|Kontrola…
+update_latest|Máte nejnovější verzi
+update_available|K dispozici je verze %1$s
+update_download|Stáhnout a nainstalovat
+update_later|Později
+update_downloading|Stahování… %1$d%%
+update_error|Aktualizace se nepodařilo zkontrolovat
+update_no_apk|Toto vydání neobsahuje soubor APK
+update_allow_install|Povolte aplikaci Pliko instalovat aplikace a zkuste to znovu.
+perm_title|Přístup ke všem souborům
+perm_text|Pliko potřebuje oprávnění „Přístup ke všem souborům“, aby mohlo zobrazovat, kopírovat, přesouvat a mazat soubory v telefonu.
+perm_button|Přejít do nastavení
+storage|Úložiště
+storage_free|Volné %1$s z %2$s
+add_server|Přidat server
+add_cloud|Přidat cloudový účet
+delete_message_trash|Položky se přesunou do „Nedávno smazaných“ a po %1$s se trvale smažou.
+done_trash|Přesunuto do „Nedávno smazaných“
+show_password|Zobrazit heslo
+password|Heslo
+password_optional|Heslo (volitelné)
+archive_password_title|Archiv chráněný heslem
+archive_password_message|Zadejte heslo k „%1$s“.
+archive_wrong_password|Nesprávné heslo
+archive_error|Archiv nelze otevřít: %1$s
+compress_title|Komprimovat
+compress|Komprimovat
+archive_name|Název archivu
+with_password_support|(s heslem)
+extract|Rozbalit
+extract_all|Rozbalit vše
+extract_title|Rozbalit „%1$s“
+extract_to_folder|Do složky „%1$s“
+extract_here|Sem (aktuální složka)
+extract_pick|Vybrat složku…
+extracting|Rozbalování
+compressing|Komprimace
+downloading|Stahování
+done_extract|Rozbaleno
+done_compress|Vytvořeno „%1$s“
+remote_saved|Změny v „%1$s“ uloženy
+moving_to_vault|Přesouvání do trezoru
+done_vault|Přesunuto do soukromého trezoru
+edit|Upravit
+move|Přesunout
+copy|Kopírovat
+copied|Zkopírováno
+saved|Uloženo
+stop|Zastavit
+options|Možnosti
+address|Adresa
+tools|Nástroje
+files_section|Soubory
+network_section|Síť a servery
+load_failed|Načtení se nezdařilo
+no_subfolders|Žádné podsložky
+pick_this_folder|Vybrat tuto složku
+location_unavailable|Toto umístění není dostupné
+change_location|Změnit umístění
+choose_location|Vybrat umístění
+no_browser|Chybí prohlížeč pro otevření přihlašovací stránky
+no_wifi|Žádné připojení Wi-Fi. Připojte telefon ke stejné síti jako počítač.
+port_invalid|Neplatné nastavení (porty 1024–65535, navzájem různé)
+archive_error_open|Soubor se nepodařilo otevřít
+delete_forever|Trvale smazat
+shizuku_hint|Tato složka vyžaduje Shizuku. Klepnutím ho nastavíte.
+shizuku_not_installed|Shizuku není nainstalováno · klepnutím stáhnete
+shizuku_not_running|Shizuku neběží · klepnutím otevřete Shizuku
+shizuku_no_permission|Chybí oprávnění · klepnutím povolíte
+shizuku_ready|Shizuku připraveno
+root_checking|kontrola…
+root_unavailable|Chybí přístup root (su) nebo bylo oprávnění odepřeno
+root_off|vypnuto
+root_enable_first|Nejprve zapněte přístup root v nastavení
+discovered_servers|Nalezeno v síti
+discovery_searching|Hledání serverů v síti Wi-Fi…
+discovery_none|Nebyly nalezeny žádné servery. Adresu můžete zadat ručně.
+discovery_rescan|Hledat znovu
+network_empty|Žádné servery
+network_help|Přidejte server SMB (Windows, NAS), FTP, SFTP nebo WebDAV a procházejte jeho soubory jako úložiště telefonu.
+edit_server|Upravit server
+server_type|Typ
+server_host|Adresa serveru
+server_host_missing|Zadejte adresu serveru
+server_port|Port
+server_name|Název (volitelné)
+server_path|Výchozí složka
+server_share_path|Sdílení a složka
+server_share_help|Např. /Verejne. Ponechte „/“ pro zobrazení seznamu sdílení.
+server_anonymous|Anonymní přihlášení (host)
+server_user|Uživatel
+server_domain|Doména / pracovní skupina (volitelné)
+server_private_key|Soukromý klíč (volitelné)
+server_private_key_help|Vložte klíč ve formátu PEM / OpenSSH. Heslo výše klíč odemkne, pokud je zašifrovaný.
+server_encoding|Kódování názvů
+server_active_mode|Aktivní režim
+server_implicit_tls|Implicitní TLS (port 990)
+server_test|Otestovat připojení
+server_testing|Připojování…
+server_test_ok|Připojeno. Položek ve složce: %1$d
+server_test_failed|Chyba připojení: %1$s
+server_delete_title|Smazat „%1$s“?
+server_delete_message|Uložený server bude z Pliko odebrán. Soubory na serveru zůstanou beze změny.
+cloud_accounts|Účty
+cloud_needs_key|Vyžaduje klíč aplikace
+cloud_waiting|Přihlaste se v prohlížeči…
+cloud_waiting_help|Po přihlášení a povolení přístupu se automaticky vrátíte do Pliko.
+cloud_added|Přidáno „%1$s“
+cloud_signin_failed|Přihlášení se nezdařilo: %1$s
+cloud_port_busy|Port 53682 používá jiná aplikace. Zavřete ji a zkuste to znovu.
+cloud_quota|Využito %1$s z %2$s
+cloud_remove|Odhlásit a odebrat
+cloud_remove_title|Odebrat účet „%1$s“?
+cloud_remove_message|Pliko zapomene přihlašovací údaje. Soubory v cloudu zůstanou beze změny.
+cloud_key_missing_title|Chybí klíč aplikace %1$s
+cloud_key_missing_message|Tato verze nemá vestavěný klíč pro tuto službu. Zadejte vlastní klíč v „Klíče cloudových aplikací“.
+cloud_keys|Klíče cloudových aplikací
+cloud_keys_desc|Vlastní identifikátory Dropbox, Google a Microsoft
+cloud_keys_help|Dropbox, Google Drive a OneDrive vyžadují registrovanou aplikaci. Vytvořte ji ve vývojářské konzoli dané služby a přidejte adresu přesměrování %1$s. Prázdné pole = klíč vestavěný v aplikaci.
+cloud_app_key|App key
+cloud_client_id|Client ID
+cloud_client_secret|Client secret
+cloud_builtin_hint|vestavěný
+cloud_server_url|Adresa serveru
+cloud_owncloud_help|Pro Nextcloud je nejlepší použít heslo aplikace (Nastavení → Zabezpečení).
+cloud_connect|Připojit
+trash_help|Položky se trvale mažou po %1$s. Dobu změníte v Nastavení.
+trash_none|Žádné nedávno smazané položky
+trash_empty|Vysypat
+trash_empty_confirm|Trvale smazat všechny položky? Tuto akci nelze vrátit.
+trash_restore|Obnovit
+trash_restored|Obnoveno
+trash_deleted|Trvale smazáno
+trash_setting|Přesouvat smazané soubory do „Nedávno smazaných“
+trash_days_left#one|%1$d den
+trash_days_left#few|%1$d dny
+trash_days_left#many|%1$d dne
+trash_days_left#other|%1$d dní
+trash_delete_confirm#one|Trvale smazat %1$d položku? Tuto akci nelze vrátit.
+trash_delete_confirm#few|Trvale smazat %1$d položky? Tuto akci nelze vrátit.
+trash_delete_confirm#many|Trvale smazat %1$d položky? Tuto akci nelze vrátit.
+trash_delete_confirm#other|Trvale smazat %1$d položek? Tuto akci nelze vrátit.
+move_to_vault|Přesunout do trezoru
+move_to_vault_message|Soubory budou zašifrovány a skryty v soukromém trezoru. Uvidíte je až po odemčení trezoru.
+vault_setup_first|Nejprve vytvořte soukromý trezor
+vault_setup_intro|Soukromý trezor šifruje soubory (AES-256) a skrývá je před ostatními aplikacemi.
+vault_setup_warning|Zapamatujte si heslo. Bez něj soubory z trezoru nelze obnovit.
+vault_password|Heslo trezoru
+vault_password_repeat|Zopakujte heslo
+vault_password_short|Alespoň 4 znaky
+vault_password_mismatch|Hesla se neshodují
+vault_hint|Nápověda (volitelné)
+vault_create|Vytvořit trezor
+vault_creating|Vytváření…
+vault_enter_password|Zadejte heslo pro otevření trezoru
+vault_wrong_password|Nesprávné heslo.
+vault_hint_is|Nápověda: %1$s
+vault_unlock|Otevřít
+vault_use_fingerprint|Použít otisk prstu
+vault_bio_failed|Odemknutí otiskem prstu se nezdařilo
+vault_all|Vše
+vault_other|Ostatní
+vault_add|Přidat soubory
+vault_added_copies|Do trezoru byly přidány kopie. Originály zůstaly na svém místě.
+vault_lock|Zamknout
+vault_empty|Trezor je prázdný
+vault_empty_help|Vyberte soubory v libovolné složce a zvolte ⋮ → „Přesunout do trezoru“.
+vault_open_failed|Soubor se nepodařilo otevřít
+vault_move_out|Přesunout z trezoru
+vault_moved_out|Přesunuto z trezoru
+vault_delete_confirm|Trvale smazat vybrané soubory (%1$d)? Tuto akci nelze vrátit.
+vault_fingerprint_on|Odemykat otiskem prstu
+vault_fingerprint_off|Vypnout otisk prstu
+vault_fingerprint_enabled|Odemykání otiskem prstu zapnuto
+vault_change_password|Změnit heslo
+vault_old_password|Současné heslo
+vault_new_password|Nové heslo
+vault_password_changed|Heslo změněno
+vault_destroy|Smazat trezor
+vault_destroy_message|Trezor a všechny soubory v něm zašifrované budou trvale smazány.
+web_access_help|Zpřístupní soubory telefonu na stránce, kterou otevřete v prohlížeči počítače ve stejné síti Wi-Fi. Soubory můžete procházet, stahovat, nahrávat a upravovat.
+web_access_enable|Zapnout Web Access
+web_access_open_on_pc|Otevřít na počítači
+web_access_running_help|Heslo se mění při každém zapnutí. Až skončíte, Web Access vypněte.
+server_start_failed|Server se nepodařilo spustit: %1$s
+server_notification_title|Pliko sdílí soubory v síti
+server_channel|Souborový server
+network_drive|Telefon jako síťový disk
+network_drive_desc|Přístup k úložišti telefonu přes WebDAV a FTP
+network_drive_help|Počítač ve stejné síti Wi-Fi uvidí úložiště telefonu jako síťový disk.
+network_drive_enable|Sdílet úložiště telefonu
+network_drive_connect|Připojit z počítače
+network_drive_webdav|WebDAV
+network_drive_ftp|FTP
+network_drive_webdav_port|Port WebDAV
+network_drive_ftp_port|Port FTP
+network_drive_readonly|Jen pro čtení
+network_drive_new_password|Vygenerovat nové heslo
+network_drive_windows|Windows: Průzkumník → Tento počítač → Připojit síťovou jednotku → zadejte adresu WebDAV. Linux: ve správci souborů zadejte dav://adresa. Nebo použijte libovolného klienta FTP.
+network_drive_smb_note|Sdílení přes SMB není bez rootu možné (Windows potřebuje port 445 a Android ho běžným aplikacím otevřít nedovolí). WebDAV funguje v Průzkumníku Windows podobně.
+sync|Synchronizace složek
+sync_desc|Automatická kopie složky na server nebo do cloudu
+sync_help|Pliko synchronizuje složku v telefonu se složkou na serveru nebo v cloudu, i na pozadí.
+sync_empty|Žádné synchronizace
+sync_add|Nová synchronizace
+sync_edit|Upravit synchronizaci
+sync_name|Název
+sync_folders|Složky
+sync_local_folder|Složka v telefonu
+sync_remote_folder|Složka na serveru / v cloudu
+sync_choose|Vybrat…
+sync_pick_local|Složka v telefonu
+sync_pick_remote|Cílová složka
+sync_local_only|Vyberte složku v úložišti telefonu
+sync_remote_only|Vyberte složku na síťovém serveru nebo v cloudu
+sync_direction|Směr
+sync_upload|Telefon → server
+sync_download|Server → telefon
+sync_two_way|Obousměrná
+sync_upload_help|Nové a změněné soubory z telefonu se nahrávají na server.
+sync_download_help|Nové a změněné soubory ze serveru se stahují do telefonu.
+sync_two_way_help|Změny a smazání na obou stranách se přenášejí. Když se soubor změní na obou místech, starší verze se uloží jako „(konflikt)“.
+sync_interval|Jak často
+sync_manual|Ručně
+sync_wifi_only|Pouze přes Wi-Fi
+sync_delete_extras|Mazat soubory, které ve zdroji nejsou
+sync_delete_extras_help|Cílová složka bude přesnou kopií zdroje
+sync_enabled|Zapnuto
+sync_now|Synchronizovat nyní
+sync_pause|Pozastavit
+sync_resume|Pokračovat
+sync_paused|pozastaveno
+sync_running|Synchronizace…
+sync_never|Zatím nesynchronizováno
+sync_result_ok|%1$s: nahráno %2$d, staženo %3$d, smazáno %4$d
+sync_result_error|%1$s: chyba (%2$s)
+sync_conflicts|konflikty: %1$d
+sync_errors|chyby: %1$d
+sync_delete_title|Smazat „%1$s“?
+sync_delete_message|Synchronizace bude smazána. Soubory v obou složkách zůstanou beze změny.
+storage_analysis|Analýza úložiště
+storage_analysis_desc|Co zabírá místo, největší soubory, duplikáty
+analysis_help|Pliko projde celé vnitřní úložiště a ukáže, co zabírá nejvíc místa.
+analysis_start|Analyzovat
+analysis_scanning|Zkontrolováno souborů: %1$d
+analysis_rescan|Analyzovat znovu
+analysis_files|souborů: %1$d
+analysis_text|Text
+analysis_top_folders|Největší složky
+analysis_largest|Největší soubory
+analysis_duplicates|Duplikáty
+analysis_dup_help|Vyhledá soubory se stejným obsahem (porovnává součty SHA-256).
+analysis_dup_find|Najít duplikáty
+analysis_dup_checking|Porovnávání souborů…
+analysis_dup_none|Nebyly nalezeny žádné duplikáty
+analysis_dup_summary|Skupiny duplikátů: %1$d · lze uvolnit %2$s. Vybrány jsou všechny kopie kromě nejstarší.
+analysis_dup_delete|Smazat vybrané (%1$d, %2$s)
+analysis_dup_deleted|Smazáno: %1$d
+editor_unavailable|Umístění není dostupné
+editor_saved|Uloženo
+editor_save_failed|Uložení se nezdařilo: %1$s
+editor_not_found|Nenalezeno
+editor_find|Hledat v souboru
+editor_prev|Předchozí
+editor_next|Další
+editor_read_only|jen pro čtení
+editor_undo|Zpět
+editor_view|Režim čtení
+editor_edit|Upravit
+editor_preview|Náhled Markdownu
+editor_source|Zobrazit zdrojový text
+editor_wrap|Zalamovat řádky
+editor_no_wrap|Nezalamovat řádky
+editor_font_bigger|Větší písmo
+editor_font_smaller|Menší písmo
+editor_open_failed|Soubor se nepodařilo otevřít: %1$s
+editor_too_big|Soubor je velký (přes 1 MB), proto byl otevřen jen pro čtení.
+editor_truncated|Soubor je velmi velký: zobrazeno prvních 8 MB, jen pro čtení.
+editor_unsaved_title|Uložit změny?
+editor_unsaved_text|Soubor obsahuje neuložené změny.
+editor_discard|Zahodit
+transfer_channel|Kopírování a přesouvání
+transfer_done_channel|Dokončené operace se soubory
+transfer_notifications|Oznámení o operacích se soubory
+transfer_notifications_desc|Průběh kopírování, přesouvání, komprimace a rozbalování na liště oznámení
+notif_web_title|Web Access je zapnutý
+notif_web_text|Adresa: %1$s\nHeslo: %2$s
+notif_drive_title|Telefon funguje jako síťový disk
+notif_drive_login|Uživatel: %1$s · heslo: %2$s
+notif_turn_off|Vypnout
+web_custom_password|Vlastní heslo
+web_custom_password_desc|Pevné heslo místo nového při každém zapnutí
+web_password_rules|Alespoň 4 znaky, bez mezer
+web_access_running_help_custom|Používáte vlastní heslo. Až skončíte, Web Access vypněte.
+web_tile|Rychlé nastavení
+web_tile_help|Dlaždice „Web Access“ na panelu oznámení zapíná a vypíná Web Access jedním klepnutím. Podržením dlaždice otevřete tuto obrazovku.
+web_tile_add|Přidat dlaždici do rychlého nastavení
+web_tile_already|Dlaždice už je přidána
+tile_on|Zapnuto
+tile_off|Vypnuto
+intro_tagline|Vaše soubory, všude
+intro_every_launch|Úvodní animace
+intro_every_launch_desc|Zobrazovat intro při každém novém spuštění aplikace
+onboarding_files_title|Přístup k souborům
+onboarding_files_text|Pliko potřebuje přístup ke všem souborům, aby je mohlo zobrazovat, kopírovat, přesouvat a třídit. V nastavení zapněte „Povolit přístup ke správě všech souborů“.
+onboarding_notifications_title|Oznámení
+onboarding_notifications_text|Ukážeme průběh kopírování a přesouvání a také adresu a heslo, když běží Web Access nebo síťový disk.
+onboarding_allow|Povolit
+onboarding_not_now|Teď ne
+whats_new|Co je nového
+whats_new_title|Co je nového
+whats_new_version|Verze %1$s
+whats_new_close|Jdeme na to
+cache_clear|Vymazat mezipaměť
+cache_auto_desc|Staré dočasné soubory se mažou samy jednou týdně, když se telefon nabíjí a nepoužívá
+cache_cleared|Uvolněno %1$s
+usb_drive|Disk USB
+volume_manage|Spravovat médium
+volume_unreadable|Nelze číst: nepodporovaný formát nebo poškozené médium
+volume_format|Formátovat
+volume_removed|Odpojeno
+volume_connected|Připojeno
+volume_open|Otevřít
+volume_eject|Bezpečně vysunout
+volume_eject_desc|Po vysunutí lze médium bezpečně vyjmout
+volume_eject_system|Vyberte médium a klepněte na „Vysunout“
+volume_ejecting|Vysouvání…
+volume_ejected|Médium vysunuto. Můžete ho vyjmout.
+volume_not_found|Médium nenalezeno
+volume_failed|Nezdařilo se: %1$s
+volume_format_title|Formátování
+volume_format_none|Bez rootu a Shizuku Android aplikacím formátovat média nedovolí. Uděláte to v nastavení úložiště telefonu: vyberte kartu nebo disk USB a pak ⋮ → Formátovat. Systém sám zvolí FAT32 (do 32 GB) nebo exFAT. Se Shizuku formátujete přímo z Pliko a s rootem můžete zvolit i souborový systém.
+volume_format_shizuku|Přes Shizuku formátuje systém Android: FAT32 pro média do 32 GB, exFAT pro větší. Výběr jiného souborového systému (NTFS, ext4) vyžaduje root.
+volume_format_root|S rootem můžete zvolit souborový systém. V seznamu jsou ty, které váš telefon umí vytvořit.
+volume_open_settings|Otevřít nastavení úložiště
+volume_fs_auto|Automaticky
+volume_label|Název média
+volume_format_button|Formátovat
+volume_format_confirm_title|Naformátovat „%1$s“?
+volume_format_confirm_text|Všechny soubory na médiu budou trvale smazány. Souborový systém: %1$s.
+volume_formatting|Formátování…
+volume_formatted|Naformátováno
+volume_attached|Připojeno: %1$s
+fs_hint_auto|Jako v nastavení Androidu: FAT32 do 32 GB, nad to exFAT. Funguje v telefonech, počítačích i televizích.
+fs_hint_fat32|Funguje všude, ale jeden soubor může mít nejvýše 4 GB.
+fs_hint_exfat|Nejlepší pro flash disky a karty: velké soubory, funguje ve Windows, macOS, Linuxu a ve většině telefonů.
+fs_hint_ntfs|Pro Windows. Mnoho telefonů s Androidem NTFS bez dalších aplikací nepřečte.
+fs_hint_ext4|Pro Linux. Windows, macOS ani Android ho nepřečtou jako běžné médium.
+cleaner_title|Smazat fotky
+cleaner_review_title|Ke smazání
+cleaner_progress|%1$d z %2$d · ke smazání: %3$d
+cleaner_finish|Dokončit
+cleaner_no_photos|Žádné fotky
+cleaner_keep|PONECHAT
+cleaner_delete|SMAZAT
+cleaner_nothing|Nebyly vybrány žádné fotky ke smazání
+cleaner_review_hint|Klepnutím ponecháte. Podržením zobrazíte celé. Vybrané půjdou do koše (Nedávno smazané), odkud je lze obnovit po dobu %1$s.
+cleaner_selected|Vybráno ke smazání
+cleaner_unselected|Zůstává
+cleaner_trash_button|Přesunout do koše (%1$d, %2$s)
+cleaner_moved|Přesunuto do koše: %1$d
+update_title|Je k dispozici aktualizace
+update_size|Velikost: %1$s
+update_no_notes|Toto vydání nemá popis změn.
+update_downloading_label|Stahování aktualizace
+cleaner_title_videos|Smazat videa
+cleaner_no_videos|Žádná videa
+cleaner_nothing_videos|Nebyla vybrána žádná videa ke smazání
+cleaner_tap_hint|Klepnutím na fotku ji zobrazíte celou
+cleaner_tap_hint_video|Klepnutím na video ho přehrajete
+anim_section|Animace
+anim_enabled|Animace
+anim_style|Styl animací
+anim_flow|Flow
+anim_slide|Slide
+anim_zoom|Zoom
+anim_lift|Lift
+anim_classic|Classic
+anim_flow_desc|Plynulé zasunutí s lehkým přiblížením.
+anim_slide_desc|Celá stránka se posune do strany jako listy (výchozí).
+anim_zoom_desc|Nová obrazovka vyroste ze středu, předchozí se vzdálí.
+anim_lift_desc|Obrazovka se jemně zvedne zespodu.
+anim_classic_desc|Jednoduché prolnutí jako v předchozích verzích.
+anim_speed|Rychlost animací
+anim_speed_value|×%1$s
+anim_slower|Pomaleji
+anim_faster|Rychleji
+editor_mode_view|Náhled
+editor_mode_edit|Úpravy
+game_taps_left|ještě %1$d…
+game_title|Souborová invaze
+game_how|Soubory a složky útočí! Posouváním prstu řiďte loď Pliko. Dokud držíte prst na displeji, loď střílí.
+game_start|Start
+game_over|Konec hry
+game_final|Skóre: %1$d
+game_again|Hrát znovu
+game_level_clear|Úroveň %1$d
+game_score|Skóre %1$d
+game_level_best|Úroveň %1$d · rekord %2$d
+game_sound|Zvuk
+crash_title|Pliko se neočekávaně zavřelo
+crash_text|Omlouváme se! Podrobnosti o chybě pomohou ji opravit. Můžete je zkopírovat nebo rovnou sdílet.
+crash_copy|Kopírovat
+crash_share|Sdílet
+shizuku_start_first|Spusťte Shizuku a vraťte se do Pliko. Přepínač se zapne sám, jakmile Shizuku udělí souhlas.
+archive_format|Formát
+op_background|Na pozadí
+network_drive_tile_label|Síťový disk
+drive_tile|Rychlé nastavení
+drive_tile_help|Dlaždice „Síťový disk“ na panelu oznámení zapíná a vypíná síťový disk jedním klepnutím. Podržením dlaždice otevřete tuto obrazovku.
+home|Domovská obrazovka
+trash_days_title|Trvale mazat z koše po
+drop_title|Přesunout, nebo kopírovat?
+drop_message|%1$s do složky „%2$s“
+web_idle_stopped|Web Access vypnut po 2 hodinách bez použití
+battery_section|Úspora baterie
+server_power_saving|Úsporný Web Access a síťový disk
+server_power_saving_desc|Plný výkon Wi-Fi jen při přenosu souborů, mezi tím běžný režim
+web_auto_off|Vypínat Web Access po 2 hodinách
+web_auto_off_desc|Když ho 2 hodiny nikdo nepoužívá
+sync_only_charging|Synchronizovat jen při nabíjení
+sync_only_charging_desc|Automatická synchronizace složek počká, až bude telefon na nabíječce. Ruční „Synchronizovat nyní“ funguje vždy
+items_count#one|%d položka
+items_count#few|%d položky
+items_count#many|%d položky
+items_count#other|%d položek
+days_value#one|%d dni
+days_value#few|%d dnech
+days_value#many|%d dne
+days_value#other|%d dnech
+days_after#one|%d dni
+days_after#few|%d dnech
+days_after#many|%d dne
+days_after#other|%d dnech
+days_during#one|%d den
+days_during#few|%d dny
+days_during#many|%d dne
+days_during#other|%d dní
+language|Jazyk
+language_system|Systémový
+language_system_desc|Podle jazyka telefonu
+oauth_done|Přihlášeno. Můžete se vrátit do Pliko.
+oauth_failed|Přihlášení se nezdařilo. Vraťte se do Pliko a zkuste to znovu.
+trash_emptying|Vysypávání koše
