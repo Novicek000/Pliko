@@ -10,6 +10,8 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
