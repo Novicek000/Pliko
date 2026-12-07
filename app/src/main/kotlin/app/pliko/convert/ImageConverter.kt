@@ -127,15 +127,7 @@ object ImageConverter {
         if (Build.VERSION.SDK_INT < 28) throw UnsupportedException("HEIC needs Android 9")
         val src = if (bmp.config == Bitmap.Config.ARGB_8888) bmp else bmp.copy(Bitmap.Config.ARGB_8888, false)
         try {
-            val writer = androidx.heifwriter.HeifWriter.Builder(output.path, src.width, src.height, androidx.heifwriter.HeifWriter.INPUT_MODE_BITMAP)
-                .setQuality(quality.coerceIn(1, 100))
-                .setMaxImages(1)
-                .build()
-            writer.use {
-                it.start()
-                it.addBitmap(src)
-                it.stop(60_000)
-            }
+            heif(src, output, quality)
         } catch (e: UnsupportedException) {
             throw e
         } catch (e: Exception) {
@@ -145,6 +137,19 @@ object ImageConverter {
         } finally {
             if (src !== bmp) src.recycle()
         }
+    }
+
+    @androidx.annotation.RequiresApi(28)
+    private fun heif(src: Bitmap, output: File, quality: Int) {
+            val writer = androidx.heifwriter.HeifWriter.Builder(output.path, src.width, src.height, androidx.heifwriter.HeifWriter.INPUT_MODE_BITMAP)
+                .setQuality(quality.coerceIn(1, 100))
+                .setMaxImages(1)
+                .build()
+            writer.use {
+                it.start()
+                it.addBitmap(src)
+                it.stop(60_000)
+            }
     }
 
     /** Puts every image on its own A4 page (portrait or landscape to match the image). */
