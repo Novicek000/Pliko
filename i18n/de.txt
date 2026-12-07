@@ -595,3 +595,15 @@ done_compress_tested|„%1$s“ erstellt und getestet
 done_compress_trash|„%1$s“ erstellt, Dateien in „Zuletzt gelöscht“ verschoben
 done_compress_deleted|„%1$s“ erstellt und Dateien gelöscht
 archive_test_failed|Archivtest fehlgeschlagen, nichts gelöscht: %1$s
+act_convert|Konvertieren
+convert_title|Konvertieren in
+converting|Wird konvertiert
+convert_quality|Qualität
+convert_bitrate|Audioqualität
+convert_resolution|Auflösung
+convert_original|Original
+convert_pdf_one|(alle in einer Datei)
+convert_pdf_pages|(jede Seite einzeln)
+convert_audio_only|(nur Ton)
+done_convert_many|Erstellte Dateien: %1$d
+convert_failed|Konvertierung fehlgeschlagen: %1$s

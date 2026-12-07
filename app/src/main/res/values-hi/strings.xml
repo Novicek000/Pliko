@@ -610,4 +610,16 @@
     <string name="done_compress_trash">\"%1$s\" बनाया गया, फ़ाइलें \"हाल ही में मिटाए गए\" में ले जाई गईं</string>
     <string name="done_compress_deleted">\"%1$s\" बनाया गया और फ़ाइलें मिटाई गईं</string>
     <string name="archive_test_failed">आर्काइव जांच में विफल रहा, कुछ नहीं मिटाया गया: %1$s</string>
+    <string name="act_convert">बदलें</string>
+    <string name="convert_title">इसमें बदलें</string>
+    <string name="converting">बदला जा रहा है</string>
+    <string name="convert_quality">गुणवत्ता</string>
+    <string name="convert_bitrate">ऑडियो गुणवत्ता</string>
+    <string name="convert_resolution">रिज़ॉल्यूशन</string>
+    <string name="convert_original">मूल</string>
+    <string name="convert_pdf_one">(सब एक फ़ाइल में)</string>
+    <string name="convert_pdf_pages">(हर पेज अलग)</string>
+    <string name="convert_audio_only">(सिर्फ़ आवाज़)</string>
+    <string name="done_convert_many">बनाई गई फ़ाइलें: %1$d</string>
+    <string name="convert_failed">बदला नहीं जा सका: %1$s</string>
 </resources>

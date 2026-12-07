@@ -604,4 +604,16 @@
     <string name="done_compress_trash">已创建“%1$s”，文件已移至“最近删除”</string>
     <string name="done_compress_deleted">已创建“%1$s”并删除文件</string>
     <string name="archive_test_failed">压缩包未通过测试，未删除任何文件：%1$s</string>
+    <string name="act_convert">转换</string>
+    <string name="convert_title">转换为</string>
+    <string name="converting">正在转换</string>
+    <string name="convert_quality">质量</string>
+    <string name="convert_bitrate">音频质量</string>
+    <string name="convert_resolution">分辨率</string>
+    <string name="convert_original">原始</string>
+    <string name="convert_pdf_one">（全部合为一个文件）</string>
+    <string name="convert_pdf_pages">（每页单独保存）</string>
+    <string name="convert_audio_only">（仅声音）</string>
+    <string name="done_convert_many">已创建文件：%1$d</string>
+    <string name="convert_failed">无法转换：%1$s</string>
 </resources>

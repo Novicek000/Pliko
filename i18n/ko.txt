@@ -589,3 +589,15 @@ done_compress_tested|"%1$s"을(를) 만들고 테스트했습니다
 done_compress_trash|"%1$s"을(를) 만들고 파일을 "최근 삭제됨"으로 이동했습니다
 done_compress_deleted|"%1$s"을(를) 만들고 파일을 삭제했습니다
 archive_test_failed|아카이브 테스트에 실패하여 아무것도 삭제하지 않았습니다: %1$s
+act_convert|변환
+convert_title|변환 형식
+converting|변환 중
+convert_quality|품질
+convert_bitrate|음질
+convert_resolution|해상도
+convert_original|원본
+convert_pdf_one|(모두 한 파일로)
+convert_pdf_pages|(페이지별로 따로)
+convert_audio_only|(소리만)
+done_convert_many|만든 파일: %1$d
+convert_failed|변환하지 못했습니다: %1$s

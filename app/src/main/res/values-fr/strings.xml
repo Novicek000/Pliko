@@ -616,4 +616,16 @@
     <string name="done_compress_trash">« %1$s » créé, fichiers déplacés vers « Récemment supprimés »</string>
     <string name="done_compress_deleted">« %1$s » créé et fichiers supprimés</string>
     <string name="archive_test_failed">L’archive a échoué au test, rien n’a été supprimé : %1$s</string>
+    <string name="act_convert">Convertir</string>
+    <string name="convert_title">Convertir en</string>
+    <string name="converting">Conversion</string>
+    <string name="convert_quality">Qualité</string>
+    <string name="convert_bitrate">Qualité audio</string>
+    <string name="convert_resolution">Résolution</string>
+    <string name="convert_original">Originale</string>
+    <string name="convert_pdf_one">(tout dans un fichier)</string>
+    <string name="convert_pdf_pages">(chaque page séparément)</string>
+    <string name="convert_audio_only">(son uniquement)</string>
+    <string name="done_convert_many">Fichiers créés : %1$d</string>
+    <string name="convert_failed">Conversion impossible : %1$s</string>
 </resources>

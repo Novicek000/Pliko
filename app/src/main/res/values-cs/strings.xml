@@ -622,4 +622,16 @@
     <string name="done_compress_trash">Vytvořeno „%1$s“, soubory přesunuty do „Nedávno smazaných“</string>
     <string name="done_compress_deleted">Vytvořeno „%1$s“ a soubory smazány</string>
     <string name="archive_test_failed">Archiv neprošel testem, nic nebylo smazáno: %1$s</string>
+    <string name="act_convert">Převést</string>
+    <string name="convert_title">Převést na</string>
+    <string name="converting">Převádění</string>
+    <string name="convert_quality">Kvalita</string>
+    <string name="convert_bitrate">Kvalita zvuku</string>
+    <string name="convert_resolution">Rozlišení</string>
+    <string name="convert_original">Původní</string>
+    <string name="convert_pdf_one">(vše v jednom souboru)</string>
+    <string name="convert_pdf_pages">(každá stránka zvlášť)</string>
+    <string name="convert_audio_only">(jen zvuk)</string>
+    <string name="done_convert_many">Vytvořeno souborů: %1$d</string>
+    <string name="convert_failed">Převod se nezdařil: %1$s</string>
 </resources>

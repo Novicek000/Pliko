@@ -447,6 +447,68 @@ class BrowserController(
         }
     }
 
+    // ------------------------------------------------------------------ convert
+
+    /** Converts [items] of [source] to [target]; results go next to them in [targetDir]. */
+    fun convert(
+        source: FileSource,
+        items: List<FileEntry>,
+        targetDir: String,
+        target: app.pliko.convert.ConvertTarget,
+        options: app.pliko.convert.ConvertOptions,
+        onDone: () -> Unit,
+    ) {
+        job = opScope.launch(Dispatchers.Main.immediate) {
+            operation = OperationUi(R.string.converting, 0f, items.firstOrNull()?.name ?: "")
+            val work = java.io.File(context.cacheDir, "convert/" + System.nanoTime())
+            try {
+                val result = withContext(Dispatchers.IO) {
+                    work.mkdirs()
+                    val directOut = isDirectLocal(source, targetDir) && java.io.File(targetDir).canWrite()
+                    val outDir = if (directOut) java.io.File(targetDir) else java.io.File(work, "out").apply { mkdirs() }
+                    // Remote files are converted from a local copy.
+                    val inputs = items.mapIndexed { i, e ->
+                        val file = if (isDirectLocal(source, e.path)) java.io.File(e.path) else {
+                            operation = OperationUi(R.string.downloading, i.toFloat() / items.size, e.name)
+                            java.io.File(work, "in$i-" + e.name).also { f -> source.openInput(e.path).use { input -> f.outputStream().use { input.copyTo(it, 128 * 1024) } } }
+                        }
+                        app.pliko.convert.Converter.Input(file, e.name)
+                    }
+                    val r = app.pliko.convert.Converter.run(
+                        context, inputs, target, options, outDir,
+                        taken = { name -> !directOut && source.stat(app.pliko.core.fs.PathUtils.join(targetDir, name)) != null },
+                    ) { name, f -> operation = OperationUi(R.string.converting, f, name) }
+                    if (!directOut) {
+                        fun upload(f: java.io.File, dir: String) {
+                            val path = app.pliko.core.fs.PathUtils.join(dir, f.name)
+                            if (f.isDirectory) {
+                                source.createDirectory(path)
+                                f.listFiles()?.sortedBy { it.name }?.forEach { upload(it, path) }
+                            } else {
+                                f.inputStream().use { input -> source.openOutput(path).use { input.copyTo(it, 128 * 1024) } }
+                            }
+                        }
+                        r.created.forEach { upload(it, targetDir) }
+                    }
+                    r
+                }
+                when {
+                    result.failed.isNotEmpty() -> toast(R.string.convert_failed, result.failed.joinToString { "${it.first}: ${it.second}" })
+                    result.created.size == 1 -> toast(R.string.done_compress, result.created.first().name)
+                    else -> toast(R.string.done_convert_many, result.created.size)
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                toast(R.string.op_failed, e.message ?: "")
+            } finally {
+                work.deleteRecursively()
+                operation = null
+                onDone()
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ vault
 
     fun moveToVault(source: FileSource, items: List<FileEntry>, onDone: () -> Unit) {

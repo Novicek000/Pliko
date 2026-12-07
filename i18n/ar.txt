@@ -619,3 +619,15 @@ done_compress_tested|تم إنشاء «%1$s» واختباره
 done_compress_trash|تم إنشاء «%1$s» ونُقلت الملفات إلى «المحذوفة مؤخرًا»
 done_compress_deleted|تم إنشاء «%1$s» وحُذفت الملفات
 archive_test_failed|فشل اختبار الأرشيف، لم يُحذف شيء: %1$s
+act_convert|تحويل
+convert_title|تحويل إلى
+converting|جارٍ التحويل
+convert_quality|الجودة
+convert_bitrate|جودة الصوت
+convert_resolution|الدقة
+convert_original|الأصلية
+convert_pdf_one|(الكل في ملف واحد)
+convert_pdf_pages|(كل صفحة على حدة)
+convert_audio_only|(الصوت فقط)
+done_convert_many|الملفات المُنشأة: %1$d
+convert_failed|تعذّر التحويل: %1$s

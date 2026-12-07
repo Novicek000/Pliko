@@ -595,3 +595,15 @@ done_compress_tested|"%1$s" gemaakt en getest
 done_compress_trash|"%1$s" gemaakt, bestanden verplaatst naar "Recent verwijderd"
 done_compress_deleted|"%1$s" gemaakt en bestanden verwijderd
 archive_test_failed|Archieftest mislukt, niets verwijderd: %1$s
+act_convert|Converteren
+convert_title|Converteren naar
+converting|Converteren
+convert_quality|Kwaliteit
+convert_bitrate|Geluidskwaliteit
+convert_resolution|Resolutie
+convert_original|Origineel
+convert_pdf_one|(alles in één bestand)
+convert_pdf_pages|(elke pagina apart)
+convert_audio_only|(alleen geluid)
+done_convert_many|Bestanden gemaakt: %1$d
+convert_failed|Kan niet converteren: %1$s

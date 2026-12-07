@@ -570,6 +570,13 @@ fun BrowserScreen(screen: Screen.Browser) {
                                     dialog = BrowserDialog.Compress(selected)
                                 })
                             }
+                            val convertKind = if (!readOnly && !isArchive && selected.none { it.isDirectory }) app.pliko.convert.ConvertFormats.commonKind(selected.map { it.name }) else null
+                            if (convertKind != null) {
+                                DropdownMenuItem(text = { Text(stringResource(R.string.act_convert)) }, modifier = Modifier.testTag("menu_convert"), onClick = {
+                                    more = false
+                                    dialog = BrowserDialog.Convert(selected, convertKind)
+                                })
+                            }
                             if (selected.size == 1 && !selected.first().isDirectory && Archives.isArchive(selected.first().name) && !isArchive) {
                                 DropdownMenuItem(text = { Text(stringResource(R.string.extract)) }, onClick = {
                                     more = false
@@ -722,6 +729,16 @@ fun BrowserScreen(screen: Screen.Browser) {
                 onDismiss = { dialog = null },
             )
         }
+        is BrowserDialog.Convert -> ConvertDialog(
+            names = d.items.map { it.name },
+            kind = d.kind,
+            onConfirm = { target, options ->
+                dialog = null
+                active.clearSelection()
+                controller.convert(src, d.items, active.path, target, options) { refreshAll() }
+            },
+            onDismiss = { dialog = null },
+        )
         is BrowserDialog.ToVault -> ToVaultDialog(
             onConfirm = {
                 dialog = null
@@ -772,6 +789,7 @@ sealed interface BrowserDialog {
     data class NewTag(val items: List<FileEntry>) : BrowserDialog
     data class Compress(val items: List<FileEntry>) : BrowserDialog
     data class ToVault(val items: List<FileEntry>) : BrowserDialog
+    data class Convert(val items: List<FileEntry>, val kind: app.pliko.convert.ConvertKind) : BrowserDialog
     /** [items] = selected entries inside an opened archive (null = all); [archiveEntry] = an archive file in a normal folder. */
     data class Extract(val items: List<FileEntry>?, val archiveEntry: FileEntry?) : BrowserDialog
 }

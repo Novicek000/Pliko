@@ -589,3 +589,15 @@ done_compress_tested|「%1$s」を作成してテストしました
 done_compress_trash|「%1$s」を作成し、ファイルを「最近削除した項目」に移動しました
 done_compress_deleted|「%1$s」を作成し、ファイルを削除しました
 archive_test_failed|アーカイブのテストに失敗しました。何も削除されていません: %1$s
+act_convert|変換
+convert_title|変換先
+converting|変換中
+convert_quality|画質
+convert_bitrate|音質
+convert_resolution|解像度
+convert_original|元のサイズ
+convert_pdf_one|（すべて1つのファイルに）
+convert_pdf_pages|（ページごとに保存）
+convert_audio_only|（音声のみ）
+done_convert_many|作成したファイル: %1$d
+convert_failed|変換できませんでした: %1$s

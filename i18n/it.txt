@@ -601,3 +601,15 @@ done_compress_tested|Creato e verificato «%1$s»
 done_compress_trash|Creato «%1$s», file spostati in «Eliminati di recente»
 done_compress_deleted|Creato «%1$s» ed eliminati i file
 archive_test_failed|L’archivio non ha superato la verifica, nulla è stato eliminato: %1$s
+act_convert|Converti
+convert_title|Converti in
+converting|Conversione
+convert_quality|Qualità
+convert_bitrate|Qualità audio
+convert_resolution|Risoluzione
+convert_original|Originale
+convert_pdf_one|(tutto in un file)
+convert_pdf_pages|(ogni pagina separata)
+convert_audio_only|(solo audio)
+done_convert_many|File creati: %1$d
+convert_failed|Impossibile convertire: %1$s

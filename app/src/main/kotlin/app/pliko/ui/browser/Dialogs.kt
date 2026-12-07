@@ -213,6 +213,7 @@ private fun operationIcon(@androidx.annotation.StringRes title: Int) = when (tit
     R.string.extracting -> androidx.compose.material.icons.Icons.Default.Unarchive
     R.string.compressing -> androidx.compose.material.icons.Icons.Default.Archive
     R.string.testing_archive -> androidx.compose.material.icons.Icons.Default.FactCheck
+    R.string.converting -> androidx.compose.material.icons.Icons.Default.Transform
     R.string.deleting -> androidx.compose.material.icons.Icons.Default.Delete
     R.string.downloading -> androidx.compose.material.icons.Icons.Default.Download
     R.string.moving -> androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove

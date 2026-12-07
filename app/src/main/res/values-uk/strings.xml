@@ -622,4 +622,16 @@
     <string name="done_compress_trash">Створено «%1$s», файли переміщено до «Нещодавно видалених»</string>
     <string name="done_compress_deleted">Створено «%1$s» і видалено файли</string>
     <string name="archive_test_failed">Архів не пройшов перевірку, нічого не видалено: %1$s</string>
+    <string name="act_convert">Конвертувати</string>
+    <string name="convert_title">Конвертувати в</string>
+    <string name="converting">Конвертування</string>
+    <string name="convert_quality">Якість</string>
+    <string name="convert_bitrate">Якість звуку</string>
+    <string name="convert_resolution">Роздільність</string>
+    <string name="convert_original">Оригінальна</string>
+    <string name="convert_pdf_one">(усе в одному файлі)</string>
+    <string name="convert_pdf_pages">(кожна сторінка окремо)</string>
+    <string name="convert_audio_only">(лише звук)</string>
+    <string name="done_convert_many">Створено файлів: %1$d</string>
+    <string name="convert_failed">Не вдалося конвертувати: %1$s</string>
 </resources>

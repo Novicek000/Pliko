@@ -162,7 +162,7 @@ fun CompressDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(fileName, format, pw.takeIf { format.canEncrypt && it.isNotEmpty() }, CompressOptions(deleteAfter, testAfter)) }, enabled = nameError == null) {
+            TextButton(onClick = { onConfirm(fileName, format, pw.takeIf { format.canEncrypt && it.isNotEmpty() }, CompressOptions(deleteAfter, testAfter)) }, enabled = nameError == null, modifier = Modifier.testTag("compress_confirm")) {
                 Text(stringResource(R.string.compress))
             }
         },

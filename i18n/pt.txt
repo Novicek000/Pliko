@@ -601,3 +601,15 @@ done_compress_tested|"%1$s" criado e testado
 done_compress_trash|"%1$s" criado, arquivos movidos para "Excluídos recentemente"
 done_compress_deleted|"%1$s" criado e arquivos excluídos
 archive_test_failed|O arquivo falhou no teste, nada foi excluído: %1$s
+act_convert|Converter
+convert_title|Converter para
+converting|Convertendo
+convert_quality|Qualidade
+convert_bitrate|Qualidade do áudio
+convert_resolution|Resolução
+convert_original|Original
+convert_pdf_one|(tudo em um arquivo)
+convert_pdf_pages|(cada página separada)
+convert_audio_only|(só o som)
+done_convert_many|Arquivos criados: %1$d
+convert_failed|Não foi possível converter: %1$s

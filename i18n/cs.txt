@@ -607,3 +607,15 @@ done_compress_tested|Vytvořeno a otestováno „%1$s“
 done_compress_trash|Vytvořeno „%1$s“, soubory přesunuty do „Nedávno smazaných“
 done_compress_deleted|Vytvořeno „%1$s“ a soubory smazány
 archive_test_failed|Archiv neprošel testem, nic nebylo smazáno: %1$s
+act_convert|Převést
+convert_title|Převést na
+converting|Převádění
+convert_quality|Kvalita
+convert_bitrate|Kvalita zvuku
+convert_resolution|Rozlišení
+convert_original|Původní
+convert_pdf_one|(vše v jednom souboru)
+convert_pdf_pages|(každá stránka zvlášť)
+convert_audio_only|(jen zvuk)
+done_convert_many|Vytvořeno souborů: %1$d
+convert_failed|Převod se nezdařil: %1$s

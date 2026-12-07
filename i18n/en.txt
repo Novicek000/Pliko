@@ -595,3 +595,15 @@ done_compress_tested|Created and tested "%1$s"
 done_compress_trash|Created "%1$s", files moved to "Recently deleted"
 done_compress_deleted|Created "%1$s" and deleted the files
 archive_test_failed|The archive failed the test, nothing was deleted: %1$s
+act_convert|Convert
+convert_title|Convert to
+converting|Converting
+convert_quality|Quality
+convert_bitrate|Audio quality
+convert_resolution|Resolution
+convert_original|Original
+convert_pdf_one|(all in one file)
+convert_pdf_pages|(each page separately)
+convert_audio_only|(sound only)
+done_convert_many|Files created: %1$d
+convert_failed|Could not convert: %1$s

@@ -610,4 +610,16 @@
     <string name="done_compress_trash">„%1$s“ erstellt, Dateien in „Zuletzt gelöscht“ verschoben</string>
     <string name="done_compress_deleted">„%1$s“ erstellt und Dateien gelöscht</string>
     <string name="archive_test_failed">Archivtest fehlgeschlagen, nichts gelöscht: %1$s</string>
+    <string name="act_convert">Konvertieren</string>
+    <string name="convert_title">Konvertieren in</string>
+    <string name="converting">Wird konvertiert</string>
+    <string name="convert_quality">Qualität</string>
+    <string name="convert_bitrate">Audioqualität</string>
+    <string name="convert_resolution">Auflösung</string>
+    <string name="convert_original">Original</string>
+    <string name="convert_pdf_one">(alle in einer Datei)</string>
+    <string name="convert_pdf_pages">(jede Seite einzeln)</string>
+    <string name="convert_audio_only">(nur Ton)</string>
+    <string name="done_convert_many">Erstellte Dateien: %1$d</string>
+    <string name="convert_failed">Konvertierung fehlgeschlagen: %1$s</string>
 </resources>

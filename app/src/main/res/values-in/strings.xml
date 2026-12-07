@@ -604,4 +604,16 @@
     <string name="done_compress_trash">\"%1$s\" dibuat, file dipindahkan ke \"Baru dihapus\"</string>
     <string name="done_compress_deleted">\"%1$s\" dibuat dan file dihapus</string>
     <string name="archive_test_failed">Arsip gagal diuji, tidak ada yang dihapus: %1$s</string>
+    <string name="act_convert">Konversi</string>
+    <string name="convert_title">Konversi ke</string>
+    <string name="converting">Mengonversi</string>
+    <string name="convert_quality">Kualitas</string>
+    <string name="convert_bitrate">Kualitas audio</string>
+    <string name="convert_resolution">Resolusi</string>
+    <string name="convert_original">Asli</string>
+    <string name="convert_pdf_one">(semua dalam satu file)</string>
+    <string name="convert_pdf_pages">(setiap halaman terpisah)</string>
+    <string name="convert_audio_only">(hanya suara)</string>
+    <string name="done_convert_many">File dibuat: %1$d</string>
+    <string name="convert_failed">Gagal mengonversi: %1$s</string>
 </resources>

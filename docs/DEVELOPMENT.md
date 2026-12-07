@@ -36,3 +36,9 @@ Klucz podpisu jest w sekretach repozytorium: `PLIKO_KEYSTORE_BASE64`, `PLIKO_KEY
 `PLIKO_KEY_ALIAS`, `PLIKO_KEY_PASSWORD`.
 
 Opisy zmian w kolejnych wersjach są w [docs/changelog](changelog/).
+
+## Native code (MP3)
+
+`app/src/main/cpp/lame` holds the unmodified encoder sources of LAME 3.100 (LGPL 2.0 or later, see `lame/COPYING`),
+built by CMake into `libmp3lame.so` and called through `lame_jni.c` / `app.pliko.convert.Mp3Encoder`.
+It is linked dynamically, so it can be replaced. The NDK version is pinned in `app/build.gradle.kts`.

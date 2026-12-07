@@ -62,6 +62,15 @@ android {
         }
     }
 
+    // LAME MP3 encoder (app/src/main/cpp) for "Konwertuj" → MP3.
+    ndkVersion = "27.3.13750724"
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -114,6 +123,11 @@ dependencies {
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.browser)
     implementation(libs.androidx.fragment)
+    // "Konwertuj": video → MP4, images → HEIC
+    implementation(libs.media3.transformer)
+    implementation(libs.media3.effect)
+    implementation(libs.media3.common)
+    implementation(libs.androidx.heifwriter)
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)

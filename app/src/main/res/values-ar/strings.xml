@@ -634,4 +634,16 @@
     <string name="done_compress_trash">تم إنشاء «%1$s» ونُقلت الملفات إلى «المحذوفة مؤخرًا»</string>
     <string name="done_compress_deleted">تم إنشاء «%1$s» وحُذفت الملفات</string>
     <string name="archive_test_failed">فشل اختبار الأرشيف، لم يُحذف شيء: %1$s</string>
+    <string name="act_convert">تحويل</string>
+    <string name="convert_title">تحويل إلى</string>
+    <string name="converting">جارٍ التحويل</string>
+    <string name="convert_quality">الجودة</string>
+    <string name="convert_bitrate">جودة الصوت</string>
+    <string name="convert_resolution">الدقة</string>
+    <string name="convert_original">الأصلية</string>
+    <string name="convert_pdf_one">(الكل في ملف واحد)</string>
+    <string name="convert_pdf_pages">(كل صفحة على حدة)</string>
+    <string name="convert_audio_only">(الصوت فقط)</string>
+    <string name="done_convert_many">الملفات المُنشأة: %1$d</string>
+    <string name="convert_failed">تعذّر التحويل: %1$s</string>
 </resources>

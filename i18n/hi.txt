@@ -595,3 +595,15 @@ done_compress_tested|"%1$s" बनाया और जांचा गया
 done_compress_trash|"%1$s" बनाया गया, फ़ाइलें "हाल ही में मिटाए गए" में ले जाई गईं
 done_compress_deleted|"%1$s" बनाया गया और फ़ाइलें मिटाई गईं
 archive_test_failed|आर्काइव जांच में विफल रहा, कुछ नहीं मिटाया गया: %1$s
+act_convert|बदलें
+convert_title|इसमें बदलें
+converting|बदला जा रहा है
+convert_quality|गुणवत्ता
+convert_bitrate|ऑडियो गुणवत्ता
+convert_resolution|रिज़ॉल्यूशन
+convert_original|मूल
+convert_pdf_one|(सब एक फ़ाइल में)
+convert_pdf_pages|(हर पेज अलग)
+convert_audio_only|(सिर्फ़ आवाज़)
+done_convert_many|बनाई गई फ़ाइलें: %1$d
+convert_failed|बदला नहीं जा सका: %1$s

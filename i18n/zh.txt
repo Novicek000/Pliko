@@ -589,3 +589,15 @@ done_compress_tested|已创建并测试“%1$s”
 done_compress_trash|已创建“%1$s”，文件已移至“最近删除”
 done_compress_deleted|已创建“%1$s”并删除文件
 archive_test_failed|压缩包未通过测试，未删除任何文件：%1$s
+act_convert|转换
+convert_title|转换为
+converting|正在转换
+convert_quality|质量
+convert_bitrate|音频质量
+convert_resolution|分辨率
+convert_original|原始
+convert_pdf_one|（全部合为一个文件）
+convert_pdf_pages|（每页单独保存）
+convert_audio_only|（仅声音）
+done_convert_many|已创建文件：%1$d
+convert_failed|无法转换：%1$s

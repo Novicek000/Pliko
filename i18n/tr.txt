@@ -595,3 +595,15 @@ done_compress_tested|"%1$s" oluşturuldu ve test edildi
 done_compress_trash|"%1$s" oluşturuldu, dosyalar "Son silinenler"e taşındı
 done_compress_deleted|"%1$s" oluşturuldu ve dosyalar silindi
 archive_test_failed|Arşiv testi geçemedi, hiçbir şey silinmedi: %1$s
+act_convert|Dönüştür
+convert_title|Şuna dönüştür
+converting|Dönüştürülüyor
+convert_quality|Kalite
+convert_bitrate|Ses kalitesi
+convert_resolution|Çözünürlük
+convert_original|Orijinal
+convert_pdf_one|(hepsi tek dosyada)
+convert_pdf_pages|(her sayfa ayrı)
+convert_audio_only|(yalnızca ses)
+done_convert_many|Oluşturulan dosya: %1$d
+convert_failed|Dönüştürülemedi: %1$s

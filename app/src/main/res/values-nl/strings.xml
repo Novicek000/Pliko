@@ -610,4 +610,16 @@
     <string name="done_compress_trash">\"%1$s\" gemaakt, bestanden verplaatst naar \"Recent verwijderd\"</string>
     <string name="done_compress_deleted">\"%1$s\" gemaakt en bestanden verwijderd</string>
     <string name="archive_test_failed">Archieftest mislukt, niets verwijderd: %1$s</string>
+    <string name="act_convert">Converteren</string>
+    <string name="convert_title">Converteren naar</string>
+    <string name="converting">Converteren</string>
+    <string name="convert_quality">Kwaliteit</string>
+    <string name="convert_bitrate">Geluidskwaliteit</string>
+    <string name="convert_resolution">Resolutie</string>
+    <string name="convert_original">Origineel</string>
+    <string name="convert_pdf_one">(alles in één bestand)</string>
+    <string name="convert_pdf_pages">(elke pagina apart)</string>
+    <string name="convert_audio_only">(alleen geluid)</string>
+    <string name="done_convert_many">Bestanden gemaakt: %1$d</string>
+    <string name="convert_failed">Kan niet converteren: %1$s</string>
 </resources>
