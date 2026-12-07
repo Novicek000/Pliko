@@ -604,4 +604,16 @@
     <string name="oauth_done">Login feito. Você pode voltar ao Pliko.</string>
     <string name="oauth_failed">Falha no login. Volte ao Pliko e tente novamente.</string>
     <string name="trash_emptying">Esvaziando a lixeira</string>
+    <string name="eta_left">Faltam %1$s</string>
+    <string name="eta_h_m">%1$d h %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Testar o arquivo após compactar</string>
+    <string name="compress_delete_after">Excluir os arquivos após compactar</string>
+    <string name="testing_archive">Testando arquivo</string>
+    <string name="done_compress_tested">\"%1$s\" criado e testado</string>
+    <string name="done_compress_trash">\"%1$s\" criado, arquivos movidos para \"Excluídos recentemente\"</string>
+    <string name="done_compress_deleted">\"%1$s\" criado e arquivos excluídos</string>
+    <string name="archive_test_failed">O arquivo falhou no teste, nada foi excluído: %1$s</string>
 </resources>

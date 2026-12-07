@@ -577,3 +577,15 @@ language_system_desc|スマホの言語に合わせます
 oauth_done|ログインしました。Pliko に戻れます。
 oauth_failed|ログインできませんでした。Pliko に戻ってもう一度お試しください。
 trash_emptying|ゴミ箱を空にしています
+eta_left|残り %1$s
+eta_h_m|%1$d 時間 %2$d 分
+eta_m_s|%1$d 分 %2$d 秒
+eta_m|%1$d 分
+eta_s|%1$d 秒
+compress_test|圧縮後にアーカイブをテスト
+compress_delete_after|圧縮後にファイルを削除
+testing_archive|アーカイブをテスト中
+done_compress_tested|「%1$s」を作成してテストしました
+done_compress_trash|「%1$s」を作成し、ファイルを「最近削除した項目」に移動しました
+done_compress_deleted|「%1$s」を作成し、ファイルを削除しました
+archive_test_failed|アーカイブのテストに失敗しました。何も削除されていません: %1$s

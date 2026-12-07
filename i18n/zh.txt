@@ -577,3 +577,15 @@ language_system_desc|使用手机的语言
 oauth_done|已登录。你可以返回 Pliko 了。
 oauth_failed|登录失败。请返回 Pliko 后重试。
 trash_emptying|正在清空回收站
+eta_left|剩余 %1$s
+eta_h_m|%1$d 小时 %2$d 分钟
+eta_m_s|%1$d 分 %2$d 秒
+eta_m|%1$d 分钟
+eta_s|%1$d 秒
+compress_test|压缩后测试压缩包
+compress_delete_after|压缩后删除文件
+testing_archive|正在测试压缩包
+done_compress_tested|已创建并测试“%1$s”
+done_compress_trash|已创建“%1$s”，文件已移至“最近删除”
+done_compress_deleted|已创建“%1$s”并删除文件
+archive_test_failed|压缩包未通过测试，未删除任何文件：%1$s

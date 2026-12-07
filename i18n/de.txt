@@ -583,3 +583,15 @@ language_system_desc|Folgt der Sprache des Handys
 oauth_done|Angemeldet. Du kannst zu Pliko zurückkehren.
 oauth_failed|Anmeldung fehlgeschlagen. Kehre zu Pliko zurück und versuche es erneut.
 trash_emptying|Papierkorb wird geleert
+eta_left|Noch %1$s
+eta_h_m|%1$d Std. %2$d Min.
+eta_m_s|%1$d Min. %2$d Sek.
+eta_m|%1$d Min.
+eta_s|%1$d Sek.
+compress_test|Archiv nach dem Packen testen
+compress_delete_after|Dateien nach dem Packen löschen
+testing_archive|Archiv wird getestet
+done_compress_tested|„%1$s“ erstellt und getestet
+done_compress_trash|„%1$s“ erstellt, Dateien in „Zuletzt gelöscht“ verschoben
+done_compress_deleted|„%1$s“ erstellt und Dateien gelöscht
+archive_test_failed|Archivtest fehlgeschlagen, nichts gelöscht: %1$s

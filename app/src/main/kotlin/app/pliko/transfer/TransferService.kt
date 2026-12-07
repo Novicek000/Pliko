@@ -97,7 +97,12 @@ class TransferService : Service() {
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(s.title)
         .setContentText(s.currentName)
-        .setSubText(s.fraction?.let { "${(it * 100).toInt().coerceIn(0, 100)}%" })
+        .setSubText(
+            listOfNotNull(
+                s.fraction?.let { "${(it * 100).toInt().coerceIn(0, 100)}%" },
+                app.pliko.util.Format.remaining(this, s.remainingMs),
+            ).joinToString(" · ").ifEmpty { null },
+        )
         .setProgress(100, ((s.fraction ?: 0f) * 100).toInt().coerceIn(0, 100), s.fraction == null)
         .setOngoing(true)
         .setOnlyAlertOnce(true)

@@ -714,10 +714,10 @@ fun BrowserScreen(screen: Screen.Browser) {
             CompressDialog(
                 defaultName = if (d.items.size == 1) archiveBaseName(d.items.first().name) else PathUtils.name(active.path).ifEmpty { "Archiwum" },
                 exists = { it.lowercase() in names },
-                onConfirm = { name, format, password ->
+                onConfirm = { name, format, password, options ->
                     dialog = null
                     active.clearSelection()
-                    controller.compress(src, d.items, active.path, name, format, password) { refreshAll() }
+                    controller.compress(src, d.items, active.path, name, format, password, options) { refreshAll() }
                 },
                 onDismiss = { dialog = null },
             )

@@ -599,4 +599,16 @@
     <string name="oauth_done">Signed in. You can go back to Pliko.</string>
     <string name="oauth_failed">Sign-in failed. Go back to Pliko and try again.</string>
     <string name="trash_emptying">Emptying trash</string>
+    <string name="eta_left">%1$s left</string>
+    <string name="eta_h_m">%1$d h %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Test the archive after packing</string>
+    <string name="compress_delete_after">Delete files after packing</string>
+    <string name="testing_archive">Testing archive</string>
+    <string name="done_compress_tested">Created and tested \"%1$s\"</string>
+    <string name="done_compress_trash">Created \"%1$s\", files moved to \"Recently deleted\"</string>
+    <string name="done_compress_deleted">Created \"%1$s\" and deleted the files</string>
+    <string name="archive_test_failed">The archive failed the test, nothing was deleted: %1$s</string>
 </resources>

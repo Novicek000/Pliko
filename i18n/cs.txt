@@ -595,3 +595,15 @@ language_system_desc|Podle jazyka telefonu
 oauth_done|Přihlášeno. Můžete se vrátit do Pliko.
 oauth_failed|Přihlášení se nezdařilo. Vraťte se do Pliko a zkuste to znovu.
 trash_emptying|Vysypávání koše
+eta_left|Zbývá %1$s
+eta_h_m|%1$d h %2$d min
+eta_m_s|%1$d min %2$d s
+eta_m|%1$d min
+eta_s|%1$d s
+compress_test|Po zabalení otestovat archiv
+compress_delete_after|Po zabalení smazat soubory
+testing_archive|Testování archivu
+done_compress_tested|Vytvořeno a otestováno „%1$s“
+done_compress_trash|Vytvořeno „%1$s“, soubory přesunuty do „Nedávno smazaných“
+done_compress_deleted|Vytvořeno „%1$s“ a soubory smazány
+archive_test_failed|Archiv neprošel testem, nic nebylo smazáno: %1$s

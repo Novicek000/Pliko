@@ -604,4 +604,16 @@
     <string name="oauth_done">Connecté. Vous pouvez revenir à Pliko.</string>
     <string name="oauth_failed">Échec de la connexion. Revenez à Pliko et réessayez.</string>
     <string name="trash_emptying">Vidage de la corbeille</string>
+    <string name="eta_left">%1$s restant</string>
+    <string name="eta_h_m">%1$d h %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Tester l’archive après la compression</string>
+    <string name="compress_delete_after">Supprimer les fichiers après la compression</string>
+    <string name="testing_archive">Test de l’archive</string>
+    <string name="done_compress_tested">« %1$s » créé et testé</string>
+    <string name="done_compress_trash">« %1$s » créé, fichiers déplacés vers « Récemment supprimés »</string>
+    <string name="done_compress_deleted">« %1$s » créé et fichiers supprimés</string>
+    <string name="archive_test_failed">L’archive a échoué au test, rien n’a été supprimé : %1$s</string>
 </resources>

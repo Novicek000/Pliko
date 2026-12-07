@@ -598,4 +598,16 @@
     <string name="oauth_done">Giriş yapıldı. Pliko\'ya dönebilirsiniz.</string>
     <string name="oauth_failed">Giriş başarısız. Pliko\'ya dönüp tekrar deneyin.</string>
     <string name="trash_emptying">Çöp kutusu boşaltılıyor</string>
+    <string name="eta_left">%1$s kaldı</string>
+    <string name="eta_h_m">%1$d sa %2$d dk</string>
+    <string name="eta_m_s">%1$d dk %2$d sn</string>
+    <string name="eta_m">%1$d dk</string>
+    <string name="eta_s">%1$d sn</string>
+    <string name="compress_test">Paketledikten sonra arşivi test et</string>
+    <string name="compress_delete_after">Paketledikten sonra dosyaları sil</string>
+    <string name="testing_archive">Arşiv test ediliyor</string>
+    <string name="done_compress_tested">\"%1$s\" oluşturuldu ve test edildi</string>
+    <string name="done_compress_trash">\"%1$s\" oluşturuldu, dosyalar \"Son silinenler\"e taşındı</string>
+    <string name="done_compress_deleted">\"%1$s\" oluşturuldu ve dosyalar silindi</string>
+    <string name="archive_test_failed">Arşiv testi geçemedi, hiçbir şey silinmedi: %1$s</string>
 </resources>

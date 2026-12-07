@@ -27,6 +27,20 @@ object Format {
         app = context.applicationContext
     }
 
+    /** "2 min 10 s" for a remaining time (rounded by [app.pliko.core.progress.Eta.parts]). */
+    fun duration(context: Context, ms: Long): String {
+        val (h, m, s) = app.pliko.core.progress.Eta.parts(ms)
+        return when {
+            h > 0 -> context.getString(R.string.eta_h_m, h.toInt(), m.toInt())
+            m > 0 && s > 0 -> context.getString(R.string.eta_m_s, m.toInt(), s.toInt())
+            m > 0 -> context.getString(R.string.eta_m, m.toInt())
+            else -> context.getString(R.string.eta_s, s.toInt())
+        }
+    }
+
+    /** "Zostało 2 min 10 s", or null while the time is not known yet. */
+    fun remaining(context: Context, ms: Long?): String? = ms?.let { context.getString(R.string.eta_left, duration(context, it)) }
+
     /** "5 grudnia" in Polish (as in the original app), the locale's own day+month order elsewhere. */
     private fun dayMonthPattern(locale: Locale, withYear: Boolean): String =
         if (locale.language == "pl") (if (withYear) "d MMMM yyyy" else "d MMMM")

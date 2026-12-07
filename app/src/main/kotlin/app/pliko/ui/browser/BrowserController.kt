@@ -24,7 +24,7 @@ import kotlinx.coroutines.withContext
 
 data class Clipboard(val source: FileSource, val items: List<FileEntry>, val move: Boolean)
 
-data class OperationUi(@StringRes val title: Int, val fraction: Float?, val currentName: String)
+data class OperationUi(@StringRes val title: Int, val fraction: Float?, val currentName: String, val remainingMs: Long? = null)
 
 class ConflictRequest(val name: String, val isDirectory: Boolean) {
     val answer = CompletableDeferred<Pair<ConflictChoice, Boolean>>()
@@ -140,26 +140,32 @@ class BrowserController(
         source.id == "local" && container.settings.current.trashEnabled &&
             items.none { container.localSource.isRestricted(it.path) || it.path.contains("/" + app.pliko.core.trash.Trash.TRASH_DIR) }
 
+    /** Deletes [items] (to "Ostatnio usunięte" when [trash]) with progress; runs the work on IO. */
+    private suspend fun deleteItems(source: FileSource, items: List<FileEntry>, trash: Boolean): app.pliko.core.fs.OperationResult {
+        operation = OperationUi(R.string.deleting, 0f, items.firstOrNull()?.name ?: "")
+        val total = items.size.coerceAtLeast(1)
+        val result = withContext(Dispatchers.IO) {
+            if (trash) {
+                val rest = items.filterIndexed { i, it ->
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    operation = OperationUi(R.string.deleting, i.toFloat() / total, it.name)
+                    !container.trash.moveToTrash(it.path)
+                }
+                container.fileOperations.delete(source, rest)
+            } else {
+                container.fileOperations.delete(source, items) { i, e -> operation = OperationUi(R.string.deleting, i.toFloat() / total, e.name) }
+            }
+        }
+        operation = OperationUi(R.string.deleting, 1f, items.lastOrNull()?.name ?: "")
+        if (source.id == "local") items.forEach { container.tags.pathRemoved(it.path) }
+        return result
+    }
+
     fun delete(items: List<FileEntry>, source: FileSource, onDone: () -> Unit) {
         val trash = usesTrash(source, items)
         job = opScope.launch(Dispatchers.Main.immediate) {
-            operation = OperationUi(R.string.deleting, 0f, items.firstOrNull()?.name ?: "")
-            val total = items.size.coerceAtLeast(1)
             try {
-                val result = withContext(Dispatchers.IO) {
-                    if (trash) {
-                        val rest = items.filterIndexed { i, it ->
-                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                            operation = OperationUi(R.string.deleting, i.toFloat() / total, it.name)
-                            !container.trash.moveToTrash(it.path)
-                        }
-                        container.fileOperations.delete(source, rest)
-                    } else {
-                        container.fileOperations.delete(source, items) { i, e -> operation = OperationUi(R.string.deleting, i.toFloat() / total, e.name) }
-                    }
-                }
-                operation = OperationUi(R.string.deleting, 1f, items.lastOrNull()?.name ?: "")
-                if (source.id == "local") items.forEach { container.tags.pathRemoved(it.path) }
+                val result = deleteItems(source, items, trash)
                 if (result.failed.isEmpty()) toast(if (trash) R.string.done_trash else R.string.done_delete)
                 else toast(R.string.op_failed, result.failed.joinToString { it.first })
             } finally {
@@ -393,6 +399,7 @@ class BrowserController(
         name: String,
         format: app.pliko.core.archive.ArchiveFormat,
         password: String?,
+        options: CompressOptions = CompressOptions(),
         onDone: () -> Unit,
     ) {
         job = opScope.launch(Dispatchers.Main.immediate) {
@@ -406,13 +413,30 @@ class BrowserController(
                     app.pliko.core.archive.ArchiveTools.create(format, source, items, out, password) { p ->
                         operation = OperationUi(R.string.compressing, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
                     }
+                    if (options.test) {
+                        operation = OperationUi(R.string.testing_archive, 0f, name)
+                        app.pliko.core.archive.ArchiveTools.verify(out, name, password, source, items) { p ->
+                            operation = OperationUi(R.string.testing_archive, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                        }
+                    }
                     if (!directTarget) {
                         tmp.inputStream().use { input -> source.openOutput(app.pliko.core.fs.PathUtils.join(targetDir, name)).use { input.copyTo(it, 128 * 1024) } }
                     }
                 }
-                toast(R.string.done_compress, name)
+                if (options.deleteSources) {
+                    val trash = usesTrash(source, items)
+                    val result = deleteItems(source, items, trash)
+                    if (result.failed.isNotEmpty()) toast(R.string.op_failed, result.failed.joinToString { it.first })
+                    else toast(if (trash) R.string.done_compress_trash else R.string.done_compress_deleted, name)
+                } else {
+                    toast(if (options.test) R.string.done_compress_tested else R.string.done_compress, name)
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
+            } catch (e: app.pliko.core.archive.ArchiveTools.ArchiveTestException) {
+                // The broken archive is not kept, and nothing was deleted.
+                if (isDirectLocal(source, targetDir)) java.io.File(targetDir, name).delete()
+                toast(R.string.archive_test_failed, e.message ?: "")
             } catch (e: Exception) {
                 toast(R.string.op_failed, e.message ?: "")
             } finally {

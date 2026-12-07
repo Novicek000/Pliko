@@ -178,7 +178,8 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
             }
             Spacer(Modifier.height(18.dp))
             app.pliko.ui.update.PlikoProgress(op.fraction, Modifier.fillMaxWidth().height(14.dp))
-            Spacer(Modifier.height(18.dp))
+            RemainingText(op.remainingMs, Modifier.padding(top = 8.dp))
+            Spacer(Modifier.height(if (op.remainingMs != null) 10.dp else 18.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 androidx.compose.material3.Button(
                     onClick = onCancel,
@@ -197,9 +198,21 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
     }
 }
 
+/** "Zostało 2 min 10 s" under a progress bar; nothing until the time is known. */
+@Composable
+fun RemainingText(remainingMs: Long?, modifier: Modifier = Modifier) {
+    val text = app.pliko.util.Format.remaining(LocalContext.current, remainingMs) ?: return
+    Text(
+        text, color = Pliko.colors.textSecondary, fontSize = 13.sp,
+        style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+        modifier = modifier.testTag("remaining_time"),
+    )
+}
+
 private fun operationIcon(@androidx.annotation.StringRes title: Int) = when (title) {
     R.string.extracting -> androidx.compose.material.icons.Icons.Default.Unarchive
     R.string.compressing -> androidx.compose.material.icons.Icons.Default.Archive
+    R.string.testing_archive -> androidx.compose.material.icons.Icons.Default.FactCheck
     R.string.deleting -> androidx.compose.material.icons.Icons.Default.Delete
     R.string.downloading -> androidx.compose.material.icons.Icons.Default.Download
     R.string.moving -> androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove
@@ -332,7 +345,10 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                     Text(st.title, color = colors.text, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
                     Text(st.currentName, color = colors.textSecondary, fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 }
-                st.fraction?.let { Text("${(it * 100).toInt().coerceIn(0, 100)}%", color = colors.accent, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) }
+                Column(horizontalAlignment = Alignment.End) {
+                    st.fraction?.let { Text("${(it * 100).toInt().coerceIn(0, 100)}%", color = colors.accent, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) }
+                    st.remainingMs?.let { Text(app.pliko.util.Format.duration(LocalContext.current, it), color = colors.textSecondary, fontSize = 12.sp, modifier = Modifier.testTag("background_remaining")) }
+                }
                 androidx.compose.material3.IconButton(onClick = { app.pliko.transfer.Transfers.cancel() }) {
                     Icon(androidx.compose.material.icons.Icons.Default.Close, stringResource(R.string.cancel), tint = colors.textSecondary)
                 }
@@ -398,7 +414,7 @@ fun TransferDialogHost() {
     val s = state ?: return
     if (s.finished || background || hidden) return
     OperationDialog(
-        OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName),
+        OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName, s.remainingMs),
         onCancel = { app.pliko.transfer.Transfers.cancel() },
     )
 }

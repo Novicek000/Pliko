@@ -583,3 +583,15 @@ language_system_desc|फ़ोन की भाषा के हिसाब स
 oauth_done|साइन इन हो गया। आप Pliko पर लौट सकते हैं।
 oauth_failed|साइन इन नहीं हो सका। Pliko पर लौटकर दोबारा कोशिश करें।
 trash_emptying|ट्रैश खाली किया जा रहा है
+eta_left|%1$s बाकी
+eta_h_m|%1$d घं %2$d मि
+eta_m_s|%1$d मि %2$d से
+eta_m|%1$d मि
+eta_s|%1$d से
+compress_test|पैक करने के बाद आर्काइव जांचें
+compress_delete_after|पैक करने के बाद फ़ाइलें मिटाएं
+testing_archive|आर्काइव की जांच हो रही है
+done_compress_tested|"%1$s" बनाया और जांचा गया
+done_compress_trash|"%1$s" बनाया गया, फ़ाइलें "हाल ही में मिटाए गए" में ले जाई गईं
+done_compress_deleted|"%1$s" बनाया गया और फ़ाइलें मिटाई गईं
+archive_test_failed|आर्काइव जांच में विफल रहा, कुछ नहीं मिटाया गया: %1$s

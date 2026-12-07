@@ -154,6 +154,54 @@ object ArchiveTools {
         return out
     }
 
+    /** The archive just created does not hold what was packed (or cannot be read back). */
+    class ArchiveTestException(message: String) : java.io.IOException(message)
+
+    /**
+     * Tests a freshly created [archive]: reads every entry back (zip / 7z check their CRCs while
+     * doing so) and compares the number and sizes of the files with [items] of [source].
+     * Throws [ArchiveTestException] when they differ or the archive cannot be read.
+     */
+    suspend fun verify(
+        archive: File,
+        name: String,
+        password: String?,
+        source: FileSource,
+        items: List<FileEntry>,
+        onProgress: (Progress) -> Unit = {},
+    ) {
+        val expected = collect(source, items).filter { !it.first.isDirectory }.map { it.first.size }.sorted()
+        val totalBytes = expected.sum()
+        val found = mutableListOf<Long>()
+        var done = 0L
+        val ctx = coroutineContext
+        try {
+            Archives.open(archive, name, password?.takeIf { it.isNotEmpty() }).use { reader ->
+                val buf = ByteArray(128 * 1024)
+                reader.forEach({ !it.isDirectory }) { item, input ->
+                    var size = 0L
+                    if (input != null) while (true) {
+                        ctx.ensureActive()
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        size += n
+                        done += n
+                        onProgress(Progress(item.name, done, totalBytes, found.size, expected.size))
+                    }
+                    found += size
+                }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: ArchiveTestException) {
+            throw e
+        } catch (e: Exception) {
+            throw ArchiveTestException(e.message ?: e.javaClass.simpleName)
+        }
+        if (found.size != expected.size) throw ArchiveTestException("files: ${found.size} / ${expected.size}")
+        if (found.sorted() != expected) throw ArchiveTestException("sizes differ")
+    }
+
     /** Creates an archive file [output] from [items] of [source]. */
     suspend fun create(
         format: ArchiveFormat,

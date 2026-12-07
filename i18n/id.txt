@@ -577,3 +577,15 @@ language_system_desc|Mengikuti bahasa ponsel
 oauth_done|Berhasil masuk. Anda dapat kembali ke Pliko.
 oauth_failed|Gagal masuk. Kembali ke Pliko dan coba lagi.
 trash_emptying|Mengosongkan sampah
+eta_left|Sisa %1$s
+eta_h_m|%1$d j %2$d mnt
+eta_m_s|%1$d mnt %2$d dtk
+eta_m|%1$d mnt
+eta_s|%1$d dtk
+compress_test|Uji arsip setelah dikemas
+compress_delete_after|Hapus file setelah dikemas
+testing_archive|Menguji arsip
+done_compress_tested|"%1$s" dibuat dan diuji
+done_compress_trash|"%1$s" dibuat, file dipindahkan ke "Baru dihapus"
+done_compress_deleted|"%1$s" dibuat dan file dihapus
+archive_test_failed|Arsip gagal diuji, tidak ada yang dihapus: %1$s

@@ -610,4 +610,16 @@
     <string name="oauth_done">Přihlášeno. Můžete se vrátit do Pliko.</string>
     <string name="oauth_failed">Přihlášení se nezdařilo. Vraťte se do Pliko a zkuste to znovu.</string>
     <string name="trash_emptying">Vysypávání koše</string>
+    <string name="eta_left">Zbývá %1$s</string>
+    <string name="eta_h_m">%1$d h %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Po zabalení otestovat archiv</string>
+    <string name="compress_delete_after">Po zabalení smazat soubory</string>
+    <string name="testing_archive">Testování archivu</string>
+    <string name="done_compress_tested">Vytvořeno a otestováno „%1$s“</string>
+    <string name="done_compress_trash">Vytvořeno „%1$s“, soubory přesunuty do „Nedávno smazaných“</string>
+    <string name="done_compress_deleted">Vytvořeno „%1$s“ a soubory smazány</string>
+    <string name="archive_test_failed">Archiv neprošel testem, nic nebylo smazáno: %1$s</string>
 </resources>

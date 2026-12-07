@@ -314,8 +314,10 @@ private fun DiscoveredServers(onPick: (DiscoveredServer) -> Unit) {
 
     SectionHeader(stringResource(R.string.discovered_servers))
     val p = progress
+    val left = app.pliko.ui.update.rememberRemainingMs(p)
     if (p != null) {
         app.pliko.ui.update.PlikoProgress(p, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp).height(14.dp))
+        app.pliko.ui.browser.RemainingText(left, Modifier.padding(horizontal = 20.dp))
     }
     when {
         noWifi -> HelpText(stringResource(R.string.no_wifi))

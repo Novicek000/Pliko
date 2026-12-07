@@ -595,3 +595,15 @@ language_system_desc|Як у телефоні
 oauth_done|Вхід виконано. Можна повернутися до Pliko.
 oauth_failed|Не вдалося ввійти. Поверніться до Pliko й спробуйте ще раз.
 trash_emptying|Очищення кошика
+eta_left|Залишилось %1$s
+eta_h_m|%1$d год %2$d хв
+eta_m_s|%1$d хв %2$d с
+eta_m|%1$d хв
+eta_s|%1$d с
+compress_test|Перевірити архів після пакування
+compress_delete_after|Видалити файли після пакування
+testing_archive|Перевірка архіву
+done_compress_tested|Створено й перевірено «%1$s»
+done_compress_trash|Створено «%1$s», файли переміщено до «Нещодавно видалених»
+done_compress_deleted|Створено «%1$s» і видалено файли
+archive_test_failed|Архів не пройшов перевірку, нічого не видалено: %1$s

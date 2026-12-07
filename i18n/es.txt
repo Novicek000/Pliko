@@ -589,3 +589,15 @@ language_system_desc|Sigue el idioma del teléfono
 oauth_done|Sesión iniciada. Puedes volver a Pliko.
 oauth_failed|No se pudo iniciar sesión. Vuelve a Pliko e inténtalo de nuevo.
 trash_emptying|Vaciando la papelera
+eta_left|Quedan %1$s
+eta_h_m|%1$d h %2$d min
+eta_m_s|%1$d min %2$d s
+eta_m|%1$d min
+eta_s|%1$d s
+compress_test|Probar el archivo tras comprimir
+compress_delete_after|Eliminar los archivos tras comprimir
+testing_archive|Probando archivo
+done_compress_tested|Se creó y probó «%1$s»
+done_compress_trash|Se creó «%1$s», archivos movidos a «Eliminados recientemente»
+done_compress_deleted|Se creó «%1$s» y se eliminaron los archivos
+archive_test_failed|El archivo no pasó la prueba, no se eliminó nada: %1$s

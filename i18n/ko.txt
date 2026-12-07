@@ -577,3 +577,15 @@ language_system_desc|휴대폰 언어를 따름
 oauth_done|로그인했습니다. Pliko로 돌아가도 됩니다.
 oauth_failed|로그인하지 못했습니다. Pliko로 돌아가서 다시 시도하세요.
 trash_emptying|휴지통 비우는 중
+eta_left|%1$s 남음
+eta_h_m|%1$d시간 %2$d분
+eta_m_s|%1$d분 %2$d초
+eta_m|%1$d분
+eta_s|%1$d초
+compress_test|압축 후 아카이브 테스트
+compress_delete_after|압축 후 파일 삭제
+testing_archive|아카이브 테스트 중
+done_compress_tested|"%1$s"을(를) 만들고 테스트했습니다
+done_compress_trash|"%1$s"을(를) 만들고 파일을 "최근 삭제됨"으로 이동했습니다
+done_compress_deleted|"%1$s"을(를) 만들고 파일을 삭제했습니다
+archive_test_failed|아카이브 테스트에 실패하여 아무것도 삭제하지 않았습니다: %1$s

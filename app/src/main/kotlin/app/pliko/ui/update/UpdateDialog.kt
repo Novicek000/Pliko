@@ -225,6 +225,7 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
                         ) { Text(stringResource(R.string.update_download), fontSize = 16.sp) }
                     } else {
                         val p = progress ?: 100
+                        val left = rememberRemainingMs(p / 100f)
                         val shownPct by androidx.compose.animation.core.animateIntAsState(p, androidx.compose.animation.core.tween(400), label = "pct")
                         Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
@@ -239,6 +240,7 @@ fun UpdateDialog(update: UpdateResult.Available, onDismiss: () -> Unit) {
                                 )
                             }
                             CometProgress(p / 100f, colors.accent, colors.accent.copy(alpha = 0.14f), Modifier.fillMaxWidth().height(26.dp))
+                            app.pliko.ui.browser.RemainingText(left)
                         }
                     }
                 }

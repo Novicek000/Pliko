@@ -17,6 +17,8 @@ data class TransferState(
     val result: String? = null,
     /** String resource of [title], for the in-app progress dialog's icon. */
     val titleRes: Int = 0,
+    /** Estimated time left in ms (null until known). */
+    val remainingMs: Long? = null,
 )
 
 /**
@@ -46,6 +48,7 @@ object Transfers {
     @Volatile private var cancelAction: (() -> Unit)? = null
     @Volatile private var lastMessage: String? = null
     private var nextId = 1L
+    private val eta = app.pliko.core.progress.Eta()
 
     /** Reports progress. Starts the notification service for a new operation. */
     @Synchronized
@@ -56,12 +59,15 @@ object Transfers {
             lastMessage = null
             _background.value = false
             _hidden.value = false
-            _state.value = TransferState(nextId++, title, currentName, fraction, titleRes = titleRes)
+            eta.reset()
+            _state.value = TransferState(nextId++, title, currentName, fraction, titleRes = titleRes, remainingMs = eta.update(fraction))
             if (enabled(context)) {
                 runCatching { ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java)) }
             }
         } else {
-            _state.value = current.copy(title = title, currentName = currentName, fraction = fraction, titleRes = titleRes)
+            // A new phase (compressing, then testing, then deleting) has its own speed.
+            if (titleRes != current.titleRes || title != current.title) eta.reset()
+            _state.value = current.copy(title = title, currentName = currentName, fraction = fraction, titleRes = titleRes, remainingMs = eta.update(fraction))
         }
     }
 

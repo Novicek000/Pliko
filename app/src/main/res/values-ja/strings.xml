@@ -592,4 +592,16 @@
     <string name="oauth_done">ログインしました。Pliko に戻れます。</string>
     <string name="oauth_failed">ログインできませんでした。Pliko に戻ってもう一度お試しください。</string>
     <string name="trash_emptying">ゴミ箱を空にしています</string>
+    <string name="eta_left">残り %1$s</string>
+    <string name="eta_h_m">%1$d 時間 %2$d 分</string>
+    <string name="eta_m_s">%1$d 分 %2$d 秒</string>
+    <string name="eta_m">%1$d 分</string>
+    <string name="eta_s">%1$d 秒</string>
+    <string name="compress_test">圧縮後にアーカイブをテスト</string>
+    <string name="compress_delete_after">圧縮後にファイルを削除</string>
+    <string name="testing_archive">アーカイブをテスト中</string>
+    <string name="done_compress_tested">「%1$s」を作成してテストしました</string>
+    <string name="done_compress_trash">「%1$s」を作成し、ファイルを「最近削除した項目」に移動しました</string>
+    <string name="done_compress_deleted">「%1$s」を作成し、ファイルを削除しました</string>
+    <string name="archive_test_failed">アーカイブのテストに失敗しました。何も削除されていません: %1$s</string>
 </resources>

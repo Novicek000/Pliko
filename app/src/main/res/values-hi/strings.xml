@@ -598,4 +598,16 @@
     <string name="oauth_done">साइन इन हो गया। आप Pliko पर लौट सकते हैं।</string>
     <string name="oauth_failed">साइन इन नहीं हो सका। Pliko पर लौटकर दोबारा कोशिश करें।</string>
     <string name="trash_emptying">ट्रैश खाली किया जा रहा है</string>
+    <string name="eta_left">%1$s बाकी</string>
+    <string name="eta_h_m">%1$d घं %2$d मि</string>
+    <string name="eta_m_s">%1$d मि %2$d से</string>
+    <string name="eta_m">%1$d मि</string>
+    <string name="eta_s">%1$d से</string>
+    <string name="compress_test">पैक करने के बाद आर्काइव जांचें</string>
+    <string name="compress_delete_after">पैक करने के बाद फ़ाइलें मिटाएं</string>
+    <string name="testing_archive">आर्काइव की जांच हो रही है</string>
+    <string name="done_compress_tested">\"%1$s\" बनाया और जांचा गया</string>
+    <string name="done_compress_trash">\"%1$s\" बनाया गया, फ़ाइलें \"हाल ही में मिटाए गए\" में ले जाई गईं</string>
+    <string name="done_compress_deleted">\"%1$s\" बनाया गया और फ़ाइलें मिटाई गईं</string>
+    <string name="archive_test_failed">आर्काइव जांच में विफल रहा, कुछ नहीं मिटाया गया: %1$s</string>
 </resources>

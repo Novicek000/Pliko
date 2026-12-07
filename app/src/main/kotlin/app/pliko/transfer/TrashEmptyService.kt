@@ -58,11 +58,13 @@ class TrashEmptyService : Service() {
             if (pending.isEmpty()) break
             val total = Trash.countEntries(pending)
             var lastShown = 0L
+            eta.reset()
             Trash.deleteDetached(pending, total) { done, all ->
                 val now = System.currentTimeMillis()
                 if (now - lastShown > 400) {
                     lastShown = now
-                    runCatching { nm.notify(NOTIFICATION, notification(done, all)) }
+                    val left = eta.update(if (all > 0) done.toFloat() / all else null)
+                    runCatching { nm.notify(NOTIFICATION, notification(done, all, left)) }
                 }
             }
         }
@@ -71,11 +73,18 @@ class TrashEmptyService : Service() {
         stopSelf()
     }
 
-    private fun notification(done: Int, total: Int) = NotificationCompat.Builder(this, TransferService.CHANNEL)
+    private val eta = app.pliko.core.progress.Eta()
+
+    private fun notification(done: Int, total: Int, remainingMs: Long? = null) = NotificationCompat.Builder(this, TransferService.CHANNEL)
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(getString(R.string.trash_emptying))
         .setProgress(100, if (total > 0) (done * 100L / total).toInt() else 0, total == 0)
-        .setSubText(if (total > 0) "${(done * 100L / total).toInt()}%" else null)
+        .setSubText(
+            listOfNotNull(
+                if (total > 0) "${(done * 100L / total).toInt()}%" else null,
+                app.pliko.util.Format.remaining(this, remainingMs),
+            ).joinToString(" · ").ifEmpty { null },
+        )
         .setOngoing(true)
         .setOnlyAlertOnce(true)
         .setSilent(true)

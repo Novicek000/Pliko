@@ -604,4 +604,16 @@
     <string name="oauth_done">Sesión iniciada. Puedes volver a Pliko.</string>
     <string name="oauth_failed">No se pudo iniciar sesión. Vuelve a Pliko e inténtalo de nuevo.</string>
     <string name="trash_emptying">Vaciando la papelera</string>
+    <string name="eta_left">Quedan %1$s</string>
+    <string name="eta_h_m">%1$d h %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Probar el archivo tras comprimir</string>
+    <string name="compress_delete_after">Eliminar los archivos tras comprimir</string>
+    <string name="testing_archive">Probando archivo</string>
+    <string name="done_compress_tested">Se creó y probó «%1$s»</string>
+    <string name="done_compress_trash">Se creó «%1$s», archivos movidos a «Eliminados recientemente»</string>
+    <string name="done_compress_deleted">Se creó «%1$s» y se eliminaron los archivos</string>
+    <string name="archive_test_failed">El archivo no pasó la prueba, no se eliminó nada: %1$s</string>
 </resources>

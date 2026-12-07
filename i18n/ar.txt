@@ -607,3 +607,15 @@ language_system_desc|تتبع لغة الهاتف
 oauth_done|تم تسجيل الدخول. يمكنك العودة إلى Pliko.
 oauth_failed|فشل تسجيل الدخول. عُد إلى Pliko وأعد المحاولة.
 trash_emptying|جارٍ إفراغ سلة المحذوفات
+eta_left|متبقٍ %1$s
+eta_h_m|%1$d س %2$d د
+eta_m_s|%1$d د %2$d ث
+eta_m|%1$d د
+eta_s|%1$d ث
+compress_test|اختبار الأرشيف بعد الضغط
+compress_delete_after|حذف الملفات بعد الضغط
+testing_archive|جارٍ اختبار الأرشيف
+done_compress_tested|تم إنشاء «%1$s» واختباره
+done_compress_trash|تم إنشاء «%1$s» ونُقلت الملفات إلى «المحذوفة مؤخرًا»
+done_compress_deleted|تم إنشاء «%1$s» وحُذفت الملفات
+archive_test_failed|فشل اختبار الأرشيف، لم يُحذف شيء: %1$s

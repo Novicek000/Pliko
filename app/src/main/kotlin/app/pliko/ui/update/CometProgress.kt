@@ -116,3 +116,10 @@ fun PlikoProgress(progress: Float?, modifier: Modifier = Modifier) {
         CometProgress(sweep, colors.accent, colors.search, modifier.testTag("comet_progress"))
     }
 }
+
+/** Time left for a progress [fraction] that changes over time (null until it can be estimated). */
+@androidx.compose.runtime.Composable
+fun rememberRemainingMs(fraction: Float?): Long? {
+    val eta = androidx.compose.runtime.remember { app.pliko.core.progress.Eta() }
+    return androidx.compose.runtime.remember(fraction) { eta.update(fraction) }
+}

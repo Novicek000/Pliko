@@ -583,3 +583,15 @@ language_system_desc|Follows the phone's language
 oauth_done|Signed in. You can go back to Pliko.
 oauth_failed|Sign-in failed. Go back to Pliko and try again.
 trash_emptying|Emptying trash
+eta_left|%1$s left
+eta_h_m|%1$d h %2$d min
+eta_m_s|%1$d min %2$d s
+eta_m|%1$d min
+eta_s|%1$d s
+compress_test|Test the archive after packing
+compress_delete_after|Delete files after packing
+testing_archive|Testing archive
+done_compress_tested|Created and tested "%1$s"
+done_compress_trash|Created "%1$s", files moved to "Recently deleted"
+done_compress_deleted|Created "%1$s" and deleted the files
+archive_test_failed|The archive failed the test, nothing was deleted: %1$s

@@ -583,3 +583,15 @@ language_system_desc|Volgt de taal van de telefoon
 oauth_done|Ingelogd. Je kunt teruggaan naar Pliko.
 oauth_failed|Inloggen mislukt. Ga terug naar Pliko en probeer het opnieuw.
 trash_emptying|Prullenbak legen
+eta_left|Nog %1$s
+eta_h_m|%1$d u %2$d min
+eta_m_s|%1$d min %2$d s
+eta_m|%1$d min
+eta_s|%1$d s
+compress_test|Archief testen na het inpakken
+compress_delete_after|Bestanden verwijderen na het inpakken
+testing_archive|Archief testen
+done_compress_tested|"%1$s" gemaakt en getest
+done_compress_trash|"%1$s" gemaakt, bestanden verplaatst naar "Recent verwijderd"
+done_compress_deleted|"%1$s" gemaakt en bestanden verwijderd
+archive_test_failed|Archieftest mislukt, niets verwijderd: %1$s

@@ -598,4 +598,16 @@
     <string name="oauth_done">Angemeldet. Du kannst zu Pliko zurückkehren.</string>
     <string name="oauth_failed">Anmeldung fehlgeschlagen. Kehre zu Pliko zurück und versuche es erneut.</string>
     <string name="trash_emptying">Papierkorb wird geleert</string>
+    <string name="eta_left">Noch %1$s</string>
+    <string name="eta_h_m">%1$d Std. %2$d Min.</string>
+    <string name="eta_m_s">%1$d Min. %2$d Sek.</string>
+    <string name="eta_m">%1$d Min.</string>
+    <string name="eta_s">%1$d Sek.</string>
+    <string name="compress_test">Archiv nach dem Packen testen</string>
+    <string name="compress_delete_after">Dateien nach dem Packen löschen</string>
+    <string name="testing_archive">Archiv wird getestet</string>
+    <string name="done_compress_tested">„%1$s“ erstellt und getestet</string>
+    <string name="done_compress_trash">„%1$s“ erstellt, Dateien in „Zuletzt gelöscht“ verschoben</string>
+    <string name="done_compress_deleted">„%1$s“ erstellt und Dateien gelöscht</string>
+    <string name="archive_test_failed">Archivtest fehlgeschlagen, nichts gelöscht: %1$s</string>
 </resources>

@@ -141,6 +141,45 @@ class ArchiveTest {
         }
     }
 
+    @Test fun verifyAcceptsEveryCreatedFormat() = runBlocking {
+        val root = sampleTree()
+        val items = listOf(local.stat(File(root, "Zdjęcia").path)!!, local.stat(File(root, "pusty").path)!!, local.stat(File(root, "notatka.txt").path)!!)
+        for (format in ArchiveFormat.entries.filter { it.canCreate }) {
+            for (pw in listOfNotNull(null, "hasło".takeIf { format.canEncrypt })) {
+                val out = File(tmp.root, "v-${format.name}-${pw != null}." + format.extension)
+                ArchiveTools.create(format, local, items, out, pw)
+                var last = 0L
+                ArchiveTools.verify(out, out.name, pw, local, items) { last = it.doneBytes }
+                assertEquals("$format", big.size + "Opis zażółć gęślą jaźń".toByteArray().size + 5L, last)
+            }
+        }
+    }
+
+    @Test fun verifyRejectsBrokenArchive() = runBlocking {
+        val root = sampleTree()
+        val items = listOf(local.stat(File(root, "Zdjęcia").path)!!, local.stat(File(root, "notatka.txt").path)!!)
+        val out = File(tmp.root, "broken.zip")
+        ArchiveTools.create(ArchiveFormat.ZIP, local, items, out, null)
+        // Damage the middle of the big entry's data.
+        val bytes = out.readBytes()
+        for (i in bytes.size / 2 until bytes.size / 2 + 64) bytes[i] = (bytes[i].toInt() xor 0x5A).toByte()
+        out.writeBytes(bytes)
+        try {
+            ArchiveTools.verify(out, out.name, null, local, items)
+            fail("damaged archive passed the test")
+        } catch (e: ArchiveTools.ArchiveTestException) {
+        }
+        // An extra source file that is not in the archive also fails.
+        val good = File(tmp.root, "good.zip")
+        ArchiveTools.create(ArchiveFormat.ZIP, local, items, good, null)
+        File(root, "nowy.txt").writeText("x")
+        try {
+            ArchiveTools.verify(good, good.name, null, local, items + local.stat(File(root, "nowy.txt").path)!!)
+            fail("missing file passed the test")
+        } catch (e: ArchiveTools.ArchiveTestException) {
+        }
+    }
+
     @Test fun formatNames() {
         assertEquals(ArchiveFormat.TAR_GZ, Archives.formatForName("a.TAR.GZ"))
         assertEquals(ArchiveFormat.TAR_GZ, Archives.formatForName("a.tgz"))

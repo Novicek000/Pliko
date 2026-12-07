@@ -37,6 +37,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.testTag
 import app.pliko.R
 import app.pliko.core.archive.ArchiveFormat
 import app.pliko.core.fs.FileNames
@@ -100,9 +103,11 @@ fun ArchivePasswordDialog(request: PasswordRequest, onAnswer: (String?) -> Unit)
 fun CompressDialog(
     defaultName: String,
     exists: (String) -> Boolean,
-    onConfirm: (name: String, format: ArchiveFormat, password: String?) -> Unit,
+    onConfirm: (name: String, format: ArchiveFormat, password: String?, options: CompressOptions) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    var deleteAfter by remember { mutableStateOf(false) }
+    var testAfter by remember { mutableStateOf(false) }
     val formats = listOf(ArchiveFormat.ZIP, ArchiveFormat.SEVEN_Z, ArchiveFormat.TAR_GZ, ArchiveFormat.TAR_XZ, ArchiveFormat.TAR, ArchiveFormat.ISO)
     var format by remember { mutableStateOf(ArchiveFormat.ZIP) }
     var base by remember { mutableStateOf(defaultName) }
@@ -118,7 +123,7 @@ fun CompressDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.compress_title)) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
                 app.pliko.ui.components.PlikoTextField(
                     value = base,
                     onChange = { base = it },
@@ -151,15 +156,35 @@ fun CompressDialog(
                 if (format.canEncrypt) {
                     PasswordField(pw, { pw = it }, stringResource(R.string.password_optional), modifier = Modifier.padding(top = 10.dp))
                 }
+                Spacer(Modifier.height(8.dp))
+                OptionCheck(stringResource(R.string.compress_test), testAfter, Modifier.testTag("compress_test")) { testAfter = it }
+                OptionCheck(stringResource(R.string.compress_delete_after), deleteAfter, Modifier.testTag("compress_delete")) { deleteAfter = it }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(fileName, format, pw.takeIf { format.canEncrypt && it.isNotEmpty() }) }, enabled = nameError == null) {
+            TextButton(onClick = { onConfirm(fileName, format, pw.takeIf { format.canEncrypt && it.isNotEmpty() }, CompressOptions(deleteAfter, testAfter)) }, enabled = nameError == null) {
                 Text(stringResource(R.string.compress))
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** Extra steps after packing: delete the packed files, read the archive back to test it. */
+data class CompressOptions(val deleteSources: Boolean = false, val test: Boolean = false)
+
+@Composable
+private fun OptionCheck(text: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).clickable { onChange(!checked) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.Checkbox(
+            checked = checked, onCheckedChange = onChange,
+            colors = androidx.compose.material3.CheckboxDefaults.colors(checkedColor = Pliko.colors.accent, checkmarkColor = Pliko.colors.onAccent),
+        )
+        Text(text, color = Pliko.colors.text)
+    }
 }
 
 enum class ExtractTarget { NEW_FOLDER, HERE, PICK }

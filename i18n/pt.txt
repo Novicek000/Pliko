@@ -589,3 +589,15 @@ language_system_desc|Segue o idioma do celular
 oauth_done|Login feito. Você pode voltar ao Pliko.
 oauth_failed|Falha no login. Volte ao Pliko e tente novamente.
 trash_emptying|Esvaziando a lixeira
+eta_left|Faltam %1$s
+eta_h_m|%1$d h %2$d min
+eta_m_s|%1$d min %2$d s
+eta_m|%1$d min
+eta_s|%1$d s
+compress_test|Testar o arquivo após compactar
+compress_delete_after|Excluir os arquivos após compactar
+testing_archive|Testando arquivo
+done_compress_tested|"%1$s" criado e testado
+done_compress_trash|"%1$s" criado, arquivos movidos para "Excluídos recentemente"
+done_compress_deleted|"%1$s" criado e arquivos excluídos
+archive_test_failed|O arquivo falhou no teste, nada foi excluído: %1$s

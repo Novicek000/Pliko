@@ -622,4 +622,16 @@
     <string name="oauth_done">تم تسجيل الدخول. يمكنك العودة إلى Pliko.</string>
     <string name="oauth_failed">فشل تسجيل الدخول. عُد إلى Pliko وأعد المحاولة.</string>
     <string name="trash_emptying">جارٍ إفراغ سلة المحذوفات</string>
+    <string name="eta_left">متبقٍ %1$s</string>
+    <string name="eta_h_m">%1$d س %2$d د</string>
+    <string name="eta_m_s">%1$d د %2$d ث</string>
+    <string name="eta_m">%1$d د</string>
+    <string name="eta_s">%1$d ث</string>
+    <string name="compress_test">اختبار الأرشيف بعد الضغط</string>
+    <string name="compress_delete_after">حذف الملفات بعد الضغط</string>
+    <string name="testing_archive">جارٍ اختبار الأرشيف</string>
+    <string name="done_compress_tested">تم إنشاء «%1$s» واختباره</string>
+    <string name="done_compress_trash">تم إنشاء «%1$s» ونُقلت الملفات إلى «المحذوفة مؤخرًا»</string>
+    <string name="done_compress_deleted">تم إنشاء «%1$s» وحُذفت الملفات</string>
+    <string name="archive_test_failed">فشل اختبار الأرشيف، لم يُحذف شيء: %1$s</string>
 </resources>

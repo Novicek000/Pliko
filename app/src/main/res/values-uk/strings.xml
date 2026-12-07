@@ -610,4 +610,16 @@
     <string name="oauth_done">Вхід виконано. Можна повернутися до Pliko.</string>
     <string name="oauth_failed">Не вдалося ввійти. Поверніться до Pliko й спробуйте ще раз.</string>
     <string name="trash_emptying">Очищення кошика</string>
+    <string name="eta_left">Залишилось %1$s</string>
+    <string name="eta_h_m">%1$d год %2$d хв</string>
+    <string name="eta_m_s">%1$d хв %2$d с</string>
+    <string name="eta_m">%1$d хв</string>
+    <string name="eta_s">%1$d с</string>
+    <string name="compress_test">Перевірити архів після пакування</string>
+    <string name="compress_delete_after">Видалити файли після пакування</string>
+    <string name="testing_archive">Перевірка архіву</string>
+    <string name="done_compress_tested">Створено й перевірено «%1$s»</string>
+    <string name="done_compress_trash">Створено «%1$s», файли переміщено до «Нещодавно видалених»</string>
+    <string name="done_compress_deleted">Створено «%1$s» і видалено файли</string>
+    <string name="archive_test_failed">Архів не пройшов перевірку, нічого не видалено: %1$s</string>
 </resources>

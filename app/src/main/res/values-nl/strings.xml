@@ -598,4 +598,16 @@
     <string name="oauth_done">Ingelogd. Je kunt teruggaan naar Pliko.</string>
     <string name="oauth_failed">Inloggen mislukt. Ga terug naar Pliko en probeer het opnieuw.</string>
     <string name="trash_emptying">Prullenbak legen</string>
+    <string name="eta_left">Nog %1$s</string>
+    <string name="eta_h_m">%1$d u %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Archief testen na het inpakken</string>
+    <string name="compress_delete_after">Bestanden verwijderen na het inpakken</string>
+    <string name="testing_archive">Archief testen</string>
+    <string name="done_compress_tested">\"%1$s\" gemaakt en getest</string>
+    <string name="done_compress_trash">\"%1$s\" gemaakt, bestanden verplaatst naar \"Recent verwijderd\"</string>
+    <string name="done_compress_deleted">\"%1$s\" gemaakt en bestanden verwijderd</string>
+    <string name="archive_test_failed">Archieftest mislukt, niets verwijderd: %1$s</string>
 </resources>

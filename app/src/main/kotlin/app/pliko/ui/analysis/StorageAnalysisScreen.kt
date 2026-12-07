@@ -215,12 +215,14 @@ fun StorageAnalysisScreen() {
         SectionHeader(stringResource(R.string.analysis_duplicates))
         val dups = state.duplicates
         val progress = state.dupProgress
+        val dupLeft = app.pliko.ui.update.rememberRemainingMs(progress?.let { if (it.second == 0) 0f else it.first.toFloat() / it.second })
         when {
             progress != null -> {
                 app.pliko.ui.update.PlikoProgress(
                     if (progress.second == 0) 0f else progress.first.toFloat() / progress.second,
                     Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(14.dp),
                 )
+                app.pliko.ui.browser.RemainingText(dupLeft, Modifier.padding(horizontal = 20.dp))
                 HelpText(stringResource(R.string.analysis_dup_checking))
             }
             dups == null -> {

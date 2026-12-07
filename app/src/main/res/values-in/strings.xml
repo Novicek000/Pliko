@@ -592,4 +592,16 @@
     <string name="oauth_done">Berhasil masuk. Anda dapat kembali ke Pliko.</string>
     <string name="oauth_failed">Gagal masuk. Kembali ke Pliko dan coba lagi.</string>
     <string name="trash_emptying">Mengosongkan sampah</string>
+    <string name="eta_left">Sisa %1$s</string>
+    <string name="eta_h_m">%1$d j %2$d mnt</string>
+    <string name="eta_m_s">%1$d mnt %2$d dtk</string>
+    <string name="eta_m">%1$d mnt</string>
+    <string name="eta_s">%1$d dtk</string>
+    <string name="compress_test">Uji arsip setelah dikemas</string>
+    <string name="compress_delete_after">Hapus file setelah dikemas</string>
+    <string name="testing_archive">Menguji arsip</string>
+    <string name="done_compress_tested">\"%1$s\" dibuat dan diuji</string>
+    <string name="done_compress_trash">\"%1$s\" dibuat, file dipindahkan ke \"Baru dihapus\"</string>
+    <string name="done_compress_deleted">\"%1$s\" dibuat dan file dihapus</string>
+    <string name="archive_test_failed">Arsip gagal diuji, tidak ada yang dihapus: %1$s</string>
 </resources>

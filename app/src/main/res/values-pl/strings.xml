@@ -610,4 +610,16 @@
     <string name="oauth_done">Zalogowano. Możesz wrócić do aplikacji Pliko.</string>
     <string name="oauth_failed">Logowanie nie powiodło się. Wróć do aplikacji Pliko i spróbuj ponownie.</string>
     <string name="trash_emptying">Opróżnianie kosza</string>
+    <string name="eta_left">Zostało %1$s</string>
+    <string name="eta_h_m">%1$d godz. %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Testuj archiwum po spakowaniu</string>
+    <string name="compress_delete_after">Usuń pliki po spakowaniu</string>
+    <string name="testing_archive">Testowanie archiwum</string>
+    <string name="done_compress_tested">Utworzono i sprawdzono „%1$s”</string>
+    <string name="done_compress_trash">Utworzono „%1$s”, pliki przeniesiono do „Ostatnio usuniętych”</string>
+    <string name="done_compress_deleted">Utworzono „%1$s” i usunięto pliki</string>
+    <string name="archive_test_failed">Archiwum nie przeszło testu, nic nie usunięto: %1$s</string>
 </resources>

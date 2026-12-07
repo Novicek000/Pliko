@@ -589,3 +589,15 @@ language_system_desc|Segue la lingua del telefono
 oauth_done|Accesso eseguito. Puoi tornare a Pliko.
 oauth_failed|Accesso non riuscito. Torna a Pliko e riprova.
 trash_emptying|Svuotamento del cestino
+eta_left|Mancano %1$s
+eta_h_m|%1$d h %2$d min
+eta_m_s|%1$d min %2$d s
+eta_m|%1$d min
+eta_s|%1$d s
+compress_test|Verifica l’archivio dopo la compressione
+compress_delete_after|Elimina i file dopo la compressione
+testing_archive|Verifica archivio
+done_compress_tested|Creato e verificato «%1$s»
+done_compress_trash|Creato «%1$s», file spostati in «Eliminati di recente»
+done_compress_deleted|Creato «%1$s» ed eliminati i file
+archive_test_failed|L’archivio non ha superato la verifica, nulla è stato eliminato: %1$s

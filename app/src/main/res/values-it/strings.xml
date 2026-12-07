@@ -604,4 +604,16 @@
     <string name="oauth_done">Accesso eseguito. Puoi tornare a Pliko.</string>
     <string name="oauth_failed">Accesso non riuscito. Torna a Pliko e riprova.</string>
     <string name="trash_emptying">Svuotamento del cestino</string>
+    <string name="eta_left">Mancano %1$s</string>
+    <string name="eta_h_m">%1$d h %2$d min</string>
+    <string name="eta_m_s">%1$d min %2$d s</string>
+    <string name="eta_m">%1$d min</string>
+    <string name="eta_s">%1$d s</string>
+    <string name="compress_test">Verifica l’archivio dopo la compressione</string>
+    <string name="compress_delete_after">Elimina i file dopo la compressione</string>
+    <string name="testing_archive">Verifica archivio</string>
+    <string name="done_compress_tested">Creato e verificato «%1$s»</string>
+    <string name="done_compress_trash">Creato «%1$s», file spostati in «Eliminati di recente»</string>
+    <string name="done_compress_deleted">Creato «%1$s» ed eliminati i file</string>
+    <string name="archive_test_failed">L’archivio non ha superato la verifica, nulla è stato eliminato: %1$s</string>
 </resources>
