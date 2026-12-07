@@ -16,6 +16,14 @@ Wymaga JDK 17 i Android SDK (compileSdk 36).
 - `app/` – aplikacja Android (Jetpack Compose).
 - `ci/` – skrypty testów na emulatorze i adnotacji błędów.
 
+## Tłumaczenia
+
+Teksty aplikacji są w `i18n/<język>.txt` (linie `klucz|tekst`, liczba mnoga jako `klucz#quantity|tekst`).
+Po zmianie uruchom `python3 i18n/generate.py i18n app/src/main/res`: skrypt sprawdza klucze, parametry
+i formy liczby mnogiej, a potem generuje `res/values*/strings.xml` (`values/` to angielski). Nowy klucz
+dodaj do wszystkich plików. Opis zmian `docs/changelog/X.Y.Z.md` jest po polsku, `X.Y.Z.en.md` pokazuje
+się w pozostałych językach. Strona internetowa ma tłumaczenia w `docs/i18n/<język>.js` (polski jest w samym `index.html`).
+
 ## Testy
 
 Każdy push uruchamia w GitHub Actions: testy jednostkowe, lint, testy UI na emulatorze

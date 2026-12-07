@@ -1,94 +1,98 @@
 <p align="center">
-  <img src="docs/icon.svg" width="112" alt="Ikona Pliko">
+  <img src="docs/icon.svg" width="112" alt="Pliko icon">
 </p>
 
 <h1 align="center">Pliko</h1>
 
 <p align="center">
-  Menedżer plików na Androida: przejrzysty jak systemowe „Moje pliki”,<br>
-  a do tego sieć, chmura, archiwa, sejf i dostęp z komputera.
+  A file manager for Android: as clear as the built-in "My Files",<br>
+  plus network shares, cloud storage, archives, a private vault and access from your computer.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Novicek000/Pliko/releases/latest"><img src="https://img.shields.io/github/v/release/Novicek000/Pliko?label=pobierz&color=2F80ED" alt="Pobierz najnowszą wersję"></a>
+  <a href="https://github.com/Novicek000/Pliko/releases/latest"><img src="https://img.shields.io/github/v/release/Novicek000/Pliko?label=download&color=2F80ED" alt="Download the latest version"></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/j%C4%99zyk-polski-white" alt="Język: polski">
+  <img src="https://img.shields.io/badge/languages-17-white" alt="17 languages">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/01-home-files.png" width="200" alt="Ekran główny">
-  <img src="docs/screenshots/13-home-dark.png" width="200" alt="Tryb ciemny">
-  <img src="docs/screenshots/07-split-view.png" width="200" alt="Podzielony widok">
+  <img src="docs/screenshots/01-home-files.png" width="200" alt="Home screen">
+  <img src="docs/screenshots/13-home-dark.png" width="200" alt="Dark mode">
+  <img src="docs/screenshots/07-split-view.png" width="200" alt="Split view">
 </p>
 
-## Pobieranie
+## Download
 
-Najnowszy plik APK jest zawsze w zakładce **[Releases](https://github.com/Novicek000/Pliko/releases/latest)**. Pobierz `Pliko-x.y.z.apk` na telefon i zainstaluj (Android poprosi o zgodę na instalację z tego źródła).
+The latest APK is always under **[Releases](https://github.com/Novicek000/Pliko/releases/latest)**. Download `Pliko-x.y.z.apk` to your phone and install it (Android will ask you to allow installs from that source).
 
-Pliko sam sprawdza, czy jest nowsza wersja, i proponuje aktualizację.
+Pliko checks for new versions by itself and offers to update.
 
-## Co potrafi
+## Languages
 
-**Pliki na telefonie**
-- Kategorie: zdjęcia, filmy, audio, dokumenty, APK i archiwa. Pliki APK pokazują ikonę swojej aplikacji
-- Zakładki Ostatnie i Znacznik, wyszukiwanie, sortowanie, widok listy i siatki
-- Kopiowanie, przenoszenie, zmiana nazwy, udostępnianie i szczegóły pliku
-- **Przeciąganie**: zaznaczone pliki lecą za palcem jak stos kart. Upuszczasz je w innym folderze albo w drugim oknie i wybierasz, czy przenieść, czy skopiować
-- **Podzielony widok** z przesuwaną belką: góra/dół w pionie, lewo/prawo w poziomie. Drugie okno zaczyna od ekranu głównego, także z siecią i chmurą, a otworzysz go też z menu ekranu głównego
-- Strzałka cofa o jeden folder, ikonka domu wraca od razu na ekran główny
-- Kosz z przywracaniem i czasem przechowywania ustawianym suwakiem (od 1 do 90 dni)
-- **Prywatny sejf** chroniony hasłem lub odciskiem palca
-- **Czyszczenie zdjęć i filmów** gestem w lewo lub prawo, z podglądem na cały ekran
-- Podgląd i edycja plików tekstowych i HTML
+Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukrainian, Turkish, Indonesian, Arabic, Hindi, Chinese, Japanese and Korean. Pliko follows your phone's language by default, and you can pick another one in Settings → Appearance → Language.
 
-**Archiwa**
-- Otwieranie i rozpakowywanie ZIP, 7z, RAR, TAR, GZ i ISO, także z hasłem, prosto w Pliko
-- Tworzenie archiwów ZIP, 7z, TAR, GZ i ISO
-- Każda operacja ma animowany pasek postępu. Przycisk **W tle** chowa okno, a Ty dalej przeglądasz pliki, postęp widać na małym pasku i w powiadomieniu
+## Features
 
-**Sieć i chmura**
-- Serwery FTP, SFTP, SMB i WebDAV, z wykrywaniem serwerów w sieci lokalnej
-- Dropbox, Google Drive, OneDrive i ownCloud/Nextcloud
-- Odtwarzanie filmów i muzyki prosto z serwera lub chmury
-- Automatyczna synchronizacja folderów
+**Files on your phone**
+- Categories: photos, videos, audio, documents, APKs and archives. APK files show their app's icon
+- Recent and Labels tabs, search, sorting, list and grid view
+- Copy, move, rename, share and file details
+- **Drag and drop**: selected files follow your finger like a stack of cards. Drop them on another folder or in the other pane and choose whether to move or copy
+- **Split view** with a draggable divider: top/bottom in portrait, side by side in landscape. The second pane starts at the home screen, network and cloud included, and you can also open it from the home screen menu
+- The arrow goes up one folder, the house icon takes you straight home
+- Trash with restore and a retention time you set with a slider (1 to 90 days). Emptying it is instant: files are deleted in the background with a progress bar in the notifications
+- **Private vault** protected by a password or fingerprint
+- **Photo and video cleaner**: swipe left or right, with a full-screen preview
+- View and edit text and HTML files
 
-**Dostęp z komputera**
-- **Web Access**: przeglądaj, pobieraj (kilka plików lub cały folder jako ZIP), wysyłaj i edytuj pliki telefonu w przeglądarce na komputerze. Usunięte pliki trafiają do kosza w telefonie. Wyłącza się sam po 2 godzinach bez użycia
-- **Telefon jako dysk sieciowy** przez WebDAV lub FTP, z własnym hasłem
-- Kafelki w szybkich ustawieniach dla Web Access i dysku sieciowego
+**Archives**
+- Open and extract ZIP, 7z, RAR, TAR, GZ and ISO, password-protected ones too, right inside Pliko
+- Create ZIP, 7z, TAR, GZ and ISO archives
+- Every operation has an animated progress bar. **In background** hides the dialog so you can keep browsing, with progress on a small bar and in a notification
 
-**Narzędzia**
-- Analiza pamięci: co zajmuje najwięcej miejsca, wyszukiwanie duplikatów
-- Pendrive'y i karty SD: wykrywanie, bezpieczne wysuwanie i formatowanie
-- Cały folder `Android` (data, obb, media) z edycją przez Shizuku albo root
-- Przeglądanie folderów systemowych, a na telefonie z rootem także ich edycja
-- Motyw jasny, ciemny lub systemowy, kolor akcentu i kilka stylów animacji
-- Układ dopasowany do ekranu poziomego i tabletów
-- Automatyczne aktualizacje z animacją i ekranem „Co nowego”
+**Network and cloud**
+- FTP, SFTP, SMB and WebDAV servers, with discovery of servers on your local network
+- Dropbox, Google Drive, OneDrive and ownCloud/Nextcloud
+- Stream videos and music straight from a server or the cloud
+- Automatic folder sync
+
+**Access from your computer**
+- **Web Access**: browse, download (several files or a whole folder as ZIP), upload and edit your phone's files in a browser on your computer. Deleted files go to the phone's trash. It switches itself off after 2 hours of inactivity
+- **Phone as a network drive** over WebDAV or FTP, with your own password
+- Quick settings tiles for Web Access and the network drive
+
+**Tools**
+- Storage analysis: what takes the most space, duplicate finder
+- USB drives and SD cards: detection, safe eject and formatting
+- The whole `Android` folder (data, obb, media), editable with Shizuku or root
+- Browse system folders, and edit them on a rooted phone
+- Light, dark or system theme, accent color and several animation styles
+- Layout adapted to landscape and tablets
+- Automatic updates with a "What's new" screen
 
 <p align="center">
-  <img src="docs/screenshots/24-archive-browse.png" width="200" alt="Przeglądanie archiwum">
-  <img src="docs/screenshots/25-network-drive.png" width="200" alt="Telefon jako dysk sieciowy">
-  <img src="docs/screenshots/32-analysis.png" width="200" alt="Analiza pamięci">
-  <img src="docs/screenshots/15-drag-drop.png" width="200" alt="Przeciąganie plików">
+  <img src="docs/screenshots/24-archive-browse.png" width="200" alt="Browsing an archive">
+  <img src="docs/screenshots/25-network-drive.png" width="200" alt="Phone as a network drive">
+  <img src="docs/screenshots/32-analysis.png" width="200" alt="Storage analysis">
+  <img src="docs/screenshots/15-drag-drop.png" width="200" alt="Dragging files">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/17-drop-choice.png" width="200" alt="Przenieść czy skopiować">
-  <img src="docs/screenshots/16-background.png" width="200" alt="Praca w tle">
+  <img src="docs/screenshots/17-drop-choice.png" width="200" alt="Move or copy">
+  <img src="docs/screenshots/16-background.png" width="200" alt="Working in the background">
 </p>
 
-## Dobrze wiedzieć
+## Good to know
 
-- **Chmura**: aby zalogować się do Dropboxa, Google Drive lub OneDrive, wpisz na ekranie Chmura klucz własnej aplikacji z konsoli danego dostawcy. ownCloud i Nextcloud działają od razu.
-- **Shizuku**: do folderu `Android` (data, obb) bez roota potrzebna jest aplikacja [Shizuku](https://shizuku.rikka.app/). Włączysz to przełącznikiem w Ustawieniach, a Pliko poprosi Shizuku o zgodę.
-- **Root**: edycja plików systemowych wymaga zrootowanego telefonu. Po włączeniu roota w Ustawieniach zatwierdź prośbę w menedżerze roota. Bez roota foldery systemowe są tylko do odczytu.
-- **Telefon jako dysk SMB** nie jest możliwy bez roota, dlatego Pliko udostępnia pamięć przez WebDAV i FTP. Eksplorator Windows obsługuje WebDAV.
+- **Cloud**: to sign in to Dropbox, Google Drive or OneDrive, enter the key of your own app from that provider's developer console on the Cloud screen. ownCloud and Nextcloud work right away.
+- **Shizuku**: to access the `Android` folder (data, obb) without root you need the [Shizuku](https://shizuku.rikka.app/) app. Turn it on with the switch in Settings and Pliko will ask Shizuku for permission.
+- **Root**: editing system files requires a rooted phone. After enabling root in Settings, approve the request in your root manager. Without root, system folders are read-only.
+- **Phone as an SMB drive** isn't possible without root, so Pliko shares storage over WebDAV and FTP instead. Windows Explorer supports WebDAV.
 
-## Prywatność
+## Privacy
 
-Pliko nie zbiera żadnych danych i nie wysyła ich nigdzie. Łączy się z internetem tylko z serwerami i chmurami, które sam dodasz, oraz z GitHubem, aby sprawdzić aktualizacje.
+Pliko doesn't collect any data and doesn't send it anywhere. It only connects to the servers and clouds you add yourself, and to GitHub to check for updates.
 
 ---
 
-<sub>Strona projektu: [novicek000.github.io/Pliko](https://novicek000.github.io/Pliko/) · Informacje dla programistów: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) · Lista zmian: [docs/changelog](docs/changelog/)</sub>
+<sub>Website: [novicek000.github.io/Pliko](https://novicek000.github.io/Pliko/) · For developers: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) · Changelog: [docs/changelog](docs/changelog/)</sub>
