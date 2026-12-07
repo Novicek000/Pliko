@@ -118,7 +118,7 @@ class V222Test {
             ex.setDataSource(f.path)
             val t = (0 until ex.trackCount).first { ex.getTrackFormat(it).getString(MediaFormat.KEY_MIME)!!.startsWith("audio/") }
             val fmt = ex.getTrackFormat(t)
-            if (fmt.containsKey(MediaFormat.KEY_DURATION)) return fmt.getLong(MediaFormat.KEY_DURATION) / 1000
+            if (fmt.containsKey(MediaFormat.KEY_DURATION) && fmt.getLong(MediaFormat.KEY_DURATION) > 0) return fmt.getLong(MediaFormat.KEY_DURATION) / 1000
             // Raw streams without a duration header: count samples.
             ex.selectTrack(t)
             var last = 0L

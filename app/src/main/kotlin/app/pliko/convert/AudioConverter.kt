@@ -227,6 +227,25 @@ object AudioConverter {
             }
             drain(true)
             release(stopMuxer = true)
+            if (muxer == null) patchFlacTotalSamples()
+        }
+
+        /**
+         * The encoder writes STREAMINFO before it knows the length (total samples = 0), so players
+         * would show no duration and could not seek. Fill it in afterwards.
+         */
+        private fun patchFlacTotalSamples() {
+            RandomAccessFile(file, "rw").use { f ->
+                if (f.length() < 42) return
+                val head = ByteArray(26)
+                f.readFully(head)
+                if (String(head, 0, 4, Charsets.US_ASCII) != "fLaC" || (head[4].toInt() and 0x7F) != 0) return
+                val total = frames.coerceAtMost((1L shl 36) - 1)
+                head[21] = ((head[21].toInt() and 0xF0) or ((total ushr 32).toInt() and 0x0F)).toByte()
+                for (k in 0 until 4) head[22 + k] = (total ushr (24 - 8 * k)).toByte()
+                f.seek(21)
+                f.write(head, 21, 5)
+            }
         }
 
         override fun abort() = release(stopMuxer = false)
