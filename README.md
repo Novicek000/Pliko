@@ -49,6 +49,12 @@ Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukr
 - **Photo and video cleaner**: swipe left or right, with a full-screen preview
 - View and edit text and HTML files
 
+**Convert files**
+- Images: JPG, PNG, WEBP, HEIC, AVIF, GIF and BMP to JPG, PNG, WEBP, BMP, HEIC, or several images into one PDF
+- Audio: to MP3, M4A, WAV, FLAC and OPUS
+- Video from any common format (MP4, MKV, MOV, WEBM, AVI, FLV, WMV, MPG, OGV and more) to MP4 (H.264 or H.265), MKV, MOV, WEBM, AVI, 3GP, FLV, WMV, MPG, OGV, GIF or sound only
+- Word, Excel and PowerPoint to PDF; PDF to Word (editable text), PowerPoint (a slide per page) or images; text files to PDF
+
 **Archives**
 - Open and extract ZIP, 7z, RAR, TAR, GZ and ISO, password-protected ones too, right inside Pliko
 - Create ZIP, 7z, TAR, GZ and ISO archives

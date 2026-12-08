@@ -42,3 +42,22 @@ Opisy zmian w kolejnych wersjach są w [docs/changelog](changelog/).
 `app/src/main/cpp/lame` holds the unmodified encoder sources of LAME 3.100 (LGPL 2.0 or later, see `lame/COPYING`),
 built by CMake into `libmp3lame.so` and called through `lame_jni.c` / `app.pliko.convert.Mp3Encoder`.
 It is linked dynamically, so it can be replaced. The NDK version is pinned in `app/build.gradle.kts`.
+
+## FFmpeg (video conversion)
+
+`ci/build-ffmpeg.sh` builds a small FFmpeg command-line tool (FFmpeg 7.1, LGPL: no `--enable-gpl`, no x264/x265)
+with libvpx (VP8/VP9), libvorbis, libogg, libtheora and the LAME sources above, for arm64-v8a, armeabi-v7a and x86_64.
+It is written to `app/ffmpeg-bin/<abi>/libffmpeg.so` (not in git) and packaged as a native library
+(`useLegacyPackaging`), because Android only lets apps run programs from `nativeLibraryDir`.
+CI caches the result by the script's hash. Locally, `ci/build-ffmpeg.sh host` builds it for the PC for quick tests;
+without the folder the app still builds, only the FFmpeg formats fail with a message.
+
+H.264/H.265 are encoded by the phone through Media3 Transformer; FFmpeg only repacks them (MKV, MOV, AVI, 3GP, FLV)
+or encodes the formats Android has no encoder for (WEBM/VP9, WMV, MPG, OGV, GIF). See `app.pliko.convert.VideoConverter`.
+
+## Office documents
+
+`core/office` reads DOCX, XLSX and PPTX into a simple model (`DocxReader`, `XlsxReader`, `PptxReader`) and writes DOCX/PPTX
+(`DocxWriter`, `PptxWriter`; the slide master and theme come from python-pptx's MIT-licensed template, see
+`core/src/main/resources/office/pptx/NOTICE`). `app.pliko.convert.OfficeConverter` draws the PDF; PDF text is read with
+pdfbox-android (Apache 2.0).
