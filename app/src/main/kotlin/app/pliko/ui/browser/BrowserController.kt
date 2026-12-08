@@ -57,11 +57,10 @@ class BrowserController(
     /** A pending "already exists" question. The progress dialog steps aside while it is open. */
     var conflict: ConflictRequest?
         get() = conflictState
-        set(value) {
+        private set(value) {
             conflictState = value
             app.pliko.transfer.Transfers.setAsking(value != null)
         }
-        private set
     var passwordRequest by mutableStateOf<PasswordRequest?>(null)
         private set
     private var job: Job? = null

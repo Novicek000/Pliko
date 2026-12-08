@@ -358,8 +358,9 @@ object OfficeConverter {
             val dark = luminance(bg) < 0.45
             var cursor = pageH * 0.08f
             for (shape in slide.shapes) {
-                val rect = if (shape.x != null && shape.y != null && shape.w != null && shape.h != null && shape.w > 0) {
-                    RectF(shape.x * s, shape.y * s, (shape.x + shape.w) * s, (shape.y + shape.h) * s)
+                val sx = shape.x; val sy = shape.y; val sw = shape.w; val sh = shape.h
+                val rect = if (sx != null && sy != null && sw != null && sh != null && sw > 0) {
+                    RectF(sx * s, sy * s, (sx + sw) * s, (sy + sh) * s)
                 } else {
                     // No position: put it below the previous one.
                     RectF(pageW * 0.07f, cursor, pageW * 0.93f, cursor + pageH * 0.2f)

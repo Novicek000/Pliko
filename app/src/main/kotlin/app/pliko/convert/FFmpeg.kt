@@ -18,8 +18,10 @@ import kotlin.concurrent.thread
 object FFmpeg {
     class FFmpegException(message: String) : IOException(message)
 
-    fun binary(context: Context): File? =
-        File(context.applicationInfo.nativeLibraryDir ?: return null, "libffmpeg.so").takeIf { it.isFile }
+    fun binary(context: Context): File? {
+        val dir = context.applicationInfo.nativeLibraryDir ?: return null
+        return File(dir, "libffmpeg.so").takeIf { it.isFile }
+    }
 
     fun available(context: Context) = binary(context) != null
 
@@ -38,14 +40,14 @@ object FFmpeg {
             val process = ProcessBuilder(cmd).directory(context.cacheDir).start()
             val kill = currentCoroutineContext().job.invokeOnCompletion { process.destroy() }
             val tail = ArrayDeque<String>()
-            @Volatile var duration = durationMs?.takeIf { it > 0 }
+            val duration = java.util.concurrent.atomic.AtomicLong(durationMs?.takeIf { it > 0 } ?: 0L)
             val errReader = thread(name = "ffmpeg-stderr") {
                 runCatching {
                     process.errorStream.bufferedReader().forEachLine { line ->
-                        if (duration == null) {
+                        if (duration.get() == 0L) {
                             DURATION.find(line)?.let { m ->
                                 val (h, mi, s) = m.destructured
-                                duration = ((h.toLong() * 3600 + mi.toLong() * 60) * 1000 + (s.toDouble() * 1000).toLong()).takeIf { it > 0 }
+                                duration.set(((h.toLong() * 3600 + mi.toLong() * 60) * 1000 + (s.toDouble() * 1000).toLong()).coerceAtLeast(0))
                             }
                         }
                         synchronized(tail) {
@@ -59,8 +61,8 @@ object FFmpeg {
                 process.inputStream.bufferedReader().forEachLine { line ->
                     if (line.startsWith("out_time_us=")) {
                         val us = line.substringAfter('=').toLongOrNull() ?: return@forEachLine
-                        val d = duration
-                        onProgress(if (d != null && us >= 0) (us / 1000f / d).coerceIn(0f, 1f) else null)
+                        val d = duration.get()
+                        onProgress(if (d > 0 && us >= 0) (us / 1000f / d).coerceIn(0f, 1f) else null)
                     }
                 }
                 val code = process.waitFor()
