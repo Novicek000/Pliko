@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
@@ -31,7 +30,6 @@ import app.pliko.core.season.Seasons
 import app.pliko.ui.theme.Pliko
 import java.time.LocalDate
 import kotlin.math.PI
-import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -78,7 +76,7 @@ object SeasonState {
 
 private class Particle(var x: Float, var y: Float, val size: Float, val speed: Float, val phase: Float, val spin: Float, val variant: Int)
 
-/** Falling snow with Christmas lights / pumpkins / Easter eggs behind the home screen content. */
+/** Falling snow / pumpkins / Easter eggs behind the home screen content. */
 @Composable
 fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
     if (season == Season.NONE) return
@@ -100,7 +98,6 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
             )
         }
     }
-    val bulbs = remember { makeBulbs() }
     var time by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(season) {
         var last = 0L
@@ -131,69 +128,6 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
                 Season.EGGS -> rotate(sin(t * 0.6f + p.phase) * 18f + p.spin, c) { egg(c, p.size * density, p.variant, alpha = if (dark) 0.5f else 0.45f) }
                 Season.NONE -> {}
             }
-        }
-        if (season == Season.SNOW) christmasLights(t, bulbs, dark)
-    }
-}
-
-private class Bulb(val color: Color, val tilt: Float, val speed1: Float, val speed2: Float, val phase1: Float, val phase2: Float)
-
-private val BULB_COLORS = listOf(Color(0xFFE53935), Color(0xFF43A047), Color(0xFF1E88E5), Color(0xFFFDD835), Color(0xFFFB8C00))
-
-/** Enough bulbs for a wide screen; the ones past the right edge are not drawn. */
-private fun makeBulbs(): List<Bulb> {
-    val r = Random(2025)
-    return List(60) { i ->
-        Bulb(
-            color = BULB_COLORS[i % BULB_COLORS.size],
-            tilt = (r.nextFloat() - 0.5f) * 28f,
-            // Very slow, each bulb on its own rhythm (periods of about 10–25 s): looks random, never flashes.
-            speed1 = 0.25f + r.nextFloat() * 0.35f,
-            speed2 = 0.11f + r.nextFloat() * 0.2f,
-            phase1 = r.nextFloat() * 2 * PI.toFloat(),
-            phase2 = r.nextFloat() * 2 * PI.toFloat(),
-        )
-    }
-}
-
-/**
- * A string of classic coloured bulbs hanging in arcs along the top. Each bulb slowly dims and
- * brightens at random (smooth fades only, nothing blinks quickly: safe for light-sensitive people).
- */
-private fun DrawScope.christmasLights(t: Float, bulbs: List<Bulb>, dark: Boolean) {
-    val top = 6f * density
-    val sag = 14f * density
-    val spans = (size.width / (130f * density)).roundToInt().coerceAtLeast(2)
-    val spanW = size.width / spans
-    val perSpan = 5
-    val wire = Path().apply {
-        for (i in 0 until spans) {
-            moveTo(i * spanW, top)
-            quadraticTo(i * spanW + spanW / 2, top + 2 * sag, (i + 1) * spanW, top)
-        }
-    }
-    drawPath(wire, if (dark) Color(0xFF4B5A4B) else Color(0xFF3B4A3B), style = Stroke(width = 1.6f * density))
-    val b = 7f * density
-    var n = 0
-    for (i in 0 until spans) for (k in 1..perSpan) {
-        val bulb = bulbs[n++ % bulbs.size]
-        val u = k / (perSpan + 1f)
-        val x = i * spanW + u * spanW
-        val y = top + sag * 4 * u * (1 - u)
-        val wave = (sin(t * bulb.speed1 + bulb.phase1) + sin(t * bulb.speed2 + bulb.phase2)) / 2f
-        val on = (0.6f + 0.4f * wave).coerceIn(0.2f, 1f)
-        rotate(bulb.tilt, Offset(x, y)) {
-            drawRect(Color(0xFF555555), Offset(x - b * 0.28f, y), Size(b * 0.56f, b * 0.45f))
-            val glass = Offset(x, y + b * 1.15f)
-            drawCircle(
-                Brush.radialGradient(
-                    listOf(bulb.color.copy(alpha = on * (if (dark) 0.55f else 0.4f)), bulb.color.copy(alpha = 0f)),
-                    center = glass, radius = b * 2.6f,
-                ),
-                radius = b * 2.6f, center = glass,
-            )
-            drawOval(bulb.color.copy(alpha = 0.55f + 0.45f * on), Offset(x - b * 0.55f, glass.y - b * 0.8f), Size(b * 1.1f, b * 1.6f))
-            drawOval(Color.White.copy(alpha = 0.55f), Offset(x - b * 0.3f, y + b * 0.65f), Size(b * 0.24f, b * 0.5f))
         }
     }
 }
