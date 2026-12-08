@@ -189,6 +189,9 @@ fun SettingsScreen() {
             }
             Spacer(Modifier.height(12.dp))
             CardGroup {
+                SwitchRow(stringResource(R.string.seasonal_themes), s.seasonalThemes, divider = true, subtitle = stringResource(R.string.seasonal_themes_desc)) { v ->
+                    scope.launch { container.settings.setSeasonalThemes(v) }
+                }
                 SwitchRow(stringResource(R.string.intro_every_launch), s.introEveryLaunch, subtitle = stringResource(R.string.intro_every_launch_desc)) { v ->
                     scope.launch { container.settings.setIntroEveryLaunch(v) }
                 }

@@ -653,4 +653,6 @@
     <string name="season_eggs">Paaseieren</string>
     <string name="season_none">Geen</string>
     <string name="season_test_unlocked">Testmenu voor thema\'s 1 dag ingeschakeld</string>
+    <string name="seasonal_themes">Seizoensthema\'s</string>
+    <string name="seasonal_themes_desc">Sneeuw in december, pompoenen met Halloween en paaseieren met Pasen op het startscherm</string>
 </resources>

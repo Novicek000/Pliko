@@ -659,4 +659,6 @@
     <string name="season_eggs">Œufs de Pâques</string>
     <string name="season_none">Aucun</string>
     <string name="season_test_unlocked">Menu de test des thèmes activé pour 1 jour</string>
+    <string name="seasonal_themes">Thèmes saisonniers</string>
+    <string name="seasonal_themes_desc">Neige en décembre, citrouilles à Halloween et œufs à Pâques sur l\'écran d\'accueil</string>
 </resources>

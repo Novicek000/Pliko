@@ -632,3 +632,5 @@ season_pumpkins|호박
 season_eggs|부활절 달걀
 season_none|없음
 season_test_unlocked|테마 테스트 메뉴가 1일 동안 켜졌습니다
+seasonal_themes|계절 테마
+seasonal_themes_desc|홈 화면에 12월에는 눈, 핼러윈에는 호박, 부활절에는 달걀

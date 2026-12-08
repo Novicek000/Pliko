@@ -647,4 +647,6 @@
     <string name="season_eggs">彩蛋</string>
     <string name="season_none">无</string>
     <string name="season_test_unlocked">主题测试菜单已开启 1 天</string>
+    <string name="seasonal_themes">节日主题</string>
+    <string name="seasonal_themes_desc">主屏幕上十二月飘雪、万圣节南瓜、复活节彩蛋</string>
 </resources>

@@ -638,3 +638,5 @@ season_pumpkins|कद्दू
 season_eggs|ईस्टर अंडे
 season_none|कोई नहीं
 season_test_unlocked|थीम टेस्ट मेनू 1 दिन के लिए चालू
+seasonal_themes|मौसमी थीम
+seasonal_themes_desc|होम स्क्रीन पर दिसंबर में बर्फ़, हैलोवीन पर कद्दू और ईस्टर पर अंडे

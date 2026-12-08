@@ -665,4 +665,6 @@
     <string name="season_eggs">Kraslice</string>
     <string name="season_none">Žádný</string>
     <string name="season_test_unlocked">Testovací menu motivů zapnuto na 1 den</string>
+    <string name="seasonal_themes">Příležitostné motivy</string>
+    <string name="seasonal_themes_desc">Sníh v prosinci, dýně na Halloween a kraslice o Velikonocích na hlavní obrazovce</string>
 </resources>

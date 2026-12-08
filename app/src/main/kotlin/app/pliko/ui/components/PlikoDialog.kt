@@ -1,7 +1,6 @@
 package app.pliko.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.Button
@@ -154,28 +152,22 @@ fun CheckRow(text: String, checked: Boolean, onChange: (Boolean) -> Unit, modifi
     }
 }
 
-/** An on/off pill: accent tint, border and tick when [selected]. */
+/** An on/off pill like the chips in Settings: accent fill when [selected]. */
 @Composable
 fun TogglePill(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = Pliko.colors
-    val shape = RoundedCornerShape(14.dp)
     Row(
-        modifier.clip(shape)
-            .background(if (selected) colors.accent.copy(alpha = 0.16f) else colors.search)
-            .border(1.5.dp, if (selected) colors.accent else Color.Transparent, shape)
+        modifier.clip(androidx.compose.foundation.shape.CircleShape)
+            .background(if (selected) colors.accent else colors.search)
             .clickable(onClick = onClick)
             .semantics { this.selected = selected }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        if (selected) {
-            Icon(Icons.Default.Check, null, tint = colors.accent, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-        }
         Text(
-            text, color = if (selected) colors.accent else colors.text, fontSize = 13.sp,
-            fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
+            text, color = if (selected) colors.onAccent else colors.text, fontSize = 14.sp,
+            maxLines = 1, softWrap = false, overflow = TextOverflow.Visible,
         )
     }
 }

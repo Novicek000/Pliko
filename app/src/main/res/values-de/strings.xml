@@ -653,4 +653,6 @@
     <string name="season_eggs">Ostereier</string>
     <string name="season_none">Keins</string>
     <string name="season_test_unlocked">Testmenü für Designs für 1 Tag aktiviert</string>
+    <string name="seasonal_themes">Saisonale Designs</string>
+    <string name="seasonal_themes_desc">Schnee im Dezember, Kürbisse zu Halloween und Ostereier zu Ostern auf dem Startbildschirm</string>
 </resources>

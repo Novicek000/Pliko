@@ -650,3 +650,5 @@ season_pumpkins|Гарбузи
 season_eggs|Писанки
 season_none|Без теми
 season_test_unlocked|Тестове меню тем увімкнено на 1 день
+seasonal_themes|Святкові теми
+seasonal_themes_desc|Сніг у грудні, гарбузи на Гелловін і писанки на Великдень на головному екрані

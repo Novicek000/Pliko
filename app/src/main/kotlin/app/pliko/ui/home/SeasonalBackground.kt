@@ -40,6 +40,9 @@ object SeasonState {
         private set
     var testMenuVisible by mutableStateOf(false)
         private set
+    /** A season was picked in the test menu (shown even when seasonal themes are off). */
+    var forcedActive by mutableStateOf(false)
+        private set
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -48,6 +51,7 @@ object SeasonState {
         val until = p.getLong("testUntil", 0L)
         testMenuVisible = until > now
         val forced = p.getString("forced", null)?.let { runCatching { Season.valueOf(it) }.getOrNull() }
+        forcedActive = testMenuVisible && forced != null
         season = if (testMenuVisible && forced != null) forced else Seasons.byDate(LocalDate.now())
         if (!testMenuVisible && (until != 0L || forced != null)) p.edit().remove("testUntil").remove("forced").apply()
     }

@@ -221,6 +221,11 @@ class V23Test {
         context.getSharedPreferences("season", android.content.Context.MODE_PRIVATE).edit().clear().commit()
         rule.runOnUiThread { SeasonState.refresh(context) }
         assertTrue(!SeasonState.testMenuVisible)
+        // The switch in Settings turns the decorations off.
+        val settings = (context.applicationContext as PlikoApplication).container.settings
+        runBlocking { settings.setSeasonalThemes(false) }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("season_snow").fetchSemanticsNodes().isEmpty() && rule.onAllNodesWithTag("season_eggs").fetchSemanticsNodes().isEmpty() }
+        runBlocking { settings.setSeasonalThemes(true) }
     }
 
     @Test

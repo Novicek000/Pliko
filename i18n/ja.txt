@@ -632,3 +632,5 @@ season_pumpkins|カボチャ
 season_eggs|イースターエッグ
 season_none|なし
 season_test_unlocked|テーマのテストメニューを 1 日有効にしました
+seasonal_themes|季節のテーマ
+seasonal_themes_desc|ホーム画面に 12 月は雪、ハロウィンはカボチャ、イースターはイースターエッグ

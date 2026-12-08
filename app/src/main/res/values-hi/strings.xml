@@ -653,4 +653,6 @@
     <string name="season_eggs">ईस्टर अंडे</string>
     <string name="season_none">कोई नहीं</string>
     <string name="season_test_unlocked">थीम टेस्ट मेनू 1 दिन के लिए चालू</string>
+    <string name="seasonal_themes">मौसमी थीम</string>
+    <string name="seasonal_themes_desc">होम स्क्रीन पर दिसंबर में बर्फ़, हैलोवीन पर कद्दू और ईस्टर पर अंडे</string>
 </resources>

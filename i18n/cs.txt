@@ -650,3 +650,5 @@ season_pumpkins|Dýně
 season_eggs|Kraslice
 season_none|Žádný
 season_test_unlocked|Testovací menu motivů zapnuto na 1 den
+seasonal_themes|Příležitostné motivy
+seasonal_themes_desc|Sníh v prosinci, dýně na Halloween a kraslice o Velikonocích na hlavní obrazovce

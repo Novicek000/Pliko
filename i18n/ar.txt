@@ -662,3 +662,5 @@ season_pumpkins|يقطين
 season_eggs|بيض عيد الفصح
 season_none|بدون
 season_test_unlocked|تم تفعيل قائمة تجربة السمات ليوم واحد
+seasonal_themes|سمات المناسبات
+seasonal_themes_desc|ثلج في ديسمبر ويقطين في الهالوين وبيض في عيد الفصح على الشاشة الرئيسية

@@ -647,4 +647,6 @@
     <string name="season_eggs">부활절 달걀</string>
     <string name="season_none">없음</string>
     <string name="season_test_unlocked">테마 테스트 메뉴가 1일 동안 켜졌습니다</string>
+    <string name="seasonal_themes">계절 테마</string>
+    <string name="seasonal_themes_desc">홈 화면에 12월에는 눈, 핼러윈에는 호박, 부활절에는 달걀</string>
 </resources>

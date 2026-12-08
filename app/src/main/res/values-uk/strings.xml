@@ -665,4 +665,6 @@
     <string name="season_eggs">Писанки</string>
     <string name="season_none">Без теми</string>
     <string name="season_test_unlocked">Тестове меню тем увімкнено на 1 день</string>
+    <string name="seasonal_themes">Святкові теми</string>
+    <string name="seasonal_themes_desc">Сніг у грудні, гарбузи на Гелловін і писанки на Великдень на головному екрані</string>
 </resources>

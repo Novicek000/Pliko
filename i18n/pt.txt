@@ -644,3 +644,5 @@ season_pumpkins|Abóboras
 season_eggs|Ovos de Páscoa
 season_none|Nenhum
 season_test_unlocked|Menu de teste de temas ativado por 1 dia
+seasonal_themes|Temas sazonais
+seasonal_themes_desc|Neve em dezembro, abóboras no Halloween e ovos de Páscoa na tela inicial

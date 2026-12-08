@@ -638,3 +638,5 @@ season_pumpkins|Kürbisse
 season_eggs|Ostereier
 season_none|Keins
 season_test_unlocked|Testmenü für Designs für 1 Tag aktiviert
+seasonal_themes|Saisonale Designs
+seasonal_themes_desc|Schnee im Dezember, Kürbisse zu Halloween und Ostereier zu Ostern auf dem Startbildschirm

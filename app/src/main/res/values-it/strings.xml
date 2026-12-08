@@ -659,4 +659,6 @@
     <string name="season_eggs">Uova di Pasqua</string>
     <string name="season_none">Nessuno</string>
     <string name="season_test_unlocked">Menu di prova dei temi attivo per 1 giorno</string>
+    <string name="seasonal_themes">Temi stagionali</string>
+    <string name="seasonal_themes_desc">Neve a dicembre, zucche ad Halloween e uova a Pasqua nella schermata principale</string>
 </resources>

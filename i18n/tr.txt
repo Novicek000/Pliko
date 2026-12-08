@@ -638,3 +638,5 @@ season_pumpkins|Balkabakları
 season_eggs|Paskalya yumurtaları
 season_none|Yok
 season_test_unlocked|Tema test menüsü 1 günlüğüne açıldı
+seasonal_themes|Mevsimsel temalar
+seasonal_themes_desc|Ana ekranda aralıkta kar, Cadılar Bayramı'nda balkabakları ve Paskalya'da yumurtalar

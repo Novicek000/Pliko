@@ -659,4 +659,6 @@
     <string name="season_eggs">Ovos de Páscoa</string>
     <string name="season_none">Nenhum</string>
     <string name="season_test_unlocked">Menu de teste de temas ativado por 1 dia</string>
+    <string name="seasonal_themes">Temas sazonais</string>
+    <string name="seasonal_themes_desc">Neve em dezembro, abóboras no Halloween e ovos de Páscoa na tela inicial</string>
 </resources>

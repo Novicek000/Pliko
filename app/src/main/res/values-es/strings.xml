@@ -659,4 +659,6 @@
     <string name="season_eggs">Huevos de Pascua</string>
     <string name="season_none">Ninguno</string>
     <string name="season_test_unlocked">Menú de prueba de temas activado durante 1 día</string>
+    <string name="seasonal_themes">Temas de temporada</string>
+    <string name="seasonal_themes_desc">Nieve en diciembre, calabazas en Halloween y huevos de Pascua en la pantalla de inicio</string>
 </resources>

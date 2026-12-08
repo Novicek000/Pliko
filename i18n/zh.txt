@@ -632,3 +632,5 @@ season_pumpkins|南瓜
 season_eggs|彩蛋
 season_none|无
 season_test_unlocked|主题测试菜单已开启 1 天
+seasonal_themes|节日主题
+seasonal_themes_desc|主屏幕上十二月飘雪、万圣节南瓜、复活节彩蛋

@@ -644,3 +644,5 @@ season_pumpkins|Calabazas
 season_eggs|Huevos de Pascua
 season_none|Ninguno
 season_test_unlocked|Menú de prueba de temas activado durante 1 día
+seasonal_themes|Temas de temporada
+seasonal_themes_desc|Nieve en diciembre, calabazas en Halloween y huevos de Pascua en la pantalla de inicio

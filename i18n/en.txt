@@ -638,3 +638,5 @@ season_pumpkins|Pumpkins
 season_eggs|Easter eggs
 season_none|None
 season_test_unlocked|Theme test menu enabled for 1 day
+seasonal_themes|Seasonal themes
+seasonal_themes_desc|Snow in December, pumpkins at Halloween and Easter eggs at Easter on the home screen

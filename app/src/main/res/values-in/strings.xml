@@ -647,4 +647,6 @@
     <string name="season_eggs">Telur Paskah</string>
     <string name="season_none">Tidak ada</string>
     <string name="season_test_unlocked">Menu uji tema aktif selama 1 hari</string>
+    <string name="seasonal_themes">Tema musiman</string>
+    <string name="seasonal_themes_desc">Salju di bulan Desember, labu saat Halloween, dan telur Paskah di layar utama</string>
 </resources>

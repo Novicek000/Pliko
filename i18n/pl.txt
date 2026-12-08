@@ -650,3 +650,5 @@ season_pumpkins|Dynie
 season_eggs|Pisanki
 season_none|Bez motywu
 season_test_unlocked|Menu testowe motywów włączone na 1 dzień
+seasonal_themes|Motywy okazjonalne
+seasonal_themes_desc|Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc na ekranie głównym

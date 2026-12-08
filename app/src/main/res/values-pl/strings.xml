@@ -665,4 +665,6 @@
     <string name="season_eggs">Pisanki</string>
     <string name="season_none">Bez motywu</string>
     <string name="season_test_unlocked">Menu testowe motywów włączone na 1 dzień</string>
+    <string name="seasonal_themes">Motywy okazjonalne</string>
+    <string name="seasonal_themes_desc">Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc na ekranie głównym</string>
 </resources>

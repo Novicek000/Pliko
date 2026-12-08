@@ -60,6 +60,8 @@ data class Settings(
     val syncOnlyCharging: Boolean = true,
     /** Web Access turns itself off after 2 hours without use. */
     val webAutoOff: Boolean = true,
+    /** Snow in December, pumpkins at Halloween, eggs at Easter on the home screen. */
+    val seasonalThemes: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
@@ -84,6 +86,7 @@ class AppSettings(private val context: Context) {
         val serverPowerSaving = booleanPreferencesKey("server_power_saving")
         val syncOnlyCharging = booleanPreferencesKey("sync_only_charging")
         val webAutoOff = booleanPreferencesKey("web_auto_off")
+        val seasonalThemes = booleanPreferencesKey("seasonal_themes")
         val vaultBio = booleanPreferencesKey("vault_biometric")
         val webPort = intPreferencesKey("web_port")
         val ftpPort = intPreferencesKey("ftp_port")
@@ -146,6 +149,7 @@ class AppSettings(private val context: Context) {
             serverPowerSaving = p[Keys.serverPowerSaving] ?: true,
             syncOnlyCharging = p[Keys.syncOnlyCharging] ?: true,
             webAutoOff = p[Keys.webAutoOff] ?: true,
+            seasonalThemes = p[Keys.seasonalThemes] ?: true,
         )
     }
 
@@ -170,6 +174,7 @@ class AppSettings(private val context: Context) {
     suspend fun setServerPowerSaving(v: Boolean) = context.dataStore.edit { it[Keys.serverPowerSaving] = v }
     suspend fun setSyncOnlyCharging(v: Boolean) = context.dataStore.edit { it[Keys.syncOnlyCharging] = v }
     suspend fun setWebAutoOff(v: Boolean) = context.dataStore.edit { it[Keys.webAutoOff] = v }
+    suspend fun setSeasonalThemes(v: Boolean) = context.dataStore.edit { it[Keys.seasonalThemes] = v }
     suspend fun setVaultBiometric(v: Boolean) = context.dataStore.edit { it[Keys.vaultBio] = v }
     suspend fun setPorts(web: Int, ftp: Int, dav: Int) = context.dataStore.edit {
         it[Keys.webPort] = web

@@ -644,3 +644,5 @@ season_pumpkins|Zucche
 season_eggs|Uova di Pasqua
 season_none|Nessuno
 season_test_unlocked|Menu di prova dei temi attivo per 1 giorno
+seasonal_themes|Temi stagionali
+seasonal_themes_desc|Neve a dicembre, zucche ad Halloween e uova a Pasqua nella schermata principale

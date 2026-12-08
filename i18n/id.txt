@@ -632,3 +632,5 @@ season_pumpkins|Labu
 season_eggs|Telur Paskah
 season_none|Tidak ada
 season_test_unlocked|Menu uji tema aktif selama 1 hari
+seasonal_themes|Tema musiman
+seasonal_themes_desc|Salju di bulan Desember, labu saat Halloween, dan telur Paskah di layar utama

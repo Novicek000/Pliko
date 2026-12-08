@@ -136,7 +136,7 @@ dependencies {
     implementation(libs.media3.common)
     implementation(libs.androidx.heifwriter)
     // "Konwertuj": PDF → Word (text of the pages)
-    implementation(libs.pdfbox.android)
+    implementation(libs.pdfbox.android) { exclude(group = "org.bouncycastle") } // BouncyCastle comes in newer from the archive libs
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)

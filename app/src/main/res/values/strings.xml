@@ -654,4 +654,6 @@
     <string name="season_eggs">Easter eggs</string>
     <string name="season_none">None</string>
     <string name="season_test_unlocked">Theme test menu enabled for 1 day</string>
+    <string name="seasonal_themes">Seasonal themes</string>
+    <string name="seasonal_themes_desc">Snow in December, pumpkins at Halloween and Easter eggs at Easter on the home screen</string>
 </resources>

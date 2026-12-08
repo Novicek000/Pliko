@@ -26,6 +26,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,7 +55,10 @@ fun HomeScreen() {
     val tabs: @Composable () -> Unit = {
         Box(Modifier.fillMaxSize()) {
             // Snow in December, pumpkins at Halloween, eggs at Easter: behind the content.
-            SeasonalBackground(SeasonState.season)
+            val settings by (context.applicationContext as app.pliko.PlikoApplication).container.settings.flow
+                .collectAsState(initial = app.pliko.data.Settings())
+            // The switch in Settings turns them off; a season picked in the test menu still shows.
+            if (settings.seasonalThemes || SeasonState.forcedActive) SeasonalBackground(SeasonState.season)
             when (tab) {
                 0 -> FilesTab()
                 1 -> RecentTab()

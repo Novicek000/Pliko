@@ -677,4 +677,6 @@
     <string name="season_eggs">بيض عيد الفصح</string>
     <string name="season_none">بدون</string>
     <string name="season_test_unlocked">تم تفعيل قائمة تجربة السمات ليوم واحد</string>
+    <string name="seasonal_themes">سمات المناسبات</string>
+    <string name="seasonal_themes_desc">ثلج في ديسمبر ويقطين في الهالوين وبيض في عيد الفصح على الشاشة الرئيسية</string>
 </resources>

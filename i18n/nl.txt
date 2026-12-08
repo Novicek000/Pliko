@@ -638,3 +638,5 @@ season_pumpkins|Pompoenen
 season_eggs|Paaseieren
 season_none|Geen
 season_test_unlocked|Testmenu voor thema's 1 dag ingeschakeld
+seasonal_themes|Seizoensthema's
+seasonal_themes_desc|Sneeuw in december, pompoenen met Halloween en paaseieren met Pasen op het startscherm

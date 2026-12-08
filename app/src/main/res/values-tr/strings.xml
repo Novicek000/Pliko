@@ -653,4 +653,6 @@
     <string name="season_eggs">Paskalya yumurtaları</string>
     <string name="season_none">Yok</string>
     <string name="season_test_unlocked">Tema test menüsü 1 günlüğüne açıldı</string>
+    <string name="seasonal_themes">Mevsimsel temalar</string>
+    <string name="seasonal_themes_desc">Ana ekranda aralıkta kar, Cadılar Bayramı\'nda balkabakları ve Paskalya\'da yumurtalar</string>
 </resources>

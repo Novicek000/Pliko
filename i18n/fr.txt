@@ -644,3 +644,5 @@ season_pumpkins|Citrouilles
 season_eggs|Œufs de Pâques
 season_none|Aucun
 season_test_unlocked|Menu de test des thèmes activé pour 1 jour
+seasonal_themes|Thèmes saisonniers
+seasonal_themes_desc|Neige en décembre, citrouilles à Halloween et œufs à Pâques sur l'écran d'accueil
