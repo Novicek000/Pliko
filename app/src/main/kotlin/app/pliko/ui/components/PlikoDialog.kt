@@ -52,6 +52,7 @@ fun PlikoDialog(
     confirmButton: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     dismissButton: (@Composable () -> Unit)? = null,
+    icon: (@Composable () -> Unit)? = null,
     title: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null,
     properties: DialogProperties = DialogProperties(),
@@ -65,6 +66,14 @@ fun PlikoDialog(
                 .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp),
         ) {
             CompositionLocalProvider(LocalContentColor provides colors.text, LocalFieldContainer provides colors.search) {
+                if (icon != null) {
+                    // Same tinted tile as the progress dialog's icon.
+                    Box(
+                        Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(colors.accent.copy(alpha = 0.14f)),
+                        contentAlignment = Alignment.Center,
+                    ) { icon() }
+                    Spacer(Modifier.height(14.dp))
+                }
                 if (title != null) {
                     ProvideTextStyle(TextStyle(color = colors.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)) { title() }
                     Spacer(Modifier.height(12.dp))
