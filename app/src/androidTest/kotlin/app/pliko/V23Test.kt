@@ -108,7 +108,7 @@ class V23Test {
 
     @Test
     fun videoToEveryFormat() {
-        val src = asset("sample_av.mp4", "film.mp4")
+        val src = asset("sample_av.mp4", "film.m4v")
         val magic = mapOf(
             ConvertTarget.AVI to "RIFF",
             ConvertTarget.FLV to "FLV",
