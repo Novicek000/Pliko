@@ -112,7 +112,9 @@ for ABI in "${ABIS[@]}"; do
 
   # libvpx (VP8/VP9 encoders only; FFmpeg decodes VP8/VP9 itself)
   unpack "libvpx-$VPX_VERSION.tar.gz" "$B/vpx"
-  (cd "$B/vpx" && ./configure --target=$VPX_TARGET --prefix="$P" --disable-shared --enable-static --enable-pic \
+  # x86 assembly is NASM syntax, not something clang can assemble.
+  VPX_AS=$AS; [[ $ABI == x86_64 || $ABI == host ]] && VPX_AS=nasm
+  (cd "$B/vpx" && AS=$VPX_AS ./configure --target=$VPX_TARGET --prefix="$P" --disable-shared --enable-static --enable-pic \
     --disable-examples --disable-tools --disable-docs --disable-unit-tests --disable-decode-perf-tests \
     --disable-encode-perf-tests --disable-vp8-decoder --disable-vp9-decoder --enable-vp8-encoder \
     --enable-vp9-encoder --enable-realtime-only --disable-webm-io --disable-libyuv --enable-multithread \

@@ -66,7 +66,7 @@ fun PlikoDialog(
             modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(colors.card)
                 .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp),
         ) {
-            CompositionLocalProvider(LocalContentColor provides colors.text) {
+            CompositionLocalProvider(LocalContentColor provides colors.text, LocalFieldContainer provides colors.search) {
                 if (title != null) {
                     ProvideTextStyle(TextStyle(color = colors.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)) { title() }
                     Spacer(Modifier.height(12.dp))

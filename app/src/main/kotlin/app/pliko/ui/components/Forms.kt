@@ -93,6 +93,9 @@ fun SwitchListRow(title: String, checked: Boolean, subtitle: String? = null, div
  * Text field in the Pliko card style: a rounded card like the option groups, with the label inside
  * it, an accent outline while editing, and no Material outline box.
  */
+/** Field background inside a container that already uses the card colour (dialogs). */
+val LocalFieldContainer = androidx.compose.runtime.compositionLocalOf<Color?> { null }
+
 @Composable
 fun PlikoTextField(
     value: String,
@@ -105,7 +108,7 @@ fun PlikoTextField(
     supporting: String? = null,
     placeholder: String? = null,
     visualTransformation: VisualTransformation = VisualTransformation.None,
-    container: Color = Pliko.colors.card,
+    container: Color = LocalFieldContainer.current ?: Pliko.colors.card,
     suffix: String? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions(keyboardType = keyboardType),
     keyboardActions: KeyboardActions = KeyboardActions.Default,
