@@ -149,7 +149,7 @@ update_every_week|हर हफ़्ते
 update_every_2w|हर 2 हफ़्ते
 version|वर्शन
 about|Pliko के बारे में
-about_text|Pliko एक फ़ाइल मैनेजर है जो नेटवर्क, क्लाउड और सिस्टम फ़ाइलों तक पहुंच देता है। इसका सोर्स कोड GitHub पर है।
+about_text|Pliko एक फ़ाइल मैनेजर है जो नेटवर्क, क्लाउड और सिस्टम फ़ाइलों तक पहुंच देता है। इसका सोर्स कोड GitHub पर है। रूप और व्यवहार OnePlus फ़ोन के My Files फ़ाइल मैनेजर से प्रेरित हैं। Pliko एक स्वतंत्र प्रोजेक्ट है, OnePlus या OPPO से संबद्ध नहीं।
 open_github|GitHub पर खोलें
 update_checking|देखा जा रहा है…
 update_latest|आपके पास नया वर्शन है
@@ -622,3 +622,19 @@ perm_target_folders|सिर्फ़ फ़ोल्डर
 perm_apply|लागू करें
 changing_permissions|अनुमतियां बदली जा रही हैं
 done_permissions|अनुमतियां %1$s पर सेट की गईं
+convert_codec|वीडियो कोडेक
+convert_h264|H.264 (संगत)
+convert_h265|H.265 (छोटी फ़ाइल)
+convert_gif_length|GIF की लंबाई
+convert_gif_sub|(वीडियो की शुरुआत से एनिमेशन)
+convert_docx_text|(संपादन योग्य टेक्स्ट)
+convert_pptx_pages|(पेज स्लाइड के रूप में)
+convert_office_pdf|(टेक्स्ट, टेबल और चित्र, सरल लेआउट)
+season_test_title|मौसमी थीम (टेस्ट)
+season_test_hint|यह मेनू 1 दिन बाद गायब हो जाएगा, फिर थीम दोबारा तारीख के अनुसार होगी।
+season_auto|तारीख के अनुसार
+season_snow|बर्फ़
+season_pumpkins|कद्दू
+season_eggs|ईस्टर अंडे
+season_none|कोई नहीं
+season_test_unlocked|थीम टेस्ट मेनू 1 दिन के लिए चालू

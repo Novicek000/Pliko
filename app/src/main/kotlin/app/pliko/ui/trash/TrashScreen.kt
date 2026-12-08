@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -175,11 +174,11 @@ fun TrashScreen() {
     }
 
     confirm?.let { action ->
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirm = null },
             text = { Text(confirmText) },
-            confirmButton = { TextButton(onClick = { confirm = null; action() }) { Text(stringResource(R.string.delete), color = Red) } },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) } },
+            confirmButton = { app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = { confirm = null; action() }) { Text(stringResource(R.string.delete)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

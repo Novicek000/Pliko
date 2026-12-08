@@ -37,5 +37,6 @@ q3: "Inloggen bij de cloud", a3: "Voor Dropbox, Google Drive en OneDrive voer je
 q4: "Telefoon als schijf in Windows", a4: "Pliko deelt de opslag via WebDAV en FTP. Windows Verkenner ondersteunt WebDAV, dus je koppelt de telefoon als een gewone netwerkschijf.",
 q5: "Privacy", a5: "Pliko verzamelt geen gegevens. Het maakt alleen verbinding met servers en clouds die je zelf toevoegt, en met GitHub om op updates te controleren.",
 cta_h: "Probeer Pliko", cta_sub: "Gratis, zonder advertenties, met automatische updates.",
-f_code: "Code op GitHub", f_all: "Alle versies", f_changes: "Wijzigingen"
+f_code: "Code op GitHub", f_all: "Alle versies", f_changes: "Wijzigingen",
+f_inspired: "Uiterlijk en werking zijn gebaseerd op de bestandsbeheerder 'Mijn bestanden' van OnePlus-telefoons. Pliko is een onafhankelijk project, niet verbonden aan OnePlus of OPPO."
 };

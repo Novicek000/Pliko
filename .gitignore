@@ -13,3 +13,5 @@ build/
 *.zip
 zrzuty/
 podpis/
+# FFmpeg built by ci/build-ffmpeg.sh
+/app/ffmpeg-bin/

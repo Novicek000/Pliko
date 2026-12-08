@@ -37,5 +37,6 @@ q3: "Accesso al cloud", a3: "Per Dropbox, Google Drive e OneDrive inserisci nell
 q4: "Il telefono come unità in Windows", a4: "Pliko condivide la memoria tramite WebDAV e FTP. Esplora file di Windows supporta WebDAV, quindi colleghi il telefono come una normale unità di rete.",
 q5: "Privacy", a5: "Pliko non raccoglie alcun dato. Si collega solo ai server e ai cloud che aggiungi tu, e a GitHub per cercare aggiornamenti.",
 cta_h: "Prova Pliko", cta_sub: "Gratis, senza pubblicità, con aggiornamenti automatici.",
-f_code: "Codice su GitHub", f_all: "Tutte le versioni", f_changes: "Novità"
+f_code: "Codice su GitHub", f_all: "Tutte le versioni", f_changes: "Novità",
+f_inspired: "Aspetto e funzionamento ispirati al gestore \"I miei file\" dei telefoni OnePlus. Pliko è un progetto indipendente, non affiliato a OnePlus o OPPO."
 };

@@ -152,7 +152,7 @@
     <string name="update_every_2w">Alle 2 Wochen</string>
     <string name="version">Version</string>
     <string name="about">Über Pliko</string>
-    <string name="about_text">Pliko ist ein Dateimanager mit Zugriff auf Netzwerk, Cloud und Systemdateien. Der Quellcode ist auf GitHub.</string>
+    <string name="about_text">Pliko ist ein Dateimanager mit Zugriff auf Netzwerk, Cloud und Systemdateien. Der Quellcode ist auf GitHub. Aussehen und Bedienung sind dem Dateimanager „Meine Dateien“ von OnePlus-Handys nachempfunden. Pliko ist ein unabhängiges Projekt ohne Verbindung zu OnePlus oder OPPO.</string>
     <string name="open_github">Auf GitHub öffnen</string>
     <string name="update_checking">Wird geprüft…</string>
     <string name="update_latest">Du hast die neueste Version</string>
@@ -637,4 +637,20 @@
     <string name="perm_apply">Anwenden</string>
     <string name="changing_permissions">Berechtigungen werden geändert</string>
     <string name="done_permissions">Berechtigungen auf %1$s gesetzt</string>
+    <string name="convert_codec">Videocodec</string>
+    <string name="convert_h264">H.264 (kompatibel)</string>
+    <string name="convert_h265">H.265 (kleinere Datei)</string>
+    <string name="convert_gif_length">GIF-Länge</string>
+    <string name="convert_gif_sub">(Animation vom Anfang des Videos)</string>
+    <string name="convert_docx_text">(bearbeitbarer Text)</string>
+    <string name="convert_pptx_pages">(Seiten als Folien)</string>
+    <string name="convert_office_pdf">(Text, Tabellen und Bilder, einfaches Layout)</string>
+    <string name="season_test_title">Saisonales Design (Test)</string>
+    <string name="season_test_hint">Dieses Menü verschwindet nach 1 Tag, danach richtet sich das Design wieder nach dem Datum.</string>
+    <string name="season_auto">Nach Datum</string>
+    <string name="season_snow">Schnee</string>
+    <string name="season_pumpkins">Kürbisse</string>
+    <string name="season_eggs">Ostereier</string>
+    <string name="season_none">Keins</string>
+    <string name="season_test_unlocked">Testmenü für Designs für 1 Tag aktiviert</string>
 </resources>

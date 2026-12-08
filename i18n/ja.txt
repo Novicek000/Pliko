@@ -149,7 +149,7 @@ update_every_week|毎週
 update_every_2w|2 週間ごと
 version|バージョン
 about|Pliko について
-about_text|Pliko はネットワーク、クラウド、システムファイルにアクセスできるファイルマネージャーです。ソースコードは GitHub で公開しています。
+about_text|Pliko はネットワーク、クラウド、システムファイルにアクセスできるファイルマネージャーです。ソースコードは GitHub で公開しています。 見た目と操作は OnePlus スマートフォンの「マイファイル」を参考にしています。Pliko は独立したプロジェクトで、OnePlus や OPPO とは関係ありません。
 open_github|GitHub で開く
 update_checking|確認中…
 update_latest|最新バージョンです
@@ -616,3 +616,19 @@ perm_target_folders|フォルダのみ
 perm_apply|適用
 changing_permissions|アクセス権を変更中
 done_permissions|アクセス権を %1$s に設定しました
+convert_codec|動画コーデック
+convert_h264|H.264（互換性重視）
+convert_h265|H.265（ファイルが小さい）
+convert_gif_length|GIF の長さ
+convert_gif_sub|（動画の最初からアニメーション）
+convert_docx_text|（編集できるテキスト）
+convert_pptx_pages|（ページをスライドに）
+convert_office_pdf|（テキスト・表・画像、シンプルなレイアウト）
+season_test_title|季節のテーマ（テスト）
+season_test_hint|このメニューは 1 日後に消え、その後テーマは再び日付に従います。
+season_auto|日付に合わせる
+season_snow|雪
+season_pumpkins|カボチャ
+season_eggs|イースターエッグ
+season_none|なし
+season_test_unlocked|テーマのテストメニューを 1 日有効にしました

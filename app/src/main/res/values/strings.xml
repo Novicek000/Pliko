@@ -153,7 +153,7 @@
     <string name="update_every_2w">Every 2 weeks</string>
     <string name="version">Version</string>
     <string name="about">About Pliko</string>
-    <string name="about_text">Pliko is a file manager with access to network, cloud and system files. The source code is on GitHub.</string>
+    <string name="about_text">Pliko is a file manager with access to network, cloud and system files. The source code is on GitHub. Look and behaviour modelled on the My Files manager from OnePlus phones. Pliko is an independent project, not affiliated with OnePlus or OPPO.</string>
     <string name="open_github">Open on GitHub</string>
     <string name="update_checking">Checking…</string>
     <string name="update_latest">You have the latest version</string>
@@ -638,4 +638,20 @@
     <string name="perm_apply">Apply</string>
     <string name="changing_permissions">Changing permissions</string>
     <string name="done_permissions">Permissions set to %1$s</string>
+    <string name="convert_codec">Video codec</string>
+    <string name="convert_h264">H.264 (compatible)</string>
+    <string name="convert_h265">H.265 (smaller file)</string>
+    <string name="convert_gif_length">GIF length</string>
+    <string name="convert_gif_sub">(animation from the start of the video)</string>
+    <string name="convert_docx_text">(editable text)</string>
+    <string name="convert_pptx_pages">(pages as slides)</string>
+    <string name="convert_office_pdf">(text, tables and pictures, simple layout)</string>
+    <string name="season_test_title">Seasonal theme (test)</string>
+    <string name="season_test_hint">This menu disappears after 1 day, then the theme follows the date again.</string>
+    <string name="season_auto">By date</string>
+    <string name="season_snow">Snow</string>
+    <string name="season_pumpkins">Pumpkins</string>
+    <string name="season_eggs">Easter eggs</string>
+    <string name="season_none">None</string>
+    <string name="season_test_unlocked">Theme test menu enabled for 1 day</string>
 </resources>

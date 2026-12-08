@@ -37,5 +37,6 @@ q3: "Přihlášení ke cloudu", a3: "Pro Dropbox, Google Drive a OneDrive zadejt
 q4: "Telefon jako disk ve Windows", a4: "Pliko sdílí úložiště přes WebDAV a FTP. Průzkumník Windows podporuje WebDAV, takže telefon připojíte jako běžný síťový disk.",
 q5: "Soukromí", a5: "Pliko nesbírá žádná data. Připojuje se jen k serverům a cloudům, které sami přidáte, a ke GitHubu kvůli kontrole aktualizací.",
 cta_h: "Vyzkoušejte Pliko", cta_sub: "Zdarma, bez reklam, s automatickými aktualizacemi.",
-f_code: "Kód na GitHubu", f_all: "Všechny verze", f_changes: "Seznam změn"
+f_code: "Kód na GitHubu", f_all: "Všechny verze", f_changes: "Seznam změn",
+f_inspired: "Vzhled a chování vychází ze správce souborů „Moje soubory“ z telefonů OnePlus. Pliko je nezávislý projekt bez vazby na OnePlus nebo OPPO."
 };

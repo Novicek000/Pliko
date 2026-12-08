@@ -37,5 +37,6 @@ q3: "登录云盘", a3: "对于 Dropbox、Google Drive 和 OneDrive，请在“�
 q4: "在 Windows 中把手机当作驱动器", a4: "Pliko 通过 WebDAV 和 FTP 共享存储。Windows 资源管理器支持 WebDAV，因此可以像普通网络驱动器一样连接手机。",
 q5: "隐私", a5: "Pliko 不收集任何数据。它只连接你自己添加的服务器和云盘，以及用于检查更新的 GitHub。",
 cta_h: "试用 Pliko", cta_sub: "免费、无广告、自动更新。",
-f_code: "GitHub 上的代码", f_all: "所有版本", f_changes: "更新日志"
+f_code: "GitHub 上的代码", f_all: "所有版本", f_changes: "更新日志",
+f_inspired: "外观和操作参考了 OnePlus 手机自带的“文件管理”。Pliko 是独立项目，与 OnePlus 和 OPPO 无关。"
 };

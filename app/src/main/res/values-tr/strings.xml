@@ -152,7 +152,7 @@
     <string name="update_every_2w">2 haftada bir</string>
     <string name="version">Sürüm</string>
     <string name="about">Pliko hakkında</string>
-    <string name="about_text">Pliko; ağ, bulut ve sistem dosyalarına erişimi olan bir dosya yöneticisidir. Kaynak kodu GitHub\'da.</string>
+    <string name="about_text">Pliko; ağ, bulut ve sistem dosyalarına erişimi olan bir dosya yöneticisidir. Kaynak kodu GitHub\'da. Görünüm ve davranış, OnePlus telefonlardaki Dosyalarım yöneticisinden esinlenmiştir. Pliko bağımsız bir projedir; OnePlus veya OPPO ile bağlantısı yoktur.</string>
     <string name="open_github">GitHub\'da aç</string>
     <string name="update_checking">Denetleniyor…</string>
     <string name="update_latest">En son sürüme sahipsiniz</string>
@@ -637,4 +637,20 @@
     <string name="perm_apply">Uygula</string>
     <string name="changing_permissions">İzinler değiştiriliyor</string>
     <string name="done_permissions">İzinler %1$s olarak ayarlandı</string>
+    <string name="convert_codec">Video kodeki</string>
+    <string name="convert_h264">H.264 (uyumlu)</string>
+    <string name="convert_h265">H.265 (daha küçük dosya)</string>
+    <string name="convert_gif_length">GIF süresi</string>
+    <string name="convert_gif_sub">(videonun başından animasyon)</string>
+    <string name="convert_docx_text">(düzenlenebilir metin)</string>
+    <string name="convert_pptx_pages">(sayfalar slayt olarak)</string>
+    <string name="convert_office_pdf">(metin, tablolar ve resimler, basit düzen)</string>
+    <string name="season_test_title">Mevsim teması (test)</string>
+    <string name="season_test_hint">Bu menü 1 gün sonra kaybolur, ardından tema yeniden tarihe göre olur.</string>
+    <string name="season_auto">Tarihe göre</string>
+    <string name="season_snow">Kar</string>
+    <string name="season_pumpkins">Balkabakları</string>
+    <string name="season_eggs">Paskalya yumurtaları</string>
+    <string name="season_none">Yok</string>
+    <string name="season_test_unlocked">Tema test menüsü 1 günlüğüne açıldı</string>
 </resources>

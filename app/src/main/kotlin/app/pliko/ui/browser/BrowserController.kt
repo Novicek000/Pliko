@@ -53,7 +53,14 @@ class BrowserController(
             if (value != null) app.pliko.transfer.Transfers.update(context.applicationContext, context.getString(value.title), value.currentName, value.fraction, value.title) { cancel() }
             else app.pliko.transfer.Transfers.finish()
         }
-    var conflict by mutableStateOf<ConflictRequest?>(null)
+    private var conflictState by mutableStateOf<ConflictRequest?>(null)
+    /** A pending "already exists" question. The progress dialog steps aside while it is open. */
+    var conflict: ConflictRequest?
+        get() = conflictState
+        set(value) {
+            conflictState = value
+            app.pliko.transfer.Transfers.setAsking(value != null)
+        }
         private set
     var passwordRequest by mutableStateOf<PasswordRequest?>(null)
         private set

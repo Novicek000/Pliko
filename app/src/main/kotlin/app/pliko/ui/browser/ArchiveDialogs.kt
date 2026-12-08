@@ -9,7 +9,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -80,7 +79,7 @@ fun ArchivePasswordDialog(request: PasswordRequest, onAnswer: (String?) -> Unit)
     var pw by remember { mutableStateOf("") }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { requestFocusSafely(focus) }
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = { onAnswer(null) },
         title = { Text(stringResource(R.string.archive_password_title)) },
         text = {
@@ -94,8 +93,8 @@ fun ArchivePasswordDialog(request: PasswordRequest, onAnswer: (String?) -> Unit)
                 )
             }
         },
-        confirmButton = { TextButton(onClick = { onAnswer(pw) }, enabled = pw.isNotEmpty()) { Text(stringResource(R.string.ok)) } },
-        dismissButton = { TextButton(onClick = { onAnswer(null) }) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(primary = true, onClick = { onAnswer(pw) }, enabled = pw.isNotEmpty()) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = { onAnswer(null) }) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -119,7 +118,7 @@ fun CompressDialog(
         exists(fileName) -> R.string.name_exists
         else -> null
     }
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.compress_title)) },
         text = {
@@ -162,11 +161,11 @@ fun CompressDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(fileName, format, pw.takeIf { format.canEncrypt && it.isNotEmpty() }, CompressOptions(deleteAfter, testAfter)) }, enabled = nameError == null, modifier = Modifier.testTag("compress_confirm")) {
+            app.pliko.ui.components.DialogButton(primary = true, onClick = { onConfirm(fileName, format, pw.takeIf { format.canEncrypt && it.isNotEmpty() }, CompressOptions(deleteAfter, testAfter)) }, enabled = nameError == null, modifier = Modifier.testTag("compress_confirm")) {
                 Text(stringResource(R.string.compress))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -174,18 +173,8 @@ fun CompressDialog(
 data class CompressOptions(val deleteSources: Boolean = false, val test: Boolean = false)
 
 @Composable
-private fun OptionCheck(text: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
-    Row(
-        modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).clickable { onChange(!checked) },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        androidx.compose.material3.Checkbox(
-            checked = checked, onCheckedChange = onChange,
-            colors = androidx.compose.material3.CheckboxDefaults.colors(checkedColor = Pliko.colors.accent, checkmarkColor = Pliko.colors.onAccent),
-        )
-        Text(text, color = Pliko.colors.text)
-    }
-}
+private fun OptionCheck(text: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) =
+    app.pliko.ui.components.CheckRow(text, checked, onChange, modifier)
 
 enum class ExtractTarget { NEW_FOLDER, HERE, PICK }
 
@@ -214,7 +203,7 @@ fun ChoiceTile(selected: Boolean, title: String, subtitle: String?, onClick: () 
 @Composable
 fun ExtractDialog(archiveName: String, folderName: String, onConfirm: (ExtractTarget) -> Unit, onDismiss: () -> Unit) {
     var target by remember { mutableStateOf(ExtractTarget.NEW_FOLDER) }
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.extract_title, archiveName)) },
         text = {
@@ -231,8 +220,8 @@ fun ExtractDialog(archiveName: String, folderName: String, onConfirm: (ExtractTa
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onConfirm(target) }) { Text(stringResource(R.string.extract)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(primary = true, onClick = { onConfirm(target) }) { Text(stringResource(R.string.extract)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

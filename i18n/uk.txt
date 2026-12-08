@@ -149,7 +149,7 @@ update_every_week|Щотижня
 update_every_2w|Кожні 2 тижні
 version|Версія
 about|Про Pliko
-about_text|Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub.
+about_text|Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub. Вигляд і поведінка взоровані на менеджері файлів «Мої файли» з телефонів OnePlus. Pliko — незалежний проєкт, не пов'язаний з OnePlus чи OPPO.
 open_github|Відкрити на GitHub
 update_checking|Перевірка…
 update_latest|У вас найновіша версія
@@ -634,3 +634,19 @@ perm_target_folders|Лише папки
 perm_apply|Застосувати
 changing_permissions|Зміна дозволів
 done_permissions|Дозволи встановлено: %1$s
+convert_codec|Відеокодек
+convert_h264|H.264 (сумісний)
+convert_h265|H.265 (менший файл)
+convert_gif_length|Тривалість GIF
+convert_gif_sub|(анімація з початку відео)
+convert_docx_text|(текст для редагування)
+convert_pptx_pages|(сторінки як слайди)
+convert_office_pdf|(текст, таблиці й зображення, простий макет)
+season_test_title|Сезонна тема (тест)
+season_test_hint|Це меню зникне через 1 день, потім тема знову залежатиме від дати.
+season_auto|За датою
+season_snow|Сніг
+season_pumpkins|Гарбузи
+season_eggs|Писанки
+season_none|Без теми
+season_test_unlocked|Тестове меню тем увімкнено на 1 день

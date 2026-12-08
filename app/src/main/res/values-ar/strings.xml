@@ -152,7 +152,7 @@
     <string name="update_every_2w">كل أسبوعين</string>
     <string name="version">الإصدار</string>
     <string name="about">حول Pliko</string>
-    <string name="about_text">Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub.</string>
+    <string name="about_text">Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub. المظهر وطريقة العمل مستوحيان من مدير الملفات «ملفاتي» في هواتف OnePlus. ‏Pliko مشروع مستقل لا يرتبط بـ OnePlus أو OPPO.</string>
     <string name="open_github">فتح على GitHub</string>
     <string name="update_checking">جارٍ التحقق…</string>
     <string name="update_latest">لديك أحدث إصدار</string>
@@ -661,4 +661,20 @@
     <string name="perm_apply">تطبيق</string>
     <string name="changing_permissions">جارٍ تغيير الأذونات</string>
     <string name="done_permissions">تم ضبط الأذونات على %1$s</string>
+    <string name="convert_codec">ترميز الفيديو</string>
+    <string name="convert_h264">H.264 (متوافق)</string>
+    <string name="convert_h265">H.265 (ملف أصغر)</string>
+    <string name="convert_gif_length">طول GIF</string>
+    <string name="convert_gif_sub">(رسوم متحركة من بداية الفيديو)</string>
+    <string name="convert_docx_text">(نص قابل للتحرير)</string>
+    <string name="convert_pptx_pages">(الصفحات كشرائح)</string>
+    <string name="convert_office_pdf">(نص وجداول وصور، تخطيط بسيط)</string>
+    <string name="season_test_title">سمة موسمية (تجربة)</string>
+    <string name="season_test_hint">تختفي هذه القائمة بعد يوم واحد، ثم تعود السمة لتتبع التاريخ.</string>
+    <string name="season_auto">حسب التاريخ</string>
+    <string name="season_snow">ثلج</string>
+    <string name="season_pumpkins">يقطين</string>
+    <string name="season_eggs">بيض عيد الفصح</string>
+    <string name="season_none">بدون</string>
+    <string name="season_test_unlocked">تم تفعيل قائمة تجربة السمات ليوم واحد</string>
 </resources>

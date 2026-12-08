@@ -37,5 +37,6 @@ q3: "クラウドへのログイン", a3: "Dropbox、Google Drive、OneDrive で
 q4: "Windows でスマホをドライブとして使う", a4: "Pliko は WebDAV と FTP でストレージを共有します。Windows のエクスプローラーは WebDAV に対応しているので、普通のネットワークドライブのように接続できます。",
 q5: "プライバシー", a5: "Pliko はデータを一切収集しません。接続するのは自分で追加したサーバーとクラウド、そしてアップデート確認のための GitHub だけです。",
 cta_h: "Pliko を試す", cta_sub: "無料、広告なし、自動アップデート付き。",
-f_code: "GitHub のコード", f_all: "すべてのバージョン", f_changes: "変更履歴"
+f_code: "GitHub のコード", f_all: "すべてのバージョン", f_changes: "変更履歴",
+f_inspired: "見た目と操作は OnePlus スマートフォンの「マイファイル」を参考にしています。Pliko は独立したプロジェクトで、OnePlus や OPPO とは関係ありません。"
 };

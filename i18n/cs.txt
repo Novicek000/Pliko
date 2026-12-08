@@ -149,7 +149,7 @@ update_every_week|Týdně
 update_every_2w|Každé 2 týdny
 version|Verze
 about|O aplikaci Pliko
-about_text|Pliko je správce souborů s přístupem k síti, cloudu a systémovým souborům. Zdrojový kód je na GitHubu.
+about_text|Pliko je správce souborů s přístupem k síti, cloudu a systémovým souborům. Zdrojový kód je na GitHubu. Vzhled a chování vychází ze správce souborů „Moje soubory“ z telefonů OnePlus. Pliko je nezávislý projekt bez vazby na OnePlus nebo OPPO.
 open_github|Otevřít na GitHubu
 update_checking|Kontrola…
 update_latest|Máte nejnovější verzi
@@ -634,3 +634,19 @@ perm_target_folders|Jen složky
 perm_apply|Použít
 changing_permissions|Změna oprávnění
 done_permissions|Oprávnění nastavena na %1$s
+convert_codec|Video kodek
+convert_h264|H.264 (kompatibilní)
+convert_h265|H.265 (menší soubor)
+convert_gif_length|Délka GIF
+convert_gif_sub|(animace ze začátku videa)
+convert_docx_text|(upravitelný text)
+convert_pptx_pages|(stránky jako snímky)
+convert_office_pdf|(text, tabulky a obrázky, jednoduché rozvržení)
+season_test_title|Sezónní motiv (test)
+season_test_hint|Toto menu zmizí po 1 dni, pak se motiv opět řídí datem.
+season_auto|Podle data
+season_snow|Sníh
+season_pumpkins|Dýně
+season_eggs|Kraslice
+season_none|Žádný
+season_test_unlocked|Testovací menu motivů zapnuto na 1 den

@@ -152,7 +152,7 @@
     <string name="update_every_2w">A cada 2 semanas</string>
     <string name="version">Versão</string>
     <string name="about">Sobre o Pliko</string>
-    <string name="about_text">O Pliko é um gerenciador de arquivos com acesso à rede, à nuvem e aos arquivos do sistema. O código-fonte está no GitHub.</string>
+    <string name="about_text">O Pliko é um gerenciador de arquivos com acesso à rede, à nuvem e aos arquivos do sistema. O código-fonte está no GitHub. Visual e funcionamento inspirados no gerenciador \"Meus arquivos\" dos celulares OnePlus. O Pliko é um projeto independente, sem vínculo com a OnePlus ou a OPPO.</string>
     <string name="open_github">Abrir no GitHub</string>
     <string name="update_checking">Verificando…</string>
     <string name="update_latest">Você tem a versão mais recente</string>
@@ -643,4 +643,20 @@
     <string name="perm_apply">Aplicar</string>
     <string name="changing_permissions">Alterando permissões</string>
     <string name="done_permissions">Permissões definidas como %1$s</string>
+    <string name="convert_codec">Codec de vídeo</string>
+    <string name="convert_h264">H.264 (compatível)</string>
+    <string name="convert_h265">H.265 (arquivo menor)</string>
+    <string name="convert_gif_length">Duração do GIF</string>
+    <string name="convert_gif_sub">(animação do início do vídeo)</string>
+    <string name="convert_docx_text">(texto editável)</string>
+    <string name="convert_pptx_pages">(páginas como slides)</string>
+    <string name="convert_office_pdf">(texto, tabelas e imagens, layout simples)</string>
+    <string name="season_test_title">Tema sazonal (teste)</string>
+    <string name="season_test_hint">Este menu some depois de 1 dia; depois o tema volta a seguir a data.</string>
+    <string name="season_auto">Pela data</string>
+    <string name="season_snow">Neve</string>
+    <string name="season_pumpkins">Abóboras</string>
+    <string name="season_eggs">Ovos de Páscoa</string>
+    <string name="season_none">Nenhum</string>
+    <string name="season_test_unlocked">Menu de teste de temas ativado por 1 dia</string>
 </resources>

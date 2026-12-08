@@ -152,7 +152,7 @@
     <string name="update_every_2w">Setiap 2 minggu</string>
     <string name="version">Versi</string>
     <string name="about">Tentang Pliko</string>
-    <string name="about_text">Pliko adalah pengelola file dengan akses ke jaringan, cloud, dan file sistem. Kode sumbernya ada di GitHub.</string>
+    <string name="about_text">Pliko adalah pengelola file dengan akses ke jaringan, cloud, dan file sistem. Kode sumbernya ada di GitHub. Tampilan dan cara kerjanya meniru pengelola File Saya di ponsel OnePlus. Pliko adalah proyek independen, tidak berafiliasi dengan OnePlus maupun OPPO.</string>
     <string name="open_github">Buka di GitHub</string>
     <string name="update_checking">Memeriksa…</string>
     <string name="update_latest">Anda memakai versi terbaru</string>
@@ -631,4 +631,20 @@
     <string name="perm_apply">Terapkan</string>
     <string name="changing_permissions">Mengubah izin</string>
     <string name="done_permissions">Izin diatur ke %1$s</string>
+    <string name="convert_codec">Codec video</string>
+    <string name="convert_h264">H.264 (kompatibel)</string>
+    <string name="convert_h265">H.265 (file lebih kecil)</string>
+    <string name="convert_gif_length">Durasi GIF</string>
+    <string name="convert_gif_sub">(animasi dari awal video)</string>
+    <string name="convert_docx_text">(teks yang dapat diedit)</string>
+    <string name="convert_pptx_pages">(halaman sebagai slide)</string>
+    <string name="convert_office_pdf">(teks, tabel, dan gambar, tata letak sederhana)</string>
+    <string name="season_test_title">Tema musiman (uji)</string>
+    <string name="season_test_hint">Menu ini hilang setelah 1 hari, lalu tema kembali mengikuti tanggal.</string>
+    <string name="season_auto">Sesuai tanggal</string>
+    <string name="season_snow">Salju</string>
+    <string name="season_pumpkins">Labu</string>
+    <string name="season_eggs">Telur Paskah</string>
+    <string name="season_none">Tidak ada</string>
+    <string name="season_test_unlocked">Menu uji tema aktif selama 1 hari</string>
 </resources>

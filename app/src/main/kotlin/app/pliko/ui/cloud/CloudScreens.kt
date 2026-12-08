@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.CloudQueue
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Window
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -243,28 +242,28 @@ fun CloudScreen() {
     }
 
     missingKey?.let { p ->
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { missingKey = null },
             title = { Text(stringResource(R.string.cloud_key_missing_title, providerLabel(p))) },
             text = { Text(stringResource(R.string.cloud_key_missing_message)) },
-            confirmButton = { TextButton(onClick = { missingKey = null; navigator.push(Screen.CloudKeys) }) { Text(stringResource(R.string.cloud_keys)) } },
-            dismissButton = { TextButton(onClick = { missingKey = null }) { Text(stringResource(R.string.cancel)) } },
+            confirmButton = { app.pliko.ui.components.DialogButton(primary = true, onClick = { missingKey = null; navigator.push(Screen.CloudKeys) }) { Text(stringResource(R.string.cloud_keys)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { missingKey = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
     confirmRemove?.let { a ->
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmRemove = null },
             title = { Text(stringResource(R.string.cloud_remove_title, a.name)) },
             text = { Text(stringResource(R.string.cloud_remove_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     container.clouds.remove(a.id)
                     container.sources.invalidate(a.sourceId)
                     confirmRemove = null
                 }) { Text(stringResource(R.string.cloud_remove), color = Color(0xFFE5383B)) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 
@@ -281,7 +280,7 @@ private fun OwnCloudDialog(onDismiss: () -> Unit) {
     var password by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(providerLabel(CloudProvider.OWNCLOUD)) },
         text = {
@@ -294,7 +293,7 @@ private fun OwnCloudDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(enabled = !busy && url.isNotBlank() && user.isNotBlank(), onClick = {
+            app.pliko.ui.components.DialogButton(primary = true, enabled = !busy && url.isNotBlank() && user.isNotBlank(), onClick = {
                 busy = true
                 error = null
                 scope.launch {
@@ -317,7 +316,7 @@ private fun OwnCloudDialog(onDismiss: () -> Unit) {
                 }
             }) { Text(stringResource(if (busy) R.string.server_testing else R.string.cloud_connect)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

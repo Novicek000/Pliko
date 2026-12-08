@@ -149,7 +149,7 @@ update_every_week|Co tydzień
 update_every_2w|Co 2 tygodnie
 version|Wersja
 about|Pliko – informacje
-about_text|Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.
+about_text|Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie. Wygląd i działanie wzorowane na menedżerze plików „Moje pliki” z telefonów OnePlus. Pliko to niezależny projekt, niezwiązany z OnePlus ani OPPO.
 open_github|Otwórz na GitHubie
 update_checking|Sprawdzanie…
 update_latest|Masz najnowszą wersję
@@ -634,3 +634,19 @@ perm_target_folders|Tylko foldery
 perm_apply|Zastosuj
 changing_permissions|Zmiana uprawnień
 done_permissions|Ustawiono uprawnienia %1$s
+convert_codec|Kodek wideo
+convert_h264|H.264 (zgodny)
+convert_h265|H.265 (mniejszy plik)
+convert_gif_length|Długość GIF
+convert_gif_sub|(animacja z początku filmu)
+convert_docx_text|(tekst do edycji)
+convert_pptx_pages|(strony jako slajdy)
+convert_office_pdf|(tekst, tabele i obrazy, prosty układ)
+season_test_title|Motyw sezonowy (test)
+season_test_hint|To menu zniknie po 1 dniu, potem motyw znowu zależy od daty.
+season_auto|Wg daty
+season_snow|Śnieg
+season_pumpkins|Dynie
+season_eggs|Pisanki
+season_none|Bez motywu
+season_test_unlocked|Menu testowe motywów włączone na 1 dzień

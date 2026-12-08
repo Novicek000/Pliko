@@ -37,5 +37,6 @@ q3: "Bei der Cloud anmelden", a3: "Für Dropbox, Google Drive und OneDrive gibst
 q4: "Handy als Laufwerk unter Windows", a4: "Pliko gibt den Speicher über WebDAV und FTP frei. Der Windows-Explorer unterstützt WebDAV, also verbindest du das Handy wie ein normales Netzlaufwerk.",
 q5: "Datenschutz", a5: "Pliko sammelt keine Daten. Es verbindet sich nur mit Servern und Clouds, die du selbst hinzufügst, und mit GitHub, um nach Updates zu suchen.",
 cta_h: "Pliko ausprobieren", cta_sub: "Kostenlos, ohne Werbung, mit automatischen Updates.",
-f_code: "Code auf GitHub", f_all: "Alle Versionen", f_changes: "Änderungen"
+f_code: "Code auf GitHub", f_all: "Alle Versionen", f_changes: "Änderungen",
+f_inspired: "Aussehen und Bedienung sind dem Dateimanager „Meine Dateien“ von OnePlus-Handys nachempfunden. Pliko ist ein unabhängiges Projekt ohne Verbindung zu OnePlus oder OPPO."
 };

@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Sync
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -155,18 +154,18 @@ fun SyncScreen() {
     }
 
     confirmDelete?.let { job ->
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(stringResource(R.string.sync_delete_title, job.name)) },
             text = { Text(stringResource(R.string.sync_delete_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     SyncScheduler.cancel(context, job.id)
                     container.syncJobs.remove(job.id)
                     confirmDelete = null
                 }) { Text(stringResource(R.string.delete), color = Color(0xFFE5383B)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

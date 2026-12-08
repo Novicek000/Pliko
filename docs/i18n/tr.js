@@ -37,5 +37,6 @@ q3: "Buluta giriş", a3: "Dropbox, Google Drive ve OneDrive için Bulut ekranın
 q4: "Windows'ta sürücü olarak telefon", a4: "Pliko depolamayı WebDAV ve FTP üzerinden paylaşır. Windows Gezgini WebDAV'ı desteklediği için telefonu sıradan bir ağ sürücüsü gibi bağlarsın.",
 q5: "Gizlilik", a5: "Pliko hiçbir veri toplamaz. Yalnızca kendi eklediğin sunuculara ve bulutlara, bir de güncellemeleri denetlemek için GitHub'a bağlanır.",
 cta_h: "Pliko'yu dene", cta_sub: "Ücretsiz, reklamsız, otomatik güncellemeli.",
-f_code: "GitHub'da kod", f_all: "Tüm sürümler", f_changes: "Değişiklikler"
+f_code: "GitHub'da kod", f_all: "Tüm sürümler", f_changes: "Değişiklikler",
+f_inspired: "Görünüm ve davranış, OnePlus telefonlardaki Dosyalarım yöneticisinden esinlenmiştir. Pliko bağımsız bir projedir; OnePlus veya OPPO ile bağlantısı yoktur."
 };

@@ -152,7 +152,7 @@
     <string name="update_every_2w">Co 2 tygodnie</string>
     <string name="version">Wersja</string>
     <string name="about">Pliko – informacje</string>
-    <string name="about_text">Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie.</string>
+    <string name="about_text">Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie. Wygląd i działanie wzorowane na menedżerze plików „Moje pliki” z telefonów OnePlus. Pliko to niezależny projekt, niezwiązany z OnePlus ani OPPO.</string>
     <string name="open_github">Otwórz na GitHubie</string>
     <string name="update_checking">Sprawdzanie…</string>
     <string name="update_latest">Masz najnowszą wersję</string>
@@ -649,4 +649,20 @@
     <string name="perm_apply">Zastosuj</string>
     <string name="changing_permissions">Zmiana uprawnień</string>
     <string name="done_permissions">Ustawiono uprawnienia %1$s</string>
+    <string name="convert_codec">Kodek wideo</string>
+    <string name="convert_h264">H.264 (zgodny)</string>
+    <string name="convert_h265">H.265 (mniejszy plik)</string>
+    <string name="convert_gif_length">Długość GIF</string>
+    <string name="convert_gif_sub">(animacja z początku filmu)</string>
+    <string name="convert_docx_text">(tekst do edycji)</string>
+    <string name="convert_pptx_pages">(strony jako slajdy)</string>
+    <string name="convert_office_pdf">(tekst, tabele i obrazy, prosty układ)</string>
+    <string name="season_test_title">Motyw sezonowy (test)</string>
+    <string name="season_test_hint">To menu zniknie po 1 dniu, potem motyw znowu zależy od daty.</string>
+    <string name="season_auto">Wg daty</string>
+    <string name="season_snow">Śnieg</string>
+    <string name="season_pumpkins">Dynie</string>
+    <string name="season_eggs">Pisanki</string>
+    <string name="season_none">Bez motywu</string>
+    <string name="season_test_unlocked">Menu testowe motywów włączone na 1 dzień</string>
 </resources>

@@ -938,7 +938,7 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     val locked = remember { !container.vault.vault.isUnlocked }
     var pw by remember { mutableStateOf("") }
     var wrong by remember { mutableStateOf(false) }
-    androidx.compose.material3.AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.move_to_vault)) },
         text = {
@@ -951,11 +951,11 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            androidx.compose.material3.TextButton(enabled = !locked || pw.isNotEmpty(), onClick = {
+            app.pliko.ui.components.DialogButton(primary = true, enabled = !locked || pw.isNotEmpty(), onClick = {
                 if (locked && !container.vault.unlock(pw)) wrong = true else onConfirm()
             }) { Text(stringResource(R.string.move)) }
         },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

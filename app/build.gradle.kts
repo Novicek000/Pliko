@@ -35,7 +35,12 @@ android {
         buildConfigField("String", "GOOGLE_CLIENT_SECRET", secret("PLIKO_GOOGLE_CLIENT_SECRET"))
         buildConfigField("String", "ONEDRIVE_CLIENT_ID", secret("PLIKO_ONEDRIVE_CLIENT_ID"))
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // FFmpeg (ci/build-ffmpeg.sh) is built for these; 32-bit x86 phones do not exist in practice.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
+
+    // ci/build-ffmpeg.sh puts the FFmpeg tool here as lib/<abi>/libffmpeg.so (not in git).
+    sourceSets["main"].jniLibs.srcDir("ffmpeg-bin")
 
     signingConfigs {
         val ks = System.getenv("PLIKO_KEYSTORE_FILE")
@@ -84,6 +89,8 @@ android {
         aidl = true
     }
     packaging {
+        // Unpack native libs on install: FFmpeg is a program and can only run from nativeLibraryDir.
+        jniLibs { useLegacyPackaging = true }
         resources {
             excludes += listOf(
                 "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.md",
@@ -128,6 +135,8 @@ dependencies {
     implementation(libs.media3.effect)
     implementation(libs.media3.common)
     implementation(libs.androidx.heifwriter)
+    // "Konwertuj": PDF → Word (text of the pages)
+    implementation(libs.pdfbox.android)
     debugImplementation(libs.compose.ui.tooling)
 
     testImplementation(libs.junit)

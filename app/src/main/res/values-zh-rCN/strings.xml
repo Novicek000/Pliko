@@ -152,7 +152,7 @@
     <string name="update_every_2w">每 2 周</string>
     <string name="version">版本</string>
     <string name="about">关于 Pliko</string>
-    <string name="about_text">Pliko 是一款可访问网络、云端和系统文件的文件管理器。源代码托管在 GitHub 上。</string>
+    <string name="about_text">Pliko 是一款可访问网络、云端和系统文件的文件管理器。源代码托管在 GitHub 上。 外观和操作参考了 OnePlus 手机自带的“文件管理”。Pliko 是独立项目，与 OnePlus 和 OPPO 无关。</string>
     <string name="open_github">在 GitHub 上打开</string>
     <string name="update_checking">正在检查…</string>
     <string name="update_latest">已是最新版本</string>
@@ -631,4 +631,20 @@
     <string name="perm_apply">应用</string>
     <string name="changing_permissions">正在更改权限</string>
     <string name="done_permissions">权限已设为 %1$s</string>
+    <string name="convert_codec">视频编码</string>
+    <string name="convert_h264">H.264（兼容）</string>
+    <string name="convert_h265">H.265（文件更小）</string>
+    <string name="convert_gif_length">GIF 时长</string>
+    <string name="convert_gif_sub">（取视频开头的动画）</string>
+    <string name="convert_docx_text">（可编辑文本）</string>
+    <string name="convert_pptx_pages">（页面作为幻灯片）</string>
+    <string name="convert_office_pdf">（文本、表格和图片，简单排版）</string>
+    <string name="season_test_title">季节主题（测试）</string>
+    <string name="season_test_hint">此菜单 1 天后消失，之后主题重新按日期显示。</string>
+    <string name="season_auto">按日期</string>
+    <string name="season_snow">雪花</string>
+    <string name="season_pumpkins">南瓜</string>
+    <string name="season_eggs">彩蛋</string>
+    <string name="season_none">无</string>
+    <string name="season_test_unlocked">主题测试菜单已开启 1 天</string>
 </resources>

@@ -152,7 +152,7 @@
     <string name="update_every_2w">Кожні 2 тижні</string>
     <string name="version">Версія</string>
     <string name="about">Про Pliko</string>
-    <string name="about_text">Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub.</string>
+    <string name="about_text">Pliko — файловий менеджер із доступом до мережі, хмари та системних файлів. Вихідний код є на GitHub. Вигляд і поведінка взоровані на менеджері файлів «Мої файли» з телефонів OnePlus. Pliko — незалежний проєкт, не пов\'язаний з OnePlus чи OPPO.</string>
     <string name="open_github">Відкрити на GitHub</string>
     <string name="update_checking">Перевірка…</string>
     <string name="update_latest">У вас найновіша версія</string>
@@ -649,4 +649,20 @@
     <string name="perm_apply">Застосувати</string>
     <string name="changing_permissions">Зміна дозволів</string>
     <string name="done_permissions">Дозволи встановлено: %1$s</string>
+    <string name="convert_codec">Відеокодек</string>
+    <string name="convert_h264">H.264 (сумісний)</string>
+    <string name="convert_h265">H.265 (менший файл)</string>
+    <string name="convert_gif_length">Тривалість GIF</string>
+    <string name="convert_gif_sub">(анімація з початку відео)</string>
+    <string name="convert_docx_text">(текст для редагування)</string>
+    <string name="convert_pptx_pages">(сторінки як слайди)</string>
+    <string name="convert_office_pdf">(текст, таблиці й зображення, простий макет)</string>
+    <string name="season_test_title">Сезонна тема (тест)</string>
+    <string name="season_test_hint">Це меню зникне через 1 день, потім тема знову залежатиме від дати.</string>
+    <string name="season_auto">За датою</string>
+    <string name="season_snow">Сніг</string>
+    <string name="season_pumpkins">Гарбузи</string>
+    <string name="season_eggs">Писанки</string>
+    <string name="season_none">Без теми</string>
+    <string name="season_test_unlocked">Тестове меню тем увімкнено на 1 день</string>
 </resources>

@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -273,11 +272,11 @@ fun StorageAnalysisScreen() {
 
     if (confirmDelete) {
         val toTrash = container.settings.current.trashEnabled
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmDelete = false },
             text = { Text(if (toTrash) stringResource(R.string.delete_message_trash, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)) else stringResource(R.string.delete_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     confirmDelete = false
                     val paths = state.dupSelected.toList()
                     scope.launch {
@@ -298,7 +297,7 @@ fun StorageAnalysisScreen() {
                     }
                 }) { Text(stringResource(R.string.delete), color = Color(0xFFE5383B)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

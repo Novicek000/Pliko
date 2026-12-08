@@ -149,7 +149,7 @@ update_every_week|Haftada bir
 update_every_2w|2 haftada bir
 version|Sürüm
 about|Pliko hakkında
-about_text|Pliko; ağ, bulut ve sistem dosyalarına erişimi olan bir dosya yöneticisidir. Kaynak kodu GitHub'da.
+about_text|Pliko; ağ, bulut ve sistem dosyalarına erişimi olan bir dosya yöneticisidir. Kaynak kodu GitHub'da. Görünüm ve davranış, OnePlus telefonlardaki Dosyalarım yöneticisinden esinlenmiştir. Pliko bağımsız bir projedir; OnePlus veya OPPO ile bağlantısı yoktur.
 open_github|GitHub'da aç
 update_checking|Denetleniyor…
 update_latest|En son sürüme sahipsiniz
@@ -622,3 +622,19 @@ perm_target_folders|Yalnızca klasörler
 perm_apply|Uygula
 changing_permissions|İzinler değiştiriliyor
 done_permissions|İzinler %1$s olarak ayarlandı
+convert_codec|Video kodeki
+convert_h264|H.264 (uyumlu)
+convert_h265|H.265 (daha küçük dosya)
+convert_gif_length|GIF süresi
+convert_gif_sub|(videonun başından animasyon)
+convert_docx_text|(düzenlenebilir metin)
+convert_pptx_pages|(sayfalar slayt olarak)
+convert_office_pdf|(metin, tablolar ve resimler, basit düzen)
+season_test_title|Mevsim teması (test)
+season_test_hint|Bu menü 1 gün sonra kaybolur, ardından tema yeniden tarihe göre olur.
+season_auto|Tarihe göre
+season_snow|Kar
+season_pumpkins|Balkabakları
+season_eggs|Paskalya yumurtaları
+season_none|Yok
+season_test_unlocked|Tema test menüsü 1 günlüğüne açıldı

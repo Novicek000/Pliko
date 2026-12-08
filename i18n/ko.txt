@@ -149,7 +149,7 @@ update_every_week|매주
 update_every_2w|2주마다
 version|버전
 about|Pliko 정보
-about_text|Pliko는 네트워크, 클라우드, 시스템 파일에 접근할 수 있는 파일 관리자입니다. 소스 코드는 GitHub에 있습니다.
+about_text|Pliko는 네트워크, 클라우드, 시스템 파일에 접근할 수 있는 파일 관리자입니다. 소스 코드는 GitHub에 있습니다. 모양과 동작은 OnePlus 휴대폰의 '내 파일' 관리자를 본떴습니다. Pliko는 독립 프로젝트이며 OnePlus 또는 OPPO와 관련이 없습니다.
 open_github|GitHub에서 열기
 update_checking|확인 중…
 update_latest|최신 버전을 사용 중입니다
@@ -616,3 +616,19 @@ perm_target_folders|폴더만
 perm_apply|적용
 changing_permissions|권한 변경 중
 done_permissions|권한을 %1$s(으)로 설정했습니다
+convert_codec|동영상 코덱
+convert_h264|H.264 (호환성)
+convert_h265|H.265 (작은 파일)
+convert_gif_length|GIF 길이
+convert_gif_sub|(동영상 처음부터 애니메이션)
+convert_docx_text|(편집 가능한 텍스트)
+convert_pptx_pages|(페이지를 슬라이드로)
+convert_office_pdf|(텍스트, 표, 그림, 간단한 레이아웃)
+season_test_title|계절 테마 (테스트)
+season_test_hint|이 메뉴는 1일 후 사라지며, 그 후 테마는 다시 날짜를 따릅니다.
+season_auto|날짜에 따라
+season_snow|눈
+season_pumpkins|호박
+season_eggs|부활절 달걀
+season_none|없음
+season_test_unlocked|테마 테스트 메뉴가 1일 동안 켜졌습니다

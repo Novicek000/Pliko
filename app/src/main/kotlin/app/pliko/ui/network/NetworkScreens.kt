@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Lan
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -123,18 +122,18 @@ fun NetworkScreen() {
     }
 
     confirmDelete?.let { s ->
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text(stringResource(R.string.server_delete_title, s.name)) },
             text = { Text(stringResource(R.string.server_delete_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     container.servers.remove(s.id)
                     container.sources.invalidate(s.sourceId)
                     confirmDelete = null
-                }) { Text(stringResource(R.string.delete), color = androidx.compose.ui.graphics.Color(0xFFE5383B)) }
+                }) { Text(stringResource(R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

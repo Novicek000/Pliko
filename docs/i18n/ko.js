@@ -37,5 +37,6 @@ q3: "클라우드 로그인", a3: "Dropbox, Google Drive, OneDrive는 각 서비
 q4: "Windows에서 휴대폰을 드라이브로", a4: "Pliko는 WebDAV와 FTP로 저장공간을 공유합니다. Windows 탐색기가 WebDAV를 지원하므로 휴대폰을 일반 네트워크 드라이브처럼 연결할 수 있습니다.",
 q5: "개인정보", a5: "Pliko는 어떤 데이터도 수집하지 않습니다. 직접 추가한 서버와 클라우드, 그리고 업데이트 확인을 위한 GitHub에만 연결합니다.",
 cta_h: "Pliko 사용해 보기", cta_sub: "무료, 광고 없음, 자동 업데이트.",
-f_code: "GitHub의 코드", f_all: "모든 버전", f_changes: "변경 내역"
+f_code: "GitHub의 코드", f_all: "모든 버전", f_changes: "변경 내역",
+f_inspired: "모양과 동작은 OnePlus 휴대폰의 '내 파일' 관리자를 본떴습니다. Pliko는 독립 프로젝트이며 OnePlus 또는 OPPO와 관련이 없습니다."
 };

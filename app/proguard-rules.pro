@@ -56,3 +56,8 @@
 -dontwarn java.awt.**
 # Optional JDK-only integrations of the libraries above are never used on Android.
 -ignorewarnings
+
+# pdfbox-android (PDF → Word): fonts and filters are looked up by name.
+-keep class com.tom_roush.** { *; }
+-dontwarn com.tom_roush.**
+-dontwarn com.gemalto.jp2.**

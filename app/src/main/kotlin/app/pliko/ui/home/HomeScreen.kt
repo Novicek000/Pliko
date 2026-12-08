@@ -49,11 +49,17 @@ import app.pliko.ui.theme.Pliko
 fun HomeScreen() {
     val navigator = LocalNavigator.current
     val tab = navigator.homeTab
+    val context = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { SeasonState.refresh(context) }
     val tabs: @Composable () -> Unit = {
-        when (tab) {
-            0 -> FilesTab()
-            1 -> RecentTab()
-            else -> TagsTab()
+        Box(Modifier.fillMaxSize()) {
+            // Snow in December, pumpkins at Halloween, eggs at Easter: behind the content.
+            SeasonalBackground(SeasonState.season)
+            when (tab) {
+                0 -> FilesTab()
+                1 -> RecentTab()
+                else -> TagsTab()
+            }
         }
     }
     if (app.pliko.ui.components.Adaptive.landscape() || app.pliko.ui.components.Adaptive.wide()) {

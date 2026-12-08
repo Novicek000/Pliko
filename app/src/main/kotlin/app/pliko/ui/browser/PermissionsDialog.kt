@@ -1,23 +1,17 @@
 package app.pliko.ui.browser
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,6 +31,8 @@ import app.pliko.R
 import app.pliko.core.fs.FileEntry
 import app.pliko.core.fs.PermissionTarget
 import app.pliko.core.fs.Permissions
+import app.pliko.ui.components.CheckRow
+import app.pliko.ui.components.TogglePill
 import app.pliko.ui.theme.Pliko
 
 /** chmod for FTP / SFTP: owner / group / others × read / write / execute, like FileZilla. */
@@ -54,7 +51,7 @@ fun PermissionsDialog(
     var target by remember { mutableStateOf(PermissionTarget.ALL) }
     val hasFolders = items.any { it.isDirectory }
 
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.act_permissions)) },
         text = {
@@ -63,31 +60,26 @@ fun PermissionsDialog(
                     if (items.size == 1) items.first().name else stringResource(R.string.selected_count, items.size),
                     color = colors.textSecondary, fontSize = 14.sp, maxLines = 1,
                 )
-                Spacer(Modifier.padding(top = 8.dp))
-                // Header row: Odczyt / Zapis / Wykonanie
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Spacer(Modifier.width(92.dp))
-                    listOf(R.string.perm_read, R.string.perm_write, R.string.perm_exec).forEach {
-                        Text(stringResource(it), color = colors.textSecondary, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f))
-                    }
-                }
                 listOf(R.string.perm_owner to 6, R.string.perm_group to 3, R.string.perm_others to 0).forEach { (label, shift) ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(label), color = colors.text, fontSize = 14.sp, maxLines = 1, modifier = Modifier.width(92.dp))
-                        listOf(4, 2, 1).forEach { bit ->
+                    Text(
+                        stringResource(label), color = colors.text, fontSize = 15.sp, fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(start = 2.dp, top = 14.dp, bottom = 6.dp),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(4 to R.string.perm_read, 2 to R.string.perm_write, 1 to R.string.perm_exec).forEach { (bit, name) ->
                             val mask = bit shl shift
-                            Checkbox(
-                                checked = mode and mask != 0,
-                                onCheckedChange = { on ->
-                                    mode = if (on) mode or mask else mode and mask.inv()
+                            TogglePill(
+                                stringResource(name), mode and mask != 0,
+                                onClick = {
+                                    mode = mode xor mask
                                     text = Permissions.octal(mode)
                                 },
-                                colors = CheckboxDefaults.colors(checkedColor = colors.accent, checkmarkColor = colors.onAccent),
                                 modifier = Modifier.weight(1f).testTag("perm_${shift}_$bit"),
                             )
                         }
                     }
                 }
+                Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
                     app.pliko.ui.components.PlikoTextField(
                         value = text,
@@ -107,43 +99,27 @@ fun PermissionsDialog(
                     )
                 }
                 if (hasFolders) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(top = 8.dp).clickable { recursive = !recursive },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(
-                            checked = recursive, onCheckedChange = { recursive = it },
-                            colors = CheckboxDefaults.colors(checkedColor = colors.accent, checkmarkColor = colors.onAccent),
-                            modifier = Modifier.testTag("perm_recursive"),
-                        )
-                        Text(stringResource(R.string.perm_recursive), color = colors.text)
-                    }
+                    Spacer(Modifier.height(6.dp))
+                    CheckRow(stringResource(R.string.perm_recursive), recursive, { recursive = it }, Modifier.testTag("perm_recursive"))
                     if (recursive) {
                         listOf(
                             PermissionTarget.ALL to R.string.perm_target_all,
                             PermissionTarget.FILES_ONLY to R.string.perm_target_files,
                             PermissionTarget.FOLDERS_ONLY to R.string.perm_target_folders,
                         ).forEach { (t, label) ->
-                            Row(
-                                Modifier.fillMaxWidth().padding(start = 16.dp).clickable { target = t },
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Start,
-                            ) {
-                                RadioButton(selected = target == t, onClick = { target = t }, colors = RadioButtonDefaults.colors(selectedColor = colors.accent))
-                                Text(stringResource(label), color = colors.text)
-                            }
+                            CheckRow(stringResource(label), target == t, { target = t }, Modifier.padding(start = 20.dp))
                         }
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(
+            app.pliko.ui.components.DialogButton(primary = true, 
                 onClick = { onConfirm(mode, recursive, target) },
                 enabled = Permissions.parse(text) != null,
                 modifier = Modifier.testTag("perm_apply"),
             ) { Text(stringResource(R.string.perm_apply)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

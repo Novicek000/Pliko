@@ -149,7 +149,7 @@ update_every_week|Wöchentlich
 update_every_2w|Alle 2 Wochen
 version|Version
 about|Über Pliko
-about_text|Pliko ist ein Dateimanager mit Zugriff auf Netzwerk, Cloud und Systemdateien. Der Quellcode ist auf GitHub.
+about_text|Pliko ist ein Dateimanager mit Zugriff auf Netzwerk, Cloud und Systemdateien. Der Quellcode ist auf GitHub. Aussehen und Bedienung sind dem Dateimanager „Meine Dateien“ von OnePlus-Handys nachempfunden. Pliko ist ein unabhängiges Projekt ohne Verbindung zu OnePlus oder OPPO.
 open_github|Auf GitHub öffnen
 update_checking|Wird geprüft…
 update_latest|Du hast die neueste Version
@@ -622,3 +622,19 @@ perm_target_folders|Nur Ordner
 perm_apply|Anwenden
 changing_permissions|Berechtigungen werden geändert
 done_permissions|Berechtigungen auf %1$s gesetzt
+convert_codec|Videocodec
+convert_h264|H.264 (kompatibel)
+convert_h265|H.265 (kleinere Datei)
+convert_gif_length|GIF-Länge
+convert_gif_sub|(Animation vom Anfang des Videos)
+convert_docx_text|(bearbeitbarer Text)
+convert_pptx_pages|(Seiten als Folien)
+convert_office_pdf|(Text, Tabellen und Bilder, einfaches Layout)
+season_test_title|Saisonales Design (Test)
+season_test_hint|Dieses Menü verschwindet nach 1 Tag, danach richtet sich das Design wieder nach dem Datum.
+season_auto|Nach Datum
+season_snow|Schnee
+season_pumpkins|Kürbisse
+season_eggs|Ostereier
+season_none|Keins
+season_test_unlocked|Testmenü für Designs für 1 Tag aktiviert

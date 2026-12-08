@@ -40,7 +40,6 @@ import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -429,34 +428,34 @@ private fun VaultContent() {
     }
 
     if (confirmDelete) {
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmDelete = false },
             text = { Text(stringResource(R.string.vault_delete_confirm, selection.size)) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     confirmDelete = false
                     selection.forEach { runCatching { vault.vault.remove(it) } }
                     selected.clear()
                     vault.refresh()
-                }) { Text(stringResource(R.string.delete), color = Red) }
+                }) { Text(stringResource(R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     if (confirmDestroy) {
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmDestroy = false },
             title = { Text(stringResource(R.string.vault_destroy)) },
             text = { Text(stringResource(R.string.vault_destroy_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     confirmDestroy = false
                     vault.destroy()
                     openCacheDir(context).deleteRecursively()
                     navigator.pop()
-                }) { Text(stringResource(R.string.vault_destroy), color = Red) }
+                }) { Text(stringResource(R.string.vault_destroy)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDestroy = false }) { Text(stringResource(R.string.cancel)) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirmDestroy = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     if (changePassword) ChangePasswordDialog { changePassword = false }
@@ -470,7 +469,7 @@ private fun ChangePasswordDialog(onDismiss: () -> Unit) {
     var old by remember { mutableStateOf("") }
     var new by remember { mutableStateOf("") }
     var error by remember { mutableStateOf(false) }
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.vault_change_password)) },
         text = {
@@ -480,7 +479,7 @@ private fun ChangePasswordDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(enabled = old.isNotEmpty() && new.length >= 4, onClick = {
+            app.pliko.ui.components.DialogButton(primary = true, enabled = old.isNotEmpty() && new.length >= 4, onClick = {
                 scope.launch {
                     val ok = withContext(Dispatchers.Default) { container.vault.vault.changePassword(old.toCharArray(), new.toCharArray()) }
                     if (ok) {
@@ -490,7 +489,7 @@ private fun ChangePasswordDialog(onDismiss: () -> Unit) {
                 }
             }) { Text(stringResource(R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 

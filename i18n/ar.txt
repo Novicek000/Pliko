@@ -149,7 +149,7 @@ update_every_week|أسبوعيًا
 update_every_2w|كل أسبوعين
 version|الإصدار
 about|حول Pliko
-about_text|Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub.
+about_text|Pliko مدير ملفات يتيح الوصول إلى الشبكة والسحابة وملفات النظام. الشيفرة المصدرية متاحة على GitHub. المظهر وطريقة العمل مستوحيان من مدير الملفات «ملفاتي» في هواتف OnePlus. ‏Pliko مشروع مستقل لا يرتبط بـ OnePlus أو OPPO.
 open_github|فتح على GitHub
 update_checking|جارٍ التحقق…
 update_latest|لديك أحدث إصدار
@@ -646,3 +646,19 @@ perm_target_folders|المجلدات فقط
 perm_apply|تطبيق
 changing_permissions|جارٍ تغيير الأذونات
 done_permissions|تم ضبط الأذونات على %1$s
+convert_codec|ترميز الفيديو
+convert_h264|H.264 (متوافق)
+convert_h265|H.265 (ملف أصغر)
+convert_gif_length|طول GIF
+convert_gif_sub|(رسوم متحركة من بداية الفيديو)
+convert_docx_text|(نص قابل للتحرير)
+convert_pptx_pages|(الصفحات كشرائح)
+convert_office_pdf|(نص وجداول وصور، تخطيط بسيط)
+season_test_title|سمة موسمية (تجربة)
+season_test_hint|تختفي هذه القائمة بعد يوم واحد، ثم تعود السمة لتتبع التاريخ.
+season_auto|حسب التاريخ
+season_snow|ثلج
+season_pumpkins|يقطين
+season_eggs|بيض عيد الفصح
+season_none|بدون
+season_test_unlocked|تم تفعيل قائمة تجربة السمات ليوم واحد

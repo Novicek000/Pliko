@@ -152,7 +152,7 @@
     <string name="update_every_2w">हर 2 हफ़्ते</string>
     <string name="version">वर्शन</string>
     <string name="about">Pliko के बारे में</string>
-    <string name="about_text">Pliko एक फ़ाइल मैनेजर है जो नेटवर्क, क्लाउड और सिस्टम फ़ाइलों तक पहुंच देता है। इसका सोर्स कोड GitHub पर है।</string>
+    <string name="about_text">Pliko एक फ़ाइल मैनेजर है जो नेटवर्क, क्लाउड और सिस्टम फ़ाइलों तक पहुंच देता है। इसका सोर्स कोड GitHub पर है। रूप और व्यवहार OnePlus फ़ोन के My Files फ़ाइल मैनेजर से प्रेरित हैं। Pliko एक स्वतंत्र प्रोजेक्ट है, OnePlus या OPPO से संबद्ध नहीं।</string>
     <string name="open_github">GitHub पर खोलें</string>
     <string name="update_checking">देखा जा रहा है…</string>
     <string name="update_latest">आपके पास नया वर्शन है</string>
@@ -637,4 +637,20 @@
     <string name="perm_apply">लागू करें</string>
     <string name="changing_permissions">अनुमतियां बदली जा रही हैं</string>
     <string name="done_permissions">अनुमतियां %1$s पर सेट की गईं</string>
+    <string name="convert_codec">वीडियो कोडेक</string>
+    <string name="convert_h264">H.264 (संगत)</string>
+    <string name="convert_h265">H.265 (छोटी फ़ाइल)</string>
+    <string name="convert_gif_length">GIF की लंबाई</string>
+    <string name="convert_gif_sub">(वीडियो की शुरुआत से एनिमेशन)</string>
+    <string name="convert_docx_text">(संपादन योग्य टेक्स्ट)</string>
+    <string name="convert_pptx_pages">(पेज स्लाइड के रूप में)</string>
+    <string name="convert_office_pdf">(टेक्स्ट, टेबल और चित्र, सरल लेआउट)</string>
+    <string name="season_test_title">मौसमी थीम (टेस्ट)</string>
+    <string name="season_test_hint">यह मेनू 1 दिन बाद गायब हो जाएगा, फिर थीम दोबारा तारीख के अनुसार होगी।</string>
+    <string name="season_auto">तारीख के अनुसार</string>
+    <string name="season_snow">बर्फ़</string>
+    <string name="season_pumpkins">कद्दू</string>
+    <string name="season_eggs">ईस्टर अंडे</string>
+    <string name="season_none">कोई नहीं</string>
+    <string name="season_test_unlocked">थीम टेस्ट मेनू 1 दिन के लिए चालू</string>
 </resources>

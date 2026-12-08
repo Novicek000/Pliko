@@ -37,5 +37,6 @@ q3: "Masuk ke cloud", a3: "Untuk Dropbox, Google Drive, dan OneDrive, masukkan d
 q4: "Ponsel sebagai drive di Windows", a4: "Pliko membagikan penyimpanan lewat WebDAV dan FTP. Windows Explorer mendukung WebDAV, jadi ponsel bisa dihubungkan seperti drive jaringan biasa.",
 q5: "Privasi", a5: "Pliko tidak mengumpulkan data apa pun. Pliko hanya terhubung ke server dan cloud yang Anda tambahkan sendiri, serta ke GitHub untuk memeriksa pembaruan.",
 cta_h: "Coba Pliko", cta_sub: "Gratis, tanpa iklan, dengan pembaruan otomatis.",
-f_code: "Kode di GitHub", f_all: "Semua versi", f_changes: "Daftar perubahan"
+f_code: "Kode di GitHub", f_all: "Semua versi", f_changes: "Daftar perubahan",
+f_inspired: "Tampilan dan cara kerjanya meniru pengelola File Saya di ponsel OnePlus. Pliko adalah proyek independen, tidak berafiliasi dengan OnePlus maupun OPPO."
 };

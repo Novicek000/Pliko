@@ -152,7 +152,7 @@
     <string name="update_every_2w">Ogni 2 settimane</string>
     <string name="version">Versione</string>
     <string name="about">Informazioni su Pliko</string>
-    <string name="about_text">Pliko è un file manager con accesso a rete, cloud e file di sistema. Il codice sorgente è su GitHub.</string>
+    <string name="about_text">Pliko è un file manager con accesso a rete, cloud e file di sistema. Il codice sorgente è su GitHub. Aspetto e funzionamento ispirati al gestore \"I miei file\" dei telefoni OnePlus. Pliko è un progetto indipendente, non affiliato a OnePlus o OPPO.</string>
     <string name="open_github">Apri su GitHub</string>
     <string name="update_checking">Verifica in corso…</string>
     <string name="update_latest">Hai l\'ultima versione</string>
@@ -643,4 +643,20 @@
     <string name="perm_apply">Applica</string>
     <string name="changing_permissions">Modifica dei permessi</string>
     <string name="done_permissions">Permessi impostati a %1$s</string>
+    <string name="convert_codec">Codec video</string>
+    <string name="convert_h264">H.264 (compatibile)</string>
+    <string name="convert_h265">H.265 (file più piccolo)</string>
+    <string name="convert_gif_length">Durata GIF</string>
+    <string name="convert_gif_sub">(animazione dall\'inizio del video)</string>
+    <string name="convert_docx_text">(testo modificabile)</string>
+    <string name="convert_pptx_pages">(pagine come diapositive)</string>
+    <string name="convert_office_pdf">(testo, tabelle e immagini, layout semplice)</string>
+    <string name="season_test_title">Tema stagionale (test)</string>
+    <string name="season_test_hint">Questo menu sparisce dopo 1 giorno, poi il tema torna a seguire la data.</string>
+    <string name="season_auto">In base alla data</string>
+    <string name="season_snow">Neve</string>
+    <string name="season_pumpkins">Zucche</string>
+    <string name="season_eggs">Uova di Pasqua</string>
+    <string name="season_none">Nessuno</string>
+    <string name="season_test_unlocked">Menu di prova dei temi attivo per 1 giorno</string>
 </resources>

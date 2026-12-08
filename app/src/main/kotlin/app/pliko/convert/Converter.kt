@@ -60,7 +60,7 @@ object Converter {
             report(0f)
             try {
                 when {
-                    kind == ConvertKind.PDF -> {
+                    kind == ConvertKind.PDF && target.isImage -> {
                         val dir = File(outDir, freeName(base(input.name), dir = true)).apply { mkdirs() }
                         try {
                             PdfConverter.toImages(input.file, dir, base(input.name), target, options.quality, active) { report(it) }
@@ -81,12 +81,42 @@ object Converter {
                     }
                     target.isAudio -> {
                         val out = File(outDir, freeName(base(input.name) + "." + target.extension))
-                        AudioConverter.convert(input.file, out, target, options.bitrateKbps, active) { report(it) }
+                        try {
+                            AudioConverter.convert(input.file, out, target, options.bitrateKbps, active) { report(it) }
+                        } catch (e: AudioConverter.NoAudioException) {
+                            throw e
+                        } catch (e: Exception) {
+                            // Formats Android cannot read (WMA, WMV, MPG, OGV, ...): FFmpeg decodes to WAV first.
+                            if (!FFmpeg.available(context)) throw e
+                            out.delete()
+                            val wav = File(context.cacheDir, "audio-" + System.nanoTime() + ".wav")
+                            try {
+                                VideoConverter.extractWav(context, input.file, wav) { f -> report(f?.times(0.5f)) }
+                                AudioConverter.convert(wav, out, target, options.bitrateKbps, active) { f -> report(f?.let { 0.5f + it * 0.5f }) }
+                            } finally {
+                                wav.delete()
+                            }
+                        }
                         created += out
                     }
-                    target == ConvertTarget.MP4 -> {
-                        val out = File(outDir, freeName(base(input.name) + ".mp4"))
-                        VideoConverter.toMp4(context, input.file, out, options.videoHeight) { report(it) }
+                    target.isVideo -> {
+                        val out = File(outDir, freeName(base(input.name) + "." + target.extension))
+                        VideoConverter.convert(context, input.file, out, target, options) { report(it) }
+                        created += out
+                    }
+                    kind == ConvertKind.OFFICE -> {
+                        val out = File(outDir, freeName(base(input.name) + ".pdf"))
+                        OfficeConverter.toPdf(context, input.file, out, active) { report(it) }
+                        created += out
+                    }
+                    kind == ConvertKind.PDF && target == ConvertTarget.DOCX -> {
+                        val out = File(outDir, freeName(base(input.name) + ".docx"))
+                        OfficeConverter.pdfToDocx(context, input.file, out, active) { report(it) }
+                        created += out
+                    }
+                    kind == ConvertKind.PDF && target == ConvertTarget.PPTX -> {
+                        val out = File(outDir, freeName(base(input.name) + ".pptx"))
+                        OfficeConverter.pdfToPptx(input.file, out, active) { report(it) }
                         created += out
                     }
                     else -> error("unsupported $kind → $target")

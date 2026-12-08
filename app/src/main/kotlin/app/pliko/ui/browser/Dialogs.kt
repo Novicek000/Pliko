@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -83,7 +82,7 @@ fun NameDialog(
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { requestFocusSafely(focus) }
     val canConfirm = error == null && value.text.isNotBlank() && value.text != initial
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -98,14 +97,14 @@ fun NameDialog(
                 modifier = Modifier.focusRequester(focus),
             )
         },
-        confirmButton = { TextButton(onClick = { onConfirm(value.text) }, enabled = canConfirm) { Text(stringResource(R.string.save)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(primary = true, onClick = { onConfirm(value.text) }, enabled = canConfirm) { Text(stringResource(R.string.save)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
 @Composable
 fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () -> Unit, toTrash: Boolean = false) {
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -115,31 +114,28 @@ fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () ->
         },
         text = { Text(if (toTrash) stringResource(R.string.delete_message_trash, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)) else stringResource(R.string.delete_message)) },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text(stringResource(R.string.delete), color = androidx.compose.ui.graphics.Color(0xFFE5383B)) }
+            app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = onConfirm) { Text(stringResource(R.string.delete)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
 @Composable
 fun ConflictDialog(request: ConflictRequest) {
     var all by remember(request) { mutableStateOf(false) }
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = { request.answer.complete(ConflictChoice.SKIP to false) },
         title = { Text(stringResource(R.string.conflict_title, request.name)) },
         text = {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChoiceRow(stringResource(R.string.conflict_replace)) { request.answer.complete(ConflictChoice.REPLACE to all) }
                 ChoiceRow(stringResource(R.string.conflict_keep_both)) { request.answer.complete(ConflictChoice.KEEP_BOTH to all) }
                 ChoiceRow(stringResource(R.string.conflict_skip)) { request.answer.complete(ConflictChoice.SKIP to all) }
-                Row(Modifier.fillMaxWidth().clickable { all = !all }, verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = all, onCheckedChange = { all = it })
-                    Text(stringResource(R.string.conflict_apply_all))
-                }
+                Spacer(Modifier.height(4.dp))
+                app.pliko.ui.components.CheckRow(stringResource(R.string.conflict_apply_all), all, { all = it })
             }
         },
-        confirmButton = {},
-        dismissButton = { TextButton(onClick = { request.answer.complete(ConflictChoice.SKIP to false) }) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(onClick = { request.answer.complete(ConflictChoice.SKIP to false) }) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -147,8 +143,10 @@ fun ConflictDialog(request: ConflictRequest) {
 private fun ChoiceRow(text: String, onClick: () -> Unit) {
     Text(
         text,
-        color = Pliko.colors.accent,
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 14.dp),
+        color = Pliko.colors.text,
+        fontSize = 16.sp,
+        modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(Pliko.colors.search).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
     )
 }
 
@@ -227,7 +225,7 @@ private fun operationIcon(@androidx.annotation.StringRes title: Int) = when (tit
 @Composable
 fun DetailsDialog(entry: FileEntry, onDismiss: () -> Unit) {
     val context = LocalContext.current
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.act_details)) },
         text = {
@@ -242,7 +240,7 @@ fun DetailsDialog(entry: FileEntry, onDismiss: () -> Unit) {
                 Detail(stringResource(R.string.details_date), Format.dateTime(entry.lastModified))
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(primary = true, onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
     )
 }
 
@@ -256,7 +254,7 @@ private fun Detail(label: String, value: String) {
 
 @Composable
 fun TagPickerDialog(tags: List<Tag>, onPick: (Tag) -> Unit, onCreate: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.add_to_tag)) },
         text = {
@@ -274,8 +272,7 @@ fun TagPickerDialog(tags: List<Tag>, onPick: (Tag) -> Unit, onCreate: () -> Unit
                 )
             }
         },
-        confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -385,8 +382,8 @@ fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, onChoose: (move
                 DropChoice(androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), true, Modifier.weight(1f).testTag("drop_move")) { onChoose(true) }
                 DropChoice(androidx.compose.material.icons.Icons.Default.ContentCopy, stringResource(R.string.act_copy), false, Modifier.weight(1f).testTag("drop_copy")) { onChoose(false) }
             }
-            Spacer(Modifier.height(6.dp))
-            TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.cancel)) }
+            Spacer(Modifier.height(10.dp))
+            app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }
     }
 }
@@ -416,8 +413,9 @@ fun TransferDialogHost() {
     val state by app.pliko.transfer.Transfers.state.collectAsState()
     val background by app.pliko.transfer.Transfers.background.collectAsState()
     val hidden by app.pliko.transfer.Transfers.hidden.collectAsState()
+    val asking by app.pliko.transfer.Transfers.asking.collectAsState()
     val s = state ?: return
-    if (s.finished || background || hidden) return
+    if (s.finished || background || hidden || asking) return
     OperationDialog(
         OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName, s.remainingMs),
         onCancel = { app.pliko.transfer.Transfers.cancel() },

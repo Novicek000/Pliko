@@ -3,6 +3,7 @@ package app.pliko.ui.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -111,8 +112,14 @@ fun ListRow(
     trailing: (@Composable RowScope.() -> Unit)? = { Chevron() },
     showDivider: Boolean = false,
     enabled: Boolean = true,
+    onLongClick: (() -> Unit)? = null,
 ) {
-    Column(modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick)) {
+    val click = if (onLongClick != null) {
+        Modifier.combinedClickable(enabled = enabled, onClick = onClick, onLongClick = onLongClick)
+    } else {
+        Modifier.clickable(enabled = enabled, onClick = onClick)
+    }
+    Column(modifier.fillMaxWidth().then(click)) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,

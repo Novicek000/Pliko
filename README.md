@@ -21,6 +21,10 @@
   <img src="docs/screenshots/07-split-view.png" width="200" alt="Split view">
 </p>
 
+## Inspiration
+
+Pliko's look and behaviour are modelled on the **My Files** file manager that comes with OnePlus phones (OxygenOS / ColorOS). Pliko is an independent project, written from scratch, and is not affiliated with or endorsed by OnePlus or OPPO. It uses its own name, icon and code.
+
 ## Download
 
 The latest APK is always under **[Releases](https://github.com/Novicek000/Pliko/releases/latest)**. Download `Pliko-x.y.z.apk` to your phone and install it (Android will ask you to allow installs from that source).

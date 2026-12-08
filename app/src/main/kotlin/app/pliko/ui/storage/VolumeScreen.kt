@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.FormatPaint
 import androidx.compose.material.icons.filled.SdCard
 import androidx.compose.material.icons.filled.Usb
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -222,7 +221,7 @@ fun VolumeScreen(screen: Screen.Volume) {
     }
 
     busy?.let { text ->
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = {},
             confirmButton = {},
             title = { Text(text) },
@@ -231,21 +230,21 @@ fun VolumeScreen(screen: Screen.Volume) {
     }
 
     if (confirm) {
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirm = false },
             icon = { Icon(Icons.Default.FormatPaint, null, tint = Pliko.colors.accent) },
             title = { Text(stringResource(R.string.volume_format_confirm_title, screen.label)) },
             text = { Text(stringResource(R.string.volume_format_confirm_text, choice.fs?.label ?: stringResource(R.string.volume_fs_auto))) },
             confirmButton = {
-                TextButton(onClick = {
+                app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     confirm = false
                     run(R.string.volume_formatting, R.string.volume_formatted) { m ->
                         runCatching { container.volumeAdmin.find(m, volume?.uuid) ?: error(context.getString(R.string.volume_not_found)) }
                             .mapCatching { container.volumeAdmin.format(m, it, choice.fs, choice.tool, label).getOrThrow() }
                     }
-                }) { Text(stringResource(R.string.volume_format_button), color = androidx.compose.ui.graphics.Color(0xFFE5383B)) }
+                }) { Text(stringResource(R.string.volume_format_button)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel), color = Pliko.colors.textSecondary) } },
+            dismissButton = { app.pliko.ui.components.DialogButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

@@ -152,7 +152,7 @@
     <string name="update_every_2w">2주마다</string>
     <string name="version">버전</string>
     <string name="about">Pliko 정보</string>
-    <string name="about_text">Pliko는 네트워크, 클라우드, 시스템 파일에 접근할 수 있는 파일 관리자입니다. 소스 코드는 GitHub에 있습니다.</string>
+    <string name="about_text">Pliko는 네트워크, 클라우드, 시스템 파일에 접근할 수 있는 파일 관리자입니다. 소스 코드는 GitHub에 있습니다. 모양과 동작은 OnePlus 휴대폰의 \'내 파일\' 관리자를 본떴습니다. Pliko는 독립 프로젝트이며 OnePlus 또는 OPPO와 관련이 없습니다.</string>
     <string name="open_github">GitHub에서 열기</string>
     <string name="update_checking">확인 중…</string>
     <string name="update_latest">최신 버전을 사용 중입니다</string>
@@ -631,4 +631,20 @@
     <string name="perm_apply">적용</string>
     <string name="changing_permissions">권한 변경 중</string>
     <string name="done_permissions">권한을 %1$s(으)로 설정했습니다</string>
+    <string name="convert_codec">동영상 코덱</string>
+    <string name="convert_h264">H.264 (호환성)</string>
+    <string name="convert_h265">H.265 (작은 파일)</string>
+    <string name="convert_gif_length">GIF 길이</string>
+    <string name="convert_gif_sub">(동영상 처음부터 애니메이션)</string>
+    <string name="convert_docx_text">(편집 가능한 텍스트)</string>
+    <string name="convert_pptx_pages">(페이지를 슬라이드로)</string>
+    <string name="convert_office_pdf">(텍스트, 표, 그림, 간단한 레이아웃)</string>
+    <string name="season_test_title">계절 테마 (테스트)</string>
+    <string name="season_test_hint">이 메뉴는 1일 후 사라지며, 그 후 테마는 다시 날짜를 따릅니다.</string>
+    <string name="season_auto">날짜에 따라</string>
+    <string name="season_snow">눈</string>
+    <string name="season_pumpkins">호박</string>
+    <string name="season_eggs">부활절 달걀</string>
+    <string name="season_none">없음</string>
+    <string name="season_test_unlocked">테마 테스트 메뉴가 1일 동안 켜졌습니다</string>
 </resources>

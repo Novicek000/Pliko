@@ -149,7 +149,7 @@ update_every_week|Wekelijks
 update_every_2w|Elke 2 weken
 version|Versie
 about|Over Pliko
-about_text|Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub.
+about_text|Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub. Uiterlijk en werking zijn gebaseerd op de bestandsbeheerder 'Mijn bestanden' van OnePlus-telefoons. Pliko is een onafhankelijk project, niet verbonden aan OnePlus of OPPO.
 open_github|Openen op GitHub
 update_checking|Controleren…
 update_latest|Je hebt de nieuwste versie
@@ -622,3 +622,19 @@ perm_target_folders|Alleen mappen
 perm_apply|Toepassen
 changing_permissions|Rechten wijzigen
 done_permissions|Rechten ingesteld op %1$s
+convert_codec|Videocodec
+convert_h264|H.264 (compatibel)
+convert_h265|H.265 (kleiner bestand)
+convert_gif_length|GIF-lengte
+convert_gif_sub|(animatie vanaf het begin van de video)
+convert_docx_text|(bewerkbare tekst)
+convert_pptx_pages|(pagina's als dia's)
+convert_office_pdf|(tekst, tabellen en afbeeldingen, eenvoudige opmaak)
+season_test_title|Seizoensthema (test)
+season_test_hint|Dit menu verdwijnt na 1 dag, daarna volgt het thema weer de datum.
+season_auto|Volgens datum
+season_snow|Sneeuw
+season_pumpkins|Pompoenen
+season_eggs|Paaseieren
+season_none|Geen
+season_test_unlocked|Testmenu voor thema's 1 dag ingeschakeld

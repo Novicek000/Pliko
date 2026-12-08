@@ -149,7 +149,7 @@ update_every_week|Setiap minggu
 update_every_2w|Setiap 2 minggu
 version|Versi
 about|Tentang Pliko
-about_text|Pliko adalah pengelola file dengan akses ke jaringan, cloud, dan file sistem. Kode sumbernya ada di GitHub.
+about_text|Pliko adalah pengelola file dengan akses ke jaringan, cloud, dan file sistem. Kode sumbernya ada di GitHub. Tampilan dan cara kerjanya meniru pengelola File Saya di ponsel OnePlus. Pliko adalah proyek independen, tidak berafiliasi dengan OnePlus maupun OPPO.
 open_github|Buka di GitHub
 update_checking|Memeriksa…
 update_latest|Anda memakai versi terbaru
@@ -616,3 +616,19 @@ perm_target_folders|Hanya folder
 perm_apply|Terapkan
 changing_permissions|Mengubah izin
 done_permissions|Izin diatur ke %1$s
+convert_codec|Codec video
+convert_h264|H.264 (kompatibel)
+convert_h265|H.265 (file lebih kecil)
+convert_gif_length|Durasi GIF
+convert_gif_sub|(animasi dari awal video)
+convert_docx_text|(teks yang dapat diedit)
+convert_pptx_pages|(halaman sebagai slide)
+convert_office_pdf|(teks, tabel, dan gambar, tata letak sederhana)
+season_test_title|Tema musiman (uji)
+season_test_hint|Menu ini hilang setelah 1 hari, lalu tema kembali mengikuti tanggal.
+season_auto|Sesuai tanggal
+season_snow|Salju
+season_pumpkins|Labu
+season_eggs|Telur Paskah
+season_none|Tidak ada
+season_test_unlocked|Menu uji tema aktif selama 1 hari

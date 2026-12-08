@@ -33,7 +33,6 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -426,21 +425,20 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     }
 
     if (askSave) {
-        AlertDialog(
+        app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { askSave = false },
             title = { Text(stringResource(R.string.editor_unsaved_title)) },
             text = { Text(stringResource(R.string.editor_unsaved_text)) },
             confirmButton = {
-                TextButton(onClick = { askSave = false; save { navigator.pop() } }) { Text(stringResource(R.string.save), color = Pliko.colors.accent) }
+                app.pliko.ui.components.DialogButton(primary = true, onClick = { askSave = false; save { navigator.pop() } }) { Text(stringResource(R.string.save)) }
             },
             dismissButton = {
-                Row {
-                    TextButton(onClick = { askSave = false }) { Text(stringResource(R.string.cancel), color = Pliko.colors.textSecondary) }
-                    TextButton(onClick = { askSave = false; state.value = TextFieldValue(state.saved); navigator.pop() }) {
-                        Text(stringResource(R.string.editor_discard), color = Pliko.colors.accent)
-                    }
+                app.pliko.ui.components.DialogButton(onClick = { askSave = false; state.value = TextFieldValue(state.saved); navigator.pop() }) {
+                    Text(stringResource(R.string.editor_discard))
                 }
+                app.pliko.ui.components.DialogButton(onClick = { askSave = false }) { Text(stringResource(R.string.cancel)) }
             },
+            stacked = true,
         )
     }
 }

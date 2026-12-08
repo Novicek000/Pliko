@@ -149,7 +149,7 @@ update_every_week|Chaque semaine
 update_every_2w|Toutes les 2 semaines
 version|Version
 about|À propos de Pliko
-about_text|Pliko est un gestionnaire de fichiers avec accès au réseau, au cloud et aux fichiers système. Le code source est sur GitHub.
+about_text|Pliko est un gestionnaire de fichiers avec accès au réseau, au cloud et aux fichiers système. Le code source est sur GitHub. Apparence et fonctionnement inspirés du gestionnaire « Mes fichiers » des téléphones OnePlus. Pliko est un projet indépendant, sans lien avec OnePlus ni OPPO.
 open_github|Ouvrir sur GitHub
 update_checking|Vérification…
 update_latest|Vous avez la dernière version
@@ -628,3 +628,19 @@ perm_target_folders|Dossiers uniquement
 perm_apply|Appliquer
 changing_permissions|Modification des permissions
 done_permissions|Permissions définies sur %1$s
+convert_codec|Codec vidéo
+convert_h264|H.264 (compatible)
+convert_h265|H.265 (fichier plus petit)
+convert_gif_length|Durée du GIF
+convert_gif_sub|(animation du début de la vidéo)
+convert_docx_text|(texte modifiable)
+convert_pptx_pages|(pages en diapositives)
+convert_office_pdf|(texte, tableaux et images, mise en page simple)
+season_test_title|Thème saisonnier (test)
+season_test_hint|Ce menu disparaît après 1 jour, ensuite le thème suit à nouveau la date.
+season_auto|Selon la date
+season_snow|Neige
+season_pumpkins|Citrouilles
+season_eggs|Œufs de Pâques
+season_none|Aucun
+season_test_unlocked|Menu de test des thèmes activé pour 1 jour

@@ -37,5 +37,6 @@ q3: "Signing in to the cloud", a3: "For Dropbox, Google Drive and OneDrive, ente
 q4: "Phone as a drive in Windows", a4: "Pliko shares storage over WebDAV and FTP. Windows Explorer supports WebDAV, so you can connect your phone like any network drive.",
 q5: "Privacy", a5: "Pliko doesn't collect any data. It only connects to the servers and clouds you add yourself, and to GitHub to check for updates.",
 cta_h: "Try Pliko", cta_sub: "Free, no ads, with automatic updates.",
-f_code: "Code on GitHub", f_all: "All versions", f_changes: "Changelog"
+f_code: "Code on GitHub", f_all: "All versions", f_changes: "Changelog",
+f_inspired: "Look and behaviour modelled on the My Files manager from OnePlus phones. Pliko is an independent project, not affiliated with OnePlus or OPPO."
 };

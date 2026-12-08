@@ -90,6 +90,8 @@ fun SettingsScreen() {
     var checking by remember { mutableStateOf(false) }
     var release by remember { mutableStateOf<UpdateResult.Available?>(null) }
     var showCustom by remember { mutableStateOf(false) }
+    var versionTaps by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { app.pliko.ui.home.SeasonState.refresh(context) }
 
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings))
@@ -433,9 +435,24 @@ fun SettingsScreen() {
                 }
             }
 
+            if (app.pliko.ui.home.SeasonState.testMenuVisible) {
+                Spacer(Modifier.height(12.dp))
+                SeasonTestMenu()
+            }
             Spacer(Modifier.height(12.dp))
             CardGroup {
-                ListRow(stringResource(R.string.version), {}, subtitle = BuildConfig.VERSION_NAME, trailing = null, showDivider = true, enabled = true)
+                ListRow(
+                    stringResource(R.string.version), { versionTaps++ }, subtitle = BuildConfig.VERSION_NAME, trailing = null, showDivider = true,
+                    modifier = Modifier.testTag("settings_version"),
+                    onLongClick = {
+                        // 10 taps, then hold: the seasonal theme test menu for one day.
+                        if (versionTaps >= 10) {
+                            app.pliko.ui.home.SeasonState.unlockTestMenu(context)
+                            android.widget.Toast.makeText(context, R.string.season_test_unlocked, android.widget.Toast.LENGTH_SHORT).show()
+                        }
+                        versionTaps = 0
+                    },
+                )
                 ListRow(stringResource(R.string.whats_new), { navigator.push(Screen.WhatsNew) }, showDivider = true)
                 ListRow(stringResource(R.string.open_github), onClick = {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${BuildConfig.GITHUB_REPO}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -445,6 +462,34 @@ fun SettingsScreen() {
         }
     }
     release?.let { UpdateDialog(it) { release = null } }
+}
+
+@Composable
+private fun SeasonTestMenu() {
+    val context = LocalContext.current
+    var forced by remember { mutableStateOf(app.pliko.ui.home.SeasonState.forced(context)) }
+    CardGroup(Modifier.testTag("season_test_menu")) {
+        Text(
+            stringResource(R.string.season_test_title), color = Pliko.colors.text, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp),
+        )
+        Text(
+            stringResource(R.string.season_test_hint), color = Pliko.colors.textSecondary, style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+        app.pliko.ui.components.ChipChoice(
+            listOf(
+                null to stringResource(R.string.season_auto),
+                app.pliko.core.season.Season.SNOW to stringResource(R.string.season_snow),
+                app.pliko.core.season.Season.PUMPKINS to stringResource(R.string.season_pumpkins),
+                app.pliko.core.season.Season.EGGS to stringResource(R.string.season_eggs),
+                app.pliko.core.season.Season.NONE to stringResource(R.string.season_none),
+            ),
+            selected = forced,
+            onSelect = { forced = it; app.pliko.ui.home.SeasonState.force(context, it) },
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+    }
 }
 
 private fun animationName(style: app.pliko.data.AnimationStyle) = when (style) {

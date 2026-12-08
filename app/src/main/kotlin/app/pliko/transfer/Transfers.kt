@@ -45,6 +45,12 @@ object Transfers {
     /** Tapping the small bar or the notification shows the full progress dialog again. */
     fun bringToFront() { _background.value = false; _hidden.value = false }
 
+    private val _asking = MutableStateFlow(false)
+    /** True while the operation waits for an answer (e.g. "already exists"): the progress dialog must not cover it. */
+    val asking: StateFlow<Boolean> = _asking
+
+    fun setAsking(value: Boolean) { _asking.value = value }
+
     @Volatile private var cancelAction: (() -> Unit)? = null
     @Volatile private var lastMessage: String? = null
     private var nextId = 1L
@@ -89,6 +95,7 @@ object Transfers {
         if (current.finished) return
         lastEndedAt = android.os.SystemClock.elapsedRealtime()
         cancelAction = null
+        _asking.value = false
         _background.value = false
         _hidden.value = false
         _state.value = current.copy(finished = true, result = lastMessage)

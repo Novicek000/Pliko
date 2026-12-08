@@ -10,13 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -52,9 +48,11 @@ fun ConvertDialog(
     var quality by remember { mutableIntStateOf(90) }
     var bitrate by remember { mutableIntStateOf(192) }
     var height by remember { mutableIntStateOf(0) }
+    var hevc by remember { mutableStateOf(false) }
+    var gifSeconds by remember { mutableIntStateOf(10) }
     val colors = Pliko.colors
 
-    AlertDialog(
+    app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.convert_title)) },
         text = {
@@ -93,7 +91,25 @@ fun ConvertDialog(
                         }
                     }
                 }
-                if (target == ConvertTarget.MP4) {
+                if (target.hasHevc) {
+                    Label(stringResource(R.string.convert_codec))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Chip(stringResource(R.string.convert_h264), !hevc) { hevc = false }
+                        Chip(stringResource(R.string.convert_h265), hevc) { hevc = true }
+                    }
+                }
+                if (target == ConvertTarget.GIF) {
+                    Label(stringResource(R.string.convert_resolution))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ConvertFormats.GIF_HEIGHTS.forEach { h ->
+                            Chip("${h}p", (if (height == 0 || height !in ConvertFormats.GIF_HEIGHTS) 480 else height) == h) { height = h }
+                        }
+                    }
+                    Label(stringResource(R.string.convert_gif_length))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ConvertFormats.GIF_SECONDS.forEach { sec -> Chip("$sec s", gifSeconds == sec) { gifSeconds = sec } }
+                    }
+                } else if (target.isVideo) {
                     Label(stringResource(R.string.convert_resolution))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         ConvertFormats.VIDEO_HEIGHTS.forEach { h ->
@@ -104,22 +120,27 @@ fun ConvertDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            app.pliko.ui.components.DialogButton(primary = true, 
                 onClick = {
                     val br = if (target == ConvertTarget.OPUS) bitrate.coerceAtMost(256) else bitrate
-                    onConfirm(target, ConvertOptions(quality = quality, bitrateKbps = br, videoHeight = height))
+                    val h = if (target == ConvertTarget.GIF) height.takeIf { it in ConvertFormats.GIF_HEIGHTS } ?: 480 else height
+                    onConfirm(target, ConvertOptions(quality = quality, bitrateKbps = br, videoHeight = h, hevc = hevc && target.hasHevc, gifSeconds = gifSeconds))
                 },
                 modifier = Modifier.testTag("convert_confirm"),
             ) { Text(stringResource(R.string.act_convert)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
 @Composable
 private fun subtitle(kind: ConvertKind, t: ConvertTarget): String? = when {
     kind == ConvertKind.IMAGE && t == ConvertTarget.PDF -> stringResource(R.string.convert_pdf_one)
+    kind == ConvertKind.PDF && t == ConvertTarget.DOCX -> stringResource(R.string.convert_docx_text)
+    kind == ConvertKind.PDF && t == ConvertTarget.PPTX -> stringResource(R.string.convert_pptx_pages)
     kind == ConvertKind.PDF -> stringResource(R.string.convert_pdf_pages)
+    kind == ConvertKind.OFFICE -> stringResource(R.string.convert_office_pdf)
+    kind == ConvertKind.VIDEO && t == ConvertTarget.GIF -> stringResource(R.string.convert_gif_sub)
     kind == ConvertKind.VIDEO && t.isAudio -> stringResource(R.string.convert_audio_only)
     else -> null
 }
@@ -130,9 +151,5 @@ private fun Label(text: String) {
 }
 
 @Composable
-private fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
-        selected = selected, onClick = onClick, label = { Text(text) },
-        colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Pliko.colors.accent.copy(alpha = 0.18f)),
-    )
-}
+private fun Chip(text: String, selected: Boolean, onClick: () -> Unit) =
+    app.pliko.ui.components.TogglePill(text, selected, onClick, Modifier.padding(vertical = 3.dp))

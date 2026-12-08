@@ -152,7 +152,7 @@
     <string name="update_every_2w">2 週間ごと</string>
     <string name="version">バージョン</string>
     <string name="about">Pliko について</string>
-    <string name="about_text">Pliko はネットワーク、クラウド、システムファイルにアクセスできるファイルマネージャーです。ソースコードは GitHub で公開しています。</string>
+    <string name="about_text">Pliko はネットワーク、クラウド、システムファイルにアクセスできるファイルマネージャーです。ソースコードは GitHub で公開しています。 見た目と操作は OnePlus スマートフォンの「マイファイル」を参考にしています。Pliko は独立したプロジェクトで、OnePlus や OPPO とは関係ありません。</string>
     <string name="open_github">GitHub で開く</string>
     <string name="update_checking">確認中…</string>
     <string name="update_latest">最新バージョンです</string>
@@ -631,4 +631,20 @@
     <string name="perm_apply">適用</string>
     <string name="changing_permissions">アクセス権を変更中</string>
     <string name="done_permissions">アクセス権を %1$s に設定しました</string>
+    <string name="convert_codec">動画コーデック</string>
+    <string name="convert_h264">H.264（互換性重視）</string>
+    <string name="convert_h265">H.265（ファイルが小さい）</string>
+    <string name="convert_gif_length">GIF の長さ</string>
+    <string name="convert_gif_sub">（動画の最初からアニメーション）</string>
+    <string name="convert_docx_text">（編集できるテキスト）</string>
+    <string name="convert_pptx_pages">（ページをスライドに）</string>
+    <string name="convert_office_pdf">（テキスト・表・画像、シンプルなレイアウト）</string>
+    <string name="season_test_title">季節のテーマ（テスト）</string>
+    <string name="season_test_hint">このメニューは 1 日後に消え、その後テーマは再び日付に従います。</string>
+    <string name="season_auto">日付に合わせる</string>
+    <string name="season_snow">雪</string>
+    <string name="season_pumpkins">カボチャ</string>
+    <string name="season_eggs">イースターエッグ</string>
+    <string name="season_none">なし</string>
+    <string name="season_test_unlocked">テーマのテストメニューを 1 日有効にしました</string>
 </resources>

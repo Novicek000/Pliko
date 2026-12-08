@@ -37,5 +37,6 @@ q3: "Entrar na nuvem", a3: "Para Dropbox, Google Drive e OneDrive, digite na tel
 q4: "Celular como unidade no Windows", a4: "O Pliko compartilha o armazenamento por WebDAV e FTP. O Explorador do Windows suporta WebDAV, então você conecta o celular como uma unidade de rede comum.",
 q5: "Privacidade", a5: "O Pliko não coleta nenhum dado. Ele só se conecta aos servidores e nuvens que você adicionar, e ao GitHub para procurar atualizações.",
 cta_h: "Experimente o Pliko", cta_sub: "Grátis, sem anúncios e com atualizações automáticas.",
-f_code: "Código no GitHub", f_all: "Todas as versões", f_changes: "Novidades"
+f_code: "Código no GitHub", f_all: "Todas as versões", f_changes: "Novidades",
+f_inspired: "Visual e funcionamento inspirados no gerenciador \"Meus arquivos\" dos celulares OnePlus. O Pliko é um projeto independente, sem vínculo com a OnePlus ou a OPPO."
 };

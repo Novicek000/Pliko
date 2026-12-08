@@ -149,7 +149,7 @@ update_every_week|Weekly
 update_every_2w|Every 2 weeks
 version|Version
 about|About Pliko
-about_text|Pliko is a file manager with access to network, cloud and system files. The source code is on GitHub.
+about_text|Pliko is a file manager with access to network, cloud and system files. The source code is on GitHub. Look and behaviour modelled on the My Files manager from OnePlus phones. Pliko is an independent project, not affiliated with OnePlus or OPPO.
 open_github|Open on GitHub
 update_checking|Checking…
 update_latest|You have the latest version
@@ -622,3 +622,19 @@ perm_target_folders|Folders only
 perm_apply|Apply
 changing_permissions|Changing permissions
 done_permissions|Permissions set to %1$s
+convert_codec|Video codec
+convert_h264|H.264 (compatible)
+convert_h265|H.265 (smaller file)
+convert_gif_length|GIF length
+convert_gif_sub|(animation from the start of the video)
+convert_docx_text|(editable text)
+convert_pptx_pages|(pages as slides)
+convert_office_pdf|(text, tables and pictures, simple layout)
+season_test_title|Seasonal theme (test)
+season_test_hint|This menu disappears after 1 day, then the theme follows the date again.
+season_auto|By date
+season_snow|Snow
+season_pumpkins|Pumpkins
+season_eggs|Easter eggs
+season_none|None
+season_test_unlocked|Theme test menu enabled for 1 day

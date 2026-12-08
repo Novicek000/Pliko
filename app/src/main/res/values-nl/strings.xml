@@ -152,7 +152,7 @@
     <string name="update_every_2w">Elke 2 weken</string>
     <string name="version">Versie</string>
     <string name="about">Over Pliko</string>
-    <string name="about_text">Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub.</string>
+    <string name="about_text">Pliko is een bestandsbeheerder met toegang tot netwerk, cloud en systeembestanden. De broncode staat op GitHub. Uiterlijk en werking zijn gebaseerd op de bestandsbeheerder \'Mijn bestanden\' van OnePlus-telefoons. Pliko is een onafhankelijk project, niet verbonden aan OnePlus of OPPO.</string>
     <string name="open_github">Openen op GitHub</string>
     <string name="update_checking">Controleren…</string>
     <string name="update_latest">Je hebt de nieuwste versie</string>
@@ -637,4 +637,20 @@
     <string name="perm_apply">Toepassen</string>
     <string name="changing_permissions">Rechten wijzigen</string>
     <string name="done_permissions">Rechten ingesteld op %1$s</string>
+    <string name="convert_codec">Videocodec</string>
+    <string name="convert_h264">H.264 (compatibel)</string>
+    <string name="convert_h265">H.265 (kleiner bestand)</string>
+    <string name="convert_gif_length">GIF-lengte</string>
+    <string name="convert_gif_sub">(animatie vanaf het begin van de video)</string>
+    <string name="convert_docx_text">(bewerkbare tekst)</string>
+    <string name="convert_pptx_pages">(pagina\'s als dia\'s)</string>
+    <string name="convert_office_pdf">(tekst, tabellen en afbeeldingen, eenvoudige opmaak)</string>
+    <string name="season_test_title">Seizoensthema (test)</string>
+    <string name="season_test_hint">Dit menu verdwijnt na 1 dag, daarna volgt het thema weer de datum.</string>
+    <string name="season_auto">Volgens datum</string>
+    <string name="season_snow">Sneeuw</string>
+    <string name="season_pumpkins">Pompoenen</string>
+    <string name="season_eggs">Paaseieren</string>
+    <string name="season_none">Geen</string>
+    <string name="season_test_unlocked">Testmenu voor thema\'s 1 dag ingeschakeld</string>
 </resources>
