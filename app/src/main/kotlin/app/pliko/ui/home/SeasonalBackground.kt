@@ -12,12 +12,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -121,7 +124,7 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
                     if (dark) Color.White.copy(alpha = 0.55f) else Color(0xFF9FB6D3).copy(alpha = 0.6f),
                     radius = p.size * density / 2f, center = c,
                 )
-                Season.PUMPKINS -> rotate(sin(t * 0.7f + p.phase) * 14f + p.spin, c) { pumpkin(c, p.size * density, p.variant, alpha = if (dark) 0.5f else 0.42f) }
+                Season.PUMPKINS -> rotate(sin(t * 0.7f + p.phase) * 14f + p.spin, c) { pumpkin(c, p.size * density, p.variant, alpha = if (dark) 0.55f else 0.5f) }
                 Season.EGGS -> rotate(sin(t * 0.6f + p.phase) * 18f + p.spin, c) { egg(c, p.size * density, p.variant, alpha = if (dark) 0.5f else 0.45f) }
                 Season.NONE -> {}
             }
@@ -129,33 +132,82 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * Pumpkin drawn opaque into its own layer, then faded as a whole: the lobes overlap without
+ * showing through each other (2.3.0 drew translucent ovals, which looked like three eggs).
+ */
 private fun DrawScope.pumpkin(c: Offset, s: Float, variant: Int, alpha: Float) {
-    val w = s * 1.25f
+    val w = s * 1.3f
     val h = s
-    val orange = Color(0xFFF28C28).copy(alpha = alpha)
-    val shade = Color(0xFFD9661F).copy(alpha = alpha)
-    // Ribs: three overlapping ovals.
-    drawOval(shade, Offset(c.x - w / 2, c.y - h / 2), Size(w * 0.55f, h))
-    drawOval(shade, Offset(c.x - w / 2 + w * 0.45f, c.y - h / 2), Size(w * 0.55f, h))
-    drawOval(orange, Offset(c.x - w * 0.28f, c.y - h / 2), Size(w * 0.56f, h))
-    drawRoundRect(
-        Color(0xFF4E8A3A).copy(alpha = alpha), Offset(c.x - s * 0.06f, c.y - h / 2 - s * 0.2f), Size(s * 0.12f, s * 0.26f),
-        CornerRadius(s * 0.05f),
+    val bounds = Rect(c.x - w, c.y - h, c.x + w, c.y + h)
+    drawIntoCanvas { it.saveLayer(bounds, Paint().apply { this.alpha = alpha }) }
+    fun lobe(dx: Float, dy: Float, lw: Float, lh: Float, color: Color) =
+        drawOval(color, Offset(c.x + dx - lw / 2, c.y + dy - lh / 2), Size(lw, lh))
+    // Stem with a little curl, behind the body.
+    drawPath(
+        Path().apply {
+            moveTo(c.x - s * 0.07f, c.y - h * 0.38f)
+            quadraticTo(c.x - s * 0.05f, c.y - h * 0.62f, c.x + s * 0.06f, c.y - h * 0.7f)
+            lineTo(c.x + s * 0.13f, c.y - h * 0.62f)
+            quadraticTo(c.x + s * 0.04f, c.y - h * 0.55f, c.x + s * 0.07f, c.y - h * 0.38f)
+            close()
+        },
+        Color(0xFF5B7F2E),
     )
-    if (variant % 2 == 0) {
-        // Jack-o'-lantern face.
-        val face = Color(0xFF3A2410).copy(alpha = alpha)
-        fun tri(x: Float, y: Float, r: Float) = Path().apply { moveTo(x, y - r); lineTo(x + r, y + r * 0.7f); lineTo(x - r, y + r * 0.7f); close() }
-        drawPath(tri(c.x - w * 0.18f, c.y - h * 0.08f, s * 0.1f), face)
-        drawPath(tri(c.x + w * 0.18f, c.y - h * 0.08f, s * 0.1f), face)
+    drawPath(
+        Path().apply {
+            moveTo(c.x + s * 0.03f, c.y - h * 0.48f)
+            cubicTo(c.x + s * 0.25f, c.y - h * 0.62f, c.x + s * 0.32f, c.y - h * 0.4f, c.x + s * 0.2f, c.y - h * 0.42f)
+        },
+        Color(0xFF6E9A3A), style = Stroke(width = s * 0.035f, cap = StrokeCap.Round),
+    )
+    // Five lobes, darker towards the sides.
+    val outer = Color(0xFFD2601A)
+    val middle = Color(0xFFE8781F)
+    lobe(-w * 0.29f, h * 0.02f, w * 0.46f, h * 0.86f, outer)
+    lobe(w * 0.29f, h * 0.02f, w * 0.46f, h * 0.86f, outer)
+    lobe(-w * 0.14f, 0f, w * 0.46f, h * 0.96f, middle)
+    lobe(w * 0.14f, 0f, w * 0.46f, h * 0.96f, middle)
+    lobe(0f, 0f, w * 0.4f, h, Color(0xFFF59331))
+    val rib = Color(0xFFB95213).copy(alpha = 0.5f)
+    for (k in listOf(-1f, 1f)) {
         drawPath(
             Path().apply {
-                moveTo(c.x - w * 0.25f, c.y + h * 0.12f); quadraticTo(c.x, c.y + h * 0.38f, c.x + w * 0.25f, c.y + h * 0.12f)
-                quadraticTo(c.x, c.y + h * 0.24f, c.x - w * 0.25f, c.y + h * 0.12f); close()
+                moveTo(c.x + k * w * 0.12f, c.y - h * 0.44f)
+                quadraticTo(c.x + k * w * 0.2f, c.y, c.x + k * w * 0.12f, c.y + h * 0.44f)
+            },
+            rib, style = Stroke(width = s * 0.025f, cap = StrokeCap.Round),
+        )
+    }
+    // Shine.
+    rotate(-11f, Offset(c.x - w * 0.05f, c.y - h * 0.22f)) {
+        lobe(-w * 0.05f, -h * 0.22f, w * 0.1f, h * 0.28f, Color(0xFFFFDCA0).copy(alpha = 0.55f))
+    }
+    if (variant % 2 == 0) {
+        // Jack-o'-lantern face: triangle eyes and nose, toothy grin.
+        val face = Color(0xFF3A2410)
+        for (k in listOf(-1f, 1f)) {
+            drawPath(
+                Path().apply {
+                    moveTo(c.x + k * w * 0.17f, c.y - h * 0.2f); lineTo(c.x + k * w * 0.27f, c.y - h * 0.02f)
+                    lineTo(c.x + k * w * 0.07f, c.y - h * 0.02f); close()
+                },
+                face,
+            )
+        }
+        drawPath(Path().apply { moveTo(c.x, c.y); lineTo(c.x + w * 0.05f, c.y + h * 0.09f); lineTo(c.x - w * 0.05f, c.y + h * 0.09f); close() }, face)
+        drawPath(
+            Path().apply {
+                moveTo(c.x - w * 0.3f, c.y + h * 0.12f)
+                quadraticTo(c.x, c.y + h * 0.5f, c.x + w * 0.3f, c.y + h * 0.12f)
+                lineTo(c.x + w * 0.17f, c.y + h * 0.2f); lineTo(c.x + w * 0.12f, c.y + h * 0.14f); lineTo(c.x + w * 0.05f, c.y + h * 0.22f)
+                lineTo(c.x - w * 0.05f, c.y + h * 0.22f); lineTo(c.x - w * 0.12f, c.y + h * 0.14f); lineTo(c.x - w * 0.17f, c.y + h * 0.2f)
+                close()
             },
             face,
         )
     }
+    drawIntoCanvas { it.restore() }
 }
 
 private val EGG_COLORS = listOf(

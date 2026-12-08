@@ -289,7 +289,7 @@ suspend fun requestFocusSafely(focus: FocusRequester) {
 
 /**
  * Small floating card for an operation sent to the background: comet bar, name, and buttons to
- * bring the full dialog back or cancel. Shown over every screen.
+ * bring the full dialog back (cancel lives there); swipe left hides it. Shown over every screen.
  */
 @Composable
 fun BackgroundOperationBar(modifier: Modifier = Modifier) {
@@ -339,7 +339,7 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                     }
                 }
                 .clickable { app.pliko.transfer.Transfers.bringToFront() }
-                .padding(start = 16.dp, end = 6.dp, top = 8.dp, bottom = 10.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp)
                 .testTag("background_operation"),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -351,11 +351,8 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                     st.fraction?.let { Text("${(it * 100).toInt().coerceIn(0, 100)}%", color = colors.accent, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) }
                     st.remainingMs?.let { Text(app.pliko.util.Format.duration(LocalContext.current, it), color = colors.textSecondary, fontSize = 12.sp, modifier = Modifier.testTag("background_remaining")) }
                 }
-                androidx.compose.material3.IconButton(onClick = { app.pliko.transfer.Transfers.cancel() }) {
-                    Icon(androidx.compose.material.icons.Icons.Default.Close, stringResource(R.string.cancel), tint = colors.textSecondary)
-                }
             }
-            app.pliko.ui.update.PlikoProgress(st.fraction, Modifier.padding(end = 10.dp).fillMaxWidth().height(12.dp))
+            app.pliko.ui.update.PlikoProgress(st.fraction, Modifier.padding(top = 6.dp).fillMaxWidth().height(12.dp))
         }
     }
 }
