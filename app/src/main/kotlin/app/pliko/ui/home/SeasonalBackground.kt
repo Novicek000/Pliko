@@ -79,15 +79,15 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
     if (season == Season.NONE) return
     val dark = Pliko.colors.isDark
     val count = when (season) {
-        Season.SNOW -> 46
-        else -> 11
+        Season.SNOW -> 60
+        else -> 14
     }
     val particles = remember(season) {
         val r = Random(season.ordinal * 31 + 7)
         List(count) {
             Particle(
                 x = r.nextFloat(), y = r.nextFloat(),
-                size = if (season == Season.SNOW) 1.5f + r.nextFloat() * 3.5f else 14f + r.nextFloat() * 12f,
+                size = if (season == Season.SNOW) 2.5f + r.nextFloat() * 4f else 24f + r.nextFloat() * 16f,
                 speed = if (season == Season.SNOW) 0.025f + r.nextFloat() * 0.04f else 0.012f + r.nextFloat() * 0.014f,
                 phase = r.nextFloat() * 2 * PI.toFloat(),
                 spin = (r.nextFloat() - 0.5f) * 40f,
