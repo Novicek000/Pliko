@@ -99,7 +99,7 @@ class StorageRepository(private val context: Context) {
             if (uuid.lowercase() in known) continue
             val src = SafFileSource(context, uuid, tree)
             if (!src.available()) continue
-            val space = src.space(probe = uuid !in usbSpace)?.also { usbSpace[uuid] = it } ?: usbSpace[uuid]
+            val space = src.space(probe = !usbSpace.containsKey(uuid))?.also { usbSpace[uuid] = it } ?: usbSpace[uuid]
             out += StorageVolumeInfo(
                 label = src.rootName()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.usb_drive),
                 path = "/",
