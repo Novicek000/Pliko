@@ -80,6 +80,20 @@ class BrowserController(
         job?.cancel()
     }
 
+    /**
+     * Keeps archive sources open for the whole operation: "W tle" lets the user leave the archive
+     * screen, which would otherwise close the archive under the running job ("read failed").
+     */
+    private inline fun <T> holding(vararg sources: FileSource?, block: () -> T): T {
+        val ids = sources.mapNotNull { it?.id }.filter { it.startsWith("archive:") }
+        ids.forEach { container.sources.holdArchive(it) }
+        try {
+            return block()
+        } finally {
+            ids.forEach { container.sources.releaseArchive(it) }
+        }
+    }
+
     fun transfer(
         items: List<FileEntry>,
         from: FileSource,
@@ -90,53 +104,55 @@ class BrowserController(
     ) {
         if (items.isEmpty()) return
         job = opScope.launch(Dispatchers.Main.immediate) {
-            var remembered: ConflictChoice? = null
-            val title = if (move) R.string.moving else R.string.copying
-            operation = OperationUi(title, 0f, items.first().name)
-            try {
-                val result = withContext(Dispatchers.IO) {
-                    container.fileOperations.copy(
-                        from = from,
-                        items = items,
-                        to = to,
-                        targetDir = targetDir,
-                        deleteSource = move,
-                        onConflict = { entry ->
-                            remembered ?: withContext(Dispatchers.Main) {
-                                val req = ConflictRequest(entry.name, entry.isDirectory)
-                                conflict = req
-                                val (choice, all) = req.answer.await()
-                                conflict = null
-                                if (all) remembered = choice
-                                choice
-                            }
-                        },
-                        onProgress = { p ->
-                            val f = if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null
-                            operation = OperationUi(title, f, p.currentName)
-                        },
-                    )
-                }
-                if (move && from.id == "local") {
-                    for (item in items) {
-                        container.tags.pathChanged(item.path, PathUtils.join(targetDir, item.name))
+            holding(from) {
+                var remembered: ConflictChoice? = null
+                val title = if (move) R.string.moving else R.string.copying
+                operation = OperationUi(title, 0f, items.first().name)
+                try {
+                    val result = withContext(Dispatchers.IO) {
+                        container.fileOperations.copy(
+                            from = from,
+                            items = items,
+                            to = to,
+                            targetDir = targetDir,
+                            deleteSource = move,
+                            onConflict = { entry ->
+                                remembered ?: withContext(Dispatchers.Main) {
+                                    val req = ConflictRequest(entry.name, entry.isDirectory)
+                                    conflict = req
+                                    val (choice, all) = req.answer.await()
+                                    conflict = null
+                                    if (all) remembered = choice
+                                    choice
+                                }
+                            },
+                            onProgress = { p ->
+                                val f = if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null
+                                operation = OperationUi(title, f, p.currentName)
+                            },
+                        )
                     }
+                    if (move && from.id == "local") {
+                        for (item in items) {
+                            container.tags.pathChanged(item.path, PathUtils.join(targetDir, item.name))
+                        }
+                    }
+                    if (result.failed.isEmpty()) {
+                        toast(if (move) R.string.done_move else R.string.done_copy)
+                    } else {
+                        toast(R.string.op_failed, result.failed.joinToString { it.first })
+                    }
+                } catch (e: FileOperations.InvalidTargetException) {
+                    toast(R.string.op_invalid_target)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    toast(R.string.op_failed, e.message ?: "")
+                } finally {
+                    operation = null
+                    conflict = null
+                    onDone()
                 }
-                if (result.failed.isEmpty()) {
-                    toast(if (move) R.string.done_move else R.string.done_copy)
-                } else {
-                    toast(R.string.op_failed, result.failed.joinToString { it.first })
-                }
-            } catch (e: FileOperations.InvalidTargetException) {
-                toast(R.string.op_invalid_target)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                toast(R.string.op_failed, e.message ?: "")
-            } finally {
-                operation = null
-                conflict = null
-                onDone()
             }
         }
     }
@@ -235,37 +251,39 @@ class BrowserController(
             return
         }
         job = opScope.launch(Dispatchers.Main.immediate) {
-            operation = OperationUi(R.string.downloading, 0f, entry.name)
-            try {
-                val file = withArchivePassword(source) { withContext(Dispatchers.IO) {
-                    val dir = java.io.File(context.cacheDir, "open/" + Integer.toHexString((source.id + entry.path).hashCode()))
-                    dir.mkdirs()
-                    val target = java.io.File(dir, entry.name)
-                    val total = entry.size.coerceAtLeast(1)
-                    var done = 0L
-                    source.openInput(entry.path).use { input ->
-                        target.outputStream().use { out ->
-                            val buf = ByteArray(128 * 1024)
-                            while (true) {
-                                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                                val n = input.read(buf)
-                                if (n < 0) break
-                                out.write(buf, 0, n)
-                                done += n
-                                operation = OperationUi(R.string.downloading, (done.toFloat() / total).coerceAtMost(1f), entry.name)
+            holding(source) {
+                operation = OperationUi(R.string.downloading, 0f, entry.name)
+                try {
+                    val file = withArchivePassword(source) { withContext(Dispatchers.IO) {
+                        val dir = java.io.File(context.cacheDir, "open/" + Integer.toHexString((source.id + entry.path).hashCode()))
+                        dir.mkdirs()
+                        val target = java.io.File(dir, entry.name)
+                        val total = entry.size.coerceAtLeast(1)
+                        var done = 0L
+                        source.openInput(entry.path).use { input ->
+                            target.outputStream().use { out ->
+                                val buf = ByteArray(128 * 1024)
+                                while (true) {
+                                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                                    val n = input.read(buf)
+                                    if (n < 0) break
+                                    out.write(buf, 0, n)
+                                    done += n
+                                    operation = OperationUi(R.string.downloading, (done.toFloat() / total).coerceAtMost(1f), entry.name)
+                                }
                             }
                         }
-                    }
-                    target
-                } } ?: return@launch
-                operation = null
-                onReady(file)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                toast(R.string.op_failed, e.message ?: "")
-            } finally {
-                operation = null
+                        target
+                    } } ?: return@launch
+                    operation = null
+                    onReady(file)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    toast(R.string.op_failed, e.message ?: "")
+                } finally {
+                    operation = null
+                }
             }
         }
     }
@@ -351,39 +369,41 @@ class BrowserController(
     fun extract(archiveSourceId: String, selection: List<String>?, target: FileSource, targetDir: String, onDone: () -> Unit) {
         val archive = container.sources.get(archiveSourceId) as? app.pliko.core.archive.ArchiveFileSource ?: return
         job = opScope.launch(Dispatchers.Main.immediate) {
-            var remembered: ConflictChoice? = null
-            operation = OperationUi(R.string.extracting, 0f, "")
-            try {
-                val result = withArchivePassword(archive) { withContext(Dispatchers.IO) {
-                    if (target.stat(targetDir) == null) target.createDirectory(targetDir)
-                    app.pliko.core.archive.ArchiveTools.extract(
-                        archive.reader, selection, target, targetDir,
-                        onConflict = { name ->
-                            remembered ?: withContext(Dispatchers.Main) {
-                                val req = ConflictRequest(name, false)
-                                conflict = req
-                                val (choice, all) = req.answer.await()
-                                conflict = null
-                                if (all) remembered = choice
-                                choice
-                            }
-                        },
-                        onProgress = { p ->
-                            operation = OperationUi(R.string.extracting, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
-                        },
-                    )
-                } } ?: return@launch
-                if (result.failed.isEmpty()) toast(R.string.done_extract) else toast(R.string.op_failed, result.failed.joinToString { it.first })
-            } catch (e: app.pliko.core.fs.PasswordRequiredException) {
-                toast(R.string.archive_wrong_password)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                toast(R.string.op_failed, e.message ?: "")
-            } finally {
-                operation = null
-                conflict = null
-                onDone()
+            holding(archive) {
+                var remembered: ConflictChoice? = null
+                operation = OperationUi(R.string.extracting, 0f, "")
+                try {
+                    val result = withArchivePassword(archive) { withContext(Dispatchers.IO) {
+                        if (target.stat(targetDir) == null) target.createDirectory(targetDir)
+                        app.pliko.core.archive.ArchiveTools.extract(
+                            archive.reader, selection, target, targetDir,
+                            onConflict = { name ->
+                                remembered ?: withContext(Dispatchers.Main) {
+                                    val req = ConflictRequest(name, false)
+                                    conflict = req
+                                    val (choice, all) = req.answer.await()
+                                    conflict = null
+                                    if (all) remembered = choice
+                                    choice
+                                }
+                            },
+                            onProgress = { p ->
+                                operation = OperationUi(R.string.extracting, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                            },
+                        )
+                    } } ?: return@launch
+                    if (result.failed.isEmpty()) toast(R.string.done_extract) else toast(R.string.op_failed, result.failed.joinToString { it.first })
+                } catch (e: app.pliko.core.fs.PasswordRequiredException) {
+                    toast(R.string.archive_wrong_password)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    toast(R.string.op_failed, e.message ?: "")
+                } finally {
+                    operation = null
+                    conflict = null
+                    onDone()
+                }
             }
         }
     }
@@ -409,46 +429,48 @@ class BrowserController(
         onDone: () -> Unit,
     ) {
         job = opScope.launch(Dispatchers.Main.immediate) {
-            operation = OperationUi(R.string.compressing, 0f, name)
-            val tmp = java.io.File(context.cacheDir, "compress/" + System.nanoTime() + "/" + name)
-            try {
-                withContext(Dispatchers.IO) {
-                    tmp.parentFile!!.mkdirs()
-                    val directTarget = isDirectLocal(source, targetDir) && java.io.File(targetDir).canWrite()
-                    val out = if (directTarget) java.io.File(targetDir, name) else tmp
-                    app.pliko.core.archive.ArchiveTools.create(format, source, items, out, password) { p ->
-                        operation = OperationUi(R.string.compressing, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
-                    }
-                    if (options.test) {
-                        operation = OperationUi(R.string.testing_archive, 0f, name)
-                        app.pliko.core.archive.ArchiveTools.verify(out, name, password, source, items) { p ->
-                            operation = OperationUi(R.string.testing_archive, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+            holding(source) {
+                operation = OperationUi(R.string.compressing, 0f, name)
+                val tmp = java.io.File(context.cacheDir, "compress/" + System.nanoTime() + "/" + name)
+                try {
+                    withContext(Dispatchers.IO) {
+                        tmp.parentFile!!.mkdirs()
+                        val directTarget = isDirectLocal(source, targetDir) && java.io.File(targetDir).canWrite()
+                        val out = if (directTarget) java.io.File(targetDir, name) else tmp
+                        app.pliko.core.archive.ArchiveTools.create(format, source, items, out, password) { p ->
+                            operation = OperationUi(R.string.compressing, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                        }
+                        if (options.test) {
+                            operation = OperationUi(R.string.testing_archive, 0f, name)
+                            app.pliko.core.archive.ArchiveTools.verify(out, name, password, source, items) { p ->
+                                operation = OperationUi(R.string.testing_archive, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                            }
+                        }
+                        if (!directTarget) {
+                            tmp.inputStream().use { input -> source.openOutput(app.pliko.core.fs.PathUtils.join(targetDir, name)).use { input.copyTo(it, 128 * 1024) } }
                         }
                     }
-                    if (!directTarget) {
-                        tmp.inputStream().use { input -> source.openOutput(app.pliko.core.fs.PathUtils.join(targetDir, name)).use { input.copyTo(it, 128 * 1024) } }
+                    if (options.deleteSources) {
+                        val trash = usesTrash(source, items)
+                        val result = deleteItems(source, items, trash)
+                        if (result.failed.isNotEmpty()) toast(R.string.op_failed, result.failed.joinToString { it.first })
+                        else toast(if (trash) R.string.done_compress_trash else R.string.done_compress_deleted, name)
+                    } else {
+                        toast(if (options.test) R.string.done_compress_tested else R.string.done_compress, name)
                     }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: app.pliko.core.archive.ArchiveTools.ArchiveTestException) {
+                    // The broken archive is not kept, and nothing was deleted.
+                    if (isDirectLocal(source, targetDir)) java.io.File(targetDir, name).delete()
+                    toast(R.string.archive_test_failed, e.message ?: "")
+                } catch (e: Exception) {
+                    toast(R.string.op_failed, e.message ?: "")
+                } finally {
+                    tmp.parentFile?.deleteRecursively()
+                    operation = null
+                    onDone()
                 }
-                if (options.deleteSources) {
-                    val trash = usesTrash(source, items)
-                    val result = deleteItems(source, items, trash)
-                    if (result.failed.isNotEmpty()) toast(R.string.op_failed, result.failed.joinToString { it.first })
-                    else toast(if (trash) R.string.done_compress_trash else R.string.done_compress_deleted, name)
-                } else {
-                    toast(if (options.test) R.string.done_compress_tested else R.string.done_compress, name)
-                }
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: app.pliko.core.archive.ArchiveTools.ArchiveTestException) {
-                // The broken archive is not kept, and nothing was deleted.
-                if (isDirectLocal(source, targetDir)) java.io.File(targetDir, name).delete()
-                toast(R.string.archive_test_failed, e.message ?: "")
-            } catch (e: Exception) {
-                toast(R.string.op_failed, e.message ?: "")
-            } finally {
-                tmp.parentFile?.deleteRecursively()
-                operation = null
-                onDone()
             }
         }
     }
@@ -498,52 +520,54 @@ class BrowserController(
         onDone: () -> Unit,
     ) {
         job = opScope.launch(Dispatchers.Main.immediate) {
-            operation = OperationUi(R.string.converting, 0f, items.firstOrNull()?.name ?: "")
-            val work = java.io.File(context.cacheDir, "convert/" + System.nanoTime())
-            try {
-                val result = withContext(Dispatchers.IO) {
-                    work.mkdirs()
-                    val directOut = isDirectLocal(source, targetDir) && java.io.File(targetDir).canWrite()
-                    val outDir = if (directOut) java.io.File(targetDir) else java.io.File(work, "out").apply { mkdirs() }
-                    // Remote files are converted from a local copy.
-                    val inputs = items.mapIndexed { i, e ->
-                        val file = if (isDirectLocal(source, e.path)) java.io.File(e.path) else {
-                            operation = OperationUi(R.string.downloading, i.toFloat() / items.size, e.name)
-                            java.io.File(work, "in$i-" + e.name).also { f -> source.openInput(e.path).use { input -> f.outputStream().use { input.copyTo(it, 128 * 1024) } } }
-                        }
-                        app.pliko.convert.Converter.Input(file, e.name)
-                    }
-                    val r = app.pliko.convert.Converter.run(
-                        context, inputs, target, options, outDir,
-                        taken = { name -> !directOut && source.stat(app.pliko.core.fs.PathUtils.join(targetDir, name)) != null },
-                    ) { name, f -> operation = OperationUi(R.string.converting, f, name) }
-                    if (!directOut) {
-                        fun upload(f: java.io.File, dir: String) {
-                            val path = app.pliko.core.fs.PathUtils.join(dir, f.name)
-                            if (f.isDirectory) {
-                                source.createDirectory(path)
-                                f.listFiles()?.sortedBy { it.name }?.forEach { upload(it, path) }
-                            } else {
-                                f.inputStream().use { input -> source.openOutput(path).use { input.copyTo(it, 128 * 1024) } }
+            holding(source) {
+                operation = OperationUi(R.string.converting, 0f, items.firstOrNull()?.name ?: "")
+                val work = java.io.File(context.cacheDir, "convert/" + System.nanoTime())
+                try {
+                    val result = withContext(Dispatchers.IO) {
+                        work.mkdirs()
+                        val directOut = isDirectLocal(source, targetDir) && java.io.File(targetDir).canWrite()
+                        val outDir = if (directOut) java.io.File(targetDir) else java.io.File(work, "out").apply { mkdirs() }
+                        // Remote files are converted from a local copy.
+                        val inputs = items.mapIndexed { i, e ->
+                            val file = if (isDirectLocal(source, e.path)) java.io.File(e.path) else {
+                                operation = OperationUi(R.string.downloading, i.toFloat() / items.size, e.name)
+                                java.io.File(work, "in$i-" + e.name).also { f -> source.openInput(e.path).use { input -> f.outputStream().use { input.copyTo(it, 128 * 1024) } } }
                             }
+                            app.pliko.convert.Converter.Input(file, e.name)
                         }
-                        r.created.forEach { upload(it, targetDir) }
+                        val r = app.pliko.convert.Converter.run(
+                            context, inputs, target, options, outDir,
+                            taken = { name -> !directOut && source.stat(app.pliko.core.fs.PathUtils.join(targetDir, name)) != null },
+                        ) { name, f -> operation = OperationUi(R.string.converting, f, name) }
+                        if (!directOut) {
+                            fun upload(f: java.io.File, dir: String) {
+                                val path = app.pliko.core.fs.PathUtils.join(dir, f.name)
+                                if (f.isDirectory) {
+                                    source.createDirectory(path)
+                                    f.listFiles()?.sortedBy { it.name }?.forEach { upload(it, path) }
+                                } else {
+                                    f.inputStream().use { input -> source.openOutput(path).use { input.copyTo(it, 128 * 1024) } }
+                                }
+                            }
+                            r.created.forEach { upload(it, targetDir) }
+                        }
+                        r
                     }
-                    r
+                    when {
+                        result.failed.isNotEmpty() -> toast(R.string.convert_failed, result.failed.joinToString { "${it.first}: ${it.second}" })
+                        result.created.size == 1 -> toast(R.string.done_compress, result.created.first().name)
+                        else -> toast(R.string.done_convert_many, result.created.size)
+                    }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    toast(R.string.op_failed, e.message ?: "")
+                } finally {
+                    work.deleteRecursively()
+                    operation = null
+                    onDone()
                 }
-                when {
-                    result.failed.isNotEmpty() -> toast(R.string.convert_failed, result.failed.joinToString { "${it.first}: ${it.second}" })
-                    result.created.size == 1 -> toast(R.string.done_compress, result.created.first().name)
-                    else -> toast(R.string.done_convert_many, result.created.size)
-                }
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                toast(R.string.op_failed, e.message ?: "")
-            } finally {
-                work.deleteRecursively()
-                operation = null
-                onDone()
             }
         }
     }

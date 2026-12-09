@@ -64,8 +64,36 @@ class SourceRegistry(
 
     fun newArchiveId() = "archive:" + UUID.randomUUID()
 
+    private val archiveUsers = HashMap<String, Int>()
+    private val archiveClosePending = HashSet<String>()
+
+    /**
+     * Keeps an opened archive alive while a background operation (extracting, copying out...) reads
+     * from it, even if its screen is closed meanwhile. Pair with [releaseArchive].
+     */
+    fun holdArchive(id: String) {
+        if (!id.startsWith("archive:")) return
+        synchronized(archiveUsers) { archiveUsers[id] = (archiveUsers[id] ?: 0) + 1 }
+    }
+
+    fun releaseArchive(id: String) {
+        if (!id.startsWith("archive:")) return
+        val close = synchronized(archiveUsers) {
+            val left = (archiveUsers[id] ?: 1) - 1
+            if (left > 0) { archiveUsers[id] = left; false } else {
+                archiveUsers.remove(id)
+                archiveClosePending.remove(id)
+            }
+        }
+        if (close) archives.remove(id)?.let { runCatching { it.close() } }
+    }
+
+    /** Closes an archive, or once its last background operation ends when one is still running. */
     fun closeArchive(id: String) {
-        archives.remove(id)?.let { runCatching { it.close() } }
+        val inUse = synchronized(archiveUsers) {
+            ((archiveUsers[id] ?: 0) > 0).also { if (it) archiveClosePending += id }
+        }
+        if (!inUse) archives.remove(id)?.let { runCatching { it.close() } }
     }
 
     fun clientId(provider: CloudProvider): String {
