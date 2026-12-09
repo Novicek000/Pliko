@@ -67,7 +67,9 @@ class V234Test {
         }
         UsbDrives.debugHiddenUuids = setOf(uuid)
         UsbDrives.debugPlugged = 1
-        UsbDrives.debugInitialUri = DocumentsContract.buildDocumentUri(UsbDrives.AUTHORITY, "$uuid:")
+        // The picker refuses the root of an SD card ("Can't use this folder"); on a real USB drive the
+        // root is allowed. A folder on the card stands in for the drive here.
+        UsbDrives.debugInitialUri = DocumentsContract.buildDocumentUri(UsbDrives.AUTHORITY, "$uuid:AAC_Pliko234")
     }
 
     @After
@@ -122,7 +124,7 @@ class V234Test {
 
         // Opens like the internal storage button.
         rule.onAllNodesWithText(v.label).onFirst().performClick()
-        waitFor(what = "folder on drive") { rule.onAllNodesWithText("AAC_Pliko234").fetchSemanticsNodes().isNotEmpty() }
+        waitFor(what = "file on drive") { rule.onAllNodesWithText("hello.txt").fetchSemanticsNodes().isNotEmpty() }
         TestPrep.screenshot("234-usb-browser")
     }
 
@@ -130,25 +132,25 @@ class V234Test {
     fun b_fileOperationsOnHiddenDrive() {
         assumeTrue("access granted in a_", UsbDrives.grantedTrees(context).containsKey(uuid))
         val src = container.sources.get(UsbDrives.sourceId(uuid)) as SafFileSource
-        assertTrue(src.list("/").any { it.name == "AAC_Pliko234" && it.isDirectory })
-        assertEquals("Pliko 2.3.4", src.openInput("/AAC_Pliko234/hello.txt").use { it.readBytes().decodeToString() })
-        assertEquals("o 2.3.4", src.openInput("/AAC_Pliko234/hello.txt", 5).use { it.readBytes().decodeToString() })
+        assertTrue(src.list("/").any { it.name == "hello.txt" && !it.isDirectory })
+        assertEquals("Pliko 2.3.4", src.openInput("/hello.txt").use { it.readBytes().decodeToString() })
+        assertEquals("o 2.3.4", src.openInput("/hello.txt", 5).use { it.readBytes().decodeToString() })
 
         File(dir, "sub").deleteRecursively()
         File(dir, "moved.txt").delete()
-        src.createDirectory("/AAC_Pliko234/sub")
-        src.openOutput("/AAC_Pliko234/sub/a.txt").use { it.write("abc".toByteArray()) }
+        src.createDirectory("/sub")
+        src.openOutput("/sub/a.txt").use { it.write("abc".toByteArray()) }
         assertEquals("abc", File(dir, "sub/a.txt").readText())
-        src.openOutput("/AAC_Pliko234/sub/a.txt").use { it.write("x".toByteArray()) }
+        src.openOutput("/sub/a.txt").use { it.write("x".toByteArray()) }
         assertEquals("overwrite truncates", "x", File(dir, "sub/a.txt").readText())
-        assertEquals(1L, src.stat("/AAC_Pliko234/sub/a.txt")!!.size)
+        assertEquals(1L, src.stat("/sub/a.txt")!!.size)
 
-        val renamed = src.rename("/AAC_Pliko234/sub/a.txt", "b.txt")
-        assertEquals("/AAC_Pliko234/sub/b.txt", renamed.path)
-        assertTrue(src.moveWithin("/AAC_Pliko234/sub/b.txt", "/AAC_Pliko234", "moved.txt"))
+        val renamed = src.rename("/sub/a.txt", "b.txt")
+        assertEquals("/sub/b.txt", renamed.path)
+        assertTrue(src.moveWithin("/sub/b.txt", "/", "moved.txt"))
         assertTrue(File(dir, "moved.txt").isFile)
-        src.delete("/AAC_Pliko234/moved.txt")
-        src.delete("/AAC_Pliko234/sub")
+        src.delete("/moved.txt")
+        src.delete("/sub")
         assertTrue(!File(dir, "moved.txt").exists() && !File(dir, "sub").exists())
         assertNotNull(src.space(probe = false))
     }
