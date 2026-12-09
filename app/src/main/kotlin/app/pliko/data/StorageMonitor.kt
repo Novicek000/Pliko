@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.storage.StorageManager
 import android.os.storage.StorageVolume
@@ -49,6 +50,17 @@ class StorageMonitor(private val context: Context, private val repo: StorageRepo
                 override fun onReceive(c: Context, intent: Intent) = refresh(delayMs = 300)
             }, filter, ContextCompat.RECEIVER_EXPORTED)
         }
+        // USB drives that Android hides from apps send no media broadcasts to us: watch the USB port
+        // itself, and look again a few times while the drive is being mounted.
+        runCatching {
+            val usb = IntentFilter().apply {
+                addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
+                addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+            }
+            ContextCompat.registerReceiver(context, object : BroadcastReceiver() {
+                override fun onReceive(c: Context, intent: Intent) = refreshSoon()
+            }, usb, ContextCompat.RECEIVER_EXPORTED)
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             runCatching {
                 context.getSystemService(StorageManager::class.java).registerStorageVolumeCallback(
@@ -62,6 +74,19 @@ class StorageMonitor(private val context: Context, private val repo: StorageRepo
         refresh()
     }
 
+    private var settle: Job? = null
+
+    /** Refreshes now and again while a newly attached drive is still being mounted. */
+    fun refreshSoon() {
+        settle?.cancel()
+        settle = scope.launch {
+            for (wait in listOf(500L, 1500L, 3000L, 5000L)) {
+                delay(wait)
+                refresh()
+            }
+        }
+    }
+
     /** Re-reads the volumes (debounced: several broadcasts arrive for one change). */
     fun refresh(delayMs: Long = 0) {
         pending?.cancel()
@@ -71,7 +96,7 @@ class StorageMonitor(private val context: Context, private val repo: StorageRepo
             val now = runCatching { repo.volumes(includeUnmounted = true) }.getOrDefault(before)
             _volumes.value = now
             if (before.isNotEmpty()) {
-                now.filter { v -> v.isRemovable && before.none { it.key == v.key && it.state == v.state } && v.mounted }
+                now.filter { v -> v.isRemovable && before.none { it.key == v.key && it.state == v.state && it.needsAccess == v.needsAccess } && (v.mounted || v.needsAccess) }
                     .forEach { _attached.tryEmit(it.label) }
             }
         }

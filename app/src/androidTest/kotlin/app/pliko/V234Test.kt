@@ -1,0 +1,155 @@
+package app.pliko
+
+import android.content.Intent
+import android.os.SystemClock
+import android.provider.DocumentsContract
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
+import app.pliko.core.storage.VolumeTools
+import app.pliko.storage.SafFileSource
+import app.pliko.storage.UsbDrives
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.BeforeClass
+import org.junit.FixMethodOrder
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.MethodSorters
+import java.io.File
+import java.util.regex.Pattern
+
+/**
+ * Pliko 2.3.4: USB drives that Android hides from apps (Pixel, Android 17). The emulator's SD card
+ * plays the hidden drive: it is left out of the visible volumes and reached through the system picker.
+ */
+@RunWith(AndroidJUnit4::class)
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+class V234Test {
+    companion object {
+        @JvmStatic
+        @BeforeClass
+        fun prepare() {
+            TestPrep.shell("appops set ${InstrumentationRegistry.getInstrumentation().targetContext.packageName} MANAGE_EXTERNAL_STORAGE allow")
+            TestPrep.skipStartup()
+        }
+    }
+
+    @get:Rule
+    val rule = createAndroidComposeRule<MainActivity>()
+
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
+    private val container get() = TestPrep.container
+    private lateinit var uuid: String
+    private val root get() = File("/storage/$uuid")
+    private val dir get() = File(root, "AAC_Pliko234")
+
+    @Before
+    fun hideCard() {
+        val vol = VolumeTools.parseVolumes(TestPrep.shell("sm list-volumes public")).firstOrNull { it.mounted && it.uuid != null }
+        assumeTrue("mounted SD card", vol != null)
+        uuid = vol!!.uuid!!
+        if (!dir.isDirectory) {
+            dir.mkdirs()
+            File(dir, "hello.txt").writeText("Pliko 2.3.4")
+        }
+        UsbDrives.debugHiddenUuids = setOf(uuid)
+        UsbDrives.debugPlugged = 1
+        UsbDrives.debugInitialUri = DocumentsContract.buildDocumentUri(UsbDrives.AUTHORITY, "$uuid:")
+    }
+
+    @After
+    fun reset() {
+        UsbDrives.debugHiddenUuids = emptySet()
+        UsbDrives.debugPlugged = null
+        UsbDrives.debugInitialUri = null
+        container.storageMonitor.refresh()
+    }
+
+    private fun waitFor(timeout: Long = 20_000, what: String, cond: () -> Boolean) {
+        val end = SystemClock.uptimeMillis() + timeout
+        while (SystemClock.uptimeMillis() < end) {
+            if (cond()) return
+            SystemClock.sleep(300)
+        }
+        TestPrep.screenshot("234-fail-" + what.replace(' ', '-'))
+        throw AssertionError("Timed out: $what")
+    }
+
+    private fun usbVolume() = container.storageMonitor.volumes.value.firstOrNull { it.sourceId == UsbDrives.sourceId(uuid) }
+
+    @Test
+    fun a_hiddenDriveAsksForAccessThenAppearsLikeInternalStorage() {
+        // Start without access, as on a phone where the drive was never granted.
+        context.contentResolver.persistedUriPermissions.forEach {
+            runCatching { context.contentResolver.releasePersistableUriPermission(it.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
+        }
+        container.storageMonitor.refresh()
+        waitFor(what = "access card") { rule.onAllNodesWithTag("usb_access_card").fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(container.storageMonitor.volumes.value.none { it.uuid == uuid })
+        TestPrep.screenshot("234-usb-access")
+
+        rule.onAllNodesWithTag("usb_access_card").onFirst().performClick()
+        val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val use = device.wait(Until.findObject(By.res(Pattern.compile(".*:id/action_menu_select"))), 20_000)
+            ?: device.wait(Until.findObject(By.text(Pattern.compile("(?i)(use this folder|użyj tego folderu)"))), 5_000)
+        TestPrep.screenshot("234-picker")
+        assertNotNull("'Use this folder' in the system picker", use)
+        use.click()
+        val allow = device.wait(Until.findObject(By.res("android:id/button1")), 10_000)
+        assertNotNull("'Allow' in the system picker", allow)
+        allow.click()
+
+        waitFor(what = "usb volume") { usbVolume() != null }
+        val v = usbVolume()!!
+        assertTrue("drive size measured: ${v.totalBytes}", v.totalBytes > 0)
+        assertTrue(v.isUsb && v.mounted && !v.needsAccess)
+        waitFor(what = "access card gone") { rule.onAllNodesWithTag("usb_access_card").fetchSemanticsNodes().isEmpty() }
+        rule.waitForIdle()
+        TestPrep.screenshot("234-usb-drive")
+
+        // Opens like the internal storage button.
+        rule.onAllNodesWithText(v.label).onFirst().performClick()
+        waitFor(what = "folder on drive") { rule.onAllNodesWithText("AAC_Pliko234").fetchSemanticsNodes().isNotEmpty() }
+        TestPrep.screenshot("234-usb-browser")
+    }
+
+    @Test
+    fun b_fileOperationsOnHiddenDrive() {
+        assumeTrue("access granted in a_", UsbDrives.grantedTrees(context).containsKey(uuid))
+        val src = container.sources.get(UsbDrives.sourceId(uuid)) as SafFileSource
+        assertTrue(src.list("/").any { it.name == "AAC_Pliko234" && it.isDirectory })
+        assertEquals("Pliko 2.3.4", src.openInput("/AAC_Pliko234/hello.txt").use { it.readBytes().decodeToString() })
+        assertEquals("o 2.3.4", src.openInput("/AAC_Pliko234/hello.txt", 5).use { it.readBytes().decodeToString() })
+
+        File(dir, "sub").deleteRecursively()
+        File(dir, "moved.txt").delete()
+        src.createDirectory("/AAC_Pliko234/sub")
+        src.openOutput("/AAC_Pliko234/sub/a.txt").use { it.write("abc".toByteArray()) }
+        assertEquals("abc", File(dir, "sub/a.txt").readText())
+        src.openOutput("/AAC_Pliko234/sub/a.txt").use { it.write("x".toByteArray()) }
+        assertEquals("overwrite truncates", "x", File(dir, "sub/a.txt").readText())
+        assertEquals(1L, src.stat("/AAC_Pliko234/sub/a.txt")!!.size)
+
+        val renamed = src.rename("/AAC_Pliko234/sub/a.txt", "b.txt")
+        assertEquals("/AAC_Pliko234/sub/b.txt", renamed.path)
+        assertTrue(src.moveWithin("/AAC_Pliko234/sub/b.txt", "/AAC_Pliko234", "moved.txt"))
+        assertTrue(File(dir, "moved.txt").isFile)
+        src.delete("/AAC_Pliko234/moved.txt")
+        src.delete("/AAC_Pliko234/sub")
+        assertTrue(!File(dir, "moved.txt").exists() && !File(dir, "sub").exists())
+        assertNotNull(src.space(probe = false))
+    }
+}

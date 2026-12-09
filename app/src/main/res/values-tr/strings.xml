@@ -471,6 +471,10 @@
     <string name="cache_auto_desc">Eski geçici dosyalar, telefon şarj olurken ve kullanılmıyorken haftada bir kendiliğinden silinir</string>
     <string name="cache_cleared">%1$s boşaltıldı</string>
     <string name="usb_drive">USB sürücü</string>
+    <string name="usb_access_title">Pliko\'nun USB belleğe erişmesi gerekiyor</string>
+    <string name="usb_access_hint">Android USB bellekleri uygulamalardan gizler. Dokunun, sistem penceresinde belleği seçin ve “Bu klasörü kullan”a dokunun. Her bellek için yalnızca bir kez gerekir.</string>
+    <string name="usb_access_button">Erişime izin ver</string>
+    <string name="usb_access_wrong">Bu bir USB bellek değil. Belleği sistem penceresinin solundaki listeden seçin.</string>
     <string name="volume_manage">Depolama birimini yönet</string>
     <string name="volume_unreadable">Okunamıyor: desteklenmeyen biçim veya hasarlı birim</string>
     <string name="volume_format">Biçimlendir</string>

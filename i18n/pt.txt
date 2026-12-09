@@ -466,6 +466,10 @@ cache_clear|Limpar cache
 cache_auto_desc|Arquivos temporários antigos são excluídos sozinhos uma vez por semana, quando o celular está carregando e sem uso
 cache_cleared|%1$s liberados
 usb_drive|Unidade USB
+usb_access_title|O Pliko precisa de acesso ao pendrive
+usb_access_hint|O Android oculta pendrives dos apps. Toque, escolha o pendrive na janela do sistema e toque em “Usar esta pasta”. Só uma vez por pendrive.
+usb_access_button|Permitir acesso
+usb_access_wrong|Isso não é um pendrive. Escolha o pendrive na lista à esquerda da janela do sistema.
 volume_manage|Gerenciar mídia
 volume_unreadable|Não é possível ler: formato incompatível ou mídia danificada
 volume_format|Formatar

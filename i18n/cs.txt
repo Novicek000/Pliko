@@ -468,6 +468,10 @@ cache_clear|Vymazat mezipaměť
 cache_auto_desc|Staré dočasné soubory se mažou samy jednou týdně, když se telefon nabíjí a nepoužívá
 cache_cleared|Uvolněno %1$s
 usb_drive|Disk USB
+usb_access_title|Pliko potřebuje přístup k flash disku
+usb_access_hint|Android skrývá USB disky před aplikacemi. Klepněte, vyberte disk v systémovém okně a klepněte na „Použít tuto složku“. Stačí jednou pro každý disk.
+usb_access_button|Povolit přístup
+usb_access_wrong|To není USB disk. Vyberte disk ze seznamu vlevo v systémovém okně.
 volume_manage|Spravovat médium
 volume_unreadable|Nelze číst: nepodporovaný formát nebo poškozené médium
 volume_format|Formátovat

@@ -462,6 +462,10 @@ cache_clear|キャッシュを消去
 cache_auto_desc|古い一時ファイルは、スマホが充電中で使われていないときに週 1 回自動で削除されます
 cache_cleared|%1$s 解放しました
 usb_drive|USB ドライブ
+usb_access_title|Pliko に USB メモリへのアクセスが必要です
+usb_access_hint|Android は USB メモリをアプリから隠します。タップしてシステム画面で USB メモリを選び、「このフォルダを使用」をタップしてください。USB メモリごとに 1 回だけ必要です。
+usb_access_button|アクセスを許可
+usb_access_wrong|これは USB メモリではありません。システム画面の左側のリストから USB メモリを選んでください。
 volume_manage|メディアを管理
 volume_unreadable|読み取れません：未対応の形式か、メディアが破損しています
 volume_format|フォーマット

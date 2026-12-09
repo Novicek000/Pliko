@@ -473,6 +473,10 @@
     <string name="cache_auto_desc">I vecchi file temporanei vengono eliminati da soli una volta a settimana, quando il telefono è in carica e non viene usato</string>
     <string name="cache_cleared">Liberati %1$s</string>
     <string name="usb_drive">Unità USB</string>
+    <string name="usb_access_title">Pliko ha bisogno di accedere alla chiavetta USB</string>
+    <string name="usb_access_hint">Android nasconde le chiavette USB alle app. Tocca, scegli la chiavetta nella finestra di sistema e tocca «Usa questa cartella». Serve una sola volta per chiavetta.</string>
+    <string name="usb_access_button">Consenti accesso</string>
+    <string name="usb_access_wrong">Questa non è una chiavetta USB. Scegli la chiavetta dall\'elenco a sinistra della finestra di sistema.</string>
     <string name="volume_manage">Gestisci supporto</string>
     <string name="volume_unreadable">Impossibile leggere: formato non supportato o supporto danneggiato</string>
     <string name="volume_format">Formatta</string>

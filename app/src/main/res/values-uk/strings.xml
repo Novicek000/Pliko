@@ -475,6 +475,10 @@
     <string name="cache_auto_desc">Старі тимчасові файли видаляються самі раз на тиждень, коли телефон заряджається й не використовується</string>
     <string name="cache_cleared">Звільнено %1$s</string>
     <string name="usb_drive">USB-диск</string>
+    <string name="usb_access_title">Pliko потрібен доступ до флешки</string>
+    <string name="usb_access_hint">Android приховує USB-накопичувачі від застосунків. Торкніться, виберіть флешку в системному вікні й торкніться «Використати цю папку». Потрібно лише раз для кожної флешки.</string>
+    <string name="usb_access_button">Дозволити доступ</string>
+    <string name="usb_access_wrong">Це не флешка. Виберіть флешку зі списку ліворуч у системному вікні.</string>
     <string name="volume_manage">Керувати носієм</string>
     <string name="volume_unreadable">Не вдається прочитати: непідтримуваний формат або пошкоджений носій</string>
     <string name="volume_format">Форматувати</string>

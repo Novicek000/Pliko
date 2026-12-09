@@ -464,6 +464,10 @@ cache_clear|Clear cache
 cache_auto_desc|Old temporary files are removed automatically once a week while the phone is charging and not in use
 cache_cleared|Freed %1$s
 usb_drive|USB drive
+usb_access_title|Pliko needs access to the USB drive
+usb_access_hint|Android hides USB drives from apps. Tap, choose the drive in the system window and tap “Use this folder”. Needed only once per drive.
+usb_access_button|Allow access
+usb_access_wrong|That isn't a USB drive. Choose the drive from the list on the left of the system window.
 volume_manage|Manage storage
 volume_unreadable|Cannot read: unsupported format or damaged media
 volume_format|Format

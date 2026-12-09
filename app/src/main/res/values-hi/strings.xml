@@ -471,6 +471,10 @@
     <string name="cache_auto_desc">फ़ोन चार्ज हो रहा हो और इस्तेमाल न हो रहा हो, तब पुरानी अस्थायी फ़ाइलें हफ़्ते में एक बार अपने-आप मिट जाती हैं</string>
     <string name="cache_cleared">%1$s खाली किया गया</string>
     <string name="usb_drive">USB ड्राइव</string>
+    <string name="usb_access_title">Pliko को USB ड्राइव तक पहुँच चाहिए</string>
+    <string name="usb_access_hint">Android ऐप्स से USB ड्राइव छिपाता है। टैप करें, सिस्टम विंडो में ड्राइव चुनें और “इस फ़ोल्डर का उपयोग करें” पर टैप करें। हर ड्राइव के लिए सिर्फ़ एक बार।</string>
+    <string name="usb_access_button">पहुँच की अनुमति दें</string>
+    <string name="usb_access_wrong">यह USB ड्राइव नहीं है। सिस्टम विंडो की बाईं सूची से ड्राइव चुनें।</string>
     <string name="volume_manage">स्टोरेज मैनेज करें</string>
     <string name="volume_unreadable">पढ़ा नहीं जा सकता: फ़ॉर्मैट काम नहीं करता या स्टोरेज खराब है</string>
     <string name="volume_format">फ़ॉर्मैट करें</string>

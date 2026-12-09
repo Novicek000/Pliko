@@ -464,6 +464,10 @@ cache_clear|Önbelleği temizle
 cache_auto_desc|Eski geçici dosyalar, telefon şarj olurken ve kullanılmıyorken haftada bir kendiliğinden silinir
 cache_cleared|%1$s boşaltıldı
 usb_drive|USB sürücü
+usb_access_title|Pliko'nun USB belleğe erişmesi gerekiyor
+usb_access_hint|Android USB bellekleri uygulamalardan gizler. Dokunun, sistem penceresinde belleği seçin ve “Bu klasörü kullan”a dokunun. Her bellek için yalnızca bir kez gerekir.
+usb_access_button|Erişime izin ver
+usb_access_wrong|Bu bir USB bellek değil. Belleği sistem penceresinin solundaki listeden seçin.
 volume_manage|Depolama birimini yönet
 volume_unreadable|Okunamıyor: desteklenmeyen biçim veya hasarlı birim
 volume_format|Biçimlendir

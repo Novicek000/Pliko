@@ -472,6 +472,10 @@
     <string name="cache_auto_desc">Old temporary files are removed automatically once a week while the phone is charging and not in use</string>
     <string name="cache_cleared">Freed %1$s</string>
     <string name="usb_drive">USB drive</string>
+    <string name="usb_access_title">Pliko needs access to the USB drive</string>
+    <string name="usb_access_hint">Android hides USB drives from apps. Tap, choose the drive in the system window and tap “Use this folder”. Needed only once per drive.</string>
+    <string name="usb_access_button">Allow access</string>
+    <string name="usb_access_wrong">That isn\'t a USB drive. Choose the drive from the list on the left of the system window.</string>
     <string name="volume_manage">Manage storage</string>
     <string name="volume_unreadable">Cannot read: unsupported format or damaged media</string>
     <string name="volume_format">Format</string>

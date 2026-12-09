@@ -473,6 +473,10 @@
     <string name="cache_auto_desc">Los archivos temporales antiguos se eliminan solos una vez por semana mientras el teléfono se carga y no se usa</string>
     <string name="cache_cleared">Se liberaron %1$s</string>
     <string name="usb_drive">Unidad USB</string>
+    <string name="usb_access_title">Pliko necesita acceso a la memoria USB</string>
+    <string name="usb_access_hint">Android oculta las memorias USB a las aplicaciones. Toca, elige la memoria en la ventana del sistema y toca «Usar esta carpeta». Solo una vez por memoria.</string>
+    <string name="usb_access_button">Permitir acceso</string>
+    <string name="usb_access_wrong">Eso no es una memoria USB. Elige la memoria en la lista de la izquierda de la ventana del sistema.</string>
     <string name="volume_manage">Gestionar el medio</string>
     <string name="volume_unreadable">No se puede leer: formato no compatible o medio dañado</string>
     <string name="volume_format">Formatear</string>

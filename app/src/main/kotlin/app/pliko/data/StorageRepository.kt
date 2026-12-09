@@ -5,7 +5,11 @@ import android.os.Environment
 import android.os.StatFs
 import android.os.storage.StorageManager
 import android.os.Build
+import app.pliko.R
+import app.pliko.storage.SafFileSource
+import app.pliko.storage.UsbDrives
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 data class StorageVolumeInfo(
     val label: String,
@@ -17,11 +21,19 @@ data class StorageVolumeInfo(
     /** Environment.MEDIA_* state; removable volumes may be "unmountable" (unsupported format). */
     val state: String = Environment.MEDIA_MOUNTED,
     val uuid: String? = null,
+    /** "local" for volumes with a normal path, "usb:<uuid>" for drives read through the system picker. */
+    val sourceId: String = "local",
+    /** A USB drive is plugged in but hidden from apps: the user has to pick it once in the system picker. */
+    val needsAccess: Boolean = false,
 ) {
-    val mounted: Boolean get() = state == Environment.MEDIA_MOUNTED || state == Environment.MEDIA_MOUNTED_READ_ONLY
+    val mounted: Boolean get() = !needsAccess && (state == Environment.MEDIA_MOUNTED || state == Environment.MEDIA_MOUNTED_READ_ONLY)
     /** A USB drive (OTG) rather than a memory card, guessed from the system's description. */
-    val isUsb: Boolean get() = isRemovable && label.contains("USB", ignoreCase = true)
-    val key: String get() = uuid ?: path.ifEmpty { label }
+    val isUsb: Boolean get() = isRemovable && (needsAccess || sourceId.startsWith(UsbDrives.PREFIX) || label.contains("USB", ignoreCase = true))
+    val key: String get() = if (needsAccess) NEEDS_ACCESS_KEY else uuid ?: path.ifEmpty { label }
+
+    companion object {
+        const val NEEDS_ACCESS_KEY = "usb-needs-access"
+    }
     val usedBytes: Long get() = (totalBytes - freeBytes).coerceAtLeast(0)
     val usedFraction: Float get() = if (totalBytes <= 0) 0f else usedBytes.toFloat() / totalBytes
 }
@@ -29,11 +41,16 @@ data class StorageVolumeInfo(
 class StorageRepository(private val context: Context) {
     val primaryRoot: String get() = Environment.getExternalStorageDirectory().absolutePath
 
+    /**
+     * Storage volumes with a file path. [includeUnmounted] adds unreadable cards/drives and USB drives
+     * that are hidden from apps (path "/" in their own "usb:" source, or a placeholder asking for access).
+     */
     fun volumes(includeUnmounted: Boolean = false): List<StorageVolumeInfo> {
         val sm = context.getSystemService(StorageManager::class.java)
         val result = mutableListOf<StorageVolumeInfo>()
         val volumes = sm?.storageVolumes.orEmpty()
         for (v in volumes) {
+            if (v.uuid != null && v.uuid in UsbDrives.debugHiddenUuids) continue
             if (v.state != Environment.MEDIA_MOUNTED && v.state != Environment.MEDIA_MOUNTED_READ_ONLY) {
                 // A plugged-in card or USB drive Android can't read (e.g. NTFS): show it so it can be formatted.
                 if (includeUnmounted && v.isRemovable && v.state in listOf(Environment.MEDIA_UNMOUNTABLE, Environment.MEDIA_UNMOUNTED, Environment.MEDIA_CHECKING, Environment.MEDIA_NOFS)) {
@@ -63,7 +80,47 @@ class StorageRepository(private val context: Context) {
             val stat = StatFs(dir.absolutePath)
             result.add(0, StorageVolumeInfo("", dir.absolutePath, stat.totalBytes, stat.availableBytes, true, false))
         }
+        if (includeUnmounted) result += hiddenUsbDrives(result)
         return result.sortedByDescending { it.isPrimary }
+    }
+
+    /** Last known size of each hidden drive, so an empty drive is measured (with a temp file) only once. */
+    private val usbSpace = ConcurrentHashMap<String, Pair<Long, Long>>()
+
+    /**
+     * USB drives that Android keeps hidden from apps (see [UsbDrives]): the ones the user already
+     * granted are listed as normal volumes, and a plugged-in drive without access gets a
+     * placeholder that asks for it.
+     */
+    private fun hiddenUsbDrives(visible: List<StorageVolumeInfo>): List<StorageVolumeInfo> {
+        val out = mutableListOf<StorageVolumeInfo>()
+        val known = visible.mapNotNull { it.uuid?.lowercase() }.toSet()
+        for ((uuid, tree) in UsbDrives.grantedTrees(context)) {
+            if (uuid.lowercase() in known) continue
+            val src = SafFileSource(context, uuid, tree)
+            if (!src.available()) continue
+            val space = src.space(probe = uuid !in usbSpace)?.also { usbSpace[uuid] = it } ?: usbSpace[uuid]
+            out += StorageVolumeInfo(
+                label = src.rootName()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.usb_drive),
+                path = "/",
+                totalBytes = space?.first ?: 0,
+                freeBytes = space?.second ?: 0,
+                isPrimary = false,
+                isRemovable = true,
+                uuid = uuid,
+                sourceId = UsbDrives.sourceId(uuid),
+            )
+        }
+        val plugged = UsbDrives.massStorageCount(context)
+        // Visible removable volumes that aren't SD cards are USB drives the system already shows us.
+        val reachable = out.size + visible.count { it.isRemovable && !it.label.contains("SD", ignoreCase = true) }
+        if (plugged > reachable) {
+            out += StorageVolumeInfo(
+                label = context.getString(R.string.usb_drive), path = "", totalBytes = 0, freeBytes = 0,
+                isPrimary = false, isRemovable = true, needsAccess = true,
+            )
+        }
+        return out
     }
 
     fun downloadsPath(): String =

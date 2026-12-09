@@ -475,6 +475,10 @@
     <string name="cache_auto_desc">Stare pliki tymczasowe usuwają się same raz w tygodniu, gdy telefon się ładuje i nie jest używany</string>
     <string name="cache_cleared">Zwolniono %1$s</string>
     <string name="usb_drive">Dysk USB</string>
+    <string name="usb_access_title">Pliko potrzebuje dostępu do pendrive\'a</string>
+    <string name="usb_access_hint">Android ukrywa pendrive\'y przed aplikacjami. Dotknij, wybierz pendrive w oknie systemowym i dotknij „Użyj tego folderu”. Wystarczy raz dla każdego pendrive\'a.</string>
+    <string name="usb_access_button">Zezwól na dostęp</string>
+    <string name="usb_access_wrong">To nie jest pendrive. Wybierz pendrive z listy po lewej stronie okna systemowego.</string>
     <string name="volume_manage">Zarządzaj nośnikiem</string>
     <string name="volume_unreadable">Nie można odczytać: nieobsługiwany format lub uszkodzony nośnik</string>
     <string name="volume_format">Formatuj</string>

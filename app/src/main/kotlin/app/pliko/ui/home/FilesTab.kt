@@ -9,6 +9,11 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.SdCard
 import androidx.compose.material.icons.filled.Usb
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.testTag
+import app.pliko.storage.UsbDrives
+import app.pliko.util.MainToast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -117,6 +122,14 @@ fun FilesTab(
         Category.entries.forEach { counts[it] = container.media.count(it) }
     }
     val deviceLabel = stringResource(R.string.device_storage)
+    // A USB drive hidden from apps: the user picks it once in the system folder picker.
+    val usbAccess = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
+        if (tree == null) return@rememberLauncherForActivityResult
+        if (UsbDrives.accept(context, tree) == null) {
+            MainToast.makeText(context, R.string.usb_access_wrong, Toast.LENGTH_LONG).show()
+        }
+        container.storageMonitor.refresh()
+    }
 
     fun open(b: Screen.Browser) {
         if (picker != null && b.archive == null) picker(app.pliko.ui.Location(b.sourceId, b.rootPath, b.rootLabel, b.startPath))
@@ -140,9 +153,11 @@ fun FilesTab(
                     v.isUsb -> stringResource(R.string.usb_drive)
                     else -> stringResource(R.string.sd_card)
                 }
-                val manage = if (v.isRemovable) ({ navigator.push(Screen.Volume(v.key, label)) }) else null
-                if (v.mounted) {
-                    StorageCard(label, v, onManage = manage) { open(Screen.Browser(v.path, label)) }
+                val manage = if (v.isRemovable && !v.needsAccess) ({ navigator.push(Screen.Volume(v.key, label)) }) else null
+                if (v.needsAccess) {
+                    UsbAccessCard(label) { runCatching { usbAccess.launch(UsbDrives.debugInitialUri) } }
+                } else if (v.mounted) {
+                    StorageCard(label, v, onManage = manage) { open(Screen.Browser(v.path, label, sourceId = v.sourceId)) }
                 } else {
                     UnreadableVolumeCard(label) { manage?.invoke() }
                 }
@@ -279,6 +294,11 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
             }
         }
         Spacer(Modifier.height(if (onManage != null) 22.dp else 36.dp))
+        if (v.totalBytes <= 0) {
+            // Size unknown (USB drive read through the system picker, nothing on it to measure).
+            Text(stringResource(R.string.volume_connected), color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
+            return@Column
+        }
         Row(verticalAlignment = Alignment.Bottom) {
             Text(Format.size(v.usedBytes), color = Pliko.colors.text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
             Text(
@@ -298,6 +318,33 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
             drawStopIndicator = {},
             modifier = Modifier.fillMaxWidth().height(8.dp),
         )
+    }
+}
+
+/** A plugged-in USB drive that Android hides from apps until the user picks it once in the system picker. */
+@Composable
+private fun UsbAccessCard(label: String, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .padding(horizontal = 16.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(Pliko.colors.card)
+            .clickable(onClick = onClick)
+            .padding(20.dp)
+            .testTag("usb_access_card"),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Usb, null, tint = Pliko.colors.accent, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        }
+        Spacer(Modifier.height(22.dp))
+        Text(stringResource(R.string.usb_access_title), color = Pliko.colors.text, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(R.string.usb_access_hint), color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.height(12.dp))
+        Text(stringResource(R.string.usb_access_button), color = Pliko.colors.accent, style = MaterialTheme.typography.labelLarge)
     }
 }
 

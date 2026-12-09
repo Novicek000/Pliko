@@ -462,6 +462,10 @@ cache_clear|清除缓存
 cache_auto_desc|手机充电且未使用时，每周自动删除一次旧的临时文件
 cache_cleared|已释放 %1$s
 usb_drive|U 盘
+usb_access_title|Pliko 需要访问 U 盘
+usb_access_hint|Android 会对应用隐藏 U 盘。点按后在系统窗口中选择 U 盘，再点按“使用此文件夹”。每个 U 盘只需一次。
+usb_access_button|允许访问
+usb_access_wrong|这不是 U 盘。请从系统窗口左侧的列表中选择 U 盘。
 volume_manage|管理存储设备
 volume_unreadable|无法读取：格式不受支持或存储设备已损坏
 volume_format|格式化

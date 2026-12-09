@@ -462,6 +462,10 @@ cache_clear|Hapus cache
 cache_auto_desc|File sementara lama dihapus otomatis seminggu sekali saat ponsel diisi daya dan tidak digunakan
 cache_cleared|%1$s dikosongkan
 usb_drive|Drive USB
+usb_access_title|Pliko perlu akses ke flashdisk
+usb_access_hint|Android menyembunyikan flashdisk dari aplikasi. Ketuk, pilih flashdisk di jendela sistem, lalu ketuk “Gunakan folder ini”. Cukup sekali untuk setiap flashdisk.
+usb_access_button|Izinkan akses
+usb_access_wrong|Itu bukan flashdisk. Pilih flashdisk dari daftar di kiri jendela sistem.
 volume_manage|Kelola media
 volume_unreadable|Tidak dapat dibaca: format tidak didukung atau media rusak
 volume_format|Format

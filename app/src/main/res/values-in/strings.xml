@@ -469,6 +469,10 @@
     <string name="cache_auto_desc">File sementara lama dihapus otomatis seminggu sekali saat ponsel diisi daya dan tidak digunakan</string>
     <string name="cache_cleared">%1$s dikosongkan</string>
     <string name="usb_drive">Drive USB</string>
+    <string name="usb_access_title">Pliko perlu akses ke flashdisk</string>
+    <string name="usb_access_hint">Android menyembunyikan flashdisk dari aplikasi. Ketuk, pilih flashdisk di jendela sistem, lalu ketuk “Gunakan folder ini”. Cukup sekali untuk setiap flashdisk.</string>
+    <string name="usb_access_button">Izinkan akses</string>
+    <string name="usb_access_wrong">Itu bukan flashdisk. Pilih flashdisk dari daftar di kiri jendela sistem.</string>
     <string name="volume_manage">Kelola media</string>
     <string name="volume_unreadable">Tidak dapat dibaca: format tidak didukung atau media rusak</string>
     <string name="volume_format">Format</string>

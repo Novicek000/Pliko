@@ -471,6 +471,10 @@
     <string name="cache_auto_desc">Oude tijdelijke bestanden worden één keer per week automatisch verwijderd als de telefoon oplaadt en niet in gebruik is</string>
     <string name="cache_cleared">%1$s vrijgemaakt</string>
     <string name="usb_drive">USB-schijf</string>
+    <string name="usb_access_title">Pliko heeft toegang nodig tot de USB-stick</string>
+    <string name="usb_access_hint">Android verbergt USB-sticks voor apps. Tik, kies de stick in het systeemvenster en tik op ‘Deze map gebruiken’. Eén keer per stick nodig.</string>
+    <string name="usb_access_button">Toegang toestaan</string>
+    <string name="usb_access_wrong">Dat is geen USB-stick. Kies de stick in de lijst links in het systeemvenster.</string>
     <string name="volume_manage">Opslagmedium beheren</string>
     <string name="volume_unreadable">Kan niet lezen: niet-ondersteunde indeling of beschadigd medium</string>
     <string name="volume_format">Formatteren</string>

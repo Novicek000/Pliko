@@ -466,6 +466,10 @@ cache_clear|Vider le cache
 cache_auto_desc|Les anciens fichiers temporaires sont supprimés automatiquement une fois par semaine lorsque le téléphone charge et n'est pas utilisé
 cache_cleared|%1$s libérés
 usb_drive|Clé USB
+usb_access_title|Pliko a besoin d'accéder à la clé USB
+usb_access_hint|Android masque les clés USB aux applications. Touchez, choisissez la clé dans la fenêtre système et touchez « Utiliser ce dossier ». Une seule fois par clé.
+usb_access_button|Autoriser l'accès
+usb_access_wrong|Ce n'est pas une clé USB. Choisissez la clé dans la liste à gauche de la fenêtre système.
 volume_manage|Gérer le support
 volume_unreadable|Illisible : format non pris en charge ou support endommagé
 volume_format|Formater

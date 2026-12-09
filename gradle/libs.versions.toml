@@ -13,6 +13,7 @@ junit = "4.13.2"
 coil = "2.7.0"
 testRunner = "1.6.2"
 testExtJunit = "1.2.1"
+uiautomator = "2.3.0"
 commonsNet = "3.11.1"
 smbj = "0.13.0"
 dcerpc = "0.12.13"
@@ -61,6 +62,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 junit = { module = "junit:junit", version.ref = "junit" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "testExtJunit" }
+androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 coil-video = { module = "io.coil-kt:coil-video", version.ref = "coil" }
 

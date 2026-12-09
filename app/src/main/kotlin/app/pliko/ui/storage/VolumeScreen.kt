@@ -158,7 +158,7 @@ fun VolumeScreen(screen: Screen.Volume) {
             CardGroup {
                 if (volume.mounted) {
                     ListRow(
-                        stringResource(R.string.volume_open), { navigator.push(Screen.Browser(volume.path, screen.label)) },
+                        stringResource(R.string.volume_open), { navigator.push(Screen.Browser(volume.path, screen.label, sourceId = volume.sourceId)) },
                         leading = { Icon(Icons.Default.FolderOpen, null, tint = Pliko.colors.accent) }, showDivider = true,
                     )
                     ListRow(

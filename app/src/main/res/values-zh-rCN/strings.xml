@@ -469,6 +469,10 @@
     <string name="cache_auto_desc">手机充电且未使用时，每周自动删除一次旧的临时文件</string>
     <string name="cache_cleared">已释放 %1$s</string>
     <string name="usb_drive">U 盘</string>
+    <string name="usb_access_title">Pliko 需要访问 U 盘</string>
+    <string name="usb_access_hint">Android 会对应用隐藏 U 盘。点按后在系统窗口中选择 U 盘，再点按“使用此文件夹”。每个 U 盘只需一次。</string>
+    <string name="usb_access_button">允许访问</string>
+    <string name="usb_access_wrong">这不是 U 盘。请从系统窗口左侧的列表中选择 U 盘。</string>
     <string name="volume_manage">管理存储设备</string>
     <string name="volume_unreadable">无法读取：格式不受支持或存储设备已损坏</string>
     <string name="volume_format">格式化</string>

@@ -12,6 +12,8 @@ import app.pliko.core.fs.FileSource
 import app.pliko.core.net.NetworkSources
 import app.pliko.core.net.ServerConfig
 import app.pliko.root.RootFileSource
+import app.pliko.storage.SafFileSource
+import app.pliko.storage.UsbDrives
 import okhttp3.OkHttpClient
 import java.io.File
 import java.util.UUID
@@ -45,6 +47,12 @@ class SourceRegistry(
         id.startsWith("cloud:") -> cache.getOrPut(id) {
             val acc = clouds.items.value.firstOrNull { it.sourceId == id } ?: return null
             CloudSources.create(acc, oauthConfig(acc.provider), http, tempDir) { tokens -> clouds.updateTokens(acc.id, tokens) }
+        }
+        id.startsWith(UsbDrives.PREFIX) -> {
+            val uuid = id.removePrefix(UsbDrives.PREFIX)
+            cache[id] ?: UsbDrives.grantedTrees(context)[uuid]?.let { tree ->
+                SafFileSource(context, uuid, tree).also { cache[id] = it }
+            }
         }
         else -> null
     }

@@ -464,6 +464,10 @@ cache_clear|Cache wissen
 cache_auto_desc|Oude tijdelijke bestanden worden één keer per week automatisch verwijderd als de telefoon oplaadt en niet in gebruik is
 cache_cleared|%1$s vrijgemaakt
 usb_drive|USB-schijf
+usb_access_title|Pliko heeft toegang nodig tot de USB-stick
+usb_access_hint|Android verbergt USB-sticks voor apps. Tik, kies de stick in het systeemvenster en tik op ‘Deze map gebruiken’. Eén keer per stick nodig.
+usb_access_button|Toegang toestaan
+usb_access_wrong|Dat is geen USB-stick. Kies de stick in de lijst links in het systeemvenster.
 volume_manage|Opslagmedium beheren
 volume_unreadable|Kan niet lezen: niet-ondersteunde indeling of beschadigd medium
 volume_format|Formatteren

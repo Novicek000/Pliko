@@ -69,7 +69,7 @@ fun LocationsList(onPick: (Location) -> Unit, modifier: Modifier = Modifier, hea
                     ListRow(
                         title = label,
                         subtitle = stringResource(R.string.storage_free, Format.size(v.freeBytes), Format.size(v.totalBytes)),
-                        onClick = { onPick(Location("local", v.path, label)) },
+                        onClick = { onPick(Location(v.sourceId, v.path, label)) },
                         leading = { IconTile(if (v.isPrimary) Icons.Default.PhoneAndroid else if (v.isUsb) Icons.Default.Usb else Icons.Default.SdCard, CategoryColors.system) },
                         showDivider = true,
                     )

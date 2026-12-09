@@ -475,6 +475,10 @@
     <string name="cache_auto_desc">Staré dočasné soubory se mažou samy jednou týdně, když se telefon nabíjí a nepoužívá</string>
     <string name="cache_cleared">Uvolněno %1$s</string>
     <string name="usb_drive">Disk USB</string>
+    <string name="usb_access_title">Pliko potřebuje přístup k flash disku</string>
+    <string name="usb_access_hint">Android skrývá USB disky před aplikacemi. Klepněte, vyberte disk v systémovém okně a klepněte na „Použít tuto složku“. Stačí jednou pro každý disk.</string>
+    <string name="usb_access_button">Povolit přístup</string>
+    <string name="usb_access_wrong">To není USB disk. Vyberte disk ze seznamu vlevo v systémovém okně.</string>
     <string name="volume_manage">Spravovat médium</string>
     <string name="volume_unreadable">Nelze číst: nepodporovaný formát nebo poškozené médium</string>
     <string name="volume_format">Formátovat</string>

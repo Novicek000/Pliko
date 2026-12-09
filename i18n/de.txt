@@ -464,6 +464,10 @@ cache_clear|Cache leeren
 cache_auto_desc|Alte temporäre Dateien werden einmal pro Woche automatisch gelöscht, wenn das Handy lädt und nicht benutzt wird
 cache_cleared|%1$s freigegeben
 usb_drive|USB-Laufwerk
+usb_access_title|Pliko benötigt Zugriff auf das USB-Laufwerk
+usb_access_hint|Android verbirgt USB-Laufwerke vor Apps. Tippen, das Laufwerk im Systemfenster auswählen und auf „Diesen Ordner verwenden“ tippen. Nur einmal pro Laufwerk nötig.
+usb_access_button|Zugriff erlauben
+usb_access_wrong|Das ist kein USB-Laufwerk. Wähle das Laufwerk aus der Liste links im Systemfenster.
 volume_manage|Speichermedium verwalten
 volume_unreadable|Nicht lesbar: nicht unterstütztes Format oder beschädigtes Medium
 volume_format|Formatieren

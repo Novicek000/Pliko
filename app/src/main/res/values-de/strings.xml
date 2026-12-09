@@ -471,6 +471,10 @@
     <string name="cache_auto_desc">Alte temporäre Dateien werden einmal pro Woche automatisch gelöscht, wenn das Handy lädt und nicht benutzt wird</string>
     <string name="cache_cleared">%1$s freigegeben</string>
     <string name="usb_drive">USB-Laufwerk</string>
+    <string name="usb_access_title">Pliko benötigt Zugriff auf das USB-Laufwerk</string>
+    <string name="usb_access_hint">Android verbirgt USB-Laufwerke vor Apps. Tippen, das Laufwerk im Systemfenster auswählen und auf „Diesen Ordner verwenden“ tippen. Nur einmal pro Laufwerk nötig.</string>
+    <string name="usb_access_button">Zugriff erlauben</string>
+    <string name="usb_access_wrong">Das ist kein USB-Laufwerk. Wähle das Laufwerk aus der Liste links im Systemfenster.</string>
     <string name="volume_manage">Speichermedium verwalten</string>
     <string name="volume_unreadable">Nicht lesbar: nicht unterstütztes Format oder beschädigtes Medium</string>
     <string name="volume_format">Formatieren</string>
