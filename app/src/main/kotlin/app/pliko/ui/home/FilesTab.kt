@@ -297,27 +297,27 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
         if (v.totalBytes <= 0) {
             // Size unknown (USB drive read through the system picker, nothing on it to measure).
             Text(stringResource(R.string.volume_connected), color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
-            return@Column
-        }
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(Format.size(v.usedBytes), color = Pliko.colors.text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
-            Text(
-                "  |  " + Format.size(v.totalBytes),
-                color = Pliko.colors.textSecondary,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(bottom = 4.dp),
+        } else {
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(Format.size(v.usedBytes), color = Pliko.colors.text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "  |  " + Format.size(v.totalBytes),
+                    color = Pliko.colors.textSecondary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = 4.dp),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            LinearProgressIndicator(
+                progress = { v.usedFraction },
+                color = Pliko.colors.accent,
+                trackColor = Pliko.colors.divider,
+                strokeCap = StrokeCap.Round,
+                gapSize = 0.dp,
+                drawStopIndicator = {},
+                modifier = Modifier.fillMaxWidth().height(8.dp),
             )
         }
-        Spacer(Modifier.height(10.dp))
-        LinearProgressIndicator(
-            progress = { v.usedFraction },
-            color = Pliko.colors.accent,
-            trackColor = Pliko.colors.divider,
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-            modifier = Modifier.fillMaxWidth().height(8.dp),
-        )
     }
 }
 
