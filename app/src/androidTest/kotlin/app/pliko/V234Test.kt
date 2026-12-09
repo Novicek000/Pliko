@@ -134,7 +134,7 @@ class V234Test {
         val src = container.sources.get(UsbDrives.sourceId(uuid)) as SafFileSource
         assertTrue(src.list("/").any { it.name == "hello.txt" && !it.isDirectory })
         assertEquals("Pliko 2.3.4", src.openInput("/hello.txt").use { it.readBytes().decodeToString() })
-        assertEquals("o 2.3.4", src.openInput("/hello.txt", 5).use { it.readBytes().decodeToString() })
+        assertEquals("o 2.3.4", src.openInput("/hello.txt", 4).use { it.readBytes().decodeToString() })
 
         File(dir, "sub").deleteRecursively()
         File(dir, "moved.txt").delete()
