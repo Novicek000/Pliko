@@ -105,14 +105,22 @@ class V234Test {
 
         rule.onAllNodesWithTag("usb_access_card").onFirst().performClick()
         val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        val use = device.wait(Until.findObject(By.res(Pattern.compile(".*:id/action_menu_select"))), 20_000)
-            ?: device.wait(Until.findObject(By.text(Pattern.compile("(?i)(use this folder|użyj tego folderu)"))), 5_000)
-        TestPrep.screenshot("234-picker")
-        assertNotNull("'Use this folder' in the system picker", use)
-        use.click()
-        val allow = device.wait(Until.findObject(By.res("android:id/button1")), 10_000)
-        assertNotNull("'Allow' in the system picker", allow)
-        allow.click()
+        val useSel = By.res(Pattern.compile(".*:id/action_menu_select")).enabled(true)
+        val allowSel = By.res("android:id/button1")
+        // The picker redraws while it loads: look the buttons up again on each try (no stale objects).
+        val end = SystemClock.uptimeMillis() + 40_000
+        var pickerShot = false
+        while (SystemClock.uptimeMillis() < end && !device.hasObject(allowSel)) {
+            if (device.hasObject(useSel) && !pickerShot) { TestPrep.screenshot("234-picker"); pickerShot = true }
+            runCatching { device.findObject(useSel)?.click() }
+            device.wait(Until.hasObject(allowSel), 2_000)
+        }
+        assertTrue("'Allow' after 'Use this folder' in the system picker", device.hasObject(allowSel))
+        val end2 = SystemClock.uptimeMillis() + 15_000
+        while (SystemClock.uptimeMillis() < end2 && device.hasObject(allowSel)) {
+            runCatching { device.findObject(allowSel)?.click() }
+            device.wait(Until.gone(allowSel), 2_000)
+        }
 
         waitFor(what = "usb volume") { usbVolume() != null }
         val v = usbVolume()!!
