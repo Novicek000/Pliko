@@ -94,32 +94,32 @@ class V235Test {
     private fun waitMode(m: ViewMode) = rule.waitUntil(5_000) { current().viewMode == m }
 
     private fun openPanel() {
-        rule.onNodeWithTag("view_mode_button").performTouchInput { longClick() }
-        rule.waitUntil(5_000) { rule.onAllNodesWithTag("view_size_slider").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performTouchInput { longClick() }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("view_size_slider", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         rule.waitForIdle()
     }
 
     private fun closePanel() {
         androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).pressBack()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTag("view_size_slider").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("view_size_slider", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
     }
 
     @Test
     fun tapTogglesListAndGrid_keepingVariants() {
-        rule.onNodeWithTag("view_mode_button").performClick()
+        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
         waitMode(ViewMode.GRID)
-        rule.onNodeWithTag("view_mode_button").performClick()
+        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
         waitMode(ViewMode.LIST)
         // Choose gallery and compact in the panel: a tap then switches between those two.
         openPanel()
-        rule.onNodeWithTag("view_mode_gallery").performClick()
+        rule.onNodeWithTag("view_mode_gallery", useUnmergedTree = true).performClick()
         waitMode(ViewMode.GALLERY)
-        rule.onNodeWithTag("view_mode_compact").performClick()
+        rule.onNodeWithTag("view_mode_compact", useUnmergedTree = true).performClick()
         waitMode(ViewMode.COMPACT)
         closePanel()
-        rule.onNodeWithTag("view_mode_button").performClick()
+        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
         waitMode(ViewMode.GALLERY)
-        rule.onNodeWithTag("view_mode_button").performClick()
+        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
         waitMode(ViewMode.COMPACT)
     }
 
@@ -131,30 +131,30 @@ class V235Test {
         TestPrep.screenshot("235-02-list")
 
         openPanel()
-        rule.onNodeWithTag("view_mode_compact").performClick()
+        rule.onNodeWithTag("view_mode_compact", useUnmergedTree = true).performClick()
         waitMode(ViewMode.COMPACT)
         closePanel()
         TestPrep.screenshot("235-03-compact")
 
         openPanel()
-        rule.onNodeWithTag("view_mode_grid").performClick()
+        rule.onNodeWithTag("view_mode_grid", useUnmergedTree = true).performClick()
         waitMode(ViewMode.GRID)
         rule.waitForIdle()
         TestPrep.screenshot("235-04-panel-grid")
-        rule.onNodeWithTag("view_size_slider").performTouchInput { swipeLeft() }
+        rule.onNodeWithTag("view_size_slider", useUnmergedTree = true).performTouchInput { swipeLeft() }
         rule.waitUntil(5_000) { current().viewSize(ViewMode.GRID) == 0 }
         closePanel()
         TestPrep.screenshot("235-05-grid-small")
 
         openPanel()
-        rule.onNodeWithTag("view_mode_gallery").performClick()
+        rule.onNodeWithTag("view_mode_gallery", useUnmergedTree = true).performClick()
         waitMode(ViewMode.GALLERY)
         closePanel()
         SystemClock.sleep(800)
         TestPrep.screenshot("235-06-gallery")
 
         openPanel()
-        rule.onNodeWithTag("view_size_slider").performTouchInput { swipeRight() }
+        rule.onNodeWithTag("view_size_slider", useUnmergedTree = true).performTouchInput { swipeRight() }
         rule.waitUntil(5_000) { current().viewSize(ViewMode.GALLERY) == ViewMode.MAX_SIZE }
         closePanel()
         SystemClock.sleep(800)
