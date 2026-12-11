@@ -66,7 +66,8 @@ class V235Test {
     @Before
     fun open() {
         runBlocking {
-            settings.setViewMode(ViewMode.LIST)
+            // Also resets the remembered grid variant (another test leaves it on Gallery).
+            settings.setViewMode(ViewMode.GRID)
             ViewMode.entries.forEach { settings.setViewSize(it, ViewMode.DEFAULT_SIZE) }
             settings.setViewMode(ViewMode.LIST)
             // By name, so folders and the small text file are on screen (size order puts them last).
