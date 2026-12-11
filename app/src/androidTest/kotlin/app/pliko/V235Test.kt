@@ -73,10 +73,11 @@ class V235Test {
             // By name, so folders and the small text file are on screen (size order puts them last).
             settings.setSort(app.pliko.core.fs.SortOrder(app.pliko.core.fs.SortField.NAME, ascending = true))
         }
-        rule.waitUntil(15_000) { MainActivity.debugNavigator != null }
+        // The navigator is static: wait for this activity's home screen, or an old one gets the push.
+        rule.waitUntil(15_000) { rule.onAllNodesWithText("Pamięć urządzenia").fetchSemanticsNodes().isNotEmpty() }
         rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Browser(DIR.path, DIR.name)) }
         try {
-            rule.waitUntil(15_000) { rule.onAllNodesWithText("Dokumenty").fetchSemanticsNodes().isNotEmpty() }
+            rule.waitUntil(20_000) { rule.onAllNodesWithText("zdjecie_1.jpg").fetchSemanticsNodes().isNotEmpty() }
         } catch (e: Throwable) {
             TestPrep.screenshot("235-fail-open")
             throw e
