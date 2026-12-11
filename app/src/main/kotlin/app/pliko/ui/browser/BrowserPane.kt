@@ -8,7 +8,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.ui.platform.testTag
+import app.pliko.core.fs.FileKind
+import app.pliko.core.fs.FileTypes
+import app.pliko.data.ViewMode
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -191,7 +200,8 @@ private fun sortLabel(field: SortField): String = stringResource(
 @Composable
 fun PaneContent(
     pane: PaneState,
-    grid: Boolean,
+    mode: ViewMode,
+    sizeStep: Int,
     onOpen: (FileEntry) -> Unit,
     onActivate: () -> Unit,
     modifier: Modifier = Modifier,
@@ -243,20 +253,22 @@ fun PaneContent(
                 stringResource(if (pane.searchQuery != null && !pane.searchQuery.isNullOrBlank()) R.string.search_no_results else R.string.empty_folder),
                 Modifier.align(Alignment.Center),
             )
-            grid -> {
+            mode.isGrid -> {
+                val gallery = mode == ViewMode.GALLERY
+                val cell = (if (gallery) GALLERY_CELL else GRID_CELL)[sizeStep.coerceIn(0, ViewMode.MAX_SIZE)]
                 val state = rememberLazyGridState()
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(104.dp),
+                    columns = GridCells.Adaptive(cell),
                     state = state,
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = if (gallery) PaddingValues(horizontal = 10.dp, vertical = 6.dp) else PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.fillMaxSize().testTag("files_grid"),
                 ) {
                     items(items, key = { it.path }) { e ->
                         val sel = pane.selection.containsKey(e.path)
-                        GridItem(
-                            e, selecting, sel, { click(e) }, { longClick(e) }.takeUnless { selecting && sel },
-                            Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel),
-                        )
+                        val m = Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel)
+                        val lc = { longClick(e) }.takeUnless { selecting && sel }
+                        if (gallery) GalleryItem(e, selecting, sel, { click(e) }, lc, m)
+                        else GridItem(e, selecting, sel, GRID_ICON[sizeStep.coerceIn(0, ViewMode.MAX_SIZE)], { click(e) }, lc, m)
                     }
                 }
             }
@@ -268,17 +280,134 @@ fun PaneContent(
                     snapshotFlow { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
                         .collect { pane.scrollMemory[key] = it }
                 }
-                LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
+                val step = sizeStep.coerceIn(0, ViewMode.MAX_SIZE)
+                LazyColumn(state = state, modifier = Modifier.fillMaxSize().testTag("files_list"), contentPadding = PaddingValues(bottom = 16.dp)) {
                     items(items, key = { it.path }) { e ->
                         val sel = pane.selection.containsKey(e.path)
-                        ListItemRow(
-                            e, selecting, sel, pane.searchQuery != null, { click(e) }, { longClick(e) }.takeUnless { selecting && sel },
-                            Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel),
-                        )
+                        val m = Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel)
+                        val lc = { longClick(e) }.takeUnless { selecting && sel }
+                        if (mode == ViewMode.COMPACT) CompactItemRow(e, selecting, sel, pane.searchQuery != null, step, { click(e) }, lc, m)
+                        else ListItemRow(e, selecting, sel, pane.searchQuery != null, step, { click(e) }, lc, m)
                     }
                 }
             }
         }
+    }
+}
+
+/** Sizes per slider step (0 = smallest, ViewMode.DEFAULT_SIZE = the look of earlier versions). */
+private val LIST_ICON = listOf(40.dp, 46.dp, 52.dp, 60.dp, 70.dp)
+private val LIST_PAD = listOf(6.dp, 8.dp, 10.dp, 12.dp, 14.dp)
+private val COMPACT_ICON = listOf(22.dp, 26.dp, 30.dp, 36.dp, 42.dp)
+private val COMPACT_PAD = listOf(3.dp, 5.dp, 6.dp, 7.dp, 8.dp)
+private val GRID_CELL = listOf(80.dp, 92.dp, 104.dp, 124.dp, 150.dp)
+private val GRID_ICON = listOf(52.dp, 62.dp, 72.dp, 88.dp, 110.dp)
+private val GALLERY_CELL = listOf(84.dp, 104.dp, 128.dp, 160.dp, 210.dp)
+
+@Composable
+private fun SelectMark(selected: Boolean, modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 24.dp) {
+    val colors = Pliko.colors
+    Icon(
+        if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+        null,
+        tint = if (selected) colors.accent else colors.textSecondary,
+        modifier = modifier.size(size),
+    )
+}
+
+/** One line per item: name on the left, size or item count on the right. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun CompactItemRow(
+    e: FileEntry,
+    selecting: Boolean,
+    selected: Boolean,
+    showPath: Boolean,
+    step: Int,
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val colors = Pliko.colors
+    val icon = COMPACT_ICON[step]
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(if (selected) colors.selection else Color.Transparent)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+    ) {
+        Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = COMPACT_PAD[step], bottom = COMPACT_PAD[step]), verticalAlignment = Alignment.CenterVertically) {
+            FileIcon(e, icon)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    e.name,
+                    color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text,
+                    style = if (step >= 3) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+                if (showPath) Text(e.parentPath ?: "", color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                if (e.isDirectory) (if (e.childCount >= 0) Format.items(context, e.childCount) else "") else Format.size(e.size),
+                color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1,
+            )
+            if (selecting) {
+                Spacer(Modifier.width(8.dp))
+                SelectMark(selected, size = 20.dp)
+            }
+        }
+        HorizontalDivider(Modifier.padding(start = 24.dp + icon + 14.dp, end = 24.dp), color = colors.divider.copy(alpha = colors.divider.alpha * 0.7f))
+    }
+}
+
+/** Square tiles filled by the photo or video thumbnail; other files show their icon on a card. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun GalleryItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val colors = Pliko.colors
+    val kind = FileTypes.kindOf(e)
+    val thumb = kind == FileKind.IMAGE || kind == FileKind.VIDEO
+    Column(
+        modifier
+            .padding(3.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (selected) colors.selection else Color.Transparent)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .padding(3.dp),
+    ) {
+        BoxWithConstraints(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(RoundedCornerShape(12.dp))
+                .background(colors.search)
+                .then(if (selected) Modifier.border(2.dp, colors.accent, RoundedCornerShape(12.dp)) else Modifier),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (thumb) FileIcon(e, maxWidth, thumbCorner = 0.dp)
+            else FileIcon(e, maxWidth * 0.5f)
+            if (kind == FileKind.VIDEO) {
+                Icon(
+                    Icons.Default.PlayCircle, null, tint = Color.White,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(6.dp).size((maxWidth * 0.2f).coerceIn(18.dp, 32.dp)),
+                )
+            }
+            if (selecting) {
+                Box(Modifier.align(Alignment.TopEnd).padding(6.dp).clip(CircleShape).background(colors.card.copy(alpha = 0.85f))) {
+                    SelectMark(selected, size = 22.dp)
+                }
+            }
+        }
+        Text(
+            e.name,
+            color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text,
+            style = MaterialTheme.typography.bodySmall,
+            maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 5.dp, start = 2.dp, end = 2.dp),
+        )
     }
 }
 
@@ -289,20 +418,22 @@ private fun ListItemRow(
     selecting: Boolean,
     selected: Boolean,
     showPath: Boolean,
+    step: Int,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val colors = Pliko.colors
+    val icon = LIST_ICON[step]
     Column(
         modifier
             .fillMaxWidth()
             .background(if (selected) colors.selection else Color.Transparent)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
     ) {
-        Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            FileIcon(e, 52.dp)
+        Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = LIST_PAD[step], bottom = LIST_PAD[step]), verticalAlignment = Alignment.CenterVertically) {
+            FileIcon(e, icon)
             Spacer(Modifier.width(20.dp))
             Column(Modifier.weight(1f)) {
                 Text(e.name, color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -320,13 +451,13 @@ private fun ListItemRow(
                 )
             }
         }
-        HorizontalDivider(Modifier.padding(start = 96.dp, end = 24.dp), color = colors.divider)
+        HorizontalDivider(Modifier.padding(start = 24.dp + icon + 20.dp, end = 24.dp), color = colors.divider)
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
+private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, iconSize: androidx.compose.ui.unit.Dp, onClick: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val colors = Pliko.colors
     Column(
@@ -340,7 +471,7 @@ private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, onClic
         verticalArrangement = Arrangement.Top,
     ) {
         Box {
-            FileIcon(e, 72.dp)
+            FileIcon(e, iconSize)
             if (selecting) {
                 Icon(
                     if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,

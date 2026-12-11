@@ -52,6 +52,13 @@
     <string name="menu_close_split">Fechar tela dividida</string>
     <string name="grid_view">Visualização em grade</string>
     <string name="list_view">Visualização em lista</string>
+    <string name="view_mode_list">Lista</string>
+    <string name="view_mode_compact">Compacta</string>
+    <string name="view_mode_grid">Grade</string>
+    <string name="view_mode_gallery">Galeria</string>
+    <string name="view_options">Opções de visualização</string>
+    <string name="view_layout">Layout</string>
+    <string name="view_item_size">Tamanho dos itens</string>
     <string name="selected_count">%1$d selecionados</string>
     <string name="select_items">Selecionar itens</string>
     <string name="select_all">Selecionar tudo</string>

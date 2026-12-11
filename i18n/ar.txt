@@ -49,6 +49,13 @@ menu_split_view|عرض مقسّم
 menu_close_split|إغلاق العرض المقسّم
 grid_view|عرض شبكي
 list_view|عرض قائمة
+view_mode_list|قائمة
+view_mode_compact|مضغوط
+view_mode_grid|شبكة
+view_mode_gallery|معرض
+view_options|خيارات العرض
+view_layout|التخطيط
+view_item_size|حجم العناصر
 selected_count|تم تحديد %1$d
 select_items|تحديد العناصر
 select_all|تحديد الكل

@@ -52,6 +52,13 @@
     <string name="menu_close_split">Zavřít rozdělené zobrazení</string>
     <string name="grid_view">Mřížka</string>
     <string name="list_view">Seznam</string>
+    <string name="view_mode_list">Seznam</string>
+    <string name="view_mode_compact">Kompaktní</string>
+    <string name="view_mode_grid">Mřížka</string>
+    <string name="view_mode_gallery">Galerie</string>
+    <string name="view_options">Možnosti zobrazení</string>
+    <string name="view_layout">Rozložení</string>
+    <string name="view_item_size">Velikost položek</string>
     <string name="selected_count">Vybráno: %1$d</string>
     <string name="select_items">Vybrat položky</string>
     <string name="select_all">Vybrat vše</string>

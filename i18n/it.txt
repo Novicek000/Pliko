@@ -49,6 +49,13 @@ menu_split_view|Vista divisa
 menu_close_split|Chiudi vista divisa
 grid_view|Vista a griglia
 list_view|Vista a elenco
+view_mode_list|Elenco
+view_mode_compact|Compatto
+view_mode_grid|Griglia
+view_mode_gallery|Galleria
+view_options|Opzioni di visualizzazione
+view_layout|Layout
+view_item_size|Dimensione elementi
 selected_count|%1$d selezionati
 select_items|Seleziona elementi
 select_all|Seleziona tutto

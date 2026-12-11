@@ -52,6 +52,13 @@
     <string name="menu_close_split">Закрити розділений екран</string>
     <string name="grid_view">Сітка</string>
     <string name="list_view">Список</string>
+    <string name="view_mode_list">Список</string>
+    <string name="view_mode_compact">Компактно</string>
+    <string name="view_mode_grid">Сітка</string>
+    <string name="view_mode_gallery">Галерея</string>
+    <string name="view_options">Параметри перегляду</string>
+    <string name="view_layout">Макет</string>
+    <string name="view_item_size">Розмір елементів</string>
     <string name="selected_count">Вибрано: %1$d</string>
     <string name="select_items">Вибрати елементи</string>
     <string name="select_all">Вибрати все</string>

@@ -52,6 +52,13 @@
     <string name="menu_close_split">Chiudi vista divisa</string>
     <string name="grid_view">Vista a griglia</string>
     <string name="list_view">Vista a elenco</string>
+    <string name="view_mode_list">Elenco</string>
+    <string name="view_mode_compact">Compatto</string>
+    <string name="view_mode_grid">Griglia</string>
+    <string name="view_mode_gallery">Galleria</string>
+    <string name="view_options">Opzioni di visualizzazione</string>
+    <string name="view_layout">Layout</string>
+    <string name="view_item_size">Dimensione elementi</string>
     <string name="selected_count">%1$d selezionati</string>
     <string name="select_items">Seleziona elementi</string>
     <string name="select_all">Seleziona tutto</string>

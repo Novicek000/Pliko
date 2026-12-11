@@ -52,6 +52,13 @@
     <string name="menu_close_split">Gesplitste weergave sluiten</string>
     <string name="grid_view">Rasterweergave</string>
     <string name="list_view">Lijstweergave</string>
+    <string name="view_mode_list">Lijst</string>
+    <string name="view_mode_compact">Compact</string>
+    <string name="view_mode_grid">Raster</string>
+    <string name="view_mode_gallery">Galerij</string>
+    <string name="view_options">Weergaveopties</string>
+    <string name="view_layout">Indeling</string>
+    <string name="view_item_size">Itemgrootte</string>
     <string name="selected_count">%1$d geselecteerd</string>
     <string name="select_items">Items selecteren</string>
     <string name="select_all">Alles selecteren</string>

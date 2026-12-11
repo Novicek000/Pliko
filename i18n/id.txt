@@ -49,6 +49,13 @@ menu_split_view|Tampilan terpisah
 menu_close_split|Tutup tampilan terpisah
 grid_view|Tampilan petak
 list_view|Tampilan daftar
+view_mode_list|Daftar
+view_mode_compact|Ringkas
+view_mode_grid|Kisi
+view_mode_gallery|Galeri
+view_options|Opsi tampilan
+view_layout|Tata letak
+view_item_size|Ukuran item
 selected_count|%1$d dipilih
 select_items|Pilih item
 select_all|Pilih semua

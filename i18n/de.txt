@@ -49,6 +49,13 @@ menu_split_view|Geteilte Ansicht
 menu_close_split|Geteilte Ansicht schließen
 grid_view|Rasteransicht
 list_view|Listenansicht
+view_mode_list|Liste
+view_mode_compact|Kompakt
+view_mode_grid|Raster
+view_mode_gallery|Galerie
+view_options|Ansichtsoptionen
+view_layout|Layout
+view_item_size|Elementgröße
 selected_count|%1$d ausgewählt
 select_items|Elemente auswählen
 select_all|Alle auswählen

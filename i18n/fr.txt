@@ -49,6 +49,13 @@ menu_split_view|Vue partagée
 menu_close_split|Fermer la vue partagée
 grid_view|Vue grille
 list_view|Vue liste
+view_mode_list|Liste
+view_mode_compact|Compacte
+view_mode_grid|Grille
+view_mode_gallery|Galerie
+view_options|Options d'affichage
+view_layout|Disposition
+view_item_size|Taille des éléments
 selected_count|%1$d sélectionné(s)
 select_items|Sélectionner des éléments
 select_all|Tout sélectionner

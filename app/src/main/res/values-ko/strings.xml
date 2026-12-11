@@ -52,6 +52,13 @@
     <string name="menu_close_split">분할 화면 닫기</string>
     <string name="grid_view">그리드 보기</string>
     <string name="list_view">목록 보기</string>
+    <string name="view_mode_list">목록</string>
+    <string name="view_mode_compact">간단히</string>
+    <string name="view_mode_grid">격자</string>
+    <string name="view_mode_gallery">갤러리</string>
+    <string name="view_options">보기 옵션</string>
+    <string name="view_layout">레이아웃</string>
+    <string name="view_item_size">항목 크기</string>
     <string name="selected_count">%1$d개 선택됨</string>
     <string name="select_items">항목 선택</string>
     <string name="select_all">모두 선택</string>

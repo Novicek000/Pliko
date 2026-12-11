@@ -384,13 +384,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                         Icon(Icons.Default.Unarchive, stringResource(R.string.extract_all), tint = Pliko.colors.text)
                     }
                 }
-                IconButton(onClick = { scope.launch { container.settings.setGrid(!settings.gridView) } }) {
-                    Icon(
-                        if (settings.gridView) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
-                        stringResource(if (settings.gridView) R.string.list_view else R.string.grid_view),
-                        tint = Pliko.colors.text,
-                    )
-                }
+                ViewModeButton(settings, container.settings)
                 IconButton(onClick = { if (!active.isPicker) searchOpen = true }, enabled = !active.isPicker) {
                     Icon(Icons.Default.Search, stringResource(R.string.search), tint = Pliko.colors.text)
                 }
@@ -493,7 +487,8 @@ fun BrowserScreen(screen: Screen.Browser) {
                 }
                 PaneContent(
                     pane = pane,
-                    grid = settings.gridView,
+                    mode = settings.viewMode,
+                    sizeStep = settings.viewSize(),
                     onOpen = { open(it, pane) },
                     onActivate = {
                         if (activeIndex != index) {

@@ -52,6 +52,13 @@
     <string name="menu_close_split">关闭分屏视图</string>
     <string name="grid_view">网格视图</string>
     <string name="list_view">列表视图</string>
+    <string name="view_mode_list">列表</string>
+    <string name="view_mode_compact">紧凑</string>
+    <string name="view_mode_grid">网格</string>
+    <string name="view_mode_gallery">图库</string>
+    <string name="view_options">视图选项</string>
+    <string name="view_layout">布局</string>
+    <string name="view_item_size">项目大小</string>
     <string name="selected_count">已选择 %1$d 项</string>
     <string name="select_items">选择项目</string>
     <string name="select_all">全选</string>

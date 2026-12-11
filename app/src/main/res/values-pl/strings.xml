@@ -52,6 +52,13 @@
     <string name="menu_close_split">Zamknij podział widoku</string>
     <string name="grid_view">Widok siatki</string>
     <string name="list_view">Widok listy</string>
+    <string name="view_mode_list">Lista</string>
+    <string name="view_mode_compact">Kompakt</string>
+    <string name="view_mode_grid">Siatka</string>
+    <string name="view_mode_gallery">Galeria</string>
+    <string name="view_options">Opcje widoku</string>
+    <string name="view_layout">Układ</string>
+    <string name="view_item_size">Rozmiar elementów</string>
     <string name="selected_count">%1$d wybrane</string>
     <string name="select_items">Wybierz elementy</string>
     <string name="select_all">Zaznacz wszystko</string>

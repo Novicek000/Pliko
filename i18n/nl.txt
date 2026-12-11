@@ -49,6 +49,13 @@ menu_split_view|Gesplitste weergave
 menu_close_split|Gesplitste weergave sluiten
 grid_view|Rasterweergave
 list_view|Lijstweergave
+view_mode_list|Lijst
+view_mode_compact|Compact
+view_mode_grid|Raster
+view_mode_gallery|Galerij
+view_options|Weergaveopties
+view_layout|Indeling
+view_item_size|Itemgrootte
 selected_count|%1$d geselecteerd
 select_items|Items selecteren
 select_all|Alles selecteren

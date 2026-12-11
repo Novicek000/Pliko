@@ -49,6 +49,13 @@ menu_split_view|分割表示
 menu_close_split|分割表示を閉じる
 grid_view|グリッド表示
 list_view|リスト表示
+view_mode_list|リスト
+view_mode_compact|コンパクト
+view_mode_grid|グリッド
+view_mode_gallery|ギャラリー
+view_options|表示オプション
+view_layout|レイアウト
+view_item_size|アイテムのサイズ
 selected_count|%1$d 件選択
 select_items|項目を選択
 select_all|すべて選択

@@ -49,6 +49,13 @@ menu_split_view|Rozdělit zobrazení
 menu_close_split|Zavřít rozdělené zobrazení
 grid_view|Mřížka
 list_view|Seznam
+view_mode_list|Seznam
+view_mode_compact|Kompaktní
+view_mode_grid|Mřížka
+view_mode_gallery|Galerie
+view_options|Možnosti zobrazení
+view_layout|Rozložení
+view_item_size|Velikost položek
 selected_count|Vybráno: %1$d
 select_items|Vybrat položky
 select_all|Vybrat vše

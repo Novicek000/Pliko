@@ -52,6 +52,13 @@
     <string name="menu_close_split">Bölünmüş görünümü kapat</string>
     <string name="grid_view">Izgara görünümü</string>
     <string name="list_view">Liste görünümü</string>
+    <string name="view_mode_list">Liste</string>
+    <string name="view_mode_compact">Kompakt</string>
+    <string name="view_mode_grid">Izgara</string>
+    <string name="view_mode_gallery">Galeri</string>
+    <string name="view_options">Görünüm seçenekleri</string>
+    <string name="view_layout">Düzen</string>
+    <string name="view_item_size">Öğe boyutu</string>
     <string name="selected_count">%1$d seçildi</string>
     <string name="select_items">Öğeleri seç</string>
     <string name="select_all">Tümünü seç</string>

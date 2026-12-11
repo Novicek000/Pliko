@@ -53,6 +53,13 @@
     <string name="menu_close_split">Close split view</string>
     <string name="grid_view">Grid view</string>
     <string name="list_view">List view</string>
+    <string name="view_mode_list">List</string>
+    <string name="view_mode_compact">Compact</string>
+    <string name="view_mode_grid">Grid</string>
+    <string name="view_mode_gallery">Gallery</string>
+    <string name="view_options">View options</string>
+    <string name="view_layout">Layout</string>
+    <string name="view_item_size">Item size</string>
     <string name="selected_count">%1$d selected</string>
     <string name="select_items">Select items</string>
     <string name="select_all">Select all</string>

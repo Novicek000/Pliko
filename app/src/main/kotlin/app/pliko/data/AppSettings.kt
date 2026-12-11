@@ -18,12 +18,25 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 /** Screen and folder transition styles. SLIDE is the default; CLASSIC is the plain fade of earlier versions. */
 enum class AnimationStyle { FLOW, SLIDE, ZOOM, LIFT, CLASSIC }
 
+/** File layouts in the browser. LIST and COMPACT are lists, GRID and GALLERY are grids. */
+enum class ViewMode {
+    LIST, COMPACT, GRID, GALLERY;
+    val isGrid: Boolean get() = this == GRID || this == GALLERY
+    companion object {
+        /** Item size steps per layout (slider positions 0..MAX_SIZE). */
+        const val MAX_SIZE = 4
+        const val DEFAULT_SIZE = 2
+    }
+}
+
 data class Settings(
     val showHidden: Boolean = false,
     val showSafeShortcut: Boolean = true,
     val accentArgb: Int = DEFAULT_ACCENT,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val gridView: Boolean = false,
+    val viewMode: ViewMode = ViewMode.LIST,
+    /** Slider position 0..ViewMode.MAX_SIZE for each layout. */
+    val viewSizes: Map<ViewMode, Int> = emptyMap(),
     val sort: SortOrder = SortOrder(),
     val autoCheckUpdates: Boolean = true,
     /** Minimum hours between automatic update checks (one of UpdateChecker.INTERVAL_HOURS). */
@@ -63,6 +76,9 @@ data class Settings(
     /** Snow in December, pumpkins at Halloween, eggs at Easter on the home screen. */
     val seasonalThemes: Boolean = true,
 ) {
+    val gridView: Boolean get() = viewMode.isGrid
+    fun viewSize(mode: ViewMode = viewMode): Int = viewSizes[mode] ?: ViewMode.DEFAULT_SIZE
+
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
     }
@@ -75,6 +91,10 @@ class AppSettings(private val context: Context) {
         val accent = intPreferencesKey("accent")
         val theme = stringPreferencesKey("theme")
         val grid = booleanPreferencesKey("grid")
+        val viewMode = stringPreferencesKey("view_mode")
+        val lastList = stringPreferencesKey("view_last_list")
+        val lastGrid = stringPreferencesKey("view_last_grid")
+        fun viewSize(mode: ViewMode) = intPreferencesKey("view_size_" + mode.name.lowercase())
         val sortField = stringPreferencesKey("sort_field")
         val sortAsc = booleanPreferencesKey("sort_asc")
         val autoUpdates = booleanPreferencesKey("auto_updates")
@@ -115,7 +135,9 @@ class AppSettings(private val context: Context) {
             showSafeShortcut = p[Keys.showSafe] ?: true,
             accentArgb = p[Keys.accent] ?: Settings.DEFAULT_ACCENT,
             themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
-            gridView = p[Keys.grid] ?: false,
+            viewMode = p[Keys.viewMode]?.let { runCatching { ViewMode.valueOf(it) }.getOrNull() }
+                ?: if (p[Keys.grid] == true) ViewMode.GRID else ViewMode.LIST,
+            viewSizes = ViewMode.entries.mapNotNull { m -> p[Keys.viewSize(m)]?.let { m to it.coerceIn(0, ViewMode.MAX_SIZE) } }.toMap(),
             sort = SortOrder(
                 field = p[Keys.sortField]?.let { runCatching { SortField.valueOf(it) }.getOrNull() } ?: SortField.NAME,
                 ascending = p[Keys.sortAsc] ?: true,
@@ -160,7 +182,22 @@ class AppSettings(private val context: Context) {
     suspend fun setShowSafeShortcut(v: Boolean) = context.dataStore.edit { it[Keys.showSafe] = v }
     suspend fun setAccent(argb: Int) = context.dataStore.edit { it[Keys.accent] = argb }
     suspend fun setTheme(mode: ThemeMode) = context.dataStore.edit { it[Keys.theme] = mode.name }
-    suspend fun setGrid(v: Boolean) = context.dataStore.edit { it[Keys.grid] = v }
+    suspend fun setViewMode(mode: ViewMode) = context.dataStore.edit {
+        it[Keys.viewMode] = mode.name
+        it[if (mode.isGrid) Keys.lastGrid else Keys.lastList] = mode.name
+    }
+    /** The view button's tap: switches between the list and grid families, keeping the last variant of each. */
+    suspend fun toggleGrid() = context.dataStore.edit {
+        val cur = it[Keys.viewMode]?.let { n -> runCatching { ViewMode.valueOf(n) }.getOrNull() }
+            ?: if (it[Keys.grid] == true) ViewMode.GRID else ViewMode.LIST
+        val next = if (cur.isGrid) {
+            it[Keys.lastList]?.let { n -> runCatching { ViewMode.valueOf(n) }.getOrNull() } ?: ViewMode.LIST
+        } else {
+            it[Keys.lastGrid]?.let { n -> runCatching { ViewMode.valueOf(n) }.getOrNull() } ?: ViewMode.GRID
+        }
+        it[Keys.viewMode] = next.name
+    }
+    suspend fun setViewSize(mode: ViewMode, size: Int) = context.dataStore.edit { it[Keys.viewSize(mode)] = size.coerceIn(0, ViewMode.MAX_SIZE) }
     suspend fun setSort(order: SortOrder) = context.dataStore.edit {
         it[Keys.sortField] = order.field.name
         it[Keys.sortAsc] = order.ascending

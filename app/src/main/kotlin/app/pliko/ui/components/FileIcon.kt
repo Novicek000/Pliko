@@ -49,7 +49,7 @@ fun Color.muted(): Color {
 }
 
 @Composable
-fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) {
+fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier, thumbCorner: Dp = size * 0.18f) {
     val kind = FileTypes.kindOf(entry)
     when (kind) {
         FileKind.FOLDER -> {
@@ -62,11 +62,13 @@ fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier) 
         }
         FileKind.IMAGE, FileKind.VIDEO -> {
             val context = LocalContext.current
+            // Big gallery tiles need sharper thumbnails than the 256 px used for list icons.
+            val px = with(androidx.compose.ui.platform.LocalDensity.current) { size.roundToPx() }
             SubcomposeAsyncImage(
-                model = ImageRequest.Builder(context).data(File(entry.path)).size(256).crossfade(true).build(),
+                model = ImageRequest.Builder(context).data(File(entry.path)).size(if (px > 256) ((px + 127) / 128) * 128 else 256).crossfade(true).build(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = modifier.size(size).clip(RoundedCornerShape(size * 0.18f))
+                modifier = modifier.size(size).clip(RoundedCornerShape(thumbCorner))
                     .then(if (entry.isHidden) Modifier.graphicsLayer { alpha = 0.5f } else Modifier),
                 loading = { KindTile(kind, size, muted = entry.isHidden) },
                 error = { KindTile(kind, size, muted = entry.isHidden) },

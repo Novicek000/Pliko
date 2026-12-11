@@ -49,6 +49,13 @@ menu_split_view|Bölünmüş görünüm
 menu_close_split|Bölünmüş görünümü kapat
 grid_view|Izgara görünümü
 list_view|Liste görünümü
+view_mode_list|Liste
+view_mode_compact|Kompakt
+view_mode_grid|Izgara
+view_mode_gallery|Galeri
+view_options|Görünüm seçenekleri
+view_layout|Düzen
+view_item_size|Öğe boyutu
 selected_count|%1$d seçildi
 select_items|Öğeleri seç
 select_all|Tümünü seç

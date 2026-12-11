@@ -52,6 +52,13 @@
     <string name="menu_close_split">Tutup tampilan terpisah</string>
     <string name="grid_view">Tampilan petak</string>
     <string name="list_view">Tampilan daftar</string>
+    <string name="view_mode_list">Daftar</string>
+    <string name="view_mode_compact">Ringkas</string>
+    <string name="view_mode_grid">Kisi</string>
+    <string name="view_mode_gallery">Galeri</string>
+    <string name="view_options">Opsi tampilan</string>
+    <string name="view_layout">Tata letak</string>
+    <string name="view_item_size">Ukuran item</string>
     <string name="selected_count">%1$d dipilih</string>
     <string name="select_items">Pilih item</string>
     <string name="select_all">Pilih semua</string>

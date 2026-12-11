@@ -49,6 +49,13 @@ menu_split_view|Розділити екран
 menu_close_split|Закрити розділений екран
 grid_view|Сітка
 list_view|Список
+view_mode_list|Список
+view_mode_compact|Компактно
+view_mode_grid|Сітка
+view_mode_gallery|Галерея
+view_options|Параметри перегляду
+view_layout|Макет
+view_item_size|Розмір елементів
 selected_count|Вибрано: %1$d
 select_items|Вибрати елементи
 select_all|Вибрати все

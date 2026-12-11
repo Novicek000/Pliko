@@ -52,6 +52,13 @@
     <string name="menu_close_split">إغلاق العرض المقسّم</string>
     <string name="grid_view">عرض شبكي</string>
     <string name="list_view">عرض قائمة</string>
+    <string name="view_mode_list">قائمة</string>
+    <string name="view_mode_compact">مضغوط</string>
+    <string name="view_mode_grid">شبكة</string>
+    <string name="view_mode_gallery">معرض</string>
+    <string name="view_options">خيارات العرض</string>
+    <string name="view_layout">التخطيط</string>
+    <string name="view_item_size">حجم العناصر</string>
     <string name="selected_count">تم تحديد %1$d</string>
     <string name="select_items">تحديد العناصر</string>
     <string name="select_all">تحديد الكل</string>
