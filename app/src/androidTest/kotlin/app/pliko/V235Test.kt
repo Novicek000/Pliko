@@ -12,8 +12,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeRight
-import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.pliko.data.ViewMode
@@ -142,7 +141,7 @@ class V235Test {
         waitMode(ViewMode.GRID)
         rule.waitForIdle()
         TestPrep.screenshot("235-04-panel-grid")
-        rule.onNodeWithTag("view_size_slider", useUnmergedTree = true).performTouchInput { swipeLeft() }
+        rule.onNodeWithTag("view_size_slider", useUnmergedTree = true).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(0f) }
         rule.waitUntil(5_000) { current().viewSize(ViewMode.GRID) == 0 }
         closePanel()
         TestPrep.screenshot("235-05-grid-small")
@@ -155,7 +154,7 @@ class V235Test {
         TestPrep.screenshot("235-06-gallery")
 
         openPanel()
-        rule.onNodeWithTag("view_size_slider", useUnmergedTree = true).performTouchInput { swipeRight() }
+        rule.onNodeWithTag("view_size_slider", useUnmergedTree = true).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(ViewMode.MAX_SIZE.toFloat()) }
         rule.waitUntil(5_000) { current().viewSize(ViewMode.GALLERY) == ViewMode.MAX_SIZE }
         closePanel()
         SystemClock.sleep(800)
