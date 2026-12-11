@@ -70,10 +70,17 @@ class V235Test {
             settings.setViewMode(ViewMode.LIST)
             ViewMode.entries.forEach { settings.setViewSize(it, ViewMode.DEFAULT_SIZE) }
             settings.setViewMode(ViewMode.LIST)
+            // By name, so folders and the small text file are on screen (size order puts them last).
+            settings.setSort(app.pliko.core.fs.SortOrder(app.pliko.core.fs.SortField.NAME, ascending = true))
         }
         rule.waitUntil(15_000) { MainActivity.debugNavigator != null }
         rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Browser(DIR.path, DIR.name)) }
-        rule.waitUntil(15_000) { rule.onAllNodesWithText("notatki.txt").fetchSemanticsNodes().isNotEmpty() }
+        try {
+            rule.waitUntil(15_000) { rule.onAllNodesWithText("Dokumenty").fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            TestPrep.screenshot("235-fail-open")
+            throw e
+        }
     }
 
     @After
