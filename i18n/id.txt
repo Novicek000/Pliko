@@ -56,6 +56,7 @@ view_mode_gallery|Galeri
 view_options|Opsi tampilan
 view_layout|Tata letak
 view_item_size|Ukuran item
+view_switch_to|Beralih ke: %s
 selected_count|%1$d dipilih
 select_items|Pilih item
 select_all|Pilih semua

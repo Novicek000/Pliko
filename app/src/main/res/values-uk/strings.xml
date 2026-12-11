@@ -59,6 +59,7 @@
     <string name="view_options">Параметри перегляду</string>
     <string name="view_layout">Макет</string>
     <string name="view_item_size">Розмір елементів</string>
+    <string name="view_switch_to">Перемкнути на: %s</string>
     <string name="selected_count">Вибрано: %1$d</string>
     <string name="select_items">Вибрати елементи</string>
     <string name="select_all">Вибрати все</string>

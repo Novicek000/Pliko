@@ -59,6 +59,7 @@
     <string name="view_options">보기 옵션</string>
     <string name="view_layout">레이아웃</string>
     <string name="view_item_size">항목 크기</string>
+    <string name="view_switch_to">전환: %s</string>
     <string name="selected_count">%1$d개 선택됨</string>
     <string name="select_items">항목 선택</string>
     <string name="select_all">모두 선택</string>

@@ -56,6 +56,7 @@ view_mode_gallery|معرض
 view_options|خيارات العرض
 view_layout|التخطيط
 view_item_size|حجم العناصر
+view_switch_to|التبديل إلى: %s
 selected_count|تم تحديد %1$d
 select_items|تحديد العناصر
 select_all|تحديد الكل

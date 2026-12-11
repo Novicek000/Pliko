@@ -56,6 +56,7 @@ view_mode_gallery|ギャラリー
 view_options|表示オプション
 view_layout|レイアウト
 view_item_size|アイテムのサイズ
+view_switch_to|切り替え：%s
 selected_count|%1$d 件選択
 select_items|項目を選択
 select_all|すべて選択

@@ -22,6 +22,7 @@ enum class AnimationStyle { FLOW, SLIDE, ZOOM, LIFT, CLASSIC }
 enum class ViewMode {
     LIST, COMPACT, GRID, GALLERY;
     val isGrid: Boolean get() = this == GRID || this == GALLERY
+    fun next(): ViewMode = entries[(ordinal + 1) % entries.size]
     companion object {
         /** Item size steps per layout (slider positions 0..MAX_SIZE). */
         const val MAX_SIZE = 4
@@ -92,8 +93,6 @@ class AppSettings(private val context: Context) {
         val theme = stringPreferencesKey("theme")
         val grid = booleanPreferencesKey("grid")
         val viewMode = stringPreferencesKey("view_mode")
-        val lastList = stringPreferencesKey("view_last_list")
-        val lastGrid = stringPreferencesKey("view_last_grid")
         fun viewSize(mode: ViewMode) = intPreferencesKey("view_size_" + mode.name.lowercase())
         val sortField = stringPreferencesKey("sort_field")
         val sortAsc = booleanPreferencesKey("sort_asc")
@@ -182,20 +181,12 @@ class AppSettings(private val context: Context) {
     suspend fun setShowSafeShortcut(v: Boolean) = context.dataStore.edit { it[Keys.showSafe] = v }
     suspend fun setAccent(argb: Int) = context.dataStore.edit { it[Keys.accent] = argb }
     suspend fun setTheme(mode: ThemeMode) = context.dataStore.edit { it[Keys.theme] = mode.name }
-    suspend fun setViewMode(mode: ViewMode) = context.dataStore.edit {
-        it[Keys.viewMode] = mode.name
-        it[if (mode.isGrid) Keys.lastGrid else Keys.lastList] = mode.name
-    }
-    /** The view button's tap: switches between the list and grid families, keeping the last variant of each. */
-    suspend fun toggleGrid() = context.dataStore.edit {
+    suspend fun setViewMode(mode: ViewMode) = context.dataStore.edit { it[Keys.viewMode] = mode.name }
+    /** The view button's tap: the next layout in order (List → Compact → Grid → Gallery → List). */
+    suspend fun cycleViewMode() = context.dataStore.edit {
         val cur = it[Keys.viewMode]?.let { n -> runCatching { ViewMode.valueOf(n) }.getOrNull() }
             ?: if (it[Keys.grid] == true) ViewMode.GRID else ViewMode.LIST
-        val next = if (cur.isGrid) {
-            it[Keys.lastList]?.let { n -> runCatching { ViewMode.valueOf(n) }.getOrNull() } ?: ViewMode.LIST
-        } else {
-            it[Keys.lastGrid]?.let { n -> runCatching { ViewMode.valueOf(n) }.getOrNull() } ?: ViewMode.GRID
-        }
-        it[Keys.viewMode] = next.name
+        it[Keys.viewMode] = cur.next().name
     }
     suspend fun setViewSize(mode: ViewMode, size: Int) = context.dataStore.edit { it[Keys.viewSize(mode)] = size.coerceIn(0, ViewMode.MAX_SIZE) }
     suspend fun setSort(order: SortOrder) = context.dataStore.edit {

@@ -71,6 +71,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.pliko.R
 import app.pliko.core.fs.FileEntry
 import app.pliko.core.fs.PathUtils
@@ -483,9 +484,18 @@ private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, iconSi
         }
         Spacer(Modifier.height(6.dp))
         Text(e.name, color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text, style = if (iconSize < 72.dp) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
-        Text(
+        // One line that shrinks to fit narrow tiles ("12 elementów" in the smallest grid, large fonts).
+        val small = MaterialTheme.typography.bodySmall
+        androidx.compose.foundation.text.BasicText(
             if (e.isDirectory) (if (e.childCount >= 0) Format.items(context, e.childCount) else "") else Format.size(e.size),
-            color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1,
+            style = small.copy(color = colors.textSecondary, textAlign = TextAlign.Center),
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(
+                minFontSize = 8.sp, maxFontSize = small.fontSize, stepSize = 0.5.sp,
+            ),
+            modifier = Modifier.fillMaxWidth().testTag("grid_subtitle"),
         )
     }
 }

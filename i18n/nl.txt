@@ -56,6 +56,7 @@ view_mode_gallery|Galerij
 view_options|Weergaveopties
 view_layout|Indeling
 view_item_size|Itemgrootte
+view_switch_to|Wisselen naar: %s
 selected_count|%1$d geselecteerd
 select_items|Items selecteren
 select_all|Alles selecteren

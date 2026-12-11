@@ -289,14 +289,17 @@ class AppTest {
     @Test
     fun gridViewAndSort() {
         openTestFolder()
-        rule.onNodeWithContentDescription("Widok siatki").performClick()
+        // A tap moves to the next layout: List → Compact → Grid.
+        rule.onNodeWithContentDescription("Przełącz na: Kompakt").performClick()
+        rule.onNodeWithContentDescription("Przełącz na: Siatka").performClick()
         rule.waitForIdle()
         screenshot("09-grid")
         text("Nazwa pliku").performClick()
         waitText("Rozmiar")
         screenshot("10-sort-menu")
         text("Rozmiar").performClick()
-        rule.onNodeWithContentDescription("Widok listy").performClick()
+        rule.onNodeWithContentDescription("Przełącz na: Galeria").performClick()
+        rule.onNodeWithContentDescription("Przełącz na: Lista").performClick()
     }
 
     @Test

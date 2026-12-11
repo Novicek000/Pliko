@@ -56,6 +56,7 @@ view_mode_gallery|갤러리
 view_options|보기 옵션
 view_layout|레이아웃
 view_item_size|항목 크기
+view_switch_to|전환: %s
 selected_count|%1$d개 선택됨
 select_items|항목 선택
 select_all|모두 선택

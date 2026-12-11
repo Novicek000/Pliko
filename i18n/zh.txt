@@ -56,6 +56,7 @@ view_mode_gallery|图库
 view_options|视图选项
 view_layout|布局
 view_item_size|项目大小
+view_switch_to|切换到：%s
 selected_count|已选择 %1$d 项
 select_items|选择项目
 select_all|全选

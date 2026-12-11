@@ -74,8 +74,9 @@ fun ViewMode.label(): String = stringResource(
 )
 
 /**
- * The toolbar's view button. A tap switches between list and grid (keeping the last variant of each);
+ * The toolbar's view button. A tap moves to the next layout (List → Compact → Grid → Gallery);
  * a long press opens a small panel under it with all layouts and an item size slider.
+ * The icon shows the layout a tap switches to.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -84,7 +85,6 @@ fun ViewModeButton(settings: Settings, store: AppSettings) {
     val haptic = LocalHapticFeedback.current
     var panel by remember { mutableStateOf(false) }
     val colors = Pliko.colors
-    val grid = settings.gridView
     Box {
         Box(
             Modifier
@@ -97,16 +97,13 @@ fun ViewModeButton(settings: Settings, store: AppSettings) {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         panel = true
                     },
-                    onClick = { scope.launch { store.toggleGrid() } },
+                    onClick = { scope.launch { store.cycleViewMode() } },
                 )
                 .testTag("view_mode_button"),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                if (grid) Icons.AutoMirrored.Filled.List else Icons.Default.GridView,
-                stringResource(if (grid) R.string.list_view else R.string.grid_view),
-                tint = colors.text,
-            )
+            val next = settings.viewMode.next()
+            Icon(next.icon(), stringResource(R.string.view_switch_to, next.label()), tint = colors.text)
         }
         DropdownMenu(
             expanded = panel,

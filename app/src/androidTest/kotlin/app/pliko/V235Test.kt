@@ -42,6 +42,7 @@ class V235Test {
             DIR.deleteRecursively()
             DIR.mkdirs()
             File(DIR, "Dokumenty").mkdirs()
+            repeat(12) { File(DIR, "Dokumenty/plik_$it.txt").writeText("x") }
             File(DIR, "Muzyka").mkdirs()
             val hues = listOf(0f, 30f, 55f, 120f, 180f, 210f, 270f, 320f)
             hues.forEachIndexed { i, h ->
@@ -66,8 +67,6 @@ class V235Test {
     @Before
     fun open() {
         runBlocking {
-            // Also resets the remembered grid variant (another test leaves it on Gallery).
-            settings.setViewMode(ViewMode.GRID)
             ViewMode.entries.forEach { settings.setViewSize(it, ViewMode.DEFAULT_SIZE) }
             settings.setViewMode(ViewMode.LIST)
             // By name, so folders and the small text file are on screen (size order puts them last).
@@ -106,22 +105,30 @@ class V235Test {
     }
 
     @Test
-    fun tapTogglesListAndGrid_keepingVariants() {
-        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
-        waitMode(ViewMode.GRID)
-        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
-        waitMode(ViewMode.LIST)
-        // Choose gallery and compact in the panel: a tap then switches between those two.
-        openPanel()
-        rule.onNodeWithTag("view_mode_gallery", useUnmergedTree = true).performClick()
-        waitMode(ViewMode.GALLERY)
-        rule.onNodeWithTag("view_mode_compact", useUnmergedTree = true).performClick()
-        waitMode(ViewMode.COMPACT)
-        closePanel()
-        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
-        waitMode(ViewMode.GALLERY)
-        rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
-        waitMode(ViewMode.COMPACT)
+    fun tapCyclesAllFourLayouts() {
+        for (m in listOf(ViewMode.COMPACT, ViewMode.GRID, ViewMode.GALLERY, ViewMode.LIST)) {
+            rule.onNodeWithTag("view_mode_button", useUnmergedTree = true).performClick()
+            waitMode(m)
+        }
+    }
+
+    /** 2.3.6: the folder item count stays on one line in the smallest grid. */
+    @Test
+    fun smallestGridKeepsCountOnOneLine() {
+        runBlocking {
+            settings.setViewSize(ViewMode.GRID, 0)
+            settings.setViewMode(ViewMode.GRID)
+        }
+        rule.waitUntil(10_000) { rule.onAllNodesWithText("12 elementów").fetchSemanticsNodes().isNotEmpty() }
+        rule.waitForIdle()
+        TestPrep.screenshot("236-grid-smallest")
+        val subtitles = rule.onAllNodesWithTag("grid_subtitle", useUnmergedTree = true).fetchSemanticsNodes()
+        val count = subtitles.first { n ->
+            n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString { it.text } == "12 elementów"
+        }
+        // One line of small text is far below 2 lines of 12 sp.
+        val heightDp = count.size.height / count.layoutInfo.density.density
+        org.junit.Assert.assertTrue("subtitle height $heightDp dp", heightDp < 22f)
     }
 
     @Test

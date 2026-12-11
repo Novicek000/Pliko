@@ -56,6 +56,7 @@ view_mode_gallery|Galeria
 view_options|Opções de visualização
 view_layout|Layout
 view_item_size|Tamanho dos itens
+view_switch_to|Mudar para: %s
 selected_count|%1$d selecionados
 select_items|Selecionar itens
 select_all|Selecionar tudo

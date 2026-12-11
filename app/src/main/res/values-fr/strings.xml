@@ -59,6 +59,7 @@
     <string name="view_options">Options d\'affichage</string>
     <string name="view_layout">Disposition</string>
     <string name="view_item_size">Taille des éléments</string>
+    <string name="view_switch_to">Passer à : %s</string>
     <string name="selected_count">%1$d sélectionné(s)</string>
     <string name="select_items">Sélectionner des éléments</string>
     <string name="select_all">Tout sélectionner</string>
