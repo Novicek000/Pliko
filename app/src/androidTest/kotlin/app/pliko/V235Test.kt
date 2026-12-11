@@ -124,7 +124,7 @@ class V235Test {
         TestPrep.screenshot("236-grid-smallest")
         val subtitles = rule.onAllNodesWithTag("grid_subtitle", useUnmergedTree = true).fetchSemanticsNodes()
         val count = subtitles.first { n ->
-            n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString { it.text } == "12 elementów"
+            n.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.joinToString { t -> t.text } == "12 elementów"
         }
         // One line of small text is far below 2 lines of 12 sp.
         val heightDp = count.size.height / count.layoutInfo.density.density
