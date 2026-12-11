@@ -302,7 +302,7 @@ private val COMPACT_ICON = listOf(22.dp, 26.dp, 30.dp, 36.dp, 42.dp)
 private val COMPACT_PAD = listOf(3.dp, 5.dp, 6.dp, 7.dp, 8.dp)
 private val GRID_CELL = listOf(80.dp, 92.dp, 104.dp, 124.dp, 150.dp)
 private val GRID_ICON = listOf(52.dp, 62.dp, 72.dp, 88.dp, 110.dp)
-private val GALLERY_CELL = listOf(84.dp, 104.dp, 128.dp, 160.dp, 210.dp)
+private val GALLERY_CELL = listOf(84.dp, 104.dp, 128.dp, 150.dp, 180.dp)
 
 @Composable
 private fun SelectMark(selected: Boolean, modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 24.dp) {
@@ -388,7 +388,7 @@ private fun GalleryItem(e: FileEntry, selecting: Boolean, selected: Boolean, onC
             contentAlignment = Alignment.Center,
         ) {
             if (thumb) FileIcon(e, maxWidth, thumbCorner = 0.dp)
-            else FileIcon(e, maxWidth * 0.5f)
+            else FileIcon(e, (maxWidth * 0.45f).coerceAtMost(84.dp))
             if (kind == FileKind.VIDEO) {
                 Icon(
                     Icons.Default.PlayCircle, null, tint = Color.White,
@@ -482,7 +482,7 @@ private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, iconSi
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(e.name, color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
+        Text(e.name, color = if (e.isHidden) colors.text.copy(alpha = 0.55f) else colors.text, style = if (iconSize < 72.dp) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
         Text(
             if (e.isDirectory) (if (e.childCount >= 0) Format.items(context, e.childCount) else "") else Format.size(e.size),
             color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1,
