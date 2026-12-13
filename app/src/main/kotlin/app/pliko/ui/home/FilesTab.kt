@@ -1,5 +1,7 @@
 package app.pliko.ui.home
 
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -271,12 +273,17 @@ fun FilesTab(
 
 @Composable
 private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Unit)? = null, onClick: () -> Unit) {
+    // Remote: the manage button sits inside the card, so the arrows alone never find it; Right/Left link them.
+    val cardFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val manageFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Column(
         Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(Pliko.colors.card)
+            .focusRequester(cardFocus)
+            .focusProperties { if (onManage != null) right = manageFocus }
             .clickable(onClick = onClick)
             .padding(20.dp),
     ) {
@@ -289,7 +296,9 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
             if (onManage != null) {
                 Icon(
                     Icons.Default.Tune, stringResource(R.string.volume_manage), tint = Pliko.colors.textSecondary,
-                    modifier = Modifier.size(36.dp).clip(CircleShape).clickable(onClick = onManage).padding(7.dp),
+                    modifier = Modifier.size(36.dp).clip(CircleShape)
+                        .focusRequester(manageFocus).focusProperties { left = cardFocus }
+                        .clickable(onClick = onManage).padding(7.dp),
                 )
             }
         }

@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.tv.plikoClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -90,7 +91,7 @@ fun ViewModeButton(settings: Settings, store: AppSettings) {
             Modifier
                 .size(48.dp)
                 .clip(CircleShape)
-                .combinedClickable(
+                .plikoClickable(
                     role = Role.Button,
                     onLongClickLabel = stringResource(R.string.view_options),
                     onLongClick = {

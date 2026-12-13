@@ -105,6 +105,8 @@ class Remote(private val rule: ComposeTestRule) {
                 n.config.contains(SemanticsActions.SetProgress) || n.config.contains(SemanticsProperties.ToggleableState)) &&
             !n.config.contains(SemanticsProperties.Disabled) &&
             !n.config.contains(SemanticsProperties.InvisibleToUser) &&
+            // Lists compose a few items ahead without placing them (they report position 0): not on screen.
+            n.layoutInfo.isPlaced && n.layoutInfo.isAttached &&
             n.boundsInWindow.width > 1f && n.boundsInWindow.height > 1f
 
     private val inOverlay = hasAnyAncestor(isDialog()) or hasAnyAncestor(isPopup()) or isDialog() or isPopup() or
@@ -207,13 +209,16 @@ class Remote(private val rule: ComposeTestRule) {
         ensureFocus()
         var last: Rect? = null
         var stuck = 0
+        var goUp = false
         repeat(80) {
             val f = focused()
-            val t = runCatching { rule.onAllNodes(target).fetchSemanticsNodes() }.getOrNull()?.firstOrNull { focusable(it) || it.config.contains(SemanticsActions.OnClick) }
+            val t = runCatching { rule.onAllNodes(target).fetchSemanticsNodes() }.getOrNull()?.firstOrNull { focusable(it) }
             if (f != null && t != null && (f.id == t.id || target.matches(f))) return
             if (f != null && target.matches(f)) return
             val fb = f?.boundsInWindow ?: Rect.Zero
-            val code = if (t == null) KeyEvent.KEYCODE_DPAD_DOWN else {
+            // Not on screen: scroll down with the arrows, and up once the bottom is reached.
+            if (t == null && f != null && last != null && f.boundsInWindow == last && stuck > 0) goUp = true
+            val code = if (t == null) (if (goUp) KeyEvent.KEYCODE_DPAD_UP else KeyEvent.KEYCODE_DPAD_DOWN) else {
                 val tb = t.boundsInWindow
                 when {
                     stuck % 2 == 1 && tb.center.x < fb.left -> KeyEvent.KEYCODE_DPAD_LEFT

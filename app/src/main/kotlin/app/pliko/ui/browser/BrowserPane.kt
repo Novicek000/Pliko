@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.tv.plikoClickable
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -336,7 +337,7 @@ private fun CompactItemRow(
         modifier
             .fillMaxWidth()
             .background(if (selected) colors.selection else Color.Transparent)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+            .plikoClickable(onClick = onClick, onLongClick = onLongClick),
     ) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = COMPACT_PAD[step], bottom = COMPACT_PAD[step]), verticalAlignment = Alignment.CenterVertically) {
             FileIcon(e, icon)
@@ -376,7 +377,7 @@ private fun GalleryItem(e: FileEntry, selecting: Boolean, selected: Boolean, onC
             .padding(3.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(if (selected) colors.selection else Color.Transparent)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .plikoClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(3.dp),
     ) {
         BoxWithConstraints(
@@ -431,7 +432,7 @@ private fun ListItemRow(
         modifier
             .fillMaxWidth()
             .background(if (selected) colors.selection else Color.Transparent)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+            .plikoClickable(onClick = onClick, onLongClick = onLongClick),
     ) {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = LIST_PAD[step], bottom = LIST_PAD[step]), verticalAlignment = Alignment.CenterVertically) {
             FileIcon(e, icon)
@@ -466,7 +467,7 @@ private fun GridItem(e: FileEntry, selecting: Boolean, selected: Boolean, iconSi
             .padding(4.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(if (selected) colors.selection else Color.Transparent)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .plikoClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(vertical = 10.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top,

@@ -1,5 +1,6 @@
 package app.pliko.ui.components
 
+import app.pliko.ui.tv.plikoClickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -115,7 +116,7 @@ fun ListRow(
     onLongClick: (() -> Unit)? = null,
 ) {
     val click = if (onLongClick != null) {
-        Modifier.combinedClickable(enabled = enabled, onClick = onClick, onLongClick = onLongClick)
+        Modifier.plikoClickable(enabled = enabled, onClick = onClick, onLongClick = onLongClick)
     } else {
         Modifier.clickable(enabled = enabled, onClick = onClick)
     }

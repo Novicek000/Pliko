@@ -16,6 +16,8 @@ import kotlinx.coroutines.delay
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -105,6 +107,7 @@ fun Modifier.remoteKeys(
     onPlayPause: (() -> Boolean)? = null,
 ): Modifier = onPreviewKeyEvent { e ->
     if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+    if (BuildConfig.DEBUG) android.util.Log.d("PlikoTv", "remoteKeys ${e.key}")
     when (e.key) {
         Key.DirectionLeft -> onLeft?.invoke() ?: false
         Key.DirectionRight -> onRight?.invoke() ?: false
@@ -134,6 +137,58 @@ fun Modifier.arrowsLeaveField(): Modifier {
         }
     }
 }
+
+/** How long OK must be held on the remote for a long press. */
+private const val REMOTE_LONG_PRESS_MS = 550L
+
+/**
+ * [combinedClickable] that also understands a held OK on a TV remote as a long press (select a file,
+ * open a menu). Compose itself treats a held OK as a click.
+ */
+fun Modifier.plikoClickable(
+    enabled: Boolean = true,
+    onClickLabel: String? = null,
+    role: androidx.compose.ui.semantics.Role? = null,
+    onLongClickLabel: String? = null,
+    onLongClick: (() -> Unit)? = null,
+    onClick: () -> Unit,
+): Modifier = remoteLongPress(enabled, onClick, onLongClick).combinedClickable(
+    enabled = enabled, onClickLabel = onClickLabel, role = role,
+    onLongClickLabel = onLongClickLabel, onLongClick = onLongClick, onClick = onClick,
+)
+
+private fun Modifier.remoteLongPress(enabled: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?): Modifier =
+    if (!enabled || onLongClick == null) this else composed {
+        val click = rememberUpdatedState(onClick)
+        val long = rememberUpdatedState(onLongClick)
+        // [0] = OK is down, [1] = the long press already fired for this press
+        val state = remember { BooleanArray(2) }
+        onPreviewKeyEvent { e ->
+            if (e.key != Key.DirectionCenter && e.key != Key.Enter && e.key != Key.NumPadEnter) return@onPreviewKeyEvent false
+            val n = e.nativeKeyEvent
+            val held = n.isLongPress || n.eventTime - n.downTime >= REMOTE_LONG_PRESS_MS
+            when (e.type) {
+                KeyEventType.KeyDown -> {
+                    if (n.repeatCount == 0) {
+                        state[0] = true
+                        state[1] = false
+                    } else if (state[0] && !state[1] && held) {
+                        state[1] = true
+                        long.value?.invoke()
+                    }
+                    true
+                }
+                KeyEventType.KeyUp -> {
+                    if (state[0] && !state[1]) {
+                        if (held) long.value?.invoke() else click.value()
+                    }
+                    state[0] = false
+                    true
+                }
+                else -> false
+            }
+        }
+    }
 
 /**
  * The default click indication: the usual ripple plus, while the element has focus (remote or keyboard),

@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.tv.plikoClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.collectAsState
@@ -340,7 +341,7 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                         scope.launch { swipe.snapTo((swipe.value + dx).coerceAtMost(48f)) }
                     }
                 }
-                .combinedClickable(
+                .plikoClickable(
                     onClick = { app.pliko.transfer.Transfers.bringToFront() },
                     // Remote (no swipe): hold OK to put the bar away.
                     onLongClick = if (tv) ({ app.pliko.transfer.Transfers.hide() }) else null,

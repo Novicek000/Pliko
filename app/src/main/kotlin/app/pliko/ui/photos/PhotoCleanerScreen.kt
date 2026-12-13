@@ -1,5 +1,6 @@
 package app.pliko.ui.photos
 
+import app.pliko.ui.tv.plikoClickable
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -384,7 +385,7 @@ private fun Review(state: CleanerState, videos: Boolean, onTrash: () -> Unit, mo
                 val selected = photo.path in state.selected
                 Box(
                     Modifier.padding(3.dp).aspectRatio(1f).clip(RoundedCornerShape(12.dp))
-                        .combinedClickable(
+                        .plikoClickable(
                             onClick = { if (selected) state.selected.remove(photo.path) else state.selected.add(photo.path) },
                             onLongClick = { onOpen(photo) },
                         )

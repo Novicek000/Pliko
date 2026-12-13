@@ -1,5 +1,6 @@
 package app.pliko.ui.tags
 
+import app.pliko.ui.tv.plikoClickable
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -84,7 +85,7 @@ fun TagCard(tag: Tag, onOpen: () -> Unit, onRename: () -> Unit, onDelete: () -> 
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(18.dp))
                 .background(Pliko.colors.card)
-                .combinedClickable(onClick = onOpen, onLongClick = { menu = true })
+                .plikoClickable(onClick = onOpen, onLongClick = { menu = true })
                 .padding(horizontal = 20.dp, vertical = 22.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -132,7 +133,7 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
             LazyColumn(Modifier.weight(1f)) {
                 items(entries, key = { it.path }) { e ->
                     Box {
-                        Column(Modifier.fillMaxWidth().combinedClickable(
+                        Column(Modifier.fillMaxWidth().plikoClickable(
                             onClick = {
                                 if (e.isDirectory) navigator.push(Screen.Browser(e.path, e.name)) else FileIntents.openLocal(context, navigator, e)
                             },

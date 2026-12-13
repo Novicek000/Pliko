@@ -50,7 +50,7 @@ run_tests() { # $1 = name, rest = extra instrument args
 
 adb shell cmd locale set-app-locales $PKG --user 0 --locales pl-PL 2>&1 | tee -a emulator.log
 run_tests remote -e class app.pliko.TvRemoteTest || status=1
-adb logcat -d -s PlikoTv:I > focus-trace.log || true
+adb logcat -d -s PlikoTv:D > focus-trace.log || true
 log "== Focus trace (PlikoTv)"; cat focus-trace.log >> emulator.log
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 # The phone suite (touch) on the TV: every feature must also work on a TV screen. The phone tests expect a

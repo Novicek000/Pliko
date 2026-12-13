@@ -1,5 +1,6 @@
 package app.pliko.ui.trash
 
+import app.pliko.ui.tv.plikoClickable
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -132,7 +133,7 @@ fun TrashScreen() {
                         Modifier
                             .fillMaxWidth()
                             .background(if (isSel) Pliko.colors.selection else Color.Transparent)
-                            .combinedClickable(
+                            .plikoClickable(
                                 onClick = { if (selecting) { if (isSel) selected.remove(item.id) else selected.add(item.id) } else { selected.add(item.id) } },
                                 onLongClick = { if (!isSel) selected.add(item.id) },
                             )

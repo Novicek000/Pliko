@@ -1,5 +1,6 @@
 package app.pliko.ui.vault
 
+import app.pliko.ui.tv.plikoClickable
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.widget.Toast
@@ -397,7 +398,7 @@ private fun VaultContent() {
                     Row(
                         Modifier.fillMaxWidth()
                             .background(if (isSel) Pliko.colors.selection else Color.Transparent)
-                            .combinedClickable(
+                            .plikoClickable(
                                 onClick = { if (selecting) { if (isSel) selected.remove(item.id) else selected.add(item.id) } else open(item) },
                                 onLongClick = { if (!isSel) selected.add(item.id) },
                             )
