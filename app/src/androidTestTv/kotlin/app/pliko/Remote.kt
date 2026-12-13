@@ -225,8 +225,12 @@ class Remote(private val rule: ComposeTestRule) {
             if (f != null && target.matches(f)) return
             val fb = f?.boundsInWindow ?: Rect.Zero
             // Not on screen: scroll down with the arrows, and up once the bottom is reached.
-            if (t == null && f != null && last != null && f.boundsInWindow == last && stuck >= 3) goUp = true
-            val code = if (t == null) (if (goUp) KeyEvent.KEYCODE_DPAD_UP else KeyEvent.KEYCODE_DPAD_DOWN) else {
+            // Stuck at the top too (e.g. in the side rail): step right into the content and scroll again.
+            var sideStep = false
+            if (t == null && f != null && last != null && f.boundsInWindow == last && stuck >= 3) {
+                if (goUp) { sideStep = true; goUp = false; stuck = 0 } else goUp = true
+            }
+            val code = if (sideStep) KeyEvent.KEYCODE_DPAD_RIGHT else if (t == null) (if (goUp) KeyEvent.KEYCODE_DPAD_UP else KeyEvent.KEYCODE_DPAD_DOWN) else {
                 val tb = t.boundsInWindow
                 when {
                     stuck % 2 == 1 && tb.center.x < fb.left -> KeyEvent.KEYCODE_DPAD_LEFT
