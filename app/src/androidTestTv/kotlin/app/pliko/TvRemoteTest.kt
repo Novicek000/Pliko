@@ -241,7 +241,18 @@ class TvRemoteTest {
         // Long OK on a file = selection; Menu = "Więcej" for the selection.
         remote.focusOn(hasText("notatka.txt"), "notatka.txt")
         remote.longOk()
-        rule.waitUntil(5_000) { rule.onAllNodesWithText(s(R.string.act_more)).fetchSemanticsNodes().isNotEmpty() }
+        val selecting = runCatching {
+            rule.waitUntil(5_000) { rule.onAllNodesWithText(s(R.string.act_more)).fetchSemanticsNodes().isNotEmpty() }
+        }.isSuccess
+        if (!selecting) {
+            problems += "long OK on a file did not start selecting"
+            TestPrep.screenshot("tv-fail-long-ok")
+            remote.menu()
+            open(s(R.string.menu_edit))
+            remote.focusOn(hasText("notatka.txt"), "notatka.txt")
+            remote.ok()
+            rule.waitUntil(5_000) { rule.onAllNodesWithText(s(R.string.act_more)).fetchSemanticsNodes().isNotEmpty() }
+        }
         checkReachable("33-selection")
         remote.menu()
         waitText(s(R.string.act_details))

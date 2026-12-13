@@ -97,7 +97,6 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     // Remote: Left/Right = previous/next photo, OK = show/hide the bar, Up = to the bar's buttons.
-    var photoFocused by remember { mutableStateOf(false) }
     FullScreenWindow(onClose, immersive = !chrome) {
         val photoFocus = app.pliko.ui.tv.rememberInitialFocus()
         val barFocus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -109,26 +108,25 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                 key = { items[it].key },
                 modifier = Modifier.fillMaxSize()
                     .focusRequester(photoFocus)
-                    .onFocusChanged { photoFocused = it.isFocused }
+                    // Only called while the focus is on the photo (or inside the pager).
                     .remoteKeys(
                         onLeft = {
-                            photoFocused.also { if (it && pager.currentPage > 0) scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }
+                            if (pager.currentPage > 0) scope.launch { pager.animateScrollToPage(pager.currentPage - 1) }
+                            true
                         },
                         onRight = {
-                            photoFocused.also { if (it && pager.currentPage < items.size - 1) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }
+                            if (pager.currentPage < items.size - 1) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                            true
                         },
-                        onCenter = { photoFocused.also { if (it) chrome = !chrome } },
+                        onCenter = { chrome = !chrome; true },
                         onUp = {
-                            photoFocused.also {
-                                if (it) {
-                                    chrome = true
-                                    scope.launch {
-                                        kotlinx.coroutines.delay(60)
-                                        val r = runCatching { barFocus.requestFocus() }
-                                        android.util.Log.i("PlikoTv", "viewer Up -> bar focus: $r")
-                                    }
-                                }
+                            chrome = true
+                            scope.launch {
+                                kotlinx.coroutines.delay(80)
+                                val r = runCatching { barFocus.requestFocus() }
+                                android.util.Log.i("PlikoTv", "viewer Up -> bar focus: $r")
                             }
+                            true
                         },
                     )
                     .focusable(),

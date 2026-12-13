@@ -65,6 +65,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.focusable
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.focusRequester
 import app.pliko.ui.tv.remoteKeys
 import androidx.compose.ui.layout.ContentScale
@@ -266,6 +268,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, videos: Boolean, onDe
                         )
                         .focusRequester(cardFocus)
                         .focusable()
+                        .semantics { onClick { onOpen(photo); true } }
                         .pointerInput(index) {
                             detectDragGestures(
                                 onDragEnd = {

@@ -150,11 +150,18 @@ class Remote(private val rule: ComposeTestRule) {
         val done = HashSet<Int>()
         var steps = 0
         candidates().forEach { seenLabels += label(it) }
+        val labels = HashMap<Int, String>()
+        labels[start.id] = label(start)
         while (queue.isNotEmpty() && steps < maxSteps) {
-            val id = queue.removeFirst()
+            var id = queue.removeFirst()
             if (!done.add(id)) continue
             for (code in DIRECTIONS) {
-                if (!requestFocus(id)) break
+                if (!requestFocus(id)) {
+                    // Lists recreate items that scrolled away: find the element again by its name.
+                    val again = labels[id]?.let { findByLabel(it) } ?: break
+                    id = again
+                    if (!requestFocus(id)) break
+                }
                 device.pressKeyCode(code)
                 settle()
                 steps++
@@ -165,6 +172,7 @@ class Remote(private val rule: ComposeTestRule) {
                 val from = runCatching { label(byId(id).fetchSemanticsNode()) }.getOrDefault("#$id")
                 android.util.Log.i("PlikoTv", "$from --${KeyEvent.keyCodeToString(code).removePrefix("KEYCODE_DPAD_")}--> ${f?.let(::label)}")
                 if (f == null) continue
+                labels[f.id] = label(f)
                 if (!isActionable(f)) invisible += label(f)
                 if (reached.add(label(f)) || f.id !in done) queue.addLast(f.id)
             }
@@ -173,6 +181,24 @@ class Remote(private val rule: ComposeTestRule) {
         lastInvisible = invisible.toList()
         return (seenLabels - reached).toList()
     }
+
+    /** The id of the element named [l], scrolling the list with the arrows if it is not on screen. */
+    private fun findByLabel(l: String): Int? {
+        fun now() = candidates().firstOrNull { label(it) == l }?.id
+        now()?.let { return it }
+        for (code in intArrayOf(KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_UP)) {
+            repeat(25) {
+                val before = focused()?.id
+                device.pressKeyCode(code)
+                settle()
+                now()?.let { return it }
+                if (focused()?.id == before) return@repeat
+            }
+        }
+        return null
+    }
+
+    fun windowFocus(): String = TestPrep.shell("dumpsys window").lines().filter { "mCurrentFocus" in it || "mFocusedApp" in it }.joinToString(" / ") { it.trim() }
 
     /**
      * Moves the focus with the arrows (like a person would) until [target] has it. Throws if it cannot get there.
@@ -198,6 +224,7 @@ class Remote(private val rule: ComposeTestRule) {
                     else -> KeyEvent.KEYCODE_DPAD_RIGHT
                 }
             }
+            android.util.Log.i("PlikoTv", "focusOn($what): at ${f?.let(::label)} target ${t?.boundsInWindow} key ${KeyEvent.keyCodeToString(code)}")
             device.pressKeyCode(code)
             settle()
             val now = focused()?.boundsInWindow
@@ -205,7 +232,7 @@ class Remote(private val rule: ComposeTestRule) {
             last = now
         }
         TestPrep.screenshot("tv-fail-reach-" + what.take(24).replace(Regex("[^A-Za-z0-9]"), "_"))
-        throw AssertionError("The remote could not reach \"$what\" (focus on: ${allFocused()})")
+        throw AssertionError("The remote could not reach \"$what\" (focus on: ${allFocused()}; window: ${windowFocus()})")
     }
 
     companion object {
