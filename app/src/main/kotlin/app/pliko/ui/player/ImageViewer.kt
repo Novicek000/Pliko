@@ -124,7 +124,8 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                                     chrome = true
                                     scope.launch {
                                         kotlinx.coroutines.delay(60)
-                                        runCatching { barFocus.requestFocus() }
+                                        val r = runCatching { barFocus.requestFocus() }
+                                        android.util.Log.i("PlikoTv", "viewer Up -> bar focus: $r")
                                     }
                                 }
                             }

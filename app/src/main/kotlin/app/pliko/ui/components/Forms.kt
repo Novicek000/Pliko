@@ -1,5 +1,6 @@
 package app.pliko.ui.components
 
+import app.pliko.ui.tv.arrowsLeaveField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -121,7 +122,7 @@ fun PlikoTextField(
                 value = value, onValueChange = onChange, singleLine = singleLine, textStyle = style,
                 cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
                 visualTransformation = visualTransformation, interactionSource = interaction,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().let { if (singleLine) it.arrowsLeaveField() else it },
                 decorationBox = { inner -> Suffixed(suffix, style) { inner() } },
             )
         }
@@ -146,7 +147,7 @@ fun PlikoTextField(
         BasicTextField(
             value = value, onValueChange = onChange, singleLine = true, textStyle = style,
             cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
-            interactionSource = interaction, modifier = Modifier.fillMaxWidth(),
+            interactionSource = interaction, modifier = Modifier.fillMaxWidth().arrowsLeaveField(),
             decorationBox = { inner -> Suffixed(suffix, style) { inner() } },
         )
     }

@@ -82,8 +82,21 @@ class Remote(private val rule: ComposeTestRule) {
         val desc = c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         val edit = c.getOrNull(SemanticsProperties.EditableText)?.text
         return listOfNotNull(tag, text?.takeIf { it.isNotBlank() }, desc, edit?.let { "field:$it" })
-            .joinToString(" | ").ifBlank { "#" + n.id + "@" + n.boundsInWindow.let { "${it.left.toInt()},${it.top.toInt()}" } }
+            .joinToString(" | ").ifBlank { describeUnlabeled(n) }
     }
+
+    /** A name for an element without text: its role and what is inside, so the report says what it is. */
+    private fun describeUnlabeled(n: SemanticsNode): String {
+        val role = n.config.getOrNull(SemanticsProperties.Role)?.toString()
+        val state = n.config.getOrNull(SemanticsProperties.ToggleableState)?.let { "switch" }
+        val inner = n.children.firstNotNullOfOrNull { c ->
+            c.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() ?: c.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
+        }
+        val b = n.boundsInWindow
+        return listOfNotNull(role ?: state ?: "element", inner).joinToString(":") + "#${n.id}(${b.width.toInt()}x${b.height.toInt()})"
+    }
+
+    private fun isActionable(n: SemanticsNode) = focusable(n)
 
     /** Something a person would press or change: scroll containers are focusable too, but are not buttons. */
     private fun focusable(n: SemanticsNode) =
@@ -94,7 +107,8 @@ class Remote(private val rule: ComposeTestRule) {
             !n.config.contains(SemanticsProperties.InvisibleToUser) &&
             n.boundsInWindow.width > 1f && n.boundsInWindow.height > 1f
 
-    private val inOverlay = hasAnyAncestor(isDialog()) or hasAnyAncestor(isPopup()) or isDialog() or isPopup()
+    private val inOverlay = hasAnyAncestor(isDialog()) or hasAnyAncestor(isPopup()) or isDialog() or isPopup() or
+        hasAnyAncestor(androidx.compose.ui.test.hasTestTag("music_card"))
 
     /** Focusable nodes of the top layer: the open dialog or menu, else the screen. */
     fun candidates(): List<SemanticsNode> {
@@ -123,12 +137,16 @@ class Remote(private val rule: ComposeTestRule) {
      * result is exactly what can be reached with the remote from where the screen starts. Returns the labels of
      * focusable elements that the arrows never reach.
      */
-    fun unreachable(maxSteps: Int = 400): List<String> {
+    /** Elements that took the focus in the last [unreachable] walk although they are not buttons (no visible focus). */
+    var lastInvisible: List<String> = emptyList()
+
+    fun unreachable(maxSteps: Int = 1200): List<String> {
         ensureFocus()
         val start = focused() ?: return candidates().map(::label)
         val seenLabels = linkedSetOf<String>()
         val reached = linkedSetOf(label(start))
         val queue = ArrayDeque(listOf(start.id))
+        val invisible = linkedSetOf<String>()
         val done = HashSet<Int>()
         var steps = 0
         candidates().forEach { seenLabels += label(it) }
@@ -143,10 +161,16 @@ class Remote(private val rule: ComposeTestRule) {
                 // A text field opens the TV keyboard; Back closes it (as a person would) and the arrows work again.
                 if (focused()?.config?.contains(SemanticsActions.SetText) == true) closeIme()
                 candidates().forEach { seenLabels += label(it) }
-                val f = focused() ?: continue
+                val f = focused()
+                val from = runCatching { label(byId(id).fetchSemanticsNode()) }.getOrDefault("#$id")
+                android.util.Log.i("PlikoTv", "$from --${KeyEvent.keyCodeToString(code).removePrefix("KEYCODE_DPAD_")}--> ${f?.let(::label)}")
+                if (f == null) continue
+                if (!isActionable(f)) invisible += label(f)
                 if (reached.add(label(f)) || f.id !in done) queue.addLast(f.id)
             }
+            if ((seenLabels - reached).isEmpty()) break
         }
+        lastInvisible = invisible.toList()
         return (seenLabels - reached).toList()
     }
 

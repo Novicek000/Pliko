@@ -7,7 +7,9 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.focus.onFocusChanged
+import app.pliko.ui.tv.arrowsLeaveField
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.background
@@ -476,7 +478,8 @@ fun BrowserScreen(screen: Screen.Browser) {
                     Box(Modifier.testTag("pane_home")) {
                         app.pliko.ui.home.FilesTab(
                             picker = { activeIndex = index; pickLocation(pane, it) },
-                            modifier = Modifier.clickable(enabled = activeIndex != index) { activeIndex = index },
+                            // A tap on an empty spot activates the pane. Not a clickable: the remote must not focus the whole pane.
+                            modifier = Modifier.pointerInput(index) { detectTapGestures { activeIndex = index } },
                         )
                     }
                 }
@@ -907,7 +910,7 @@ private fun SearchBar(onQuery: (String) -> Unit, onClose: () -> Unit) {
                 cursorColor = Pliko.colors.accent,
             ),
             shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.weight(1f).padding(end = 12.dp).focusRequester(focus),
+            modifier = Modifier.weight(1f).padding(end = 12.dp).focusRequester(focus).arrowsLeaveField(),
         )
     }
 }

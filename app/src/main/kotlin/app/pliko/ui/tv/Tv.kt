@@ -119,6 +119,23 @@ fun Modifier.remoteKeys(
 }
 
 /**
+ * A single-line text field keeps Up/Down for itself; on a remote they must move to the next control
+ * (the dialog's buttons), like on a TV keyboard-less form.
+ */
+@Composable
+fun Modifier.arrowsLeaveField(): Modifier {
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    return onPreviewKeyEvent { e ->
+        if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+        when (e.key) {
+            Key.DirectionDown -> focus.moveFocus(androidx.compose.ui.focus.FocusDirection.Down)
+            Key.DirectionUp -> focus.moveFocus(androidx.compose.ui.focus.FocusDirection.Up)
+            else -> false
+        }
+    }
+}
+
+/**
  * The default click indication: the usual ripple plus, while the element has focus (remote or keyboard),
  * a tinted fill and an accent outline, so it is obvious from the sofa what OK will press. Touch input never
  * focuses clickable elements, so phones look exactly as before.

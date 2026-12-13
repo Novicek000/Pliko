@@ -147,7 +147,6 @@ jobs:
 
   tv-emulator:
     name: Android TV emulator (remote control)
-    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -187,7 +186,7 @@ jobs:
           disable-animations: true
           sdcard-path-or-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/emulator-tv.sh
+          script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log emulator.log

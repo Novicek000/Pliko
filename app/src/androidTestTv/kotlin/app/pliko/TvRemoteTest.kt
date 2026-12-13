@@ -125,9 +125,10 @@ class TvRemoteTest {
     /** Every focusable element of the current screen or menu must be reachable with the arrows. */
     private fun checkReachable(screen: String) {
         remote.settle()
-        val missing = remote.unreachable()
         TestPrep.screenshot("tv-$screen")
+        val missing = remote.unreachable()
         if (missing.isNotEmpty()) problems += "$screen: cannot reach ${missing.joinToString("; ")}"
+        if (remote.lastInvisible.isNotEmpty()) problems += "$screen: focus lands on non-buttons ${remote.lastInvisible.joinToString("; ")}"
     }
 
     private fun assertNoProblems() {
@@ -150,6 +151,14 @@ class TvRemoteTest {
     @Test
     fun homeScreen_everyButtonReachable() {
         TestPrep.screenshot("tv-00-home")
+        // Trace a plain walk down the home screen (logcat PlikoTv), with screenshots.
+        remote.ensureFocus()
+        repeat(6) { i ->
+            android.util.Log.i("PlikoTv", "home walk $i: ${remote.allFocused()}")
+            TestPrep.screenshot("tv-00-walk-$i")
+            remote.down()
+        }
+        resetUi()
         checkReachable("01-home")
         // The rail switches tabs with OK.
         open(s(R.string.tab_recent))
@@ -185,7 +194,11 @@ class TvRemoteTest {
                 problems += "$label: Back did not return to the home screen"
                 resetUi()
             }
-            waitText(s(R.string.device_storage))
+            runCatching { waitText(s(R.string.device_storage)) }.onFailure {
+                problems += "$label: home screen did not come back"
+                TestPrep.screenshot("tv-fail-home-after-$label")
+                resetUi()
+            }
         }
         assertNoProblems()
     }
@@ -270,6 +283,8 @@ class TvRemoteTest {
         remote.ok()
         waitTag("viewer_counter")
         remote.up()
+        Thread.sleep(500)
+        remote.settle()
         TestPrep.screenshot("tv-41-photo-bar")
         val f = remote.focused()
         assertTrue("Up should focus the bar, focus: ${f?.let(remote::label)}", f != null && remote.label(f).contains("viewer_"))
