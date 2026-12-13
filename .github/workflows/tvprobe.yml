@@ -1,0 +1,13 @@
+name: TV probe
+on:
+  push:
+    branches: ['claude/project-thread-nvfp68']
+    paths: ['.github/workflows/tvprobe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --list 2>/dev/null | grep -iE "tv|system-images;android-3[3-7];google_apis;x86_64" | sort -u > list.txt
+          cat list.txt
+          echo "::notice::$(grep -i tv list.txt | awk '{print $1}' | tr '\n' ' ')"
