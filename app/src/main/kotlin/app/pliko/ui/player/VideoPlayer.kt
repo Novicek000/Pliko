@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,16 +48,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.common.Player
@@ -116,19 +120,89 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     }
     fun touch() { interactions++ }
 
+    // Double tap left / right: 10 s back / forward, more taps in a row add 10 s each.
+    var seekSide by remember { mutableIntStateOf(0) }
+    var seekShownSide by remember { mutableIntStateOf(1) }
+    var seekSeconds by remember { mutableIntStateOf(0) }
+    var seekTap by remember { mutableIntStateOf(0) }
+    var seekAt by remember { mutableStateOf(Offset.Zero) }
+    LaunchedEffect(seekTap) {
+        if (seekTap == 0) return@LaunchedEffect
+        delay(SEEK_SERIES_MS)
+        seekSide = 0
+        seekSeconds = 0
+    }
+    fun seekBy(side: Int, at: Offset) {
+        if (side != seekSide) seekSeconds = 0
+        seekSide = side
+        seekShownSide = side
+        seekSeconds += 10
+        seekAt = at
+        seekTap++
+        chrome = false
+        if (side < 0) player.seekBack() else player.seekForward()
+    }
+    // Vertical swipes: brightness on the left half, volume on the right.
+    var levelKind by remember { mutableStateOf(LevelKind.VOLUME) }
+    var level by remember { mutableFloatStateOf(0f) }
+    var levelShown by remember { mutableStateOf(false) }
+    var levelReleased by remember { mutableIntStateOf(0) }
+    LaunchedEffect(levelReleased) {
+        if (levelReleased == 0) return@LaunchedEffect
+        delay(700)
+        levelShown = false
+    }
+
     FullScreenWindow(onClose, immersive = !chrome) {
+        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+        val levels = remember(window) { VideoLevels(context, window) }
         Box(
             Modifier.fillMaxSize().background(Color.Black)
                 .pointerInput(Unit) {
+                    fun side(o: Offset) = when {
+                        o.x < size.width * 0.4f -> -1
+                        o.x > size.width * 0.6f -> 1
+                        else -> 0
+                    }
                     detectTapGestures(
-                        onTap = { chrome = !chrome },
+                        onTap = { o ->
+                            // While a double-tap series runs, single taps on the same side keep seeking.
+                            if (seekSide != 0 && side(o) == seekSide) seekBy(seekSide, o) else chrome = !chrome
+                        },
                         onDoubleTap = { o ->
-                            // Double tap on the left / right third: 10 s back / forward.
-                            when {
-                                o.x < size.width / 3f -> player.seekBack()
-                                o.x > size.width * 2f / 3f -> player.seekForward()
-                                else -> if (player.isPlaying) player.pause() else player.play()
+                            when (val s = side(o)) {
+                                0 -> if (player.isPlaying) player.pause() else player.play()
+                                else -> {
+                                    if (seekSide == s) seekBy(s, o)
+                                    seekBy(s, o)
+                                }
                             }
+                        },
+                    )
+                }
+                .pointerInput(levels) {
+                    var active: LevelKind? = null
+                    detectVerticalDragGestures(
+                        onDragStart = { o ->
+                            // Leave the top and bottom edges to the system bars gestures.
+                            val edge = 48.dp.toPx()
+                            active = if (o.y < edge || o.y > size.height - edge) null
+                            else if (o.x < size.width / 2f) LevelKind.BRIGHTNESS else LevelKind.VOLUME
+                            active?.let {
+                                levelKind = it
+                                level = levels.read(it)
+                                levelShown = true
+                                chrome = false
+                            }
+                        },
+                        onDragEnd = { if (active != null) levelReleased++; active = null },
+                        onDragCancel = { if (active != null) levelReleased++; active = null },
+                        onVerticalDrag = { change, dy ->
+                            val kind = active ?: return@detectVerticalDragGestures
+                            change.consume()
+                            // Two thirds of the screen height go from 0 to 100 %.
+                            level = (level - dy / (size.height * 0.66f)).coerceIn(0f, 1f)
+                            levels.set(kind, level)
                         },
                     )
                 }
@@ -162,6 +236,8 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                     }
                 }
             }
+            SeekHint(seekSide != 0, seekShownSide, seekSeconds, seekTap, seekAt)
+            LevelIndicator(levelShown, levelKind, level)
             AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxSize()) {
                     val current = items.getOrNull(ui.index)
@@ -237,6 +313,9 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
         }
     }
 }
+
+/** How long after the last tap further taps on the same side still seek. */
+private const val SEEK_SERIES_MS = 1100L
 
 @Composable
 private fun RoundControl(icon: androidx.compose.ui.graphics.vector.ImageVector, label: Int, enabled: Boolean = true, onClick: () -> Unit) {

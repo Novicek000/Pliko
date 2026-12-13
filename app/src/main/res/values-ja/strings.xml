@@ -686,4 +686,7 @@
     <string name="tv_access_grant">Shizuku または root で有効にする</string>
     <string name="tv_access_check">もう一度確認</string>
     <string name="tv_access_failed">うまくいきませんでした。Shizuku を起動して Pliko を許可するか、ADB コマンドを使ってください。</string>
+    <string name="player_seconds">%1$d 秒</string>
+    <string name="player_brightness">明るさ</string>
+    <string name="player_volume">音量</string>
 </resources>

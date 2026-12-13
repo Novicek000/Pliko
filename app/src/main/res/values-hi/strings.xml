@@ -692,4 +692,7 @@
     <string name="tv_access_grant">Shizuku या रूट से चालू करें</string>
     <string name="tv_access_check">फिर से जाँचें</string>
     <string name="tv_access_failed">नहीं हो सका। Shizuku चालू करें और Pliko को अनुमति दें, या ADB कमांड इस्तेमाल करें।</string>
+    <string name="player_seconds">%1$d से.</string>
+    <string name="player_brightness">चमक</string>
+    <string name="player_volume">आवाज़</string>
 </resources>

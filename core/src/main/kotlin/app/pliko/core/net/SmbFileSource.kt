@@ -84,12 +84,7 @@ class SmbFileSource(private val config: ServerConfig) : FileSource {
             } catch (e: FileSourceException) {
                 throw e
             } catch (e: Exception) {
-                synchronized(this) {
-                    runCatching { connection?.close() }
-                    connection = null
-                    session = null
-                    shares.clear()
-                }
+                reconnect()
                 if (++attempt >= 2) throw FileSourceException("SMB: ${e.message}", e)
             }
         }
@@ -155,25 +150,46 @@ class SmbFileSource(private val config: ServerConfig) : FileSource {
 
     override fun openInput(path: String, offset: Long): InputStream {
         val l = loc(path) ?: throw FileSourceException("SMB: not a file")
-        val file = call {
+        fun open() = call {
             share(l.share).openFile(
                 l.inner, EnumSet.of(AccessMask.GENERIC_READ), null, SMB2ShareAccess.ALL,
                 SMB2CreateDisposition.FILE_OPEN, EnumSet.of(SMB2CreateOptions.FILE_NON_DIRECTORY_FILE),
             )
         }
-        val size = runCatching { file.fileInformation.standardInformation.endOfFile }.getOrDefault(Long.MAX_VALUE)
+        val first = open()
+        val size = runCatching { first.fileInformation.standardInformation.endOfFile }.getOrDefault(Long.MAX_VALUE)
         return object : InputStream() {
+            var file = first
             var position = offset
             var closed = false
             val one = ByteArray(1)
             override fun read(): Int = if (read(one, 0, 1) <= 0) -1 else one[0].toInt() and 0xFF
             override fun read(b: ByteArray, off: Int, len: Int): Int {
+                if (closed) throw java.io.IOException("SMB: stream closed")
                 if (len == 0) return 0
                 if (position >= size) return -1
-                val n = file.read(b, position, off, minOf(len.toLong(), size - position, 1L shl 20).toInt())
-                if (n <= 0) return -1
-                position += n
-                return n
+                val want = minOf(len.toLong(), size - position, 1L shl 20).toInt()
+                var attempt = 0
+                while (true) {
+                    try {
+                        val n = file.read(b, position, off, want)
+                        if (n <= 0) return -1
+                        position += n
+                        return n
+                    } catch (e: Exception) {
+                        // The share or the whole connection went away under us (server idle
+                        // timeout, another call reconnected, Wi-Fi switch): open the file again
+                        // and carry on from the same position instead of failing the stream.
+                        if (closed || ++attempt > 2) throw java.io.IOException("SMB: ${e.message}", e)
+                        runCatching { file.close() }
+                        if (attempt == 2) reconnect()
+                        file = try {
+                            open()
+                        } catch (again: Exception) {
+                            throw java.io.IOException("SMB: ${again.message}", again)
+                        }
+                    }
+                }
             }
             override fun skip(n: Long): Long {
                 val k = n.coerceIn(0, (size - position).coerceAtLeast(0))
@@ -187,6 +203,16 @@ class SmbFileSource(private val config: ServerConfig) : FileSource {
                 closed = true
                 runCatching { file.close() }
             }
+        }
+    }
+
+    /** Drops the cached connection so the next call connects again. */
+    private fun reconnect() {
+        synchronized(this) {
+            runCatching { connection?.close() }
+            connection = null
+            session = null
+            shares.clear()
         }
     }
 

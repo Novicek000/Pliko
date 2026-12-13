@@ -689,3 +689,6 @@ tv_access_text|На цьому телевізорі немає екрана «Д
 tv_access_grant|Увімкнути через Shizuku або root
 tv_access_check|Перевірити ще раз
 tv_access_failed|Не вдалося. Запустіть Shizuku й дозвольте Pliko або скористайтеся командою ADB.
+player_seconds|%1$d с
+player_brightness|Яскравість
+player_volume|Гучність

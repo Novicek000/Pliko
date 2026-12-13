@@ -704,4 +704,7 @@
     <string name="tv_access_grant">Zapnout přes Shizuku nebo root</string>
     <string name="tv_access_check">Zkontrolovat znovu</string>
     <string name="tv_access_failed">Nepodařilo se. Spusťte Shizuku a povolte Pliko, nebo použijte příkaz ADB.</string>
+    <string name="player_seconds">%1$d s</string>
+    <string name="player_brightness">Jas</string>
+    <string name="player_volume">Hlasitost</string>
 </resources>

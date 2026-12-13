@@ -698,4 +698,7 @@
     <string name="tv_access_grant">Activar con Shizuku o root</string>
     <string name="tv_access_check">Comprobar de nuevo</string>
     <string name="tv_access_failed">No ha funcionado. Inicia Shizuku y permite Pliko, o usa el comando ADB.</string>
+    <string name="player_seconds">%1$d s</string>
+    <string name="player_brightness">Brillo</string>
+    <string name="player_volume">Volumen</string>
 </resources>

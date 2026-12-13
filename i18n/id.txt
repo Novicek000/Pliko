@@ -671,3 +671,6 @@ tv_access_text|TV ini tidak memiliki layar "Akses semua file". Pliko dapat menga
 tv_access_grant|Aktifkan dengan Shizuku atau root
 tv_access_check|Periksa lagi
 tv_access_failed|Tidak berhasil. Jalankan Shizuku dan izinkan Pliko, atau gunakan perintah ADB.
+player_seconds|%1$d dtk
+player_brightness|Kecerahan
+player_volume|Volume

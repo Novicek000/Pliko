@@ -677,3 +677,6 @@ tv_access_text|इस टीवी में "सभी फ़ाइलों �
 tv_access_grant|Shizuku या रूट से चालू करें
 tv_access_check|फिर से जाँचें
 tv_access_failed|नहीं हो सका। Shizuku चालू करें और Pliko को अनुमति दें, या ADB कमांड इस्तेमाल करें।
+player_seconds|%1$d से.
+player_brightness|चमक
+player_volume|आवाज़

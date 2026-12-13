@@ -671,3 +671,6 @@ tv_access_text|このテレビには「すべてのファイルへのアクセ�
 tv_access_grant|Shizuku または root で有効にする
 tv_access_check|もう一度確認
 tv_access_failed|うまくいきませんでした。Shizuku を起動して Pliko を許可するか、ADB コマンドを使ってください。
+player_seconds|%1$d 秒
+player_brightness|明るさ
+player_volume|音量

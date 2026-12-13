@@ -677,3 +677,6 @@ tv_access_text|Bu TV'de "Tüm dosyalara erişim" ekranı yok. Pliko bunu Shizuku
 tv_access_grant|Shizuku veya root ile aç
 tv_access_check|Tekrar kontrol et
 tv_access_failed|Olmadı. Shizuku'yu başlatıp Pliko'ya izin verin veya ADB komutunu kullanın.
+player_seconds|%1$d sn
+player_brightness|Parlaklık
+player_volume|Ses düzeyi

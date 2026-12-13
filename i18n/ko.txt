@@ -671,3 +671,6 @@ tv_access_text|이 TV에는 '모든 파일 액세스' 화면이 없습니다. Pl
 tv_access_grant|Shizuku 또는 루트로 켜기
 tv_access_check|다시 확인
 tv_access_failed|실패했습니다. Shizuku를 실행하고 Pliko를 허용하거나 ADB 명령을 사용하세요.
+player_seconds|%1$d초
+player_brightness|밝기
+player_volume|볼륨
