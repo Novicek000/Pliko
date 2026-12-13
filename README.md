@@ -29,7 +29,9 @@ Pliko's look and behaviour are modelled on the **My Files** file manager that co
 
 The latest APK is always under **[Releases](https://github.com/Novicek000/Pliko/releases/latest)**. Download `Pliko-x.y.z.apk` to your phone and install it (Android will ask you to allow installs from that source).
 
-Pliko checks for new versions by itself and offers to update.
+**Android TV / Google TV:** download `Pliko-TV-x.y.z.apk` from the same release. It is the same app made for the remote: every button can be reached with the arrows, OK opens, holding OK selects files, the Menu key opens the ⋮ menu, and in the players Left/Right jump 10 seconds. It installs next to the phone version (its own app, `app.pliko.tv`). Most TVs have no "All files access" screen; Pliko then turns the access on through Shizuku or root, or shows the one ADB command to run from a computer.
+
+Pliko checks for new versions by itself and offers to update (each version updates from its own APK).
 
 ## Languages
 

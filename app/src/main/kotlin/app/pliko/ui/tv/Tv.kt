@@ -237,7 +237,9 @@ private class FocusRingNode(
         drawContent()
         if (!focused) return
         val stroke = 3.dp.toPx()
-        val radius = CornerRadius(14.dp.toPx())
+        // Round buttons get a round ring (a rounded square would be cut off by their circle clip).
+        val round = kotlin.math.abs(size.width - size.height) < 2.dp.toPx()
+        val radius = CornerRadius(if (round) size.minDimension / 2 else 14.dp.toPx())
         drawRoundRect(accent.copy(alpha = 0.16f), cornerRadius = radius)
         drawRoundRect(
             accent,
