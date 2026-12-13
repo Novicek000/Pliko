@@ -102,7 +102,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
         onDispose {
             engine.exo.removeListener(listener)
             engine.release()
-            if (before != null) activity.requestedOrientation = before
+            if (before != null) activity?.requestedOrientation = before
         }
     }
     LaunchedEffect(items, startIndex) { engine.setQueue(items, startIndex) }
