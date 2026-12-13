@@ -1,5 +1,11 @@
 package app.pliko.ui.player
 
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -83,7 +89,8 @@ fun BoxScope.MusicHost(barBottomPadding: androidx.compose.ui.unit.Dp) {
     ) {
         Box(
             Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.5f))
-                .clickable(remember { MutableInteractionSource() }, indication = null) { MusicPlayer.sendToBackground() }
+                // A tap, not a clickable: the remote must not be able to focus the empty dim area.
+                .pointerInput(Unit) { detectTapGestures { MusicPlayer.sendToBackground() } }
                 .testTag("music_scrim"),
         )
     }
@@ -107,10 +114,10 @@ fun BoxScope.MusicHost(barBottomPadding: androidx.compose.ui.unit.Dp) {
 }
 
 @Composable
-private fun PlayButton(player: Player, ui: PlaybackUi, size: androidx.compose.ui.unit.Dp) {
+private fun PlayButton(player: Player, ui: PlaybackUi, size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
     val colors = Pliko.colors
     Box(
-        Modifier.size(size).clip(CircleShape).background(colors.accent)
+        modifier.size(size).clip(CircleShape).background(colors.accent)
             .clickable {
                 when {
                     ui.ended -> { player.seekTo(0, 0); player.play() }
@@ -135,7 +142,7 @@ private fun PlayButton(player: Player, ui: PlaybackUi, size: androidx.compose.ui
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun MusicCard(player: Player, ui: PlaybackUi) {
     val colors = Pliko.colors
@@ -147,12 +154,15 @@ private fun MusicCard(player: Player, ui: PlaybackUi) {
             .padding(horizontal = 12.dp, vertical = 12.dp).widthIn(max = 560.dp).fillMaxWidth()
             .shadow(16.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp)).background(colors.card)
-            .clickable(remember { MutableInteractionSource() }, indication = null) {}
+            .pointerInput(Unit) { detectTapGestures { } }
+            // Remote: the focus stays inside the card while it is open (Back sends it to the background).
+            .focusProperties { exit = { FocusRequester.Cancel } }
+            .focusGroup()
             .padding(start = 20.dp, end = 10.dp, top = 18.dp, bottom = 16.dp)
             .testTag("music_card"),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PlayButton(player, ui, 52.dp)
+            PlayButton(player, ui, 52.dp, Modifier.focusRequester(app.pliko.ui.tv.rememberInitialFocus()))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(

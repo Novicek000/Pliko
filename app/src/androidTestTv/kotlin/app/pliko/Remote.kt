@@ -60,7 +60,20 @@ class Remote(private val rule: ComposeTestRule) {
         rule.waitForIdle()
     }
 
-    fun focused(): SemanticsNode? = runCatching { rule.onAllNodes(isFocused()).fetchSemanticsNodes() }.getOrNull()?.lastOrNull()
+    /** The focused element of the top window (a dialog or menu over the screen wins). */
+    fun focused(): SemanticsNode? {
+        val all = runCatching { rule.onAllNodes(isFocused()).fetchSemanticsNodes() }.getOrNull().orEmpty()
+        return all.lastOrNull { inOverlay.matches(it) } ?: all.lastOrNull()
+    }
+
+    fun allFocused(): String = runCatching { rule.onAllNodes(isFocused()).fetchSemanticsNodes() }.getOrNull().orEmpty().joinToString("; ") { label(it) }
+
+    /** Is the on-screen keyboard open? (On a TV it takes the arrows until it is closed.) */
+    fun imeShown(): Boolean = TestPrep.shell("dumpsys input_method").let { it.contains("mInputShown=true") || it.contains("isInputViewShown=true") }
+
+    fun closeIme() {
+        if (imeShown()) back()
+    }
 
     fun label(n: SemanticsNode): String {
         val c = n.config
@@ -72,8 +85,11 @@ class Remote(private val rule: ComposeTestRule) {
             .joinToString(" | ").ifBlank { "#" + n.id + "@" + n.boundsInWindow.let { "${it.left.toInt()},${it.top.toInt()}" } }
     }
 
+    /** Something a person would press or change: scroll containers are focusable too, but are not buttons. */
     private fun focusable(n: SemanticsNode) =
         n.config.contains(SemanticsActions.RequestFocus) &&
+            (n.config.contains(SemanticsActions.OnClick) || n.config.contains(SemanticsActions.SetText) ||
+                n.config.contains(SemanticsActions.SetProgress) || n.config.contains(SemanticsProperties.ToggleableState)) &&
             !n.config.contains(SemanticsProperties.Disabled) &&
             !n.config.contains(SemanticsProperties.InvisibleToUser) &&
             n.boundsInWindow.width > 1f && n.boundsInWindow.height > 1f
@@ -92,6 +108,7 @@ class Remote(private val rule: ComposeTestRule) {
     private fun requestFocus(id: Int): Boolean = runCatching {
         byId(id).performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
+        if (focused()?.config?.contains(SemanticsActions.SetText) == true) closeIme()
         focused()?.id == id
     }.getOrDefault(false)
 
@@ -123,6 +140,8 @@ class Remote(private val rule: ComposeTestRule) {
                 device.pressKeyCode(code)
                 settle()
                 steps++
+                // A text field opens the TV keyboard; Back closes it (as a person would) and the arrows work again.
+                if (focused()?.config?.contains(SemanticsActions.SetText) == true) closeIme()
                 candidates().forEach { seenLabels += label(it) }
                 val f = focused() ?: continue
                 if (reached.add(label(f)) || f.id !in done) queue.addLast(f.id)
@@ -161,7 +180,8 @@ class Remote(private val rule: ComposeTestRule) {
             if (now == last || now == fb) stuck++ else stuck = 0
             last = now
         }
-        throw AssertionError("The remote could not reach \"$what\" (focus on: ${focused()?.let(::label)})")
+        TestPrep.screenshot("tv-fail-reach-" + what.take(24).replace(Regex("[^A-Za-z0-9]"), "_"))
+        throw AssertionError("The remote could not reach \"$what\" (focus on: ${allFocused()})")
     }
 
     companion object {

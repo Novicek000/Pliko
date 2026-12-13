@@ -97,11 +97,22 @@ class TvRemoteTest {
             TestPrep.container.settings.setSort(SortOrder(SortField.NAME, ascending = true))
         }
         rule.waitUntil(20_000) { rule.onAllNodesWithText(s(R.string.device_storage)).fetchSemanticsNodes().isNotEmpty() }
+        resetUi()
+    }
+
+    /** Back to the home screen with nothing open over it (viewers and the music card are app-wide). */
+    private fun resetUi() {
+        rule.runOnUiThread {
+            app.pliko.media.MediaOpener.closeViewer()
+            app.pliko.media.MusicPlayer.close(rule.activity)
+            MainActivity.debugNavigator?.popToHome()
+        }
         remote.settle()
     }
 
     @After
     fun restore() {
+        runCatching { resetUi() }
         runBlocking { sortBefore?.let { TestPrep.container.settings.setSort(it) } }
     }
 
@@ -168,10 +179,11 @@ class TvRemoteTest {
                 problems += "$label: ${e.message}"
                 TestPrep.screenshot("tv-fail-$label")
             }
-            remote.back()
-            // Back to the home screen whatever happened.
-            repeat(3) {
-                if (rule.onAllNodesWithText(s(R.string.device_storage)).fetchSemanticsNodes().isEmpty()) remote.back()
+            // Back with the remote; never past the home screen (that would close the app).
+            if ((MainActivity.debugNavigator?.stack?.size ?: 1) > 1) remote.back()
+            if ((MainActivity.debugNavigator?.stack?.size ?: 1) > 1) {
+                problems += "$label: Back did not return to the home screen"
+                resetUi()
             }
             waitText(s(R.string.device_storage))
         }
@@ -203,10 +215,14 @@ class TvRemoteTest {
         checkReachable("31-browser-menu")
         open(s(R.string.menu_new_folder))
         rule.waitUntil(5_000) { rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
-        checkReachable("32-new-folder-dialog")
+        Thread.sleep(800)
+        TestPrep.screenshot("tv-32-new-folder-keyboard")
         rule.onAllNodes(hasSetTextAction())[0].performTextInput("Z pilota")
         remote.settle()
-        open(s(R.string.create))
+        // Back closes the TV keyboard first, then the arrows reach the buttons.
+        remote.closeIme()
+        checkReachable("32-new-folder-dialog")
+        open(s(R.string.save))
         rule.waitUntil(10_000) { File(DIR, "Z pilota").isDirectory }
 
         // Long OK on a file = selection; Menu = "Więcej" for the selection.
