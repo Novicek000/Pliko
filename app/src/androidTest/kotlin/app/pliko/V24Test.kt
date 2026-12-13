@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -65,6 +66,9 @@ class V24Test {
             wav(File(DIR, "utwor_2.wav"), 30, 660.0)
             asset("sample_av.mp4", "film.mp4")
             asset("sample.wmv", "stary_film.wmv")
+            java.util.zip.ZipOutputStream(File(DIR, "paczka.zip").outputStream()).use { z ->
+                z.putNextEntry(java.util.zip.ZipEntry("w_srodku.txt")); z.write("Pliko 2.4".toByteArray()); z.closeEntry()
+            }
         }
 
         private fun asset(name: String, as_: String): File {
@@ -268,6 +272,28 @@ class V24Test {
         waitPlaying("music_position", "wma-play", 45_000)
         assertTrue(MusicPlayer.current()!!.isConverting)
         assertFalse(exists("music_error"))
+    }
+
+    @Test
+    fun archiveOpensInsideSplitPane() {
+        rule.onAllNodesWithContentDescription("Więcej")[0].performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("Podziel widok").fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodesWithText("Podziel widok")[0].performClick()
+        rule.waitUntil(10_000) { exists("split_divider") }
+        rule.onAllNodesWithText("paczka.zip")[0].performClick()
+        try {
+            rule.waitUntil(15_000) { rule.onAllNodesWithText("w_srodku.txt").fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            TestPrep.screenshot("24-fail-zip-split")
+            throw e
+        }
+        // The archive is inside the upper pane: the split bar and the other pane stay.
+        assertEquals(1, rule.onAllNodesWithTag("pane_screen").fetchSemanticsNodes().size)
+        assertTrue(exists("split_divider"))
+        TestPrep.screenshot("24-08-zip-in-split")
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_screen").fetchSemanticsNodes().isEmpty() }
+        assertTrue(exists("split_divider"))
     }
 
     @Test

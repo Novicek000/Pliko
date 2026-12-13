@@ -157,8 +157,10 @@ class PaneNavigator(private val main: Navigator, private val onLocation: (Screen
 
     override fun push(screen: Screen) {
         when {
-            // Archives (with "extract all" next to the archive) and a new split view stay full screen.
-            screen is Screen.Browser && (screen.archive != null || screen.split || screen.autoOpen != null) -> main.push(screen)
+            // Archives (ZIP, 7z, RAR, TAR, ISO...) open inside the pane like a folder.
+            screen is Screen.Browser && screen.archive != null -> super.push(screen)
+            // A new split view and an archive handed over by another app stay full screen.
+            screen is Screen.Browser && (screen.split || screen.autoOpen != null) -> main.push(screen)
             screen is Screen.Browser -> { closeAll(); onLocation(screen) }
             screen == Screen.Home -> closeAll()
             else -> super.push(screen)

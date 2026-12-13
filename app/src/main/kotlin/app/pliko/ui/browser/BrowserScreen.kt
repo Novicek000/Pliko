@@ -286,9 +286,11 @@ fun BrowserScreen(screen: Screen.Browser) {
         }
     }
 
-    fun openArchive(source: FileSource, entry: FileEntry) {
+    /** Opens an archive like a folder; in split view inside the pane it was tapped in. */
+    fun openArchive(source: FileSource, entry: FileEntry, pane: PaneState? = null) {
+        val target = if (pane != null) navFor(pane) else navigator
         controller.openArchive(source, entry) { id ->
-            navigator.push(Screen.Browser("/", entry.name, sourceId = id, archive = ArchiveOrigin(source.id, entry.path)))
+            target.push(Screen.Browser("/", entry.name, sourceId = id, archive = ArchiveOrigin(source.id, entry.path)))
         }
     }
 
@@ -309,7 +311,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 searchOpen = false
                 pane.navigateTo(entry.path)
             }
-            opensAsArchive(entry.name) -> openArchive(src, entry)
+            opensAsArchive(entry.name) -> openArchive(src, entry, pane)
             app.pliko.core.text.TextFiles.isText(entry.name) -> navFor(pane).push(Screen.TextEditor(src.id, entry.path, entry.name))
             else -> controller.openFile(src, entry, siblings = if (pane.searchQuery != null) pane.searchResults else pane.entries)
         }
