@@ -141,6 +141,11 @@ class MediaEngine(context: Context, val video: Boolean) {
     /** Plays [refs] from [startIndex]. */
     suspend fun setQueue(refs: List<MediaRef>, startIndex: Int, playWhenReady: Boolean = true, startMs: Long = 0) {
         val uris = withContext(Dispatchers.IO) { refs.map { runCatching { it.playUri(app) }.getOrDefault(Uri.EMPTY) } }
+        // The player only accepts calls on the main thread, whatever dispatcher the caller resumes on.
+        withContext(Dispatchers.Main.immediate) { load(refs, uris, startIndex, playWhenReady, startMs) }
+    }
+
+    private fun load(refs: List<MediaRef>, uris: List<Uri>, startIndex: Int, playWhenReady: Boolean, startMs: Long) {
         converted.clear()
         queue = refs
         exo.setMediaItems(refs.mapIndexed { i, r -> itemFor(i, r, uris[i]) }, startIndex.coerceIn(0, (refs.size - 1).coerceAtLeast(0)), startMs)

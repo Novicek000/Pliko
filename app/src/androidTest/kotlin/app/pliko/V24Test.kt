@@ -53,6 +53,8 @@ class V24Test {
             TestPrep.skipStartup()
             DIR.deleteRecursively()
             DIR.mkdirs()
+            // Keep these files out of the media library (the photo/video cleaner tests count videos).
+            File(DIR, ".nomedia").writeText("")
             listOf(0f, 140f, 220f).forEachIndexed { i, h ->
                 val bmp = Bitmap.createBitmap(640, 480, Bitmap.Config.ARGB_8888)
                 val c = Canvas(bmp)
@@ -69,6 +71,12 @@ class V24Test {
             java.util.zip.ZipOutputStream(File(DIR, "paczka.zip").outputStream()).use { z ->
                 z.putNextEntry(java.util.zip.ZipEntry("w_srodku.txt")); z.write("Pliko 2.4".toByteArray()); z.closeEntry()
             }
+        }
+
+        @JvmStatic
+        @org.junit.AfterClass
+        fun cleanUp() {
+            DIR.deleteRecursively()
         }
 
         private fun asset(name: String, as_: String): File {
@@ -140,10 +148,21 @@ class V24Test {
         }
     }
 
+    private var sortBefore: app.pliko.core.fs.SortOrder? = null
+
+    /** Reads the player on the main thread (ExoPlayer refuses other threads). */
+    private fun <T> onMain(block: () -> T): T {
+        var result: T? = null
+        rule.runOnUiThread { result = block() }
+        @Suppress("UNCHECKED_CAST")
+        return result as T
+    }
+
     @Before
     fun open() {
         runBlocking {
             val s = TestPrep.container.settings
+            sortBefore = s.flow.first().sort
             s.setBuiltInImages(true); s.setBuiltInVideo(true); s.setBuiltInAudio(true)
             s.setSort(app.pliko.core.fs.SortOrder(app.pliko.core.fs.SortField.NAME, ascending = true))
             s.setViewMode(app.pliko.data.ViewMode.LIST)
@@ -164,18 +183,22 @@ class V24Test {
             MediaOpener.closeViewer()
             MusicPlayer.close(context)
         }
-        runBlocking { TestPrep.container.settings.setViewMode(app.pliko.data.ViewMode.LIST) }
+        runBlocking {
+            TestPrep.container.settings.setViewMode(app.pliko.data.ViewMode.LIST)
+            sortBefore?.let { TestPrep.container.settings.setSort(it) }
+        }
     }
 
     @Test
     fun photoViewerSwipesThroughFolder() {
         rule.onAllNodesWithText("zdjecie_1.jpg")[0].performClick()
         waitTag("image_viewer", shot = "image")
-        rule.waitUntil(5_000) { textOf("viewer_counter") == "1 / 3" }
+        // grafika.tga is a photo too and comes first by name.
+        rule.waitUntil(5_000) { textOf("viewer_counter") == "2 / 4" }
         SystemClock.sleep(800)
         TestPrep.screenshot("24-01-photo")
         rule.onNodeWithTag("image_viewer").performTouchInput { swipeLeft() }
-        rule.waitUntil(5_000) { textOf("viewer_counter") == "2 / 3" }
+        rule.waitUntil(5_000) { textOf("viewer_counter") == "3 / 4" }
         assertEquals("zdjecie_2.jpg", textOf("viewer_title"))
         rule.onNodeWithTag("viewer_close").performClick()
         rule.waitUntil(5_000) { !exists("image_viewer") }
@@ -236,7 +259,7 @@ class V24Test {
         rule.waitUntil(5_000) { !exists("music_card") }
         SystemClock.sleep(800)
         TestPrep.screenshot("24-06-music-bar")
-        assertTrue(MusicPlayer.current()!!.exo.playWhenReady)
+        assertTrue(onMain { MusicPlayer.current()!!.exo.playWhenReady })
 
         // Back to the card, next song of the folder.
         rule.onNodeWithTag("music_bar").performClick()
@@ -256,7 +279,7 @@ class V24Test {
         rule.runOnUiThread { MusicPlayer.play(context, listOf(MediaRef(f.name, "local", f.path, f.length(), localPath = null)), 0) }
         waitTag("music_card", shot = "stream")
         waitPlaying("music_position", "stream-play")
-        assertTrue(MusicPlayer.current()!!.exo.bufferedPosition > 0)
+        assertTrue(onMain { MusicPlayer.current()!!.exo.bufferedPosition } > 0)
     }
 
     @Test
@@ -270,7 +293,7 @@ class V24Test {
         rule.runOnUiThread { MusicPlayer.play(context, listOf(MediaRef(wma.name, "local", wma.path, wma.length(), localPath = null)), 0) }
         waitTag("music_card", shot = "wma")
         waitPlaying("music_position", "wma-play", 45_000)
-        assertTrue(MusicPlayer.current()!!.isConverting)
+        assertTrue(onMain { MusicPlayer.current()!!.isConverting })
         assertFalse(exists("music_error"))
     }
 
