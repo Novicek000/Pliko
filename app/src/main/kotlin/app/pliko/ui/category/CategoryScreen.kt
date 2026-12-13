@@ -1,5 +1,7 @@
 package app.pliko.ui.category
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -93,7 +95,7 @@ fun CategoryScreen(screen: Screen.CategoryList) {
                 modifier = Modifier.fillMaxSize().navigationBarsPadding(),
             ) {
                 items(list, key = { it.path }) { e ->
-                    Column(Modifier.padding(2.dp).aspectRatio(1f).clickable { FileIntents.openLocal(context, navigator, e) }) {
+                    Column(Modifier.padding(2.dp).aspectRatio(1f).clickable { FileIntents.openLocal(context, navigator, e) }.semantics { contentDescription = e.name }) {
                         FileIcon(e, 120.dp, Modifier.fillMaxSize())
                     }
                 }

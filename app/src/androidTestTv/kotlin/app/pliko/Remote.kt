@@ -182,7 +182,14 @@ class Remote(private val rule: ComposeTestRule) {
             if ((seenLabels - reached).isEmpty()) break
         }
         lastInvisible = invisible.toList()
-        return (seenLabels - reached).toList()
+        // Lists reuse their element ids while scrolling, so the walk can lose track of an element it did reach.
+        // Try each one that is left once more, steering towards it with the arrows like a person would.
+        val left = (seenLabels - reached).filter { l ->
+            val ok = runCatching { focusOn(SemanticsMatcher("label $l") { label(it) == l }, l, screenshotOnFail = false) }.isSuccess
+            android.util.Log.i("PlikoTv", "retry \"$l\": ${if (ok) "reached" else "NOT reached"}")
+            !ok
+        }
+        return left
     }
 
     /** The id of the element named [l], scrolling the list with the arrows if it is not on screen. */
@@ -206,7 +213,7 @@ class Remote(private val rule: ComposeTestRule) {
     /**
      * Moves the focus with the arrows (like a person would) until [target] has it. Throws if it cannot get there.
      */
-    fun focusOn(target: SemanticsMatcher, what: String = target.description) {
+    fun focusOn(target: SemanticsMatcher, what: String = target.description, screenshotOnFail: Boolean = true) {
         ensureFocus()
         var last: Rect? = null
         var stuck = 0
@@ -237,7 +244,7 @@ class Remote(private val rule: ComposeTestRule) {
             if (now == last || now == fb) stuck++ else stuck = 0
             last = now
         }
-        TestPrep.screenshot("tv-fail-reach-" + what.take(24).replace(Regex("[^A-Za-z0-9]"), "_"))
+        if (screenshotOnFail) TestPrep.screenshot("tv-fail-reach-" + what.take(24).replace(Regex("[^A-Za-z0-9]"), "_"))
         throw AssertionError("The remote could not reach \"$what\" (focus on: ${allFocused()}; window: ${windowFocus()})")
     }
 

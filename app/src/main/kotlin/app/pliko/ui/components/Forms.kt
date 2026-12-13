@@ -1,5 +1,13 @@
 package app.pliko.ui.components
 
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import app.pliko.ui.tv.arrowsLeaveField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -175,6 +183,8 @@ private fun FieldFrame(
 ) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
+    val tv = app.pliko.ui.tv.LocalTv.current
+    val trailingFocus = remember { FocusRequester() }
     val error = Color(0xFFE5484D)
     val outline by animateColorAsState(
         when {
@@ -197,11 +207,17 @@ private fun FieldFrame(
                     style = MaterialTheme.typography.bodySmall,
                     color = when { isError -> error; focused -> Pliko.colors.accent; else -> Pliko.colors.textSecondary },
                 )
-                Box(Modifier.padding(top = 2.dp)) {
+                // TV: the field keeps Left/Right for the cursor, so Right jumps to the button beside it (e.g. "show password").
+                val toTrailing = if (trailing != null && tv) {
+                    Modifier.onPreviewKeyEvent { e ->
+                        if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionRight) { runCatching { trailingFocus.requestFocus() }; true } else false
+                    }
+                } else Modifier
+                Box(Modifier.padding(top = 2.dp).then(toTrailing)) {
                     field(interaction, MaterialTheme.typography.bodyLarge.copy(color = Pliko.colors.text))
                 }
             }
-            if (trailing != null) trailing()
+            if (trailing != null) Box(Modifier.focusRequester(trailingFocus).focusGroup()) { trailing() }
         }
         if (supporting != null) {
             Text(

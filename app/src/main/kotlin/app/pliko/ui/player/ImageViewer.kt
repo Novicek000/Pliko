@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import app.pliko.ui.tv.remoteKeys
 import androidx.compose.ui.input.pointer.positionChanged
@@ -119,16 +120,10 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                             true
                         },
                         onCenter = { chrome = !chrome; true },
-                        onUp = {
-                            chrome = true
-                            scope.launch {
-                                kotlinx.coroutines.delay(80)
-                                val r = runCatching { barFocus.requestFocus() }
-                                android.util.Log.i("PlikoTv", "viewer Up -> bar focus: $r")
-                            }
-                            true
-                        },
+                        // Bar hidden: the first Up shows it; with the bar shown, Up moves into it (focusProperties below).
+                        onUp = { if (!chrome) { chrome = true; true } else false },
                     )
+                    .focusProperties { up = if (chrome) barFocus else androidx.compose.ui.focus.FocusRequester.Default }
                     .focusable(),
             ) { page ->
                 ZoomableImage(items[page], onTap = { chrome = !chrome }, onZoomed = { zoomed[page] = it })
