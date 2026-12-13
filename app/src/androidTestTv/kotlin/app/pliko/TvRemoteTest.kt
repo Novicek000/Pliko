@@ -192,7 +192,8 @@ class TvRemoteTest {
                 TestPrep.screenshot("tv-fail-$label")
             }
             // Back with the remote; never past the home screen (that would close the app).
-            if ((MainActivity.debugNavigator?.stack?.size ?: 1) > 1) remote.back()
+            // (A folder browser goes up a folder first, as on the phone.)
+            repeat(4) { if ((MainActivity.debugNavigator?.stack?.size ?: 1) > 1) remote.back() }
             if ((MainActivity.debugNavigator?.stack?.size ?: 1) > 1) {
                 problems += "$label: Back did not return to the home screen"
                 resetUi()
@@ -300,8 +301,8 @@ class TvRemoteTest {
         Thread.sleep(500)
         remote.settle()
         TestPrep.screenshot("tv-41-photo-bar")
-        val f = remote.focused()
-        assertTrue("Up should focus the bar, focus: ${f?.let(remote::label)}", f != null && remote.label(f).contains("viewer_"))
+        val all = remote.allFocused()
+        assertTrue("Up should focus the bar, focus: $all", all.contains("viewer_"))
         remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("image_viewer", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
     }

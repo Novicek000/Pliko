@@ -78,7 +78,8 @@ class Remote(private val rule: ComposeTestRule) {
     fun label(n: SemanticsNode): String {
         val c = n.config
         val tag = c.getOrNull(SemanticsProperties.TestTag)
-        val text = c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }
+        // Only the first text (the title): sizes and counts next to it change while the tests run.
+        val text = c.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text
         val desc = c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
         val edit = c.getOrNull(SemanticsProperties.EditableText)?.text
         return listOfNotNull(tag, text?.takeIf { it.isNotBlank() }, desc, edit?.let { "field:$it" })
@@ -217,7 +218,7 @@ class Remote(private val rule: ComposeTestRule) {
             if (f != null && target.matches(f)) return
             val fb = f?.boundsInWindow ?: Rect.Zero
             // Not on screen: scroll down with the arrows, and up once the bottom is reached.
-            if (t == null && f != null && last != null && f.boundsInWindow == last && stuck > 0) goUp = true
+            if (t == null && f != null && last != null && f.boundsInWindow == last && stuck >= 3) goUp = true
             val code = if (t == null) (if (goUp) KeyEvent.KEYCODE_DPAD_UP else KeyEvent.KEYCODE_DPAD_DOWN) else {
                 val tb = t.boundsInWindow
                 when {
