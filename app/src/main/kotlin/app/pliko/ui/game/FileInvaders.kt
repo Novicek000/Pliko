@@ -54,6 +54,13 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -503,7 +510,30 @@ fun FileInvadersScreen() {
         hudScore = game.score; hudLevel = game.level; hudLives = game.lives; hudPhase = game.phase; showGameOver = false
     }
 
-    Box(Modifier.fillMaxSize().background(Color(0xFF060B1A)).testTag("game_screen")) {
+    // Remote / keyboard: Left and Right steer (holding repeats), OK fires while held.
+    val gameFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(hudPhase) {
+        if (hudPhase == Phase.PLAYING) {
+            kotlinx.coroutines.delay(80)
+            runCatching { gameFocus.requestFocus() }
+        }
+    }
+    Box(
+        Modifier.fillMaxSize().background(Color(0xFF060B1A)).testTag("game_screen")
+            .onPreviewKeyEvent { e ->
+                val playing = game.phase == Phase.PLAYING || game.phase == Phase.LEVEL_CLEAR
+                if (!playing) return@onPreviewKeyEvent false
+                val down = e.type == KeyEventType.KeyDown
+                when (e.key) {
+                    Key.DirectionLeft -> { if (down) game.targetX = (game.targetX - 0.045f).coerceIn(0f, 1f); true }
+                    Key.DirectionRight -> { if (down) game.targetX = (game.targetX + 0.045f).coerceIn(0f, 1f); true }
+                    Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.Spacebar -> { game.firing = down; true }
+                    else -> false
+                }
+            }
+            .focusRequester(gameFocus)
+            .focusable(),
+    ) {
         Canvas(
             Modifier.fillMaxSize().pointerInput(Unit) {
                 awaitEachGesture {
@@ -575,7 +605,7 @@ private fun Overlay(title: String, text: String, button: String, onClick: () -> 
             Button(
                 onClick = onClick,
                 colors = ButtonDefaults.buttonColors(containerColor = LogoBlue, contentColor = Color.White),
-                modifier = Modifier.navigationBarsPadding().testTag("game_button"),
+                modifier = Modifier.navigationBarsPadding().testTag("game_button").focusRequester(app.pliko.ui.tv.rememberInitialFocus()),
             ) { Text(button, fontSize = 16.sp) }
         }
     }
