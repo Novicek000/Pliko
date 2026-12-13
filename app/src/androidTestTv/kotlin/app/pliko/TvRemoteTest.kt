@@ -60,6 +60,9 @@ class TvRemoteTest {
             File(DIR, "notatka.txt").writeText("Pliko na telewizorze\n".repeat(20))
             wav(File(DIR, "melodia.wav"), 20, 523.0)
             File(DIR, ".nomedia").writeText("")
+            InstrumentationRegistry.getInstrumentation().context.assets.open("sample_long.mp4").use { i ->
+                File(DIR, "wideo.mp4").outputStream().use { i.copyTo(it) }
+            }
         }
 
         private fun wav(f: File, seconds: Int, hz: Double) {
@@ -322,6 +325,36 @@ class TvRemoteTest {
         remote.focusOn(hasTestTag("music_close"), "music_close")
         remote.ok()
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("music_card", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        assertNoProblems()
+    }
+
+    private fun tagText(tag: String): String? = runCatching {
+        rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().firstOrNull()
+            ?.config?.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.Text) { null }?.joinToString { it.text }
+    }.getOrNull()
+
+    private fun seconds(t: String?): Int = t?.split(":")?.mapNotNull { it.trim().toIntOrNull() }?.fold(0) { a, b -> a * 60 + b } ?: -1
+
+    @Test
+    fun videoPlayerWithRemote() {
+        openTestFolder()
+        open("wideo.mp4")
+        waitTag("video_player", 20_000)
+        waitTag("video_play")
+        TestPrep.screenshot("tv-80-video-controls")
+        // The controls hide while playing; then Right jumps 10 s forward.
+        rule.waitUntil(15_000) { rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        remote.right()
+        TestPrep.screenshot("tv-81-video-seek")
+        remote.up()
+        waitTag("video_position")
+        val pos = seconds(tagText("video_position"))
+        assertTrue("Right should jump 10 s, position $pos", pos >= 10)
+        val f = remote.focused()
+        assertTrue("Controls should take the focus (play), focus: ${f?.let(remote::label)}", f != null && remote.label(f).contains("video_play"))
+        checkReachable("82-video-controls")
+        remote.back()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
         assertNoProblems()
     }
 

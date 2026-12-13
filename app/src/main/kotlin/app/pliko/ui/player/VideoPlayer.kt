@@ -1,5 +1,13 @@
 package app.pliko.ui.player
 
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.onSizeChanged
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.view.SurfaceView
@@ -153,11 +161,49 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
         levelShown = false
     }
 
+    // Remote (Android TV): with the controls hidden, Left/Right jump 10 s, OK plays/pauses and shows the
+    // controls, Up/Down show them; media keys work always. While the controls are shown the arrows move
+    // between the buttons and every key press keeps them on screen.
+    val tv = app.pliko.ui.tv.LocalTv.current
+    val rootFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val playFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    var boxSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    fun togglePlay() {
+        when {
+            ui.ended -> { player.seekTo(ui.index, 0); player.play() }
+            player.playWhenReady -> player.pause()
+            else -> player.play()
+        }
+    }
+    fun keySeek(side: Int) = seekBy(side, Offset(boxSize.width * (if (side < 0) 0.2f else 0.8f), boxSize.height / 2f))
+
     FullScreenWindow(onClose, immersive = !chrome) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         val levels = remember(window) { VideoLevels(context, window) }
+        LaunchedEffect(chrome) {
+            delay(60)
+            runCatching { if (chrome) playFocus.requestFocus() else rootFocus.requestFocus() }
+        }
         Box(
             Modifier.fillMaxSize().background(Color.Black)
+                .onSizeChanged { boxSize = it }
+                .onPreviewKeyEvent { e ->
+                    if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                    touch()
+                    val hidden = !chrome
+                    when (e.key) {
+                        Key.MediaPlayPause, Key.MediaPlay, Key.MediaPause -> { togglePlay(); true }
+                        Key.MediaFastForward -> { keySeek(1); true }
+                        Key.MediaRewind -> { keySeek(-1); true }
+                        Key.DirectionLeft -> if (hidden) { keySeek(-1); true } else false
+                        Key.DirectionRight -> if (hidden) { keySeek(1); true } else false
+                        Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> if (hidden) { togglePlay(); chrome = true; true } else false
+                        Key.DirectionUp, Key.DirectionDown -> if (hidden) { chrome = true; true } else false
+                        else -> false
+                    }
+                }
+                .focusRequester(rootFocus)
+                .focusable()
                 .pointerInput(Unit) {
                     fun side(o: Offset) = when {
                         o.x < size.width * 0.4f -> -1
@@ -258,14 +304,10 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                         if (items.size > 1) RoundControl(Icons.Default.SkipPrevious, R.string.player_previous, enabled = ui.index > 0) { touch(); player.seekToPreviousMediaItem() }
                         RoundControl(Icons.Default.Replay10, R.string.player_back10) { touch(); player.seekBack() }
                         Box(
-                            Modifier.size(68.dp).clip(CircleShape).background(Pliko.colors.accent)
+                            Modifier.size(68.dp).focusRequester(playFocus).clip(CircleShape).background(Pliko.colors.accent)
                                 .clickable {
                                     touch()
-                                    when {
-                                        ui.ended -> { player.seekTo(ui.index, 0); player.play() }
-                                        player.playWhenReady -> player.pause()
-                                        else -> player.play()
-                                    }
+                                    togglePlay()
                                 }
                                 .testTag("video_play"),
                             contentAlignment = Alignment.Center,
@@ -294,7 +336,8 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                                 color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, style = tnum,
                             )
                             Spacer(Modifier.weight(1f))
-                            IconButton(onClick = {
+                            // A TV does not rotate.
+                            if (!tv) IconButton(onClick = {
                                 touch()
                                 landscape = !landscape
                                 activity?.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
