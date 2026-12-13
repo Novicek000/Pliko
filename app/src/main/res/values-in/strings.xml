@@ -665,7 +665,7 @@
     <string name="players_images">Foto</string>
     <string name="players_video">Video</string>
     <string name="players_audio">Musik</string>
-    <string name="players_builtin">Bawaan Pliko</string>
+    <string name="players_builtin">Bawaan</string>
     <string name="players_external">Aplikasi lain</string>
     <string name="player_play">Putar</string>
     <string name="player_pause">Jeda</string>

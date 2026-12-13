@@ -656,7 +656,7 @@ players_section|Oynatma
 players_images|Fotoğraflar
 players_video|Videolar
 players_audio|Müzik
-players_builtin|Pliko’ya yerleşik
+players_builtin|Yerleşik
 players_external|Başka uygulama
 player_play|Oynat
 player_pause|Duraklat

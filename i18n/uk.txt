@@ -668,7 +668,7 @@ players_section|Відтворення
 players_images|Фото
 players_video|Відео
 players_audio|Музика
-players_builtin|Вбудований у Pliko
+players_builtin|Вбудований
 players_external|Інший застосунок
 player_play|Відтворити
 player_pause|Пауза

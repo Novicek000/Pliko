@@ -677,7 +677,7 @@
     <string name="players_images">Foto</string>
     <string name="players_video">Video</string>
     <string name="players_audio">Musica</string>
-    <string name="players_builtin">Integrato in Pliko</string>
+    <string name="players_builtin">Integrato</string>
     <string name="players_external">Altra app</string>
     <string name="player_play">Riproduci</string>
     <string name="player_pause">Pausa</string>

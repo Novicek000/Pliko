@@ -656,7 +656,7 @@ players_section|प्लेबैक
 players_images|फ़ोटो
 players_video|वीडियो
 players_audio|संगीत
-players_builtin|Pliko में बिल्ट-इन
+players_builtin|बिल्ट-इन
 players_external|दूसरा ऐप
 player_play|चलाएँ
 player_pause|रोकें

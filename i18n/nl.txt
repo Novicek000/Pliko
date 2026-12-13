@@ -656,7 +656,7 @@ players_section|Afspelen
 players_images|Foto’s
 players_video|Video’s
 players_audio|Muziek
-players_builtin|Ingebouwd in Pliko
+players_builtin|Ingebouwd
 players_external|Andere app
 player_play|Afspelen
 player_pause|Pauzeren

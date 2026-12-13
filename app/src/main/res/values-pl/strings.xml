@@ -683,7 +683,7 @@
     <string name="players_images">Zdjęcia</string>
     <string name="players_video">Filmy</string>
     <string name="players_audio">Muzyka</string>
-    <string name="players_builtin">Wbudowany w Pliko</string>
+    <string name="players_builtin">Wbudowany</string>
     <string name="players_external">Inna aplikacja</string>
     <string name="player_play">Odtwórz</string>
     <string name="player_pause">Pauza</string>

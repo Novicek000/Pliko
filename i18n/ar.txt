@@ -680,7 +680,7 @@ players_section|التشغيل
 players_images|الصور
 players_video|الفيديوهات
 players_audio|الموسيقى
-players_builtin|مدمج في Pliko
+players_builtin|مدمج
 players_external|تطبيق آخر
 player_play|تشغيل
 player_pause|إيقاف مؤقت

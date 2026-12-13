@@ -656,7 +656,7 @@ players_section|Wiedergabe
 players_images|Fotos
 players_video|Videos
 players_audio|Musik
-players_builtin|In Pliko integriert
+players_builtin|Integriert
 players_external|Andere App
 player_play|Abspielen
 player_pause|Pause

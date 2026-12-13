@@ -671,7 +671,7 @@
     <string name="players_images">फ़ोटो</string>
     <string name="players_video">वीडियो</string>
     <string name="players_audio">संगीत</string>
-    <string name="players_builtin">Pliko में बिल्ट-इन</string>
+    <string name="players_builtin">बिल्ट-इन</string>
     <string name="players_external">दूसरा ऐप</string>
     <string name="player_play">चलाएँ</string>
     <string name="player_pause">रोकें</string>

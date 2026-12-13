@@ -677,7 +677,7 @@
     <string name="players_images">Fotos</string>
     <string name="players_video">Vídeos</string>
     <string name="players_audio">Música</string>
-    <string name="players_builtin">Integrado en Pliko</string>
+    <string name="players_builtin">Integrado</string>
     <string name="players_external">Otra aplicación</string>
     <string name="player_play">Reproducir</string>
     <string name="player_pause">Pausa</string>

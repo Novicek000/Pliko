@@ -650,7 +650,7 @@ players_section|Pemutaran
 players_images|Foto
 players_video|Video
 players_audio|Musik
-players_builtin|Bawaan Pliko
+players_builtin|Bawaan
 players_external|Aplikasi lain
 player_play|Putar
 player_pause|Jeda

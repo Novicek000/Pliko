@@ -665,7 +665,7 @@
     <string name="players_images">사진</string>
     <string name="players_video">동영상</string>
     <string name="players_audio">음악</string>
-    <string name="players_builtin">Pliko 내장</string>
+    <string name="players_builtin">내장</string>
     <string name="players_external">다른 앱</string>
     <string name="player_play">재생</string>
     <string name="player_pause">일시정지</string>

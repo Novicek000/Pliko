@@ -650,7 +650,7 @@ players_section|재생
 players_images|사진
 players_video|동영상
 players_audio|음악
-players_builtin|Pliko 내장
+players_builtin|내장
 players_external|다른 앱
 player_play|재생
 player_pause|일시정지

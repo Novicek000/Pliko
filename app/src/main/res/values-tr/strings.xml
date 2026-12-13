@@ -671,7 +671,7 @@
     <string name="players_images">Fotoğraflar</string>
     <string name="players_video">Videolar</string>
     <string name="players_audio">Müzik</string>
-    <string name="players_builtin">Pliko’ya yerleşik</string>
+    <string name="players_builtin">Yerleşik</string>
     <string name="players_external">Başka uygulama</string>
     <string name="player_play">Oynat</string>
     <string name="player_pause">Duraklat</string>

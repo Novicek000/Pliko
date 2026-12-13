@@ -677,7 +677,7 @@
     <string name="players_images">Photos</string>
     <string name="players_video">Vidéos</string>
     <string name="players_audio">Musique</string>
-    <string name="players_builtin">Intégré à Pliko</string>
+    <string name="players_builtin">Intégré</string>
     <string name="players_external">Autre application</string>
     <string name="player_play">Lire</string>
     <string name="player_pause">Pause</string>

@@ -662,7 +662,7 @@ players_section|Lecture
 players_images|Photos
 players_video|Vidéos
 players_audio|Musique
-players_builtin|Intégré à Pliko
+players_builtin|Intégré
 players_external|Autre application
 player_play|Lire
 player_pause|Pause

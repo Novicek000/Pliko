@@ -650,7 +650,7 @@ players_section|再生
 players_images|写真
 players_video|動画
 players_audio|音楽
-players_builtin|Pliko 内蔵
+players_builtin|内蔵
 players_external|他のアプリ
 player_play|再生
 player_pause|一時停止

@@ -668,7 +668,7 @@ players_section|Odtwarzanie
 players_images|Zdjęcia
 players_video|Filmy
 players_audio|Muzyka
-players_builtin|Wbudowany w Pliko
+players_builtin|Wbudowany
 players_external|Inna aplikacja
 player_play|Odtwórz
 player_pause|Pauza

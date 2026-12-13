@@ -656,7 +656,7 @@ players_section|Playback
 players_images|Photos
 players_video|Videos
 players_audio|Music
-players_builtin|Built into Pliko
+players_builtin|Built-in
 players_external|Another app
 player_play|Play
 player_pause|Pause

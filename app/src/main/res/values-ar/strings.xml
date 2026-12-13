@@ -695,7 +695,7 @@
     <string name="players_images">الصور</string>
     <string name="players_video">الفيديوهات</string>
     <string name="players_audio">الموسيقى</string>
-    <string name="players_builtin">مدمج في Pliko</string>
+    <string name="players_builtin">مدمج</string>
     <string name="players_external">تطبيق آخر</string>
     <string name="player_play">تشغيل</string>
     <string name="player_pause">إيقاف مؤقت</string>

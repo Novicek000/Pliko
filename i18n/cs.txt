@@ -668,7 +668,7 @@ players_section|Přehrávání
 players_images|Fotky
 players_video|Videa
 players_audio|Hudba
-players_builtin|Vestavěný v Pliko
+players_builtin|Vestavěný
 players_external|Jiná aplikace
 player_play|Přehrát
 player_pause|Pozastavit

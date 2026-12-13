@@ -683,7 +683,7 @@
     <string name="players_images">Фото</string>
     <string name="players_video">Відео</string>
     <string name="players_audio">Музика</string>
-    <string name="players_builtin">Вбудований у Pliko</string>
+    <string name="players_builtin">Вбудований</string>
     <string name="players_external">Інший застосунок</string>
     <string name="player_play">Відтворити</string>
     <string name="player_pause">Пауза</string>

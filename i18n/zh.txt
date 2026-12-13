@@ -650,7 +650,7 @@ players_section|播放
 players_images|照片
 players_video|视频
 players_audio|音乐
-players_builtin|Pliko 内置
+players_builtin|内置
 players_external|其他应用
 player_play|播放
 player_pause|暂停

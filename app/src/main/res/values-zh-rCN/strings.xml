@@ -665,7 +665,7 @@
     <string name="players_images">照片</string>
     <string name="players_video">视频</string>
     <string name="players_audio">音乐</string>
-    <string name="players_builtin">Pliko 内置</string>
+    <string name="players_builtin">内置</string>
     <string name="players_external">其他应用</string>
     <string name="player_play">播放</string>
     <string name="player_pause">暂停</string>

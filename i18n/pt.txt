@@ -662,7 +662,7 @@ players_section|Reprodução
 players_images|Fotos
 players_video|Vídeos
 players_audio|Música
-players_builtin|Integrado ao Pliko
+players_builtin|Integrado
 players_external|Outro app
 player_play|Reproduzir
 player_pause|Pausar

@@ -683,7 +683,7 @@
     <string name="players_images">Fotky</string>
     <string name="players_video">Videa</string>
     <string name="players_audio">Hudba</string>
-    <string name="players_builtin">Vestavěný v Pliko</string>
+    <string name="players_builtin">Vestavěný</string>
     <string name="players_external">Jiná aplikace</string>
     <string name="player_play">Přehrát</string>
     <string name="player_pause">Pozastavit</string>
