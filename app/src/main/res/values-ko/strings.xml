@@ -681,4 +681,7 @@
     <string name="player_back10">10초 뒤로</string>
     <string name="player_forward10">10초 앞으로</string>
     <string name="player_rotate">화면 회전</string>
+    <string name="player_seconds">%1$d초</string>
+    <string name="player_brightness">밝기</string>
+    <string name="player_volume">볼륨</string>
 </resources>

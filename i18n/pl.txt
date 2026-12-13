@@ -684,3 +684,6 @@ player_buffering|Buforowanie…
 player_back10|10 s wstecz
 player_forward10|10 s do przodu
 player_rotate|Obróć ekran
+player_seconds|%1$d s
+player_brightness|Jasność
+player_volume|Głośność

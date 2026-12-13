@@ -684,3 +684,6 @@ player_buffering|Буферизація…
 player_back10|Назад на 10 с
 player_forward10|Вперед на 10 с
 player_rotate|Повернути екран
+player_seconds|%1$d с
+player_brightness|Яскравість
+player_volume|Гучність

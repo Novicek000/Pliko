@@ -666,3 +666,6 @@ player_buffering|正在缓冲…
 player_back10|后退 10 秒
 player_forward10|前进 10 秒
 player_rotate|旋转屏幕
+player_seconds|%1$d 秒
+player_brightness|亮度
+player_volume|音量

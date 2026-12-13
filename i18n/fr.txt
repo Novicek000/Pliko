@@ -678,3 +678,6 @@ player_buffering|Mise en mémoire tampon…
 player_back10|Reculer de 10 s
 player_forward10|Avancer de 10 s
 player_rotate|Pivoter l’écran
+player_seconds|%1$d s
+player_brightness|Luminosité
+player_volume|Volume

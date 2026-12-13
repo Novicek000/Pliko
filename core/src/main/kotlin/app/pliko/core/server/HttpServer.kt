@@ -185,6 +185,9 @@ class HttpServer(
         } catch (_: SocketTimeoutException) {
         } catch (_: SocketException) {
         } catch (_: IOException) {
+        } catch (_: Exception) {
+            // A file source failing halfway through a body (for example an SMB share that was
+            // closed) only ends this connection; the player asks again with a Range request.
         } finally {
             sockets -= socket
             runCatching { socket.close() }

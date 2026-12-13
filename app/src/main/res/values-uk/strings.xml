@@ -699,4 +699,7 @@
     <string name="player_back10">Назад на 10 с</string>
     <string name="player_forward10">Вперед на 10 с</string>
     <string name="player_rotate">Повернути екран</string>
+    <string name="player_seconds">%1$d с</string>
+    <string name="player_brightness">Яскравість</string>
+    <string name="player_volume">Гучність</string>
 </resources>

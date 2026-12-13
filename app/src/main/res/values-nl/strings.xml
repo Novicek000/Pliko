@@ -687,4 +687,7 @@
     <string name="player_back10">10 s terug</string>
     <string name="player_forward10">10 s vooruit</string>
     <string name="player_rotate">Scherm draaien</string>
+    <string name="player_seconds">%1$d s</string>
+    <string name="player_brightness">Helderheid</string>
+    <string name="player_volume">Volume</string>
 </resources>

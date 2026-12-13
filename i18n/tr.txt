@@ -672,3 +672,6 @@ player_buffering|Arabelleğe alınıyor…
 player_back10|10 sn geri
 player_forward10|10 sn ileri
 player_rotate|Ekranı döndür
+player_seconds|%1$d sn
+player_brightness|Parlaklık
+player_volume|Ses düzeyi

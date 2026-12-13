@@ -711,4 +711,7 @@
     <string name="player_back10">رجوع 10 ث</string>
     <string name="player_forward10">تقديم 10 ث</string>
     <string name="player_rotate">تدوير الشاشة</string>
+    <string name="player_seconds">%1$d ث</string>
+    <string name="player_brightness">السطوع</string>
+    <string name="player_volume">مستوى الصوت</string>
 </resources>

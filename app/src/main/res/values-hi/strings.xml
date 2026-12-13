@@ -687,4 +687,7 @@
     <string name="player_back10">10 से. पीछे</string>
     <string name="player_forward10">10 से. आगे</string>
     <string name="player_rotate">स्क्रीन घुमाएँ</string>
+    <string name="player_seconds">%1$d से.</string>
+    <string name="player_brightness">चमक</string>
+    <string name="player_volume">आवाज़</string>
 </resources>

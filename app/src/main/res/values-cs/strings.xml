@@ -699,4 +699,7 @@
     <string name="player_back10">Zpět o 10 s</string>
     <string name="player_forward10">Vpřed o 10 s</string>
     <string name="player_rotate">Otočit obrazovku</string>
+    <string name="player_seconds">%1$d s</string>
+    <string name="player_brightness">Jas</string>
+    <string name="player_volume">Hlasitost</string>
 </resources>

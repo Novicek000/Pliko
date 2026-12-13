@@ -693,4 +693,7 @@
     <string name="player_back10">Indietro di 10 s</string>
     <string name="player_forward10">Avanti di 10 s</string>
     <string name="player_rotate">Ruota schermo</string>
+    <string name="player_seconds">%1$d s</string>
+    <string name="player_brightness">Luminosità</string>
+    <string name="player_volume">Volume</string>
 </resources>

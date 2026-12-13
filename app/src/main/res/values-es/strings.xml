@@ -693,4 +693,7 @@
     <string name="player_back10">Retroceder 10 s</string>
     <string name="player_forward10">Avanzar 10 s</string>
     <string name="player_rotate">Girar pantalla</string>
+    <string name="player_seconds">%1$d s</string>
+    <string name="player_brightness">Brillo</string>
+    <string name="player_volume">Volumen</string>
 </resources>

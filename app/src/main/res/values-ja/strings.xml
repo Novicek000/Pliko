@@ -681,4 +681,7 @@
     <string name="player_back10">10 秒戻る</string>
     <string name="player_forward10">10 秒進む</string>
     <string name="player_rotate">画面を回転</string>
+    <string name="player_seconds">%1$d 秒</string>
+    <string name="player_brightness">明るさ</string>
+    <string name="player_volume">音量</string>
 </resources>
