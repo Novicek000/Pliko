@@ -81,7 +81,8 @@ fun SwitchListRow(title: String, checked: Boolean, subtitle: String? = null, div
         trailing = {
             Switch(
                 checked = checked,
-                onCheckedChange = if (enabled) onChange else null,
+                // TV: the row is the button (OK toggles); no second focus stop on the switch.
+                onCheckedChange = if (enabled && !app.pliko.ui.tv.LocalTv.current) onChange else null,
                 enabled = enabled,
                 colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White, disabledCheckedTrackColor = Pliko.colors.accent.copy(alpha = 0.4f), disabledCheckedThumbColor = Color.White),
             )

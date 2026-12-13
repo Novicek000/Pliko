@@ -260,7 +260,8 @@ fun SettingsScreen() {
                     trailing = {
                         Switch(
                             checked = shizukuOn,
-                            onCheckedChange = toggleShizuku,
+                            // TV: the whole row is the button (OK toggles); a second focus stop on the switch is just in the way.
+                            onCheckedChange = if (app.pliko.ui.tv.LocalTv.current) null else toggleShizuku,
                             colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
                             modifier = Modifier.testTag("shizuku_switch"),
                         )
@@ -293,7 +294,8 @@ fun SettingsScreen() {
                     trailing = {
                         Switch(
                             checked = s.rootEnabled || checkingRoot,
-                            onCheckedChange = toggleRoot,
+                            // TV: the whole row is the button (OK toggles); a second focus stop on the switch is just in the way.
+                            onCheckedChange = if (app.pliko.ui.tv.LocalTv.current) null else toggleRoot,
                             colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
                             modifier = Modifier.testTag("root_switch"),
                         )
@@ -652,7 +654,8 @@ private fun SwitchRow(title: String, checked: Boolean, divider: Boolean = false,
         trailing = {
             Switch(
                 checked = checked,
-                onCheckedChange = onChange,
+                // TV: the whole row is the button (OK toggles); a second focus stop on the switch is just in the way.
+                            onCheckedChange = if (app.pliko.ui.tv.LocalTv.current) null else onChange,
                 colors = SwitchDefaults.colors(checkedTrackColor = Pliko.colors.accent, checkedThumbColor = Color.White),
             )
         },
