@@ -652,3 +652,23 @@ season_none|Yok
 season_test_unlocked|Tema test menüsü 1 günlüğüne açıldı
 seasonal_themes|Mevsimsel temalar
 seasonal_themes_desc|Ana ekranda aralıkta kar, Cadılar Bayramı'nda balkabakları ve Paskalya'da yumurtalar
+players_section|Oynatma
+players_images|Fotoğraflar
+players_video|Videolar
+players_audio|Müzik
+players_builtin|Pliko’ya yerleşik
+players_external|Başka uygulama
+player_play|Oynat
+player_pause|Duraklat
+player_previous|Önceki
+player_next|Sonraki
+player_track_of|Parça %1$d / %2$d
+player_music|Müzik
+player_cannot_play|Oynatılamıyor: %1$s
+player_open_with|Başka uygulamada aç
+viewer_cannot_show|Bu görüntü gösterilemiyor
+player_converting|Biçim dönüştürülüyor…
+player_buffering|Arabelleğe alınıyor…
+player_back10|10 sn geri
+player_forward10|10 sn ileri
+player_rotate|Ekranı döndür

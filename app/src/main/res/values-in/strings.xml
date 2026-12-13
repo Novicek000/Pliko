@@ -661,4 +661,24 @@
     <string name="season_test_unlocked">Menu uji tema aktif selama 1 hari</string>
     <string name="seasonal_themes">Tema musiman</string>
     <string name="seasonal_themes_desc">Salju di bulan Desember, labu saat Halloween, dan telur Paskah di layar utama</string>
+    <string name="players_section">Pemutaran</string>
+    <string name="players_images">Foto</string>
+    <string name="players_video">Video</string>
+    <string name="players_audio">Musik</string>
+    <string name="players_builtin">Bawaan Pliko</string>
+    <string name="players_external">Aplikasi lain</string>
+    <string name="player_play">Putar</string>
+    <string name="player_pause">Jeda</string>
+    <string name="player_previous">Sebelumnya</string>
+    <string name="player_next">Berikutnya</string>
+    <string name="player_track_of">Lagu %1$d dari %2$d</string>
+    <string name="player_music">Musik</string>
+    <string name="player_cannot_play">Tidak dapat memutar: %1$s</string>
+    <string name="player_open_with">Buka di aplikasi lain</string>
+    <string name="viewer_cannot_show">Tidak dapat menampilkan gambar ini</string>
+    <string name="player_converting">Mengonversi format…</string>
+    <string name="player_buffering">Buffering…</string>
+    <string name="player_back10">Mundur 10 dtk</string>
+    <string name="player_forward10">Maju 10 dtk</string>
+    <string name="player_rotate">Putar layar</string>
 </resources>

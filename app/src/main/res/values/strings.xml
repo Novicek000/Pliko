@@ -668,4 +668,24 @@
     <string name="season_test_unlocked">Theme test menu enabled for 1 day</string>
     <string name="seasonal_themes">Seasonal themes</string>
     <string name="seasonal_themes_desc">Snow in December, pumpkins at Halloween and Easter eggs at Easter on the home screen</string>
+    <string name="players_section">Playback</string>
+    <string name="players_images">Photos</string>
+    <string name="players_video">Videos</string>
+    <string name="players_audio">Music</string>
+    <string name="players_builtin">Built into Pliko</string>
+    <string name="players_external">Another app</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_next">Next</string>
+    <string name="player_track_of">Track %1$d of %2$d</string>
+    <string name="player_music">Music</string>
+    <string name="player_cannot_play">Can\'t play: %1$s</string>
+    <string name="player_open_with">Open in another app</string>
+    <string name="viewer_cannot_show">Can\'t show this image</string>
+    <string name="player_converting">Converting format…</string>
+    <string name="player_buffering">Buffering…</string>
+    <string name="player_back10">Back 10 s</string>
+    <string name="player_forward10">Forward 10 s</string>
+    <string name="player_rotate">Rotate screen</string>
 </resources>

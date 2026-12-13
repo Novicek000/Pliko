@@ -679,4 +679,24 @@
     <string name="season_test_unlocked">Menu testowe motywów włączone na 1 dzień</string>
     <string name="seasonal_themes">Motywy okazjonalne</string>
     <string name="seasonal_themes_desc">Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc na ekranie głównym</string>
+    <string name="players_section">Odtwarzanie</string>
+    <string name="players_images">Zdjęcia</string>
+    <string name="players_video">Filmy</string>
+    <string name="players_audio">Muzyka</string>
+    <string name="players_builtin">Wbudowany w Pliko</string>
+    <string name="players_external">Inna aplikacja</string>
+    <string name="player_play">Odtwórz</string>
+    <string name="player_pause">Pauza</string>
+    <string name="player_previous">Poprzedni</string>
+    <string name="player_next">Następny</string>
+    <string name="player_track_of">Utwór %1$d z %2$d</string>
+    <string name="player_music">Muzyka</string>
+    <string name="player_cannot_play">Nie można odtworzyć: %1$s</string>
+    <string name="player_open_with">Otwórz w innej aplikacji</string>
+    <string name="viewer_cannot_show">Nie można wyświetlić tego obrazu</string>
+    <string name="player_converting">Konwertowanie formatu…</string>
+    <string name="player_buffering">Buforowanie…</string>
+    <string name="player_back10">10 s wstecz</string>
+    <string name="player_forward10">10 s do przodu</string>
+    <string name="player_rotate">Obróć ekran</string>
 </resources>

@@ -124,6 +124,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
+    implementation(libs.coil.gif)
+    implementation(libs.coil.svg)
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
     implementation(libs.androidx.work)
@@ -134,6 +136,9 @@ dependencies {
     implementation(libs.media3.transformer)
     implementation(libs.media3.effect)
     implementation(libs.media3.common)
+    // Built-in players (2.4): video, music with a media notification
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
     implementation(libs.androidx.heifwriter)
     // "Konwertuj": PDF → Word (text of the pages)
     implementation(libs.pdfbox.android) { exclude(group = "org.bouncycastle") } // BouncyCastle comes in newer from the archive libs

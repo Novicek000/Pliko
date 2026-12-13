@@ -35,6 +35,8 @@ object FileIntents {
                 val parent = File(entry.path).parentFile
                 navigator.push(app.pliko.ui.Screen.Browser(parent?.absolutePath ?: "/", parent?.name ?: "/", autoOpen = entry.path))
             }
+            // Photos, videos, music: the built-in viewer/players (Settings → Odtwarzanie).
+            app.pliko.media.MediaOpener.openLocal(context, entry) -> Unit
             else -> open(context, entry)
         }
     }

@@ -652,3 +652,23 @@ season_none|कोई नहीं
 season_test_unlocked|थीम टेस्ट मेनू 1 दिन के लिए चालू
 seasonal_themes|मौसमी थीम
 seasonal_themes_desc|होम स्क्रीन पर दिसंबर में बर्फ़, हैलोवीन पर कद्दू और ईस्टर पर अंडे
+players_section|प्लेबैक
+players_images|फ़ोटो
+players_video|वीडियो
+players_audio|संगीत
+players_builtin|Pliko में बिल्ट-इन
+players_external|दूसरा ऐप
+player_play|चलाएँ
+player_pause|रोकें
+player_previous|पिछला
+player_next|अगला
+player_track_of|ट्रैक %1$d / %2$d
+player_music|संगीत
+player_cannot_play|नहीं चला सकते: %1$s
+player_open_with|दूसरे ऐप में खोलें
+viewer_cannot_show|यह इमेज नहीं दिखा सकते
+player_converting|फ़ॉर्मैट बदला जा रहा है…
+player_buffering|बफ़र हो रहा है…
+player_back10|10 से. पीछे
+player_forward10|10 से. आगे
+player_rotate|स्क्रीन घुमाएँ

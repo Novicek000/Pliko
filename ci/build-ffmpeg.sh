@@ -2,6 +2,8 @@
 # Builds the small FFmpeg command-line tool that "Konwertuj" uses for video formats
 # Android cannot write itself (WEBM, WMV, MPG, OGV, GIF, AVI, FLV, ...).
 #
+# 2.4: built-in players use it for what Android cannot decode (WMV, WMA, APE, AC3/DTS on some phones,
+# RealMedia, TIFF/PSD/TGA images...): transcoded to MPEG-TS (MPEG-4 + AAC) or BMP on the fly.
 # LGPL build: no --enable-gpl, no x264/x265 (H.264/H.265 come from the phone's own
 # encoder through Media3). External libraries: LAME (MP3), libvpx (VP8/VP9),
 # libogg + libvorbis (Vorbis), libtheora (Theora). All are LGPL or BSD.
@@ -139,6 +141,14 @@ for ABI in "${ABIS[@]}"; do
     --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc,vp9_superframe,extract_extradata,null \
     --enable-filter=buffer,buffersink,abuffer,abuffersink,scale,fps,split,palettegen,paletteuse,format,aformat,aresample,null,anull,transpose,hflip,vflip,setpts,asetpts,trim,atrim,pad,setsar,setdar,copy,acopy \
     --enable-swscale --enable-swresample \
+    --enable-zlib \
+    --enable-demuxer=ape,wv,mpc,mpc8,tta,rm,au,caf,dsf,iff,voc,nut,dv,mxf,ivf,xwma,shn,tak,truehd,mlp,dts,dtshd,wtv,vc1,h261,image2,mmf,gsm,amrnb,amrwb \
+    --enable-muxer=mpegts,image2,image2pipe \
+    --enable-decoder=ape,wavpack,mpc7,mpc8,tta,cook,ra_144,ra_288,atrac3,atrac3p,sipr,gsm,gsm_ms,qdm2,shorten,tak,mlp,dsd_lsbf,dsd_lsbf_planar,dsd_msbf,dsd_msbf_planar,wmavoice,wmalossless,als,nellymoser,ralf,pcm_s24be,pcm_s8,pcm_f64le,pcm_dvd,pcm_bluray,adpcm_ima_qt \
+    --enable-decoder=rv10,rv20,rv30,rv40,vp6,vp6f,vp6a,h261,huffyuv,ffvhuff,ffv1,dnxhd,msvideo1,indeo3,indeo4,qtrle,vp3,mjpegb \
+    --enable-decoder=tiff,targa,psd,pcx,sgi,sunrast,qoi,dds,jpeg2000,xwd,xbm,pbm,pgm,ppm,pam,hdr,png,bmp,webp,exr \
+    --enable-encoder=bmp \
+    --enable-parser=png,bmp,gsm,mlp,tak,rv34,vp3,cook,dvaudio \
     --extra-cflags="$EXTRA_CFLAGS -I$P/include" \
     --extra-ldflags="-L$P/lib $([ "$ABI" = host ] || echo -Wl,-z,max-page-size=16384)" \
     --extra-libs="-lm" >"$B/ffmpeg-configure.log" || { tail -40 "$B/ffmpeg-configure.log"; tail -60 ffbuild/config.log; exit 1; }

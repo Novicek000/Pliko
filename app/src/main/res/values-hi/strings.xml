@@ -667,4 +667,24 @@
     <string name="season_test_unlocked">थीम टेस्ट मेनू 1 दिन के लिए चालू</string>
     <string name="seasonal_themes">मौसमी थीम</string>
     <string name="seasonal_themes_desc">होम स्क्रीन पर दिसंबर में बर्फ़, हैलोवीन पर कद्दू और ईस्टर पर अंडे</string>
+    <string name="players_section">प्लेबैक</string>
+    <string name="players_images">फ़ोटो</string>
+    <string name="players_video">वीडियो</string>
+    <string name="players_audio">संगीत</string>
+    <string name="players_builtin">Pliko में बिल्ट-इन</string>
+    <string name="players_external">दूसरा ऐप</string>
+    <string name="player_play">चलाएँ</string>
+    <string name="player_pause">रोकें</string>
+    <string name="player_previous">पिछला</string>
+    <string name="player_next">अगला</string>
+    <string name="player_track_of">ट्रैक %1$d / %2$d</string>
+    <string name="player_music">संगीत</string>
+    <string name="player_cannot_play">नहीं चला सकते: %1$s</string>
+    <string name="player_open_with">दूसरे ऐप में खोलें</string>
+    <string name="viewer_cannot_show">यह इमेज नहीं दिखा सकते</string>
+    <string name="player_converting">फ़ॉर्मैट बदला जा रहा है…</string>
+    <string name="player_buffering">बफ़र हो रहा है…</string>
+    <string name="player_back10">10 से. पीछे</string>
+    <string name="player_forward10">10 से. आगे</string>
+    <string name="player_rotate">स्क्रीन घुमाएँ</string>
 </resources>

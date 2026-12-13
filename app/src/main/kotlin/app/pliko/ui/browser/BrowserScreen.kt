@@ -311,7 +311,7 @@ fun BrowserScreen(screen: Screen.Browser) {
             }
             opensAsArchive(entry.name) -> openArchive(src, entry)
             app.pliko.core.text.TextFiles.isText(entry.name) -> navFor(pane).push(Screen.TextEditor(src.id, entry.path, entry.name))
-            else -> controller.openFile(src, entry)
+            else -> controller.openFile(src, entry, siblings = if (pane.searchQuery != null) pane.searchResults else pane.entries)
         }
     }
 

@@ -673,4 +673,24 @@
     <string name="season_test_unlocked">Menu de test des thèmes activé pour 1 jour</string>
     <string name="seasonal_themes">Thèmes saisonniers</string>
     <string name="seasonal_themes_desc">Neige en décembre, citrouilles à Halloween et œufs à Pâques sur l\'écran d\'accueil</string>
+    <string name="players_section">Lecture</string>
+    <string name="players_images">Photos</string>
+    <string name="players_video">Vidéos</string>
+    <string name="players_audio">Musique</string>
+    <string name="players_builtin">Intégré à Pliko</string>
+    <string name="players_external">Autre application</string>
+    <string name="player_play">Lire</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous">Précédent</string>
+    <string name="player_next">Suivant</string>
+    <string name="player_track_of">Piste %1$d sur %2$d</string>
+    <string name="player_music">Musique</string>
+    <string name="player_cannot_play">Lecture impossible : %1$s</string>
+    <string name="player_open_with">Ouvrir dans une autre application</string>
+    <string name="viewer_cannot_show">Impossible d’afficher cette image</string>
+    <string name="player_converting">Conversion du format…</string>
+    <string name="player_buffering">Mise en mémoire tampon…</string>
+    <string name="player_back10">Reculer de 10 s</string>
+    <string name="player_forward10">Avancer de 10 s</string>
+    <string name="player_rotate">Pivoter l’écran</string>
 </resources>

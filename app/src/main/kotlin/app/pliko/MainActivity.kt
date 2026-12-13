@@ -75,6 +75,7 @@ import app.pliko.ui.tags.TagFilesScreen
 import app.pliko.ui.theme.Pliko
 import app.pliko.ui.theme.PlikoTheme
 import app.pliko.ui.update.UpdateDialog
+import app.pliko.ui.player.MusicHost
 
 class MainActivity : FragmentActivity() {
     /** An archive handed to us with "Open with" (VIEW intent), waiting to be opened. */
@@ -91,6 +92,8 @@ class MainActivity : FragmentActivity() {
     private fun takeViewIntent(intent: Intent?) {
         // Tapping the progress notification brings the operation back from the background.
         if (intent?.getBooleanExtra(EXTRA_SHOW_OPERATION, false) == true) app.pliko.transfer.Transfers.bringToFront()
+        // Tapping the music notification opens the player card.
+        if (intent?.getBooleanExtra(EXTRA_SHOW_PLAYER, false) == true) app.pliko.media.MusicPlayer.bringToFront()
         when {
             intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_WEB -> pendingScreen.value = Screen.WebAccess
             intent?.getStringExtra(EXTRA_SCREEN) == SCREEN_DRIVE -> pendingScreen.value = Screen.NetworkDrive
@@ -134,6 +137,7 @@ class MainActivity : FragmentActivity() {
         @Volatile var debugNavigator: Navigator? = null
         const val EXTRA_SCREEN = "app.pliko.SCREEN"
         const val EXTRA_SHOW_OPERATION = "app.pliko.SHOW_OPERATION"
+        const val EXTRA_SHOW_PLAYER = "app.pliko.SHOW_PLAYER"
         /** How long in the background before Pliko opens on the home screen again (tests shorten it). */
         @Volatile var idleResetMs = app.pliko.core.session.IdleReset.IDLE_MS
         const val SCREEN_WEB = "web_access"
@@ -291,10 +295,17 @@ private fun App(
         }
         // The progress dialog of a running operation, and its small bar once sent to the background ("W tle").
         app.pliko.ui.browser.TransferDialogHost()
+        // Music sent to the background sits where the operation bar goes; the operation bar then moves above it.
+        val musicActive by app.pliko.media.MusicPlayer.active.collectAsState()
+        val musicExpanded by app.pliko.media.MusicPlayer.expanded.collectAsState()
+        val musicBar = musicActive && !musicExpanded
         // An operation sent to the background ("W tle") keeps showing its progress here, on every screen.
         app.pliko.ui.browser.BackgroundOperationBar(
-            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 76.dp),
+            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = if (musicBar) 148.dp else 76.dp),
         )
+        // The built-in music player (card or bar) and the photo / video viewers.
+        MusicHost(barBottomPadding = 76.dp)
+        app.pliko.ui.player.ViewerHost()
         }
     }
     update?.let { UpdateDialog(it) { update = null } }

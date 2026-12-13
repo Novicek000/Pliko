@@ -667,4 +667,24 @@
     <string name="season_test_unlocked">Testmenü für Designs für 1 Tag aktiviert</string>
     <string name="seasonal_themes">Saisonale Designs</string>
     <string name="seasonal_themes_desc">Schnee im Dezember, Kürbisse zu Halloween und Ostereier zu Ostern auf dem Startbildschirm</string>
+    <string name="players_section">Wiedergabe</string>
+    <string name="players_images">Fotos</string>
+    <string name="players_video">Videos</string>
+    <string name="players_audio">Musik</string>
+    <string name="players_builtin">In Pliko integriert</string>
+    <string name="players_external">Andere App</string>
+    <string name="player_play">Abspielen</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_previous">Zurück</string>
+    <string name="player_next">Weiter</string>
+    <string name="player_track_of">Titel %1$d von %2$d</string>
+    <string name="player_music">Musik</string>
+    <string name="player_cannot_play">Wiedergabe nicht möglich: %1$s</string>
+    <string name="player_open_with">In anderer App öffnen</string>
+    <string name="viewer_cannot_show">Dieses Bild kann nicht angezeigt werden</string>
+    <string name="player_converting">Format wird konvertiert…</string>
+    <string name="player_buffering">Puffern…</string>
+    <string name="player_back10">10 s zurück</string>
+    <string name="player_forward10">10 s vor</string>
+    <string name="player_rotate">Bildschirm drehen</string>
 </resources>

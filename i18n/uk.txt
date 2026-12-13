@@ -664,3 +664,23 @@ season_none|Без теми
 season_test_unlocked|Тестове меню тем увімкнено на 1 день
 seasonal_themes|Святкові теми
 seasonal_themes_desc|Сніг у грудні, гарбузи на Гелловін і писанки на Великдень на головному екрані
+players_section|Відтворення
+players_images|Фото
+players_video|Відео
+players_audio|Музика
+players_builtin|Вбудований у Pliko
+players_external|Інший застосунок
+player_play|Відтворити
+player_pause|Пауза
+player_previous|Попередній
+player_next|Наступний
+player_track_of|Трек %1$d з %2$d
+player_music|Музика
+player_cannot_play|Не вдається відтворити: %1$s
+player_open_with|Відкрити в іншому застосунку
+viewer_cannot_show|Не вдається показати це зображення
+player_converting|Перетворення формату…
+player_buffering|Буферизація…
+player_back10|Назад на 10 с
+player_forward10|Вперед на 10 с
+player_rotate|Повернути екран

@@ -664,3 +664,23 @@ season_none|Bez motywu
 season_test_unlocked|Menu testowe motywów włączone na 1 dzień
 seasonal_themes|Motywy okazjonalne
 seasonal_themes_desc|Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc na ekranie głównym
+players_section|Odtwarzanie
+players_images|Zdjęcia
+players_video|Filmy
+players_audio|Muzyka
+players_builtin|Wbudowany w Pliko
+players_external|Inna aplikacja
+player_play|Odtwórz
+player_pause|Pauza
+player_previous|Poprzedni
+player_next|Następny
+player_track_of|Utwór %1$d z %2$d
+player_music|Muzyka
+player_cannot_play|Nie można odtworzyć: %1$s
+player_open_with|Otwórz w innej aplikacji
+viewer_cannot_show|Nie można wyświetlić tego obrazu
+player_converting|Konwertowanie formatu…
+player_buffering|Buforowanie…
+player_back10|10 s wstecz
+player_forward10|10 s do przodu
+player_rotate|Obróć ekran

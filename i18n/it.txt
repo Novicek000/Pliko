@@ -658,3 +658,23 @@ season_none|Nessuno
 season_test_unlocked|Menu di prova dei temi attivo per 1 giorno
 seasonal_themes|Temi stagionali
 seasonal_themes_desc|Neve a dicembre, zucche ad Halloween e uova a Pasqua nella schermata principale
+players_section|Riproduzione
+players_images|Foto
+players_video|Video
+players_audio|Musica
+players_builtin|Integrato in Pliko
+players_external|Altra app
+player_play|Riproduci
+player_pause|Pausa
+player_previous|Precedente
+player_next|Successivo
+player_track_of|Brano %1$d di %2$d
+player_music|Musica
+player_cannot_play|Impossibile riprodurre: %1$s
+player_open_with|Apri in un’altra app
+viewer_cannot_show|Impossibile mostrare questa immagine
+player_converting|Conversione del formato…
+player_buffering|Buffering…
+player_back10|Indietro di 10 s
+player_forward10|Avanti di 10 s
+player_rotate|Ruota schermo

@@ -661,4 +661,24 @@
     <string name="season_test_unlocked">テーマのテストメニューを 1 日有効にしました</string>
     <string name="seasonal_themes">季節のテーマ</string>
     <string name="seasonal_themes_desc">ホーム画面に 12 月は雪、ハロウィンはカボチャ、イースターはイースターエッグ</string>
+    <string name="players_section">再生</string>
+    <string name="players_images">写真</string>
+    <string name="players_video">動画</string>
+    <string name="players_audio">音楽</string>
+    <string name="players_builtin">Pliko 内蔵</string>
+    <string name="players_external">他のアプリ</string>
+    <string name="player_play">再生</string>
+    <string name="player_pause">一時停止</string>
+    <string name="player_previous">前へ</string>
+    <string name="player_next">次へ</string>
+    <string name="player_track_of">%2$d 曲中 %1$d 曲目</string>
+    <string name="player_music">音楽</string>
+    <string name="player_cannot_play">再生できません: %1$s</string>
+    <string name="player_open_with">他のアプリで開く</string>
+    <string name="viewer_cannot_show">この画像は表示できません</string>
+    <string name="player_converting">形式を変換中…</string>
+    <string name="player_buffering">バッファリング中…</string>
+    <string name="player_back10">10 秒戻る</string>
+    <string name="player_forward10">10 秒進む</string>
+    <string name="player_rotate">画面を回転</string>
 </resources>

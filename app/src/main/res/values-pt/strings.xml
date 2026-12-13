@@ -673,4 +673,24 @@
     <string name="season_test_unlocked">Menu de teste de temas ativado por 1 dia</string>
     <string name="seasonal_themes">Temas sazonais</string>
     <string name="seasonal_themes_desc">Neve em dezembro, abóboras no Halloween e ovos de Páscoa na tela inicial</string>
+    <string name="players_section">Reprodução</string>
+    <string name="players_images">Fotos</string>
+    <string name="players_video">Vídeos</string>
+    <string name="players_audio">Música</string>
+    <string name="players_builtin">Integrado ao Pliko</string>
+    <string name="players_external">Outro app</string>
+    <string name="player_play">Reproduzir</string>
+    <string name="player_pause">Pausar</string>
+    <string name="player_previous">Anterior</string>
+    <string name="player_next">Próximo</string>
+    <string name="player_track_of">Faixa %1$d de %2$d</string>
+    <string name="player_music">Música</string>
+    <string name="player_cannot_play">Não é possível reproduzir: %1$s</string>
+    <string name="player_open_with">Abrir em outro app</string>
+    <string name="viewer_cannot_show">Não é possível mostrar esta imagem</string>
+    <string name="player_converting">Convertendo formato…</string>
+    <string name="player_buffering">Carregando buffer…</string>
+    <string name="player_back10">Voltar 10 s</string>
+    <string name="player_forward10">Avançar 10 s</string>
+    <string name="player_rotate">Girar tela</string>
 </resources>

@@ -676,3 +676,23 @@ season_none|بدون
 season_test_unlocked|تم تفعيل قائمة تجربة السمات ليوم واحد
 seasonal_themes|سمات المناسبات
 seasonal_themes_desc|ثلج في ديسمبر ويقطين في الهالوين وبيض في عيد الفصح على الشاشة الرئيسية
+players_section|التشغيل
+players_images|الصور
+players_video|الفيديوهات
+players_audio|الموسيقى
+players_builtin|مدمج في Pliko
+players_external|تطبيق آخر
+player_play|تشغيل
+player_pause|إيقاف مؤقت
+player_previous|السابق
+player_next|التالي
+player_track_of|المقطع %1$d من %2$d
+player_music|الموسيقى
+player_cannot_play|تعذّر التشغيل: %1$s
+player_open_with|فتح في تطبيق آخر
+viewer_cannot_show|تعذّر عرض هذه الصورة
+player_converting|جارٍ تحويل التنسيق…
+player_buffering|جارٍ التخزين المؤقت…
+player_back10|رجوع 10 ث
+player_forward10|تقديم 10 ث
+player_rotate|تدوير الشاشة

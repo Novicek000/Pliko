@@ -652,3 +652,23 @@ season_none|None
 season_test_unlocked|Theme test menu enabled for 1 day
 seasonal_themes|Seasonal themes
 seasonal_themes_desc|Snow in December, pumpkins at Halloween and Easter eggs at Easter on the home screen
+players_section|Playback
+players_images|Photos
+players_video|Videos
+players_audio|Music
+players_builtin|Built into Pliko
+players_external|Another app
+player_play|Play
+player_pause|Pause
+player_previous|Previous
+player_next|Next
+player_track_of|Track %1$d of %2$d
+player_music|Music
+player_cannot_play|Can't play: %1$s
+player_open_with|Open in another app
+viewer_cannot_show|Can't show this image
+player_converting|Converting format…
+player_buffering|Buffering…
+player_back10|Back 10 s
+player_forward10|Forward 10 s
+player_rotate|Rotate screen

@@ -26,6 +26,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -376,6 +379,19 @@ fun SettingsScreen() {
                 )
             }
 
+            SectionHeader(stringResource(R.string.players_section))
+            CardGroup {
+                PlayerChoiceRow(Icons.Default.Image, stringResource(R.string.players_images), s.builtInImages, "player_choice_images", divider = true) { v ->
+                    scope.launch { container.settings.setBuiltInImages(v) }
+                }
+                PlayerChoiceRow(Icons.Default.Movie, stringResource(R.string.players_video), s.builtInVideo, "player_choice_video", divider = true) { v ->
+                    scope.launch { container.settings.setBuiltInVideo(v) }
+                }
+                PlayerChoiceRow(Icons.Default.MusicNote, stringResource(R.string.players_audio), s.builtInAudio, "player_choice_audio") { v ->
+                    scope.launch { container.settings.setBuiltInAudio(v) }
+                }
+            }
+
             SectionHeader(stringResource(R.string.updates))
             CardGroup {
                 ListRow(
@@ -585,6 +601,46 @@ private fun AnimationSettings(s: app.pliko.data.Settings, onChange: (app.pliko.d
             Text(stringResource(R.string.anim_faster), color = colors.textSecondary, style = MaterialTheme.typography.bodySmall)
         }
     }
+}
+
+/** "Zdjęcia: [Wbudowana] [Inna aplikacja]" — which app opens a type of media. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlayerChoiceRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    builtIn: Boolean,
+    tag: String,
+    divider: Boolean = false,
+    onChange: (Boolean) -> Unit,
+) {
+    val colors = Pliko.colors
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp).testTag(tag)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = colors.accent, modifier = Modifier.size(22.dp))
+            Spacer(Modifier.width(12.dp))
+            Text(title, color = colors.text, style = MaterialTheme.typography.bodyLarge)
+        }
+        Spacer(Modifier.height(10.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(true to R.string.players_builtin, false to R.string.players_external).forEach { (value, label) ->
+                val sel = builtIn == value
+                Text(
+                    stringResource(label),
+                    color = if (sel) colors.onAccent else colors.text,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(if (sel) colors.accent else colors.search)
+                        .clickable { if (!sel) onChange(value) }
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .testTag(tag + if (value) "_builtin" else "_external"),
+                )
+            }
+        }
+    }
+    if (divider) androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 20.dp, end = 20.dp), color = colors.divider)
 }
 
 @Composable

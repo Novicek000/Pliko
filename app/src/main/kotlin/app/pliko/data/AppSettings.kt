@@ -76,6 +76,10 @@ data class Settings(
     val webAutoOff: Boolean = true,
     /** Snow in December, pumpkins at Halloween, eggs at Easter on the home screen. */
     val seasonalThemes: Boolean = true,
+    /** Photos, videos and music open in Pliko's own viewer/players (false: in another app). */
+    val builtInImages: Boolean = true,
+    val builtInVideo: Boolean = true,
+    val builtInAudio: Boolean = true,
 ) {
     val gridView: Boolean get() = viewMode.isGrid
     fun viewSize(mode: ViewMode = viewMode): Int = viewSizes[mode] ?: ViewMode.DEFAULT_SIZE
@@ -106,6 +110,9 @@ class AppSettings(private val context: Context) {
         val syncOnlyCharging = booleanPreferencesKey("sync_only_charging")
         val webAutoOff = booleanPreferencesKey("web_auto_off")
         val seasonalThemes = booleanPreferencesKey("seasonal_themes")
+        val builtInImages = booleanPreferencesKey("builtin_images")
+        val builtInVideo = booleanPreferencesKey("builtin_video")
+        val builtInAudio = booleanPreferencesKey("builtin_audio")
         val vaultBio = booleanPreferencesKey("vault_biometric")
         val webPort = intPreferencesKey("web_port")
         val ftpPort = intPreferencesKey("ftp_port")
@@ -171,6 +178,9 @@ class AppSettings(private val context: Context) {
             syncOnlyCharging = p[Keys.syncOnlyCharging] ?: true,
             webAutoOff = p[Keys.webAutoOff] ?: true,
             seasonalThemes = p[Keys.seasonalThemes] ?: true,
+            builtInImages = p[Keys.builtInImages] ?: true,
+            builtInVideo = p[Keys.builtInVideo] ?: true,
+            builtInAudio = p[Keys.builtInAudio] ?: true,
         )
     }
 
@@ -203,6 +213,9 @@ class AppSettings(private val context: Context) {
     suspend fun setSyncOnlyCharging(v: Boolean) = context.dataStore.edit { it[Keys.syncOnlyCharging] = v }
     suspend fun setWebAutoOff(v: Boolean) = context.dataStore.edit { it[Keys.webAutoOff] = v }
     suspend fun setSeasonalThemes(v: Boolean) = context.dataStore.edit { it[Keys.seasonalThemes] = v }
+    suspend fun setBuiltInImages(v: Boolean) = context.dataStore.edit { it[Keys.builtInImages] = v }
+    suspend fun setBuiltInVideo(v: Boolean) = context.dataStore.edit { it[Keys.builtInVideo] = v }
+    suspend fun setBuiltInAudio(v: Boolean) = context.dataStore.edit { it[Keys.builtInAudio] = v }
     suspend fun setVaultBiometric(v: Boolean) = context.dataStore.edit { it[Keys.vaultBio] = v }
     suspend fun setPorts(web: Int, ftp: Int, dav: Int) = context.dataStore.edit {
         it[Keys.webPort] = web

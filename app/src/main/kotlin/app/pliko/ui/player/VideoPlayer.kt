@@ -1,0 +1,250 @@
+package app.pliko.ui.player
+
+import android.app.Activity
+import android.content.pm.ActivityInfo
+import android.view.SurfaceView
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Forward10
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Replay10
+import androidx.compose.material.icons.filled.ScreenRotation
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
+import app.pliko.R
+import app.pliko.media.MediaEngine
+import app.pliko.media.MediaRef
+import app.pliko.ui.theme.Pliko
+import kotlinx.coroutines.delay
+
+/**
+ * Full-screen video: plays local files and streams from network shares and clouds with a large
+ * buffer (the lighter part of the seek bar is what is already loaded). Formats the phone cannot
+ * decode are converted by FFmpeg while playing.
+ */
+@Composable
+fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val engine = remember { MediaEngine(context, video = true) }
+    val player = engine.player
+    val ui = rememberPlaybackUi(player)
+    var failed by remember { mutableStateOf<MediaRef?>(null) }
+    var aspect by remember { mutableFloatStateOf(16f / 9f) }
+    var chrome by remember { mutableStateOf(true) }
+    var interactions by remember { mutableIntStateOf(0) }
+    var dragging by remember { mutableStateOf<Long?>(null) }
+    val activity = context as? Activity
+    var landscape by remember { mutableStateOf(false) }
+
+    DisposableEffect(engine) {
+        engine.onFailed = { ref, _ -> failed = ref }
+        val listener = object : Player.Listener {
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                if (videoSize.width > 0 && videoSize.height > 0) {
+                    aspect = videoSize.width * videoSize.pixelWidthHeightRatio / videoSize.height
+                }
+            }
+
+            override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) { failed = null }
+        }
+        engine.exo.addListener(listener)
+        val before = activity?.requestedOrientation
+        onDispose {
+            engine.exo.removeListener(listener)
+            engine.release()
+            if (before != null) activity.requestedOrientation = before
+        }
+    }
+    LaunchedEffect(items, startIndex) { engine.setQueue(items, startIndex) }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { engine.exo.pause() }
+    // Controls hide themselves while the video plays.
+    LaunchedEffect(chrome, ui.playing, interactions, dragging) {
+        if (chrome && ui.playing && dragging == null) {
+            delay(3500)
+            chrome = false
+        }
+    }
+    fun touch() { interactions++ }
+
+    FullScreenWindow(onClose, immersive = !chrome) {
+        Box(
+            Modifier.fillMaxSize().background(Color.Black)
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onTap = { chrome = !chrome },
+                        onDoubleTap = { o ->
+                            // Double tap on the left / right third: 10 s back / forward.
+                            when {
+                                o.x < size.width / 3f -> player.seekBack()
+                                o.x > size.width * 2f / 3f -> player.seekForward()
+                                else -> if (player.isPlaying) player.pause() else player.play()
+                            }
+                        },
+                    )
+                }
+                .testTag("video_player"),
+            contentAlignment = Alignment.Center,
+        ) {
+            AndroidView(
+                factory = { ctx -> SurfaceView(ctx).also { engine.exo.setVideoSurfaceView(it) } },
+                modifier = Modifier.aspectRatio(aspect.coerceIn(0.2f, 5f)).testTag("video_surface"),
+            )
+            if (ui.buffering && failed == null) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.testTag("video_buffering")) {
+                    app.pliko.ui.update.PlikoProgress(null, Modifier.width(150.dp).height(10.dp))
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        stringResource(if (engine.isConverting) R.string.player_converting else R.string.player_buffering),
+                        color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp,
+                    )
+                }
+            }
+            failed?.let { ref ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.padding(32.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+                        .background(Pliko.colors.card).padding(22.dp).testTag("video_error"),
+                ) {
+                    Text(stringResource(R.string.player_cannot_play, ref.name), color = Pliko.colors.text, fontSize = 15.sp)
+                    Spacer(Modifier.height(14.dp))
+                    app.pliko.ui.components.DialogButton(onClick = { openElsewhere(context, ref) }, primary = true, modifier = Modifier.width(240.dp)) {
+                        Text(stringResource(R.string.player_open_with))
+                    }
+                }
+            }
+            AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize()) {
+                    val current = items.getOrNull(ui.index)
+                    Box(Modifier.align(Alignment.TopCenter)) {
+                        ViewerTopBar(
+                            title = current?.name ?: "",
+                            counter = if (items.size > 1) "${ui.index + 1} / ${items.size}" else null,
+                            onClose = onClose,
+                            onOpenWith = { current?.let { engine.exo.pause(); openElsewhere(context, it) } },
+                        )
+                    }
+                    // Middle: 10 s back, play / pause, 10 s forward (and previous / next video).
+                    Row(
+                        Modifier.align(Alignment.Center),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    ) {
+                        if (items.size > 1) RoundControl(Icons.Default.SkipPrevious, R.string.player_previous, enabled = ui.index > 0) { touch(); player.seekToPreviousMediaItem() }
+                        RoundControl(Icons.Default.Replay10, R.string.player_back10) { touch(); player.seekBack() }
+                        Box(
+                            Modifier.size(68.dp).clip(CircleShape).background(Pliko.colors.accent)
+                                .clickable {
+                                    touch()
+                                    when {
+                                        ui.ended -> { player.seekTo(ui.index, 0); player.play() }
+                                        player.playWhenReady -> player.pause()
+                                        else -> player.play()
+                                    }
+                                }
+                                .testTag("video_play"),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            val icon = when {
+                                ui.ended -> Icons.Default.Replay
+                                ui.wantsPlay -> Icons.Default.Pause
+                                else -> Icons.Default.PlayArrow
+                            }
+                            Icon(icon, stringResource(if (ui.wantsPlay && !ui.ended) R.string.player_pause else R.string.player_play), tint = Pliko.colors.onAccent, modifier = Modifier.size(38.dp))
+                        }
+                        RoundControl(Icons.Default.Forward10, R.string.player_forward10) { touch(); player.seekForward() }
+                        if (items.size > 1) RoundControl(Icons.Default.SkipNext, R.string.player_next, enabled = ui.index < items.size - 1) { touch(); player.seekToNextMediaItem() }
+                    }
+                    // Bottom: times, seek bar with the buffered part, rotation.
+                    Column(
+                        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))))
+                            .navigationBarsPadding().padding(start = 16.dp, end = 8.dp, top = 24.dp, bottom = 10.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val tnum = TextStyle(fontFeatureSettings = "tnum")
+                            Text(formatTime(dragging ?: ui.position), color = Color.White, fontSize = 13.sp, style = tnum, modifier = Modifier.testTag("video_position"))
+                            Text(
+                                " / " + (if (ui.duration > 0) formatTime(ui.duration) else "–:––"),
+                                color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, style = tnum,
+                            )
+                            Spacer(Modifier.weight(1f))
+                            IconButton(onClick = {
+                                touch()
+                                landscape = !landscape
+                                activity?.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                            }, modifier = Modifier.testTag("video_rotate")) {
+                                Icon(Icons.Default.ScreenRotation, stringResource(R.string.player_rotate), tint = Color.White)
+                            }
+                        }
+                        SeekBar(
+                            ui.position, ui.duration, ui.buffered, Pliko.colors.accent, Color.White.copy(alpha = 0.25f), Color.White,
+                            onSeek = { touch(); player.seekTo(it) }, onDragging = { dragging = it },
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RoundControl(icon: androidx.compose.ui.graphics.vector.ImageVector, label: Int, enabled: Boolean = true, onClick: () -> Unit) {
+    Box(
+        Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.35f))
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, stringResource(label), tint = if (enabled) Color.White else Color.White.copy(alpha = 0.35f), modifier = Modifier.size(30.dp))
+    }
+}

@@ -664,3 +664,23 @@ season_none|Žádný
 season_test_unlocked|Testovací menu motivů zapnuto na 1 den
 seasonal_themes|Příležitostné motivy
 seasonal_themes_desc|Sníh v prosinci, dýně na Halloween a kraslice o Velikonocích na hlavní obrazovce
+players_section|Přehrávání
+players_images|Fotky
+players_video|Videa
+players_audio|Hudba
+players_builtin|Vestavěný v Pliko
+players_external|Jiná aplikace
+player_play|Přehrát
+player_pause|Pozastavit
+player_previous|Předchozí
+player_next|Další
+player_track_of|Skladba %1$d z %2$d
+player_music|Hudba
+player_cannot_play|Nelze přehrát: %1$s
+player_open_with|Otevřít v jiné aplikaci
+viewer_cannot_show|Tento obrázek nelze zobrazit
+player_converting|Převádění formátu…
+player_buffering|Načítání do vyrovnávací paměti…
+player_back10|Zpět o 10 s
+player_forward10|Vpřed o 10 s
+player_rotate|Otočit obrazovku

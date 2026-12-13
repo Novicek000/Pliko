@@ -667,4 +667,24 @@
     <string name="season_test_unlocked">Tema test menüsü 1 günlüğüne açıldı</string>
     <string name="seasonal_themes">Mevsimsel temalar</string>
     <string name="seasonal_themes_desc">Ana ekranda aralıkta kar, Cadılar Bayramı\'nda balkabakları ve Paskalya\'da yumurtalar</string>
+    <string name="players_section">Oynatma</string>
+    <string name="players_images">Fotoğraflar</string>
+    <string name="players_video">Videolar</string>
+    <string name="players_audio">Müzik</string>
+    <string name="players_builtin">Pliko’ya yerleşik</string>
+    <string name="players_external">Başka uygulama</string>
+    <string name="player_play">Oynat</string>
+    <string name="player_pause">Duraklat</string>
+    <string name="player_previous">Önceki</string>
+    <string name="player_next">Sonraki</string>
+    <string name="player_track_of">Parça %1$d / %2$d</string>
+    <string name="player_music">Müzik</string>
+    <string name="player_cannot_play">Oynatılamıyor: %1$s</string>
+    <string name="player_open_with">Başka uygulamada aç</string>
+    <string name="viewer_cannot_show">Bu görüntü gösterilemiyor</string>
+    <string name="player_converting">Biçim dönüştürülüyor…</string>
+    <string name="player_buffering">Arabelleğe alınıyor…</string>
+    <string name="player_back10">10 sn geri</string>
+    <string name="player_forward10">10 sn ileri</string>
+    <string name="player_rotate">Ekranı döndür</string>
 </resources>

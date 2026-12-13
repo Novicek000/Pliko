@@ -203,7 +203,15 @@ class BrowserController(
         source.id == "local" && !container.localSource.isRestricted(path) && java.io.File(path).canRead()
 
     /** Opens a file with another app. Remote media is streamed, other remote files are cached. */
-    fun openFile(source: FileSource, entry: FileEntry, chooser: Boolean = false) {
+    fun openFile(source: FileSource, entry: FileEntry, chooser: Boolean = false, siblings: List<FileEntry> = listOf(entry)) {
+        // Photos, videos and music: Pliko's own viewer/players unless another app is chosen in Settings.
+        if (!chooser) {
+            fun ref(e: FileEntry) = app.pliko.media.MediaRef(
+                e.name, source.id, e.path, e.size, e.path.takeIf { isDirectLocal(source, it) },
+            )
+            val kind = app.pliko.media.MediaKind.of(entry.name)
+            if (kind != null && app.pliko.media.MediaOpener.open(context, ref(entry), siblings.filter { !it.isDirectory && app.pliko.media.MediaKind.of(it.name) == kind }.map(::ref))) return
+        }
         if (isDirectLocal(source, entry.path)) {
             app.pliko.util.FileIntents.open(context, entry, chooser)
             return

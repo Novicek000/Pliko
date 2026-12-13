@@ -646,3 +646,23 @@ season_none|없음
 season_test_unlocked|테마 테스트 메뉴가 1일 동안 켜졌습니다
 seasonal_themes|계절 테마
 seasonal_themes_desc|홈 화면에 12월에는 눈, 핼러윈에는 호박, 부활절에는 달걀
+players_section|재생
+players_images|사진
+players_video|동영상
+players_audio|음악
+players_builtin|Pliko 내장
+players_external|다른 앱
+player_play|재생
+player_pause|일시정지
+player_previous|이전
+player_next|다음
+player_track_of|%2$d곡 중 %1$d번째
+player_music|음악
+player_cannot_play|재생할 수 없음: %1$s
+player_open_with|다른 앱에서 열기
+viewer_cannot_show|이 이미지를 표시할 수 없음
+player_converting|형식 변환 중…
+player_buffering|버퍼링 중…
+player_back10|10초 뒤로
+player_forward10|10초 앞으로
+player_rotate|화면 회전

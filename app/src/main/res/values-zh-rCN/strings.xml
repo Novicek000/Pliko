@@ -661,4 +661,24 @@
     <string name="season_test_unlocked">主题测试菜单已开启 1 天</string>
     <string name="seasonal_themes">节日主题</string>
     <string name="seasonal_themes_desc">主屏幕上十二月飘雪、万圣节南瓜、复活节彩蛋</string>
+    <string name="players_section">播放</string>
+    <string name="players_images">照片</string>
+    <string name="players_video">视频</string>
+    <string name="players_audio">音乐</string>
+    <string name="players_builtin">Pliko 内置</string>
+    <string name="players_external">其他应用</string>
+    <string name="player_play">播放</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_previous">上一个</string>
+    <string name="player_next">下一个</string>
+    <string name="player_track_of">第 %1$d 首，共 %2$d 首</string>
+    <string name="player_music">音乐</string>
+    <string name="player_cannot_play">无法播放：%1$s</string>
+    <string name="player_open_with">在其他应用中打开</string>
+    <string name="viewer_cannot_show">无法显示此图片</string>
+    <string name="player_converting">正在转换格式…</string>
+    <string name="player_buffering">正在缓冲…</string>
+    <string name="player_back10">后退 10 秒</string>
+    <string name="player_forward10">前进 10 秒</string>
+    <string name="player_rotate">旋转屏幕</string>
 </resources>

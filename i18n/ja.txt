@@ -646,3 +646,23 @@ season_none|なし
 season_test_unlocked|テーマのテストメニューを 1 日有効にしました
 seasonal_themes|季節のテーマ
 seasonal_themes_desc|ホーム画面に 12 月は雪、ハロウィンはカボチャ、イースターはイースターエッグ
+players_section|再生
+players_images|写真
+players_video|動画
+players_audio|音楽
+players_builtin|Pliko 内蔵
+players_external|他のアプリ
+player_play|再生
+player_pause|一時停止
+player_previous|前へ
+player_next|次へ
+player_track_of|%2$d 曲中 %1$d 曲目
+player_music|音楽
+player_cannot_play|再生できません: %1$s
+player_open_with|他のアプリで開く
+viewer_cannot_show|この画像は表示できません
+player_converting|形式を変換中…
+player_buffering|バッファリング中…
+player_back10|10 秒戻る
+player_forward10|10 秒進む
+player_rotate|画面を回転

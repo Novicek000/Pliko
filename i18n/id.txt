@@ -646,3 +646,23 @@ season_none|Tidak ada
 season_test_unlocked|Menu uji tema aktif selama 1 hari
 seasonal_themes|Tema musiman
 seasonal_themes_desc|Salju di bulan Desember, labu saat Halloween, dan telur Paskah di layar utama
+players_section|Pemutaran
+players_images|Foto
+players_video|Video
+players_audio|Musik
+players_builtin|Bawaan Pliko
+players_external|Aplikasi lain
+player_play|Putar
+player_pause|Jeda
+player_previous|Sebelumnya
+player_next|Berikutnya
+player_track_of|Lagu %1$d dari %2$d
+player_music|Musik
+player_cannot_play|Tidak dapat memutar: %1$s
+player_open_with|Buka di aplikasi lain
+viewer_cannot_show|Tidak dapat menampilkan gambar ini
+player_converting|Mengonversi format…
+player_buffering|Buffering…
+player_back10|Mundur 10 dtk
+player_forward10|Maju 10 dtk
+player_rotate|Putar layar

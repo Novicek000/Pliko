@@ -658,3 +658,23 @@ season_none|Ninguno
 season_test_unlocked|Menú de prueba de temas activado durante 1 día
 seasonal_themes|Temas de temporada
 seasonal_themes_desc|Nieve en diciembre, calabazas en Halloween y huevos de Pascua en la pantalla de inicio
+players_section|Reproducción
+players_images|Fotos
+players_video|Vídeos
+players_audio|Música
+players_builtin|Integrado en Pliko
+players_external|Otra aplicación
+player_play|Reproducir
+player_pause|Pausa
+player_previous|Anterior
+player_next|Siguiente
+player_track_of|Pista %1$d de %2$d
+player_music|Música
+player_cannot_play|No se puede reproducir: %1$s
+player_open_with|Abrir en otra aplicación
+viewer_cannot_show|No se puede mostrar esta imagen
+player_converting|Convirtiendo formato…
+player_buffering|Cargando en búfer…
+player_back10|Retroceder 10 s
+player_forward10|Avanzar 10 s
+player_rotate|Girar pantalla

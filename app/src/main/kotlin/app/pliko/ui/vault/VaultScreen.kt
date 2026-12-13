@@ -298,8 +298,9 @@ private fun VaultContent() {
                 }.getOrNull()
             }
             progress = null
-            if (file != null) FileIntents.openFile(context, file, item.name)
-            else app.pliko.util.MainToast.makeText(context, R.string.vault_open_failed, android.widget.Toast.LENGTH_SHORT).show()
+            if (file != null) {
+                if (!app.pliko.media.MediaOpener.openFile(context, file, item.name)) FileIntents.openFile(context, file, item.name)
+            } else app.pliko.util.MainToast.makeText(context, R.string.vault_open_failed, android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 
