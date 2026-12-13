@@ -195,6 +195,7 @@ class V24Test {
         waitTag("image_viewer", shot = "image")
         // grafika.tga is a photo too and comes first by name.
         rule.waitUntil(5_000) { textOf("viewer_counter") == "2 / 4" }
+        waitTag("viewer_image_ready", 10_000, shot = "photo-not-shown")
         SystemClock.sleep(800)
         TestPrep.screenshot("24-01-photo")
         rule.onNodeWithTag("image_viewer").performTouchInput { swipeLeft() }
@@ -213,6 +214,7 @@ class V24Test {
         rule.waitUntil(20_000) { converted.any { it.length() > 1000 } }
         rule.waitForIdle()
         assertFalse("TGA failed", exists("image_failed"))
+        waitTag("viewer_image_ready", 10_000, shot = "tga-not-shown")
         TestPrep.screenshot("24-02-tga")
     }
 

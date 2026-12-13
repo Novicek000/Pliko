@@ -62,8 +62,6 @@ import app.pliko.media.MediaRef
 import app.pliko.ui.theme.Pliko
 import coil.ImageLoader
 import coil.compose.AsyncImagePainter
-import coil.compose.SubcomposeAsyncImage
-import coil.compose.SubcomposeAsyncImageContent
 import coil.decode.ImageDecoderDecoder
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
@@ -242,31 +240,36 @@ private fun ZoomableImage(ref: MediaRef, onTap: () -> Unit, onZoomed: (Boolean) 
                 }
             }
         } else if (model != null) {
-            SubcomposeAsyncImage(
+            var loaded by remember(model) { mutableStateOf(false) }
+            coil.compose.AsyncImage(
                 model = ImageRequest.Builder(context).data(model).size(4096).build(),
                 imageLoader = ViewerImages.get(context),
                 contentDescription = ref.name,
                 contentScale = ContentScale.Fit,
+                onState = { st ->
+                    when (st) {
+                        is AsyncImagePainter.State.Success -> loaded = true
+                        is AsyncImagePainter.State.Error -> {
+                            // Android cannot decode it (TIFF, PSD, TGA...): let FFmpeg convert it, once.
+                            if (converted != null || converting) failed = true
+                            else {
+                                converting = true
+                                scope.launch {
+                                    val file = convertImage(context, ref)
+                                    converting = false
+                                    if (file != null) converted = file else failed = true
+                                }
+                            }
+                        }
+                        else -> Unit
+                    }
+                },
                 modifier = Modifier.fillMaxSize().graphicsLayer {
                     scaleX = scale.value; scaleY = scale.value
                     translationX = offset.x; translationY = offset.y
-                }.testTag("viewer_image"),
-            ) {
-                when (painter.state) {
-                    is AsyncImagePainter.State.Success -> SubcomposeAsyncImageContent()
-                    is AsyncImagePainter.State.Error -> {
-                        LaunchedEffect(Unit) {
-                            if (converted != null || converting) { failed = true; return@LaunchedEffect }
-                            converting = true
-                            val file = convertImage(context, ref)
-                            converting = false
-                            if (file != null) converted = file else failed = true
-                        }
-                        LoadingBar(ref)
-                    }
-                    else -> LoadingBar(ref)
-                }
-            }
+                }.testTag(if (loaded) "viewer_image_ready" else "viewer_image"),
+            )
+            if (!loaded) LoadingBar(ref)
         } else LoadingBar(ref)
     }
 }
