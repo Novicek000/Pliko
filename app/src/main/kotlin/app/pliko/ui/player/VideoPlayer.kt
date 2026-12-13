@@ -315,7 +315,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
 }
 
 /** How long after the last tap further taps on the same side still seek. */
-private const val SEEK_SERIES_MS = 800L
+private const val SEEK_SERIES_MS = 1100L
 
 @Composable
 private fun RoundControl(icon: androidx.compose.ui.graphics.vector.ImageVector, label: Int, enabled: Boolean = true, onClick: () -> Unit) {

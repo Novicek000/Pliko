@@ -118,10 +118,10 @@ class V241Test {
         rule.onNodeWithTag("video_player").performTouchInput { doubleClick(Offset(width * 0.85f, height * 0.5f)) }
         waitFor("seek hint") { exists("video_seek_hint") }
         assertEquals("10 s", textOf("video_seek_seconds"))
-        TestPrep.screenshot("241-01-dwuklik-prawo")
         // One more tap on the same side right away adds 10 s more.
         rule.onNodeWithTag("video_player").performTouchInput { click(Offset(width * 0.85f, height * 0.5f)) }
         waitFor("20 s") { textOf("video_seek_seconds") == "20 s" }
+        TestPrep.screenshot("241-01-dwuklik-prawo")
         waitFor("hint gone", 5_000) { !exists("video_seek_hint") }
         SystemClock.sleep(400)
         val forward = position()
