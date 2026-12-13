@@ -127,9 +127,8 @@ class V241Test {
         val forward = position()
         assertTrue("forward: $start → $forward", forward in start + 18..start + 22)
 
-        // Wait until the controls hide again, then 10 s back on the left.
-        rule.onNodeWithTag("video_player").performTouchInput { click(center) }
-        waitFor("controls hidden") { !exists("video_position") }
+        // 10 s back on the left (the controls are on screen now, the double tap works over them too).
+        SystemClock.sleep(500)
         rule.onNodeWithTag("video_player").performTouchInput { doubleClick(Offset(width * 0.15f, height * 0.5f)) }
         waitFor("back hint") { textOf("video_seek_seconds") == "10 s" }
         TestPrep.screenshot("241-02-dwuklik-lewo")
