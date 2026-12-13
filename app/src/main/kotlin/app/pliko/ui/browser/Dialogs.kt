@@ -1,6 +1,7 @@
 package app.pliko.ui.browser
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
@@ -300,6 +301,7 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
     val visible = background && !hidden && s != null && !s.finished
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val swipe = remember { androidx.compose.animation.core.Animatable(0f) }
+    val tv = app.pliko.ui.tv.LocalTv.current
     androidx.compose.runtime.LaunchedEffect(visible) { if (visible) swipe.snapTo(0f) }
     androidx.compose.animation.AnimatedVisibility(
         visible = visible,
@@ -338,7 +340,11 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                         scope.launch { swipe.snapTo((swipe.value + dx).coerceAtMost(48f)) }
                     }
                 }
-                .clickable { app.pliko.transfer.Transfers.bringToFront() }
+                .combinedClickable(
+                    onClick = { app.pliko.transfer.Transfers.bringToFront() },
+                    // Remote (no swipe): hold OK to put the bar away.
+                    onLongClick = if (tv) ({ app.pliko.transfer.Transfers.hide() }) else null,
+                )
                 .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp)
                 .testTag("background_operation"),
         ) {

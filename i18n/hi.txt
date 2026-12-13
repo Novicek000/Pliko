@@ -672,3 +672,8 @@ player_buffering|बफ़र हो रहा है…
 player_back10|10 से. पीछे
 player_forward10|10 से. आगे
 player_rotate|स्क्रीन घुमाएँ
+tv_access_title|इस टीवी पर फ़ाइल एक्सेस
+tv_access_text|इस टीवी में "सभी फ़ाइलों का एक्सेस" स्क्रीन नहीं है। Pliko इसे Shizuku या रूट से चालू कर सकता है, या ADB से जुड़े कंप्यूटर पर यह कमांड चलाएँ:
+tv_access_grant|Shizuku या रूट से चालू करें
+tv_access_check|फिर से जाँचें
+tv_access_failed|नहीं हो सका। Shizuku चालू करें और Pliko को अनुमति दें, या ADB कमांड इस्तेमाल करें।

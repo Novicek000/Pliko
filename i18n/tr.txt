@@ -672,3 +672,8 @@ player_buffering|Arabelleğe alınıyor…
 player_back10|10 sn geri
 player_forward10|10 sn ileri
 player_rotate|Ekranı döndür
+tv_access_title|Bu TV'de dosya erişimi
+tv_access_text|Bu TV'de "Tüm dosyalara erişim" ekranı yok. Pliko bunu Shizuku veya root ile açabilir ya da ADB ile bağlı bir bilgisayarda şu komutu çalıştırın:
+tv_access_grant|Shizuku veya root ile aç
+tv_access_check|Tekrar kontrol et
+tv_access_failed|Olmadı. Shizuku'yu başlatıp Pliko'ya izin verin veya ADB komutunu kullanın.

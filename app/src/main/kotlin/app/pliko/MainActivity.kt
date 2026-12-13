@@ -107,6 +107,15 @@ class MainActivity : FragmentActivity() {
         if (intent.action == Intent.ACTION_VIEW && data.scheme != "pliko") pendingView.value = data
     }
 
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        // The remote's Menu key opens the ⋮ menu of the screen on top (Android TV).
+        if (app.pliko.ui.tv.Tv.isMenuKey(keyCode)) {
+            if (event.repeatCount == 0) app.pliko.ui.tv.Tv.onMenuKey()
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(app.pliko.i18n.AppLanguage.wrap(newBase))
     }

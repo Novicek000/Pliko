@@ -140,6 +140,7 @@ private fun androidx.compose.foundation.layout.RowScope.TabItem(
 fun HomeTopActions(extra: List<Pair<String, () -> Unit>> = emptyList()) {
     val navigator = LocalNavigator.current
     var menu by remember { mutableStateOf(false) }
+    app.pliko.ui.tv.OnMenuKey { menu = true }
     Row(Modifier.fillMaxWidth().height(56.dp).padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f))
         Box {

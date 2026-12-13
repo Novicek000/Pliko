@@ -97,6 +97,7 @@ object CategoryColors {
     val web = Color(0xFF00A88F)
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun PlikoTheme(accent: Color, mode: ThemeMode, content: @Composable () -> Unit) {
     val dark = when (mode) {
@@ -131,8 +132,21 @@ fun PlikoTheme(accent: Color, mode: ThemeMode, content: @Composable () -> Unit) 
         bodyMedium = base.bodyMedium.copy(fontSize = 15.sp),
         bodySmall = base.bodySmall.copy(fontSize = 13.sp),
     )
-    CompositionLocalProvider(LocalPlikoColors provides colors) {
-        MaterialTheme(colorScheme = scheme, typography = typography, content = content)
+    val tv = app.pliko.ui.tv.Tv.isTv(androidx.compose.ui.platform.LocalContext.current)
+    CompositionLocalProvider(LocalPlikoColors provides colors, app.pliko.ui.tv.LocalTv provides tv) {
+        MaterialTheme(colorScheme = scheme, typography = typography) {
+            // Focus (remote, keyboard) must be easy to see: an accent ring on plain clickables and a stronger
+            // focus layer on Material buttons. Touch never focuses these, so phones look the same.
+            CompositionLocalProvider(
+                androidx.compose.foundation.LocalIndication provides app.pliko.ui.tv.FocusRingIndication(accent),
+                androidx.compose.material3.LocalRippleConfiguration provides androidx.compose.material3.RippleConfiguration(
+                    rippleAlpha = androidx.compose.material.ripple.RippleAlpha(
+                        draggedAlpha = 0.16f, focusedAlpha = 0.30f, hoveredAlpha = 0.08f, pressedAlpha = 0.12f,
+                    ),
+                ),
+                content = content,
+            )
+        }
     }
 }
 

@@ -681,4 +681,9 @@
     <string name="player_back10">后退 10 秒</string>
     <string name="player_forward10">前进 10 秒</string>
     <string name="player_rotate">旋转屏幕</string>
+    <string name="tv_access_title">此电视上的文件访问权限</string>
+    <string name="tv_access_text">此电视没有“所有文件访问权限”设置页面。Pliko 可以通过 Shizuku 或 root 开启，或在通过 ADB 连接的电脑上运行此命令：</string>
+    <string name="tv_access_grant">通过 Shizuku 或 root 开启</string>
+    <string name="tv_access_check">重新检查</string>
+    <string name="tv_access_failed">未成功。请启动 Shizuku 并允许 Pliko，或使用 ADB 命令。</string>
 </resources>

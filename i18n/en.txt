@@ -672,3 +672,8 @@ player_buffering|Buffering…
 player_back10|Back 10 s
 player_forward10|Forward 10 s
 player_rotate|Rotate screen
+tv_access_title|File access on this TV
+tv_access_text|This TV has no "All files access" screen. Pliko can turn it on through Shizuku or root, or run this command on a computer connected with ADB:
+tv_access_grant|Turn on with Shizuku or root
+tv_access_check|Check again
+tv_access_failed|That did not work. Start Shizuku and allow Pliko, or use the ADB command.

@@ -684,3 +684,8 @@ player_buffering|Buforowanie…
 player_back10|10 s wstecz
 player_forward10|10 s do przodu
 player_rotate|Obróć ekran
+tv_access_title|Dostęp do plików na telewizorze
+tv_access_text|Ten telewizor nie ma ekranu „Dostęp do wszystkich plików”. Pliko może włączyć go sam przez Shizuku lub root albo wpisz to polecenie na komputerze podłączonym przez ADB:
+tv_access_grant|Włącz przez Shizuku lub root
+tv_access_check|Sprawdź ponownie
+tv_access_failed|Nie udało się. Uruchom Shizuku i zezwól Pliko albo użyj polecenia ADB.

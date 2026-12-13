@@ -688,4 +688,9 @@
     <string name="player_back10">Back 10 s</string>
     <string name="player_forward10">Forward 10 s</string>
     <string name="player_rotate">Rotate screen</string>
+    <string name="tv_access_title">File access on this TV</string>
+    <string name="tv_access_text">This TV has no \"All files access\" screen. Pliko can turn it on through Shizuku or root, or run this command on a computer connected with ADB:</string>
+    <string name="tv_access_grant">Turn on with Shizuku or root</string>
+    <string name="tv_access_check">Check again</string>
+    <string name="tv_access_failed">That did not work. Start Shizuku and allow Pliko, or use the ADB command.</string>
 </resources>

@@ -687,4 +687,9 @@
     <string name="player_back10">10 से. पीछे</string>
     <string name="player_forward10">10 से. आगे</string>
     <string name="player_rotate">स्क्रीन घुमाएँ</string>
+    <string name="tv_access_title">इस टीवी पर फ़ाइल एक्सेस</string>
+    <string name="tv_access_text">इस टीवी में \"सभी फ़ाइलों का एक्सेस\" स्क्रीन नहीं है। Pliko इसे Shizuku या रूट से चालू कर सकता है, या ADB से जुड़े कंप्यूटर पर यह कमांड चलाएँ:</string>
+    <string name="tv_access_grant">Shizuku या रूट से चालू करें</string>
+    <string name="tv_access_check">फिर से जाँचें</string>
+    <string name="tv_access_failed">नहीं हो सका। Shizuku चालू करें और Pliko को अनुमति दें, या ADB कमांड इस्तेमाल करें।</string>
 </resources>

@@ -684,3 +684,8 @@ player_buffering|Načítání do vyrovnávací paměti…
 player_back10|Zpět o 10 s
 player_forward10|Vpřed o 10 s
 player_rotate|Otočit obrazovku
+tv_access_title|Přístup k souborům na této televizi
+tv_access_text|Tato televize nemá obrazovku „Přístup ke všem souborům“. Pliko jej může zapnout přes Shizuku nebo root, nebo spusťte tento příkaz na počítači připojeném přes ADB:
+tv_access_grant|Zapnout přes Shizuku nebo root
+tv_access_check|Zkontrolovat znovu
+tv_access_failed|Nepodařilo se. Spusťte Shizuku a povolte Pliko, nebo použijte příkaz ADB.

@@ -19,6 +19,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -80,6 +85,9 @@ fun formatTime(ms: Long): String {
  * Seek bar in Pliko's style: rounded track, what is already buffered (network shares, clouds) a
  * lighter accent, the played part and a round thumb in the accent color. Tap or drag to seek.
  */
+/** How far the remote's Left/Right jump in a seek bar or player. */
+const val SEEK_STEP_MS = 10_000L
+
 @Composable
 fun SeekBar(
     position: Long,
@@ -98,8 +106,22 @@ fun SeekBar(
     fun fractionAt(x: Float) = ((x - dims[1]) / (dims[0] - 2 * dims[1]).coerceAtLeast(1f)).coerceIn(0f, 1f)
     val shown = dragFraction ?: if (enabled) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
     val bufferedFraction = if (enabled) (buffered.toFloat() / duration).coerceIn(0f, 1f) else 0f
+    var focused by remember { mutableStateOf(false) }
     Box(
         modifier.fillMaxWidth().height(36.dp)
+            // Remote / keyboard: Left and Right jump 10 s.
+            .onFocusChanged { focused = it.isFocused }
+            .onKeyEvent { e ->
+                if (!enabled || e.type != androidx.compose.ui.input.key.KeyEventType.KeyDown) return@onKeyEvent false
+                val step = when (e.key) {
+                    androidx.compose.ui.input.key.Key.DirectionLeft -> -SEEK_STEP_MS
+                    androidx.compose.ui.input.key.Key.DirectionRight -> SEEK_STEP_MS
+                    else -> return@onKeyEvent false
+                }
+                onSeek((position + step).coerceIn(0L, duration))
+                true
+            }
+            .focusable(enabled)
             .semantics {
                 progressBarRangeInfo = ProgressBarRangeInfo(shown, 0f..1f)
                 if (enabled) setProgress { v -> onSeek((v.coerceIn(0f, 1f) * duration).toLong()); true }
@@ -139,6 +161,7 @@ fun SeekBar(
             if (bufferedFraction > 0f) drawRoundRect(accent.copy(alpha = 0.32f), Offset(left, y - h / 2), Size(usable * bufferedFraction, h), r)
             drawRoundRect(accent, Offset(left, y - h / 2), Size((usable * shown).coerceAtLeast(h), h), r)
             val cx = left + usable * shown
+            if (focused) drawCircle(accent.copy(alpha = 0.3f), thumbR * 1.8f, Offset(cx, y))
             drawCircle(accent, thumbR, Offset(cx, y))
             drawCircle(thumbRing, thumbR * 0.45f, Offset(cx, y))
         }

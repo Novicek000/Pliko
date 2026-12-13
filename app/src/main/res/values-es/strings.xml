@@ -693,4 +693,9 @@
     <string name="player_back10">Retroceder 10 s</string>
     <string name="player_forward10">Avanzar 10 s</string>
     <string name="player_rotate">Girar pantalla</string>
+    <string name="tv_access_title">Acceso a archivos en este televisor</string>
+    <string name="tv_access_text">Este televisor no tiene la pantalla «Acceso a todos los archivos». Pliko puede activarlo con Shizuku o root, o ejecuta este comando en un ordenador conectado por ADB:</string>
+    <string name="tv_access_grant">Activar con Shizuku o root</string>
+    <string name="tv_access_check">Comprobar de nuevo</string>
+    <string name="tv_access_failed">No ha funcionado. Inicia Shizuku y permite Pliko, o usa el comando ADB.</string>
 </resources>

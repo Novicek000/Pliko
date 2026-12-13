@@ -666,3 +666,8 @@ player_buffering|Buffering…
 player_back10|Mundur 10 dtk
 player_forward10|Maju 10 dtk
 player_rotate|Putar layar
+tv_access_title|Akses file di TV ini
+tv_access_text|TV ini tidak memiliki layar "Akses semua file". Pliko dapat mengaktifkannya lewat Shizuku atau root, atau jalankan perintah ini di komputer yang terhubung lewat ADB:
+tv_access_grant|Aktifkan dengan Shizuku atau root
+tv_access_check|Periksa lagi
+tv_access_failed|Tidak berhasil. Jalankan Shizuku dan izinkan Pliko, atau gunakan perintah ADB.

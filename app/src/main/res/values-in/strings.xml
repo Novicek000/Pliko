@@ -681,4 +681,9 @@
     <string name="player_back10">Mundur 10 dtk</string>
     <string name="player_forward10">Maju 10 dtk</string>
     <string name="player_rotate">Putar layar</string>
+    <string name="tv_access_title">Akses file di TV ini</string>
+    <string name="tv_access_text">TV ini tidak memiliki layar \"Akses semua file\". Pliko dapat mengaktifkannya lewat Shizuku atau root, atau jalankan perintah ini di komputer yang terhubung lewat ADB:</string>
+    <string name="tv_access_grant">Aktifkan dengan Shizuku atau root</string>
+    <string name="tv_access_check">Periksa lagi</string>
+    <string name="tv_access_failed">Tidak berhasil. Jalankan Shizuku dan izinkan Pliko, atau gunakan perintah ADB.</string>
 </resources>

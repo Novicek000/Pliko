@@ -45,6 +45,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import app.pliko.ui.tv.remoteKeys
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -91,14 +95,42 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     var chrome by remember { mutableStateOf(true) }
     val zoomed = remember { mutableStateMapOf<Int, Boolean>() }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // Remote: Left/Right = previous/next photo, OK = show/hide the bar, Up = to the bar's buttons.
+    var photoFocused by remember { mutableStateOf(false) }
     FullScreenWindow(onClose, immersive = !chrome) {
+        val photoFocus = app.pliko.ui.tv.rememberInitialFocus()
+        val barFocus = remember { androidx.compose.ui.focus.FocusRequester() }
         Box(Modifier.fillMaxSize().background(Color.Black).testTag("image_viewer")) {
             HorizontalPager(
                 state = pager,
                 userScrollEnabled = zoomed[pager.currentPage] != true,
                 beyondViewportPageCount = 1,
                 key = { items[it].key },
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize()
+                    .focusRequester(photoFocus)
+                    .onFocusChanged { photoFocused = it.isFocused }
+                    .remoteKeys(
+                        onLeft = {
+                            photoFocused.also { if (it && pager.currentPage > 0) scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }
+                        },
+                        onRight = {
+                            photoFocused.also { if (it && pager.currentPage < items.size - 1) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }
+                        },
+                        onCenter = { photoFocused.also { if (it) chrome = !chrome } },
+                        onUp = {
+                            photoFocused.also {
+                                if (it) {
+                                    chrome = true
+                                    scope.launch {
+                                        kotlinx.coroutines.delay(60)
+                                        runCatching { barFocus.requestFocus() }
+                                    }
+                                }
+                            }
+                        },
+                    )
+                    .focusable(),
             ) { page ->
                 ZoomableImage(items[page], onTap = { chrome = !chrome }, onZoomed = { zoomed[page] = it })
             }
@@ -109,6 +141,8 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                     counter = if (items.size > 1) "${pager.currentPage + 1} / ${items.size}" else null,
                     onClose = onClose,
                     onOpenWith = { current?.let { openElsewhere(context, it) } },
+                    closeFocus = barFocus,
+                    onDown = { runCatching { photoFocus.requestFocus() } },
                 )
             }
         }
@@ -116,14 +150,23 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
 }
 
 @Composable
-fun ViewerTopBar(title: String, counter: String?, onClose: () -> Unit, onOpenWith: () -> Unit) {
+fun ViewerTopBar(
+    title: String,
+    counter: String?,
+    onClose: () -> Unit,
+    onOpenWith: () -> Unit,
+    closeFocus: androidx.compose.ui.focus.FocusRequester? = null,
+    onDown: (() -> Unit)? = null,
+) {
     Row(
         Modifier.fillMaxWidth()
+            // Remote: Down goes back to the photo/video (it lies under the bar, so the arrow alone cannot find it).
+            .remoteKeys(onDown = onDown?.let { f -> { f(); true } })
             .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.65f), Color.Transparent)))
             .statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onClose, modifier = Modifier.testTag("viewer_close")) {
+        IconButton(onClick = onClose, modifier = Modifier.testTag("viewer_close").let { m -> closeFocus?.let { m.focusRequester(it) } ?: m }) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.close), tint = Color.White)
         }
         Column(Modifier.weight(1f).padding(start = 4.dp)) {

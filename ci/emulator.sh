@@ -16,8 +16,8 @@ adb shell settings put global hide_error_dialogs 1
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 
 log "== Install"
-adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulator.log
-adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee -a emulator.log
+adb install -r -g app/build/outputs/apk/phone/debug/app-phone-debug.apk 2>&1 | tee -a emulator.log
+adb install -r -g app/build/outputs/apk/androidTest/phone/debug/app-phone-debug-androidTest.apk 2>&1 | tee -a emulator.log
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 
 log "== SD card for StorageTest"
@@ -64,8 +64,8 @@ adb logcat -d -b crash > crash2.log || true
 if grep -q "$PKG" crash2.log; then log "FATAL EXCEPTION during monkey:"; cat crash2.log >> emulator.log; status=1; fi
 adb shell screencap -p /sdcard/after-monkey.png && adb pull /sdcard/after-monkey.png screenshots/99-after-monkey.png >/dev/null 2>&1 || true
 log "== Release build (minified) smoke test"
-if [ -f app/build/outputs/apk/release/app-release.apk ]; then
-  adb install -r -g app/build/outputs/apk/release/app-release.apk 2>&1 | tee -a emulator.log
+if [ -f app/build/outputs/apk/phone/release/app-phone-release.apk ]; then
+  adb install -r -g app/build/outputs/apk/phone/release/app-phone-release.apk 2>&1 | tee -a emulator.log
   adb shell appops set app.pliko MANAGE_EXTERNAL_STORAGE allow
   adb logcat -c
   adb shell monkey -p app.pliko --pct-syskeys 0 --pct-appswitch 0 --throttle 80 --ignore-security-exceptions -s 7 -v 1500 > monkey-release.log 2>&1

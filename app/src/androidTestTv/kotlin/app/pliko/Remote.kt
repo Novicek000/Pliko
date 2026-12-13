@@ -1,0 +1,172 @@
+package app.pliko
+
+import android.os.SystemClock
+import android.view.KeyEvent
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.isPopup
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.UiDevice
+
+/**
+ * A TV remote for the tests: real key events (arrows, OK, Back, Menu) through the system, like the remote
+ * sends them, plus a focus explorer that proves every button of a screen can be reached with the arrows.
+ */
+class Remote(private val rule: ComposeTestRule) {
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val device = UiDevice.getInstance(instrumentation)
+
+    fun key(code: Int) {
+        device.pressKeyCode(code)
+        settle()
+    }
+
+    fun up() = key(KeyEvent.KEYCODE_DPAD_UP)
+    fun down() = key(KeyEvent.KEYCODE_DPAD_DOWN)
+    fun left() = key(KeyEvent.KEYCODE_DPAD_LEFT)
+    fun right() = key(KeyEvent.KEYCODE_DPAD_RIGHT)
+    fun ok() = key(KeyEvent.KEYCODE_DPAD_CENTER)
+    fun back() = key(KeyEvent.KEYCODE_BACK)
+    fun menu() = key(KeyEvent.KEYCODE_MENU)
+
+    /** Holds OK like a long press on the remote. */
+    fun longOk() {
+        val down = SystemClock.uptimeMillis()
+        instrumentation.sendKeySync(KeyEvent(down, down, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER, 0))
+        // The remote repeats the key while it is held.
+        for (i in 1..8) {
+            SystemClock.sleep(120)
+            instrumentation.sendKeySync(
+                KeyEvent(down, SystemClock.uptimeMillis(), KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER, i,
+                    0, 0, 0, if (i == 1) KeyEvent.FLAG_LONG_PRESS else 0),
+            )
+        }
+        instrumentation.sendKeySync(KeyEvent(down, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_CENTER, 0))
+        settle()
+    }
+
+    fun settle() {
+        rule.waitForIdle()
+        SystemClock.sleep(150)
+        rule.waitForIdle()
+    }
+
+    fun focused(): SemanticsNode? = runCatching { rule.onAllNodes(isFocused()).fetchSemanticsNodes() }.getOrNull()?.lastOrNull()
+
+    fun label(n: SemanticsNode): String {
+        val c = n.config
+        val tag = c.getOrNull(SemanticsProperties.TestTag)
+        val text = c.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }
+        val desc = c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")
+        val edit = c.getOrNull(SemanticsProperties.EditableText)?.text
+        return listOfNotNull(tag, text?.takeIf { it.isNotBlank() }, desc, edit?.let { "field:$it" })
+            .joinToString(" | ").ifBlank { "#" + n.id + "@" + n.boundsInWindow.let { "${it.left.toInt()},${it.top.toInt()}" } }
+    }
+
+    private fun focusable(n: SemanticsNode) =
+        n.config.contains(SemanticsActions.RequestFocus) &&
+            !n.config.contains(SemanticsProperties.Disabled) &&
+            !n.config.contains(SemanticsProperties.InvisibleToUser) &&
+            n.boundsInWindow.width > 1f && n.boundsInWindow.height > 1f
+
+    private val inOverlay = hasAnyAncestor(isDialog()) or hasAnyAncestor(isPopup()) or isDialog() or isPopup()
+
+    /** Focusable nodes of the top layer: the open dialog or menu, else the screen. */
+    fun candidates(): List<SemanticsNode> {
+        val all = rule.onAllNodes(SemanticsMatcher("any") { true }).fetchSemanticsNodes().filter(::focusable)
+        val overlay = all.filter { inOverlay.matches(it) }
+        return overlay.ifEmpty { all }
+    }
+
+    private fun byId(id: Int) = rule.onNode(SemanticsMatcher("id $id") { it.id == id })
+
+    private fun requestFocus(id: Int): Boolean = runCatching {
+        byId(id).performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        focused()?.id == id
+    }.getOrDefault(false)
+
+    /** Makes sure something has focus (a TV shows nothing until the first arrow press, like a real remote). */
+    fun ensureFocus() {
+        if (focused() == null) down()
+        if (focused() == null) right()
+    }
+
+    /**
+     * Walks the focus graph of the current layer: from every focused element, each of the four arrows, so the
+     * result is exactly what can be reached with the remote from where the screen starts. Returns the labels of
+     * focusable elements that the arrows never reach.
+     */
+    fun unreachable(maxSteps: Int = 400): List<String> {
+        ensureFocus()
+        val start = focused() ?: return candidates().map(::label)
+        val seenLabels = linkedSetOf<String>()
+        val reached = linkedSetOf(label(start))
+        val queue = ArrayDeque(listOf(start.id))
+        val done = HashSet<Int>()
+        var steps = 0
+        candidates().forEach { seenLabels += label(it) }
+        while (queue.isNotEmpty() && steps < maxSteps) {
+            val id = queue.removeFirst()
+            if (!done.add(id)) continue
+            for (code in DIRECTIONS) {
+                if (!requestFocus(id)) break
+                device.pressKeyCode(code)
+                settle()
+                steps++
+                candidates().forEach { seenLabels += label(it) }
+                val f = focused() ?: continue
+                if (reached.add(label(f)) || f.id !in done) queue.addLast(f.id)
+            }
+        }
+        return (seenLabels - reached).toList()
+    }
+
+    /**
+     * Moves the focus with the arrows (like a person would) until [target] has it. Throws if it cannot get there.
+     */
+    fun focusOn(target: SemanticsMatcher, what: String = target.description) {
+        ensureFocus()
+        var last: Rect? = null
+        var stuck = 0
+        repeat(80) {
+            val f = focused()
+            val t = runCatching { rule.onAllNodes(target).fetchSemanticsNodes() }.getOrNull()?.firstOrNull { focusable(it) || it.config.contains(SemanticsActions.OnClick) }
+            if (f != null && t != null && (f.id == t.id || target.matches(f))) return
+            if (f != null && target.matches(f)) return
+            val fb = f?.boundsInWindow ?: Rect.Zero
+            val code = if (t == null) KeyEvent.KEYCODE_DPAD_DOWN else {
+                val tb = t.boundsInWindow
+                when {
+                    stuck % 2 == 1 && tb.center.x < fb.left -> KeyEvent.KEYCODE_DPAD_LEFT
+                    stuck % 2 == 1 && tb.center.x > fb.right -> KeyEvent.KEYCODE_DPAD_RIGHT
+                    tb.top >= fb.bottom - 1 -> KeyEvent.KEYCODE_DPAD_DOWN
+                    tb.bottom <= fb.top + 1 -> KeyEvent.KEYCODE_DPAD_UP
+                    tb.center.x < fb.center.x -> KeyEvent.KEYCODE_DPAD_LEFT
+                    else -> KeyEvent.KEYCODE_DPAD_RIGHT
+                }
+            }
+            device.pressKeyCode(code)
+            settle()
+            val now = focused()?.boundsInWindow
+            if (now == last || now == fb) stuck++ else stuck = 0
+            last = now
+        }
+        throw AssertionError("The remote could not reach \"$what\" (focus on: ${focused()?.let(::label)})")
+    }
+
+    companion object {
+        val DIRECTIONS = intArrayOf(
+            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_LEFT,
+        )
+    }
+}

@@ -46,7 +46,7 @@ jobs:
       - name: Build and test
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace :core:test :app:testPhoneDebugUnitTest :app:assemblePhoneDebug :app:assembleTvDebug :app:lintPhoneDebug 2>&1 | tee build.log
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log core/build/test-results app/build/test-results
@@ -54,7 +54,7 @@ jobs:
         if: always()
         with:
           name: debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
@@ -103,7 +103,7 @@ jobs:
       - name: Build APKs
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace :app:assemblePhoneDebug :app:assemblePhoneDebugAndroidTest :app:assemblePhoneRelease 2>&1 | tee build.log
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -143,4 +143,73 @@ jobs:
             emulator.log
             screenshots/
             app/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+
+  tv-emulator:
+    name: Android TV emulator (remote control)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Restore FFmpeg
+        id: ffmpeg
+        uses: actions/cache/restore@v4
+        with:
+          path: app/ffmpeg-bin
+          key: ffmpeg-${{ hashFiles('ci/build-ffmpeg.sh') }}
+      - name: Build FFmpeg
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y nasm autotools-dev >/dev/null
+          bash ci/build-ffmpeg.sh
+      - name: Build TV APKs
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace :app:assembleTvDebug :app:assembleTvDebugAndroidTest :app:assembleTvRelease 2>&1 | tee build.log
+      - name: Run on Google TV emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google-tv
+          arch: x86_64
+          profile: tv_1080p
+          disable-animations: true
+          sdcard-path-or-size: 512M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/emulator-tv.sh
+      - name: Annotate failures
+        if: failure()
+        run: python3 ci/annotate.py build.log emulator.log
+      - name: Publish screenshots to ci-screenshots-tv branch
+        if: always()
+        run: |
+          mkdir -p /tmp/shots
+          cp screenshots/*.png /tmp/shots/ 2>/dev/null || true
+          cp emulator.log /tmp/shots/ 2>/dev/null || echo "::warning::no emulator.log"
+          cd /tmp/shots
+          git init -q -b ci-screenshots-tv
+          git config user.name "pliko-ci"
+          git config user.email "pliko-ci@users.noreply.github.com"
+          echo "Commit ${GITHUB_SHA} on ${GITHUB_REF_NAME}" > README.md
+          git add -A
+          git commit -q -m "TV screenshots for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-screenshots-tv || echo "::warning::screenshot push failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tv-emulator-results
+          path: |
+            emulator.log
+            screenshots/
           if-no-files-found: ignore

@@ -71,10 +71,12 @@ jobs:
           PLIKO_KEY_PASSWORD: ${{ secrets.PLIKO_KEY_PASSWORD }}
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :core:test :app:testReleaseUnitTest :app:assembleRelease \
+          # Two APKs: phones/tablets and Android TV (flavor "tv", package app.pliko.tv).
+          ./gradlew --no-daemon :core:test :app:testPhoneReleaseUnitTest :app:assemblePhoneRelease :app:assembleTvRelease \
             -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ steps.ver.outputs.code }} 2>&1 | tee build.log
-          mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/Pliko-${{ steps.ver.outputs.name }}.apk"
+          mkdir -p dist dist-tv
+          cp app/build/outputs/apk/phone/release/app-phone-release.apk "dist/Pliko-${{ steps.ver.outputs.name }}.apk"
+          cp app/build/outputs/apk/tv/release/app-tv-release.apk "dist-tv/Pliko-TV-${{ steps.ver.outputs.name }}.apk"
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log
@@ -91,3 +93,9 @@ jobs:
           name: Pliko ${{ steps.ver.outputs.name }}
           body_path: notes.md
           files: dist/*.apk
+      # Uploaded second, so the phone APK stays the first asset (older Pliko versions take the first .apk).
+      - name: Add the Android TV APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.name }}
+          files: dist-tv/*.apk

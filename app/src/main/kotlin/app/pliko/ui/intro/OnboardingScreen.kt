@@ -101,6 +101,7 @@ fun OnboardingScreen(demo: Boolean = false, onDone: () -> Unit) {
         return
     }
 
+    val requestAccess = app.pliko.ui.permission.rememberStorageAccessRequest { files = hasStorageAccess(context) }
     val legacy = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         files = hasStorageAccess(context)
     }
@@ -138,10 +139,7 @@ fun OnboardingScreen(demo: Boolean = false, onDone: () -> Unit) {
                         if (demo) {
                             files = true
                         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                            val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${context.packageName}"))
-                            runCatching { context.startActivity(intent) }.onFailure {
-                                runCatching { context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
-                            }
+                            requestAccess()
                         } else {
                             legacy.launch(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE))
                         }

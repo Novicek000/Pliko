@@ -687,4 +687,9 @@
     <string name="player_back10">10 s zurück</string>
     <string name="player_forward10">10 s vor</string>
     <string name="player_rotate">Bildschirm drehen</string>
+    <string name="tv_access_title">Dateizugriff auf diesem Fernseher</string>
+    <string name="tv_access_text">Dieser Fernseher hat keinen Bildschirm „Zugriff auf alle Dateien“. Pliko kann ihn über Shizuku oder Root aktivieren, oder führe diesen Befehl auf einem per ADB verbundenen Computer aus:</string>
+    <string name="tv_access_grant">Mit Shizuku oder Root aktivieren</string>
+    <string name="tv_access_check">Erneut prüfen</string>
+    <string name="tv_access_failed">Das hat nicht geklappt. Starte Shizuku und erlaube Pliko, oder nutze den ADB-Befehl.</string>
 </resources>

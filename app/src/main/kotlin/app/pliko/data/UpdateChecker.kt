@@ -32,7 +32,16 @@ data class GithubRelease(
     val prerelease: Boolean = false,
     val assets: List<GithubAsset> = emptyList(),
 ) {
-    val apk: GithubAsset? get() = assets.firstOrNull { it.name.endsWith(".apk", ignoreCase = true) }
+    /** The APK for this build: Pliko-X.apk for phones, Pliko-TV-X.apk for the Android TV build. */
+    val apk: GithubAsset? get() = apkFor(app.pliko.BuildConfig.TV)
+
+    fun apkFor(tv: Boolean): GithubAsset? = assets.firstOrNull {
+        it.name.endsWith(".apk", ignoreCase = true) && isTvAsset(it.name) == tv
+    }
+
+    companion object {
+        fun isTvAsset(name: String) = name.contains("-tv", ignoreCase = true) || name.contains("_tv", ignoreCase = true)
+    }
 }
 
 sealed interface UpdateResult {

@@ -696,3 +696,8 @@ player_buffering|جارٍ التخزين المؤقت…
 player_back10|رجوع 10 ث
 player_forward10|تقديم 10 ث
 player_rotate|تدوير الشاشة
+tv_access_title|الوصول إلى الملفات على هذا التلفاز
+tv_access_text|لا يحتوي هذا التلفاز على شاشة "الوصول إلى كل الملفات". يمكن لـ Pliko تفعيله عبر Shizuku أو الروت، أو شغّل هذا الأمر على حاسوب متصل عبر ADB:
+tv_access_grant|تفعيل عبر Shizuku أو الروت
+tv_access_check|تحقق مرة أخرى
+tv_access_failed|لم ينجح ذلك. شغّل Shizuku واسمح لـ Pliko، أو استخدم أمر ADB.

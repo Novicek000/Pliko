@@ -666,3 +666,8 @@ player_buffering|バッファリング中…
 player_back10|10 秒戻る
 player_forward10|10 秒進む
 player_rotate|画面を回転
+tv_access_title|このテレビでのファイルアクセス
+tv_access_text|このテレビには「すべてのファイルへのアクセス」画面がありません。Pliko は Shizuku または root で有効にできます。または ADB で接続したパソコンでこのコマンドを実行してください:
+tv_access_grant|Shizuku または root で有効にする
+tv_access_check|もう一度確認
+tv_access_failed|うまくいきませんでした。Shizuku を起動して Pliko を許可するか、ADB コマンドを使ってください。

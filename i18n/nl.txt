@@ -672,3 +672,8 @@ player_buffering|Bufferen…
 player_back10|10 s terug
 player_forward10|10 s vooruit
 player_rotate|Scherm draaien
+tv_access_title|Bestandstoegang op deze tv
+tv_access_text|Deze tv heeft geen scherm ‘Toegang tot alle bestanden’. Pliko kan het inschakelen via Shizuku of root, of voer deze opdracht uit op een computer die via ADB is verbonden:
+tv_access_grant|Inschakelen met Shizuku of root
+tv_access_check|Opnieuw controleren
+tv_access_failed|Dat is niet gelukt. Start Shizuku en sta Pliko toe, of gebruik de ADB-opdracht.

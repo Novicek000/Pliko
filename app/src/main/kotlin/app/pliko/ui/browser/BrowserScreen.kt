@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.background
@@ -368,6 +369,8 @@ fun BrowserScreen(screen: Screen.Browser) {
             }
         } else {
             var menu by remember { mutableStateOf(false) }
+            // Remote's Menu key: the ⋮ menu (in selection mode the bottom bar's "More" opens instead).
+            app.pliko.ui.tv.OnMenuKey(enabled = !active.selectionMode) { menu = true }
             TopRow(
                 navIcon = Icons.AutoMirrored.Filled.ArrowBack,
                 onNav = { handleBack() },
@@ -439,7 +442,10 @@ fun BrowserScreen(screen: Screen.Browser) {
                         val sc = 1f - 0.05f * p
                         scaleX = sc; scaleY = sc
                     }
-                }.paneDropTarget(index, pane).pointerInput(index) {
+                }.paneDropTarget(index, pane)
+                    // Remote: moving focus into a pane makes it the active one too.
+                    .onFocusChanged { if (it.hasFocus) activate(index) }
+                    .pointerInput(index) {
                     // Any touch inside a pane makes it the active one (back, menu and actions follow it).
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -542,6 +548,7 @@ fun BrowserScreen(screen: Screen.Browser) {
             active.selectionMode && activeSource != null -> {
                 val selected = active.selection.values.toList()
                 var more by remember { mutableStateOf(false) }
+                app.pliko.ui.tv.OnMenuKey(enabled = selected.isNotEmpty()) { more = true }
                 val isArchive = screen.archive != null && activeSource.id == screen.sourceId
                 BottomActions {
                     if (isArchive) {

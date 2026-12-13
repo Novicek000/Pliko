@@ -678,3 +678,8 @@ player_buffering|Buffering…
 player_back10|Indietro di 10 s
 player_forward10|Avanti di 10 s
 player_rotate|Ruota schermo
+tv_access_title|Accesso ai file su questa TV
+tv_access_text|Questa TV non ha la schermata «Accesso a tutti i file». Pliko può attivarlo tramite Shizuku o root, oppure esegui questo comando su un computer collegato con ADB:
+tv_access_grant|Attiva con Shizuku o root
+tv_access_check|Controlla di nuovo
+tv_access_failed|Non ha funzionato. Avvia Shizuku e consenti Pliko, oppure usa il comando ADB.
