@@ -47,7 +47,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import app.pliko.ui.tv.remoteKeys
 import androidx.compose.ui.input.pointer.positionChanged
@@ -120,10 +119,13 @@ fun ImageViewer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                             true
                         },
                         onCenter = { chrome = !chrome; true },
-                        // Bar hidden: the first Up shows it; with the bar shown, Up moves into it (focusProperties below).
-                        onUp = { if (!chrome) { chrome = true; true } else false },
+                        // Bar hidden: the first Up shows it; with the bar shown, Up moves to its buttons. While the bar
+                        // is still fading in its button is not attached yet: then the key is left to the default search.
+                        onUp = {
+                            if (!chrome) { chrome = true; true }
+                            else runCatching { barFocus.requestFocus() }.isSuccess
+                        },
                     )
-                    .focusProperties { up = if (chrome) barFocus else androidx.compose.ui.focus.FocusRequester.Default }
                     .focusable(),
             ) { page ->
                 ZoomableImage(items[page], onTap = { chrome = !chrome }, onZoomed = { zoomed[page] = it })
