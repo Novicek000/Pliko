@@ -154,22 +154,22 @@ fun ConflictDialog(request: ConflictRequest) {
                         val ok = value.text.isNotBlank() && '/' !in value.text && value.text.trim() != request.name
                         val focus = remember { FocusRequester() }
                         LaunchedEffect(Unit) { requestFocusSafely(focus) }
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                             app.pliko.ui.components.PlikoTextField(
                                 value = value,
                                 onChange = { value = it },
                                 label = stringResource(if (request.isDirectory) R.string.folder_name else R.string.file_name),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                                 keyboardActions = KeyboardActions(onDone = { if (ok) answer(ConflictChoice.KEEP_BOTH, value.text.trim()) }),
-                                modifier = Modifier.weight(1f).focusRequester(focus).testTag("conflict_name"),
+                                modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("conflict_name"),
                             )
-                            Spacer(Modifier.width(8.dp))
+                            Spacer(Modifier.height(8.dp))
                             app.pliko.ui.components.DialogButton(
                                 primary = true,
                                 enabled = ok,
                                 onClick = { answer(ConflictChoice.KEEP_BOTH, value.text.trim()) },
-                                modifier = Modifier.testTag("conflict_rename_ok"),
-                            ) { Text(stringResource(R.string.save)) }
+                                modifier = Modifier.align(Alignment.End).testTag("conflict_rename_ok"),
+                            ) { Text(stringResource(R.string.act_rename)) }
                         }
                     }
                 } else {

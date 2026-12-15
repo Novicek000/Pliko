@@ -152,6 +152,8 @@ class V252Test {
         TestPrep.screenshot("252-02-conflict")
         rule.onNodeWithTag("conflict_rename", useUnmergedTree = true).performClick()
         waitFor("rename-field") { exists("conflict_name") }
+        rule.waitForIdle()
+        Thread.sleep(600) // let the field finish unfolding before the screenshot
         TestPrep.screenshot("252-03-conflict-rename")
         rule.onNodeWithTag("conflict_rename_ok", useUnmergedTree = true).performClick()
         waitFor("renamed-copy") { File(B, "dup (1).txt").exists() }
