@@ -60,6 +60,10 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.DriveFileRenameOutline
+import androidx.compose.material.icons.filled.SkipNext
 import app.pliko.R
 import app.pliko.core.fs.ConflictChoice
 import app.pliko.core.fs.FileEntry
@@ -125,31 +129,80 @@ fun DeleteDialog(items: List<FileEntry>, onConfirm: () -> Unit, onDismiss: () ->
 @Composable
 fun ConflictDialog(request: ConflictRequest) {
     var all by remember(request) { mutableStateOf(false) }
+    var renaming by remember(request) { mutableStateOf(false) }
+    val colors = Pliko.colors
+    fun answer(choice: ConflictChoice, name: String? = null) { request.answer.complete(ConflictReply(choice, all, name)) }
     app.pliko.ui.components.PlikoDialog(
-        onDismissRequest = { request.answer.complete(ConflictChoice.SKIP to false) },
+        onDismissRequest = { answer(ConflictChoice.SKIP) },
         title = { Text(stringResource(R.string.conflict_title, request.name)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ChoiceRow(stringResource(R.string.conflict_replace)) { request.answer.complete(ConflictChoice.REPLACE to all) }
-                ChoiceRow(stringResource(R.string.conflict_keep_both)) { request.answer.complete(ConflictChoice.KEEP_BOTH to all) }
-                ChoiceRow(stringResource(R.string.conflict_skip)) { request.answer.complete(ConflictChoice.SKIP to all) }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("conflict_dialog")) {
+                if (request.targetFolder != null) {
+                    Text(stringResource(R.string.conflict_in_folder, request.targetFolder), color = colors.textSecondary, fontSize = 15.sp)
+                    Spacer(Modifier.height(2.dp))
+                }
+                ChoiceRow(Icons.Default.SwapHoriz, stringResource(R.string.conflict_replace), Modifier.testTag("conflict_replace")) { answer(ConflictChoice.REPLACE) }
+                val suggested = request.suggested
+                if (suggested != null) {
+                    // "Zmień nazwę": a free name is ready ("zdjęcie (1).jpg") and can be edited before saving.
+                    ChoiceRow(Icons.Default.DriveFileRenameOutline, stringResource(R.string.act_rename), Modifier.testTag("conflict_rename"), highlighted = renaming) {
+                        if (all) answer(ConflictChoice.KEEP_BOTH) else renaming = !renaming
+                    }
+                    androidx.compose.animation.AnimatedVisibility(renaming && !all) {
+                        val selectEnd = if (request.isDirectory || !suggested.contains('.')) suggested.length else suggested.lastIndexOf('.')
+                        var value by remember(request) { mutableStateOf(TextFieldValue(suggested, TextRange(0, selectEnd))) }
+                        val ok = value.text.isNotBlank() && '/' !in value.text && value.text.trim() != request.name
+                        val focus = remember { FocusRequester() }
+                        LaunchedEffect(Unit) { requestFocusSafely(focus) }
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
+                            app.pliko.ui.components.PlikoTextField(
+                                value = value,
+                                onChange = { value = it },
+                                label = stringResource(if (request.isDirectory) R.string.folder_name else R.string.file_name),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = KeyboardActions(onDone = { if (ok) answer(ConflictChoice.KEEP_BOTH, value.text.trim()) }),
+                                modifier = Modifier.weight(1f).focusRequester(focus).testTag("conflict_name"),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            app.pliko.ui.components.DialogButton(
+                                primary = true,
+                                enabled = ok,
+                                onClick = { answer(ConflictChoice.KEEP_BOTH, value.text.trim()) },
+                                modifier = Modifier.testTag("conflict_rename_ok"),
+                            ) { Text(stringResource(R.string.save)) }
+                        }
+                    }
+                } else {
+                    ChoiceRow(Icons.Default.ContentCopy, stringResource(R.string.conflict_keep_both), Modifier.testTag("conflict_keep_both")) { answer(ConflictChoice.KEEP_BOTH) }
+                }
+                ChoiceRow(Icons.Default.SkipNext, stringResource(R.string.conflict_skip), Modifier.testTag("conflict_skip")) { answer(ConflictChoice.SKIP) }
                 Spacer(Modifier.height(4.dp))
                 app.pliko.ui.components.CheckRow(stringResource(R.string.conflict_apply_all), all, { all = it })
             }
         },
-        confirmButton = { app.pliko.ui.components.DialogButton(onClick = { request.answer.complete(ConflictChoice.SKIP to false) }) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { app.pliko.ui.components.DialogButton(onClick = { answer(ConflictChoice.SKIP) }) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
 @Composable
-private fun ChoiceRow(text: String, onClick: () -> Unit) {
-    Text(
-        text,
-        color = Pliko.colors.text,
-        fontSize = 16.sp,
-        modifier = Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-            .background(Pliko.colors.search).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
-    )
+private fun ChoiceRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    text: String,
+    modifier: Modifier = Modifier,
+    highlighted: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val colors = Pliko.colors
+    Row(
+        modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+            .background(if (highlighted) colors.accent.copy(alpha = 0.16f) else colors.search)
+            .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = colors.accent, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(14.dp))
+        Text(text, color = colors.text, fontSize = 16.sp)
+    }
 }
 
 /**
@@ -366,7 +419,7 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
 
 /** After dropping dragged files: move them or copy them? */
 @Composable
-fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, onChoose: (move: Boolean) -> Unit) {
+fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, canMove: Boolean = true, onChoose: (move: Boolean) -> Unit) {
     val context = LocalContext.current
     val colors = Pliko.colors
     val target = app.pliko.core.fs.PathUtils.name(drop.dir).ifEmpty { drop.dir }
@@ -383,8 +436,9 @@ fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, onChoose: (move
             )
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                DropChoice(androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), true, Modifier.weight(1f).testTag("drop_move")) { onChoose(true) }
-                DropChoice(androidx.compose.material.icons.Icons.Default.ContentCopy, stringResource(R.string.act_copy), false, Modifier.weight(1f).testTag("drop_copy")) { onChoose(false) }
+                // From an archive (read-only) files can only be copied out: "Przenieś" stays visible but off.
+                DropChoice(androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), canMove, Modifier.weight(1f).testTag("drop_move"), enabled = canMove) { onChoose(true) }
+                DropChoice(androidx.compose.material.icons.Icons.Default.ContentCopy, stringResource(R.string.act_copy), !canMove, Modifier.weight(1f).testTag("drop_copy")) { onChoose(false) }
             }
             Spacer(Modifier.height(10.dp))
             app.pliko.ui.components.DialogButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
@@ -393,12 +447,13 @@ fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, onChoose: (move
 }
 
 @Composable
-private fun DropChoice(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, primary: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun DropChoice(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, primary: Boolean, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     val colors = Pliko.colors
     Column(
         modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
+            .graphicsLayer { alpha = if (enabled) 1f else 0.38f }
             .background(if (primary) colors.accent else colors.search)
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

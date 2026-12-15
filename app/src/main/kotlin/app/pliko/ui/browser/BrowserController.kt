@@ -26,9 +26,16 @@ data class Clipboard(val source: FileSource, val items: List<FileEntry>, val mov
 
 data class OperationUi(@StringRes val title: Int, val fraction: Float?, val currentName: String, val remainingMs: Long? = null)
 
-class ConflictRequest(val name: String, val isDirectory: Boolean) {
-    val answer = CompletableDeferred<Pair<ConflictChoice, Boolean>>()
+/**
+ * "Already exists" question. [suggested] is a free name offered for "Zmień nazwę" (null when the
+ * operation can't rename, e.g. extracting, which offers "Zachowaj oba" instead).
+ */
+class ConflictRequest(val name: String, val isDirectory: Boolean, val suggested: String? = null, val targetFolder: String? = null) {
+    val answer = CompletableDeferred<ConflictReply>()
 }
+
+/** The answer: [all] = apply to the remaining conflicts; [name] = the name typed for a renamed copy. */
+data class ConflictReply(val choice: ConflictChoice, val all: Boolean, val name: String? = null)
 
 class PasswordRequest(val name: String, val wrong: Boolean) {
     val answer = CompletableDeferred<String?>()
@@ -43,7 +50,10 @@ class BrowserController(
     private val container: AppContainer,
     private val scope: CoroutineScope,
 ) {
-    var clipboard by mutableStateOf<Clipboard?>(null)
+    /** Shared by every browser screen and pane (see [FileClipboard]). */
+    var clipboard: Clipboard?
+        get() = FileClipboard.current
+        set(value) = FileClipboard.set(container.sources, value)
     private var operationState by mutableStateOf<OperationUi?>(null)
     var operation: OperationUi?
         get() = operationState
@@ -76,6 +86,12 @@ class BrowserController(
         mainHandler.post { app.pliko.util.MainToast.makeText(context, text, android.widget.Toast.LENGTH_SHORT).show() }
     }
 
+    /** Every operation ends here: lists everywhere refresh (FileChanges), then the caller's callback. */
+    private fun finished(onDone: () -> Unit) {
+        FileChanges.bump()
+        onDone()
+    }
+
     fun cancel() {
         job?.cancel()
     }
@@ -106,6 +122,8 @@ class BrowserController(
         job = opScope.launch(Dispatchers.Main.immediate) {
             holding(from) {
                 var remembered: ConflictChoice? = null
+                // Names typed in "Zmień nazwę", per source path.
+                val typedNames = java.util.concurrent.ConcurrentHashMap<String, String>()
                 val title = if (move) R.string.moving else R.string.copying
                 operation = OperationUi(title, 0f, items.first().name)
                 try {
@@ -117,15 +135,22 @@ class BrowserController(
                             targetDir = targetDir,
                             deleteSource = move,
                             onConflict = { entry ->
-                                remembered ?: withContext(Dispatchers.Main) {
-                                    val req = ConflictRequest(entry.name, entry.isDirectory)
-                                    conflict = req
-                                    val (choice, all) = req.answer.await()
-                                    conflict = null
-                                    if (all) remembered = choice
-                                    choice
+                                remembered ?: run {
+                                    val suggested = app.pliko.core.fs.FileNames.uniqueName(entry.name, entry.isDirectory) {
+                                        runCatching { to.exists(PathUtils.join(targetDir, it)) }.getOrDefault(false)
+                                    }
+                                    withContext(Dispatchers.Main) {
+                                        val req = ConflictRequest(entry.name, entry.isDirectory, suggested, PathUtils.name(targetDir).ifEmpty { targetDir })
+                                        conflict = req
+                                        val reply = req.answer.await()
+                                        conflict = null
+                                        if (reply.all) remembered = reply.choice
+                                        reply.name?.let { typedNames[entry.path] = it }
+                                        reply.choice
+                                    }
                                 }
                             },
+                            chosenName = { entry -> typedNames[entry.path] },
                             onProgress = { p ->
                                 val f = if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null
                                 operation = OperationUi(title, f, p.currentName)
@@ -151,7 +176,7 @@ class BrowserController(
                 } finally {
                     operation = null
                     conflict = null
-                    onDone()
+                    finished(onDone)
                 }
             }
         }
@@ -192,7 +217,7 @@ class BrowserController(
                 else toast(R.string.op_failed, result.failed.joinToString { it.first })
             } finally {
                 operation = null
-                onDone()
+                finished(onDone)
             }
         }
     }
@@ -389,10 +414,10 @@ class BrowserController(
                                 remembered ?: withContext(Dispatchers.Main) {
                                     val req = ConflictRequest(name, false)
                                     conflict = req
-                                    val (choice, all) = req.answer.await()
+                                    val reply = req.answer.await()
                                     conflict = null
-                                    if (all) remembered = choice
-                                    choice
+                                    if (reply.all) remembered = reply.choice
+                                    reply.choice
                                 }
                             },
                             onProgress = { p ->
@@ -410,7 +435,7 @@ class BrowserController(
                 } finally {
                     operation = null
                     conflict = null
-                    onDone()
+                    finished(onDone)
                 }
             }
         }
@@ -421,7 +446,7 @@ class BrowserController(
         openArchive(source, entry) { id ->
             extract(id, null, target, targetDir) {
                 container.sources.closeArchive(id)
-                onDone()
+                finished(onDone)
             }
         }
     }
@@ -477,7 +502,7 @@ class BrowserController(
                 } finally {
                     tmp.parentFile?.deleteRecursively()
                     operation = null
-                    onDone()
+                    finished(onDone)
                 }
             }
         }
@@ -511,7 +536,7 @@ class BrowserController(
                 toast(R.string.op_failed, e.message ?: "")
             } finally {
                 operation = null
-                onDone()
+                finished(onDone)
             }
         }
     }
@@ -574,7 +599,7 @@ class BrowserController(
                 } finally {
                     work.deleteRecursively()
                     operation = null
-                    onDone()
+                    finished(onDone)
                 }
             }
         }
@@ -613,7 +638,7 @@ class BrowserController(
                 if (failed == 0) toast(R.string.done_vault) else toast(R.string.op_failed, failed.toString())
             } finally {
                 operation = null
-                onDone()
+                finished(onDone)
             }
         }
     }
@@ -638,7 +663,7 @@ class BrowserController(
         scope.launch(Dispatchers.Main.immediate) {
             val r = withContext(Dispatchers.IO) { runCatching { source.createDirectory(PathUtils.join(dir, name.trim())) } }
             r.onFailure { toast(R.string.op_failed, it.message ?: "") }
-            onDone()
+            finished(onDone)
         }
     }
 
@@ -647,7 +672,7 @@ class BrowserController(
             val r = withContext(Dispatchers.IO) { runCatching { source.rename(entry.path, newName.trim()) } }
             r.onSuccess { if (source.id == "local") container.tags.pathChanged(entry.path, it.path) }
             r.onFailure { toast(R.string.op_failed, it.message ?: "") }
-            onDone()
+            finished(onDone)
         }
     }
 }

@@ -674,3 +674,8 @@ tv_access_failed|Tidak berhasil. Jalankan Shizuku dan izinkan Pliko, atau gunaka
 player_seconds|%1$d dtk
 player_brightness|Kecerahan
 player_volume|Volume
+paste_here_count|Tempel di sini (%1$d)
+move_here_count|Pindahkan ke sini (%1$d)
+conflict_in_folder|Di folder "%1$s"
+drop_read_only|Arsip hanya-baca: tidak bisa menempel di sini
+player_brightness_auto|Otomatis

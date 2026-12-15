@@ -72,13 +72,14 @@ class FileDrag {
     private var endedAt = 0L
 
     internal val folders = mutableStateMapOf<Any, DropTarget>()
-    internal val panes = mutableStateMapOf<Int, PaneTarget>()
+    internal val panes = mutableStateMapOf<Any, PaneTarget>()
 
     var hover by mutableStateOf<DropTarget?>(null)
         private set
 
     class DropTarget(val pane: PaneState, val entry: FileEntry, val bounds: Rect)
-    class PaneTarget(val pane: PaneState, val bounds: Rect)
+    /** [nested]: a pane of a screen shown inside a split pane (an archive); it covers that pane, so it wins. */
+    class PaneTarget(val pane: PaneState, val bounds: Rect, val nested: Boolean = false)
 
     /** Where a drop happens: a folder, or a pane's current folder. */
     data class Drop(val items: List<FileEntry>, val from: PaneState, val to: PaneState, val dir: String)
@@ -120,7 +121,7 @@ class FileDrag {
         if (!drop || !moved || from == null) return
         val d = when {
             target != null -> Drop(list, from, target.pane, target.entry.path)
-            else -> panes.values.firstOrNull { it.bounds.contains(pointer) }
+            else -> panes.values.filter { it.bounds.contains(pointer) }.maxByOrNull { if (it.nested) 1 else 0 }
                 ?.takeIf { !it.pane.isPicker && it.pane.source != null }
                 ?.let { Drop(list, from, it.pane, it.pane.path) }
         } ?: return
@@ -165,10 +166,11 @@ fun Modifier.dropTarget(pane: PaneState, entry: FileEntry): Modifier = composed 
 }
 
 /** Registers a whole pane as a drop target (drops into its current folder). */
-fun Modifier.paneDropTarget(index: Int, pane: PaneState): Modifier = composed {
+fun Modifier.paneDropTarget(index: Int, pane: PaneState, nested: Boolean = false): Modifier = composed {
     val drag = LocalFileDrag.current ?: return@composed this
-    DisposableEffect(index) { onDispose { drag.panes.remove(index) } }
-    this.onGloballyPositioned { drag.panes[index] = FileDrag.PaneTarget(pane, it.boundsInRoot()) }
+    val key = remember(index, nested) { Any() }
+    DisposableEffect(key) { onDispose { drag.panes.remove(key) } }
+    this.onGloballyPositioned { drag.panes[key] = FileDrag.PaneTarget(pane, it.boundsInRoot(), nested) }
 }
 
 /**

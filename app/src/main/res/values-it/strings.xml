@@ -700,6 +700,10 @@
     <string name="tv_access_failed">Non ha funzionato. Avvia Shizuku e consenti Pliko, oppure usa il comando ADB.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Luminosità</string>
-    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Volume</string>
+    <string name="paste_here_count">Incolla qui (%1$d)</string>
+    <string name="move_here_count">Sposta qui (%1$d)</string>
+    <string name="conflict_in_folder">Nella cartella «%1$s»</string>
+    <string name="drop_read_only">L’archivio è di sola lettura: qui non si può incollare</string>
+    <string name="player_brightness_auto">Auto</string>
 </resources>

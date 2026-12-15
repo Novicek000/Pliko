@@ -692,3 +692,8 @@ tv_access_failed|Nie udało się. Uruchom Shizuku i zezwól Pliko albo użyj pol
 player_seconds|%1$d s
 player_brightness|Jasność
 player_volume|Głośność
+paste_here_count|Wklej tutaj (%1$d)
+move_here_count|Przenieś tutaj (%1$d)
+conflict_in_folder|W folderze „%1$s”
+drop_read_only|Archiwum jest tylko do odczytu: tutaj nic nie wkleisz
+player_brightness_auto|Auto

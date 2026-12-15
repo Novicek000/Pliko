@@ -674,3 +674,8 @@ tv_access_failed|실패했습니다. Shizuku를 실행하고 Pliko를 허용하�
 player_seconds|%1$d초
 player_brightness|밝기
 player_volume|볼륨
+paste_here_count|여기에 붙여넣기 (%1$d)
+move_here_count|여기로 이동 (%1$d)
+conflict_in_folder|"%1$s" 폴더
+drop_read_only|압축 파일은 읽기 전용이라 여기에 붙여넣을 수 없습니다
+player_brightness_auto|자동

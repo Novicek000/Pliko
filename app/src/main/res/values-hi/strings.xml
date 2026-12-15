@@ -694,6 +694,10 @@
     <string name="tv_access_failed">नहीं हो सका। Shizuku चालू करें और Pliko को अनुमति दें, या ADB कमांड इस्तेमाल करें।</string>
     <string name="player_seconds">%1$d से.</string>
     <string name="player_brightness">चमक</string>
-    <string name="player_brightness_auto">ऑटो</string>
     <string name="player_volume">आवाज़</string>
+    <string name="paste_here_count">यहाँ पेस्ट करें (%1$d)</string>
+    <string name="move_here_count">यहाँ ले जाएँ (%1$d)</string>
+    <string name="conflict_in_folder">फ़ोल्डर \"%1$s\" में</string>
+    <string name="drop_read_only">आर्काइव केवल पढ़ने के लिए है: यहाँ पेस्ट नहीं किया जा सकता</string>
+    <string name="player_brightness_auto">ऑटो</string>
 </resources>

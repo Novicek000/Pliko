@@ -680,3 +680,8 @@ tv_access_failed|नहीं हो सका। Shizuku चालू करे
 player_seconds|%1$d से.
 player_brightness|चमक
 player_volume|आवाज़
+paste_here_count|यहाँ पेस्ट करें (%1$d)
+move_here_count|यहाँ ले जाएँ (%1$d)
+conflict_in_folder|फ़ोल्डर "%1$s" में
+drop_read_only|आर्काइव केवल पढ़ने के लिए है: यहाँ पेस्ट नहीं किया जा सकता
+player_brightness_auto|ऑटो

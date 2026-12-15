@@ -706,6 +706,10 @@
     <string name="tv_access_failed">Nepodařilo se. Spusťte Shizuku a povolte Pliko, nebo použijte příkaz ADB.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Jas</string>
-    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Hlasitost</string>
+    <string name="paste_here_count">Vložit sem (%1$d)</string>
+    <string name="move_here_count">Přesunout sem (%1$d)</string>
+    <string name="conflict_in_folder">Ve složce „%1$s“</string>
+    <string name="drop_read_only">Archiv je jen pro čtení: sem nelze nic vložit</string>
+    <string name="player_brightness_auto">Auto</string>
 </resources>

@@ -47,6 +47,17 @@ class FileOperationsTest {
         assertEquals("hello", File(b, "doc (1).txt").readText())
     }
 
+    @Test fun conflictRenameToTypedName() = runTest {
+        val (a, b) = tree()
+        File(b, "doc.txt").writeText("old")
+        ops.copy(src, listOf(src.stat(File(a, "doc.txt").path)!!), src, b.path, { ConflictChoice.KEEP_BOTH }, chosenName = { "notatka.txt" })
+        assertEquals("old", File(b, "doc.txt").readText())
+        assertEquals("hello", File(b, "notatka.txt").readText())
+        // A typed name that is taken as well gets a number instead of overwriting.
+        ops.copy(src, listOf(src.stat(File(a, "doc.txt").path)!!), src, b.path, { ConflictChoice.KEEP_BOTH }, chosenName = { "notatka.txt" })
+        assertEquals("hello", File(b, "notatka (1).txt").readText())
+    }
+
     @Test fun conflictReplaceAndSkip() = runTest {
         val (a, b) = tree()
         File(b, "doc.txt").writeText("old")

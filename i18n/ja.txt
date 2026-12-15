@@ -674,3 +674,8 @@ tv_access_failed|うまくいきませんでした。Shizuku を起動して Pli
 player_seconds|%1$d 秒
 player_brightness|明るさ
 player_volume|音量
+paste_here_count|ここに貼り付け (%1$d)
+move_here_count|ここに移動 (%1$d)
+conflict_in_folder|フォルダ「%1$s」内
+drop_read_only|アーカイブは読み取り専用のため、ここには貼り付けできません
+player_brightness_auto|自動

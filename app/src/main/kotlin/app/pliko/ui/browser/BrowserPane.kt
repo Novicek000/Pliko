@@ -28,6 +28,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -207,8 +210,13 @@ fun PaneContent(
     onOpen: (FileEntry) -> Unit,
     onActivate: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Items of the menu that a long press on an empty spot opens (paste, new folder...). */
+    backgroundMenu: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
 ) {
     val items = if (pane.searchQuery != null) pane.searchResults else pane.entries
+    // Where the finger held an empty spot: the menu opens there.
+    var menuAt by remember(pane) { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
+    val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     val selecting = pane.selectionMode
     val drag = LocalFileDrag.current
     val click: (FileEntry) -> Unit = { e ->
@@ -244,7 +252,18 @@ fun PaneContent(
     Box(
         modifier.fillMaxSize().clipToBounds().graphicsLayer {
             if (!pane.loading && enter.value < 1f) with(motion) { folderEnter(enter.value, forward, size.width, size.height) }
-        },
+        }.then(
+            if (backgroundMenu == null) Modifier
+            else Modifier.pointerInput(pane) {
+                // Items handle their own presses first, so only a hold on an empty spot gets here.
+                detectTapGestures(onLongPress = { at ->
+                    if (drag?.active == true || pane.selectionMode) return@detectTapGestures
+                    onActivate()
+                    haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    menuAt = at
+                })
+            }
+        ).testTag("pane_content"),
     ) {
         when {
             pane.searchQuery != null && pane.searching && items.isEmpty() ->
@@ -292,6 +311,19 @@ fun PaneContent(
                         else ListItemRow(e, selecting, sel, pane.searchQuery != null, step, { click(e) }, lc, m)
                     }
                 }
+            }
+        }
+        val at = menuAt
+        if (backgroundMenu != null && at != null) {
+            // A tiny anchor under the finger, so the menu opens where the spot was held.
+            Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(at.x.toInt(), at.y.toInt()) }.size(1.dp)) {
+                DropdownMenu(
+                    expanded = true,
+                    onDismissRequest = { menuAt = null },
+                    shape = RoundedCornerShape(18.dp),
+                    containerColor = Pliko.colors.card,
+                    modifier = Modifier.padding(horizontal = 6.dp).testTag("pane_menu"),
+                ) { backgroundMenu { menuAt = null } }
             }
         }
     }

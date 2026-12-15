@@ -680,3 +680,8 @@ tv_access_failed|That did not work. Start Shizuku and allow Pliko, or use the AD
 player_seconds|%1$d s
 player_brightness|Brightness
 player_volume|Volume
+paste_here_count|Paste here (%1$d)
+move_here_count|Move here (%1$d)
+conflict_in_folder|In folder "%1$s"
+drop_read_only|The archive is read-only: nothing can be pasted here
+player_brightness_auto|Auto

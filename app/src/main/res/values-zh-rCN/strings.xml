@@ -688,6 +688,10 @@
     <string name="tv_access_failed">未成功。请启动 Shizuku 并允许 Pliko，或使用 ADB 命令。</string>
     <string name="player_seconds">%1$d 秒</string>
     <string name="player_brightness">亮度</string>
-    <string name="player_brightness_auto">自动</string>
     <string name="player_volume">音量</string>
+    <string name="paste_here_count">粘贴到此处 (%1$d)</string>
+    <string name="move_here_count">移动到此处 (%1$d)</string>
+    <string name="conflict_in_folder">位于文件夹“%1$s”</string>
+    <string name="drop_read_only">压缩包为只读：无法粘贴到这里</string>
+    <string name="player_brightness_auto">自动</string>
 </resources>

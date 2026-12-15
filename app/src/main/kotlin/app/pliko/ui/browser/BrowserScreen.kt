@@ -40,6 +40,8 @@ import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
@@ -159,6 +161,13 @@ fun BrowserScreen(screen: Screen.Browser) {
         panes.forEach { if (!it.isPicker) it.refresh() }
         controller.syncBackEdits()
     }
+    // A file operation finished somewhere (also on another screen, e.g. "Wypakuj tutaj" inside an
+    // archive): list the folders again, also when coming back to this screen afterwards.
+    val seenChanges = app.pliko.ui.rememberRetained("seenChanges") { java.util.concurrent.atomic.AtomicInteger(FileChanges.version) }
+    val changes = FileChanges.version
+    LaunchedEffect(changes) {
+        if (seenChanges.getAndSet(changes) != changes) panes.forEach { if (!it.isPicker) it.refresh() }
+    }
 
     var dialog by remember { mutableStateOf<BrowserDialog?>(null) }
     var searchOpen by remember { mutableStateOf(screen.startSearch) }
@@ -268,7 +277,6 @@ fun BrowserScreen(screen: Screen.Browser) {
             pane.selectionMode -> pane.clearSelection()
             !pane.isPicker && pane.up() -> Unit
             split && activeIndex == 1 && !pane.isPicker -> pane.showPicker()
-            controller.clipboard != null && !split -> controller.clipboard = null
             else -> navigator.pop()
         }
     }
@@ -326,27 +334,52 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     // Carrying selected files with a finger (drop into a folder or the other pane).
-    val fileDrag = remember { FileDrag() }
+    // A screen shown inside a split pane (an archive) shares the drag of the split screen around it,
+    // so files can be carried out of the archive into the other pane.
+    val parentDrag = LocalFileDrag.current
+    val nestedInPane = parentDrag != null
+    val fileDrag = parentDrag ?: remember { FileDrag() }
     // After the finger lifts, ask whether to move or copy.
     var pendingDrop by remember { mutableStateOf<FileDrag.Drop?>(null) }
-    fileDrag.onDrop = { d -> if (d.from.source != null && d.to.source != null) pendingDrop = d }
+    if (!nestedInPane) {
+        fileDrag.onDrop = { d ->
+            val to = d.to.source
+            when {
+                d.from.source == null || to == null -> Unit
+                to.readOnly -> app.pliko.util.MainToast.makeText(context, R.string.drop_read_only, android.widget.Toast.LENGTH_SHORT).show()
+                else -> pendingDrop = d
+            }
+        }
+        fileDrag.onSpringOpen = { pane, entry ->
+            panes.indexOf(pane).takeIf { it >= 0 }?.let { activeIndex = it }
+            pane.navigateTo(entry.path)
+        }
+    }
     pendingDrop?.let { d ->
-        DropChoiceDialog(d, onDismiss = { pendingDrop = null }) { move ->
+        val canMove = d.from.source?.readOnly != true
+        DropChoiceDialog(d, onDismiss = { pendingDrop = null }, canMove = canMove) { move ->
             pendingDrop = null
             val from = d.from.source
             val to = d.to.source
             if (from != null && to != null) {
                 d.from.clearSelection()
-                controller.transfer(d.items, from, to, d.dir, move = move) { refreshAll() }
+                controller.transfer(d.items, from, to, d.dir, move = move && canMove) { refreshAll() }
             }
         }
     }
-    fileDrag.onSpringOpen = { pane, entry ->
-        activeIndex = panes.indexOf(pane).coerceAtLeast(0)
-        pane.navigateTo(entry.path)
+    /** Pastes (or moves) the clipboard's files into [pane]'s current folder. */
+    fun pasteInto(pane: PaneState) {
+        val clip = controller.clipboard ?: return
+        val target = pane.source ?: return
+        if (target.readOnly) return
+        controller.clipboard = null
+        controller.transfer(clip.items, clip.source, target, pane.path, clip.move) { refreshAll() }
+    }
+    val dragHost: @Composable (@Composable () -> Unit) -> Unit = { body ->
+        if (nestedInPane) body() else FileDragHost(fileDrag, Modifier.fillMaxSize()) { body() }
     }
     androidx.compose.runtime.CompositionLocalProvider(LocalFileDrag provides fileDrag) {
-    FileDragHost(fileDrag, Modifier.fillMaxSize()) {
+    dragHost {
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         // ---------- Top bar ----------
         if (searchOpen && !active.isPicker) {
@@ -398,6 +431,17 @@ fun BrowserScreen(screen: Screen.Browser) {
                 Box {
                     IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                        val clipboard = controller.clipboard
+                        if (clipboard != null && !active.isPicker && !readOnly && !(split && active.nav?.showing == true)) {
+                            // Files copied in another window (or the other pane) can be pasted here.
+                            DropdownMenuItem(
+                                text = { Text(stringResource(if (clipboard.move) R.string.move_here_count else R.string.paste_here_count, clipboard.items.size)) },
+                                leadingIcon = { Icon(if (clipboard.move) Icons.AutoMirrored.Filled.DriveFileMove else Icons.Default.ContentPaste, null, tint = Pliko.colors.accent) },
+                                modifier = Modifier.testTag("menu_paste"),
+                                onClick = { menu = false; pasteInto(active) },
+                            )
+                            HorizontalDivider(color = Pliko.colors.divider)
+                        }
                         if (!active.isPicker) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.menu_edit)) }, onClick = { menu = false; active.forcedSelectionMode = true })
                             if (!readOnly) {
@@ -444,7 +488,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                         val sc = 1f - 0.05f * p
                         scaleX = sc; scaleY = sc
                     }
-                }.paneDropTarget(index, pane)
+                }.paneDropTarget(index, pane, nestedInPane)
                     // Remote: moving focus into a pane makes it the active one too.
                     .onFocusChanged { if (it.hasFocus) activate(index) }
                     .pointerInput(index) {
@@ -507,6 +551,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                             activeIndex = index
                         }
                     },
+                    backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }) },
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -547,7 +592,10 @@ fun BrowserScreen(screen: Screen.Browser) {
 
         // ---------- Bottom bars ----------
         val clip = controller.clipboard
+        // A screen open inside the active pane (an archive...) shows its own bars there.
+        val paneScreenShown = split && active.nav?.showing == true
         when {
+            paneScreenShown -> Spacer(Modifier.navigationBarsPadding())
             active.selectionMode && activeSource != null -> {
                 val selected = active.selection.values.toList()
                 var more by remember { mutableStateOf(false) }
@@ -681,10 +729,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                         modifier = Modifier
                             .clip(RoundedCornerShape(20.dp))
                             .background(Pliko.colors.accent)
-                            .clickable {
-                                controller.clipboard = null
-                                controller.transfer(clip.items, clip.source, activeSource, active.path, clip.move) { refreshAll() }
-                            }
+                            .clickable { pasteInto(active) }
                             .padding(horizontal = 18.dp, vertical = 12.dp),
                     )
                 }
@@ -1008,4 +1053,31 @@ private fun SplitDivider(vertical: Boolean, nearEdge: Boolean, onDrag: (Float) -
                 .background(handleColor, androidx.compose.foundation.shape.RoundedCornerShape(3.dp)),
         )
     }
+}
+
+/** Menu of a long press on an empty spot of a folder: paste what was copied, new folder, select all. */
+@Composable
+private fun PaneBackgroundMenu(pane: PaneState, dismiss: () -> Unit, onPaste: () -> Unit, onNewFolder: () -> Unit) {
+    val clip = FileClipboard.current
+    val writable = pane.source?.readOnly == false
+    if (clip != null && writable) {
+        DropdownMenuItem(
+            text = { Text(stringResource(if (clip.move) R.string.move_here_count else R.string.paste_here_count, clip.items.size)) },
+            leadingIcon = { Icon(if (clip.move) Icons.AutoMirrored.Filled.DriveFileMove else Icons.Default.ContentPaste, null, tint = Pliko.colors.accent) },
+            modifier = Modifier.testTag("pane_menu_paste"),
+            onClick = { dismiss(); onPaste() },
+        )
+    }
+    if (writable) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.menu_new_folder)) },
+            leadingIcon = { Icon(Icons.Default.CreateNewFolder, null, tint = Pliko.colors.text) },
+            onClick = { dismiss(); onNewFolder() },
+        )
+    }
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.select_all)) },
+        leadingIcon = { Icon(Icons.Default.CheckBox, null, tint = Pliko.colors.text) },
+        onClick = { dismiss(); pane.selectAll() },
+    )
 }

@@ -700,6 +700,10 @@
     <string name="tv_access_failed">Échec. Lancez Shizuku et autorisez Pliko, ou utilisez la commande ADB.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Luminosité</string>
-    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Volume</string>
+    <string name="paste_here_count">Coller ici (%1$d)</string>
+    <string name="move_here_count">Déplacer ici (%1$d)</string>
+    <string name="conflict_in_folder">Dans le dossier « %1$s »</string>
+    <string name="drop_read_only">L’archive est en lecture seule : impossible d’y coller</string>
+    <string name="player_brightness_auto">Auto</string>
 </resources>

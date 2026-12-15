@@ -680,3 +680,8 @@ tv_access_failed|Olmadı. Shizuku'yu başlatıp Pliko'ya izin verin veya ADB kom
 player_seconds|%1$d sn
 player_brightness|Parlaklık
 player_volume|Ses düzeyi
+paste_here_count|Buraya yapıştır (%1$d)
+move_here_count|Buraya taşı (%1$d)
+conflict_in_folder|"%1$s" klasöründe
+drop_read_only|Arşiv salt okunur: buraya yapıştırılamaz
+player_brightness_auto|Otomatik

@@ -680,3 +680,8 @@ tv_access_failed|Dat is niet gelukt. Start Shizuku en sta Pliko toe, of gebruik 
 player_seconds|%1$d s
 player_brightness|Helderheid
 player_volume|Volume
+paste_here_count|Hier plakken (%1$d)
+move_here_count|Hierheen verplaatsen (%1$d)
+conflict_in_folder|In map ‘%1$s’
+drop_read_only|Het archief is alleen-lezen: hier kun je niets plakken
+player_brightness_auto|Auto

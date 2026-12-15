@@ -704,3 +704,8 @@ tv_access_failed|لم ينجح ذلك. شغّل Shizuku واسمح لـ Pliko، 
 player_seconds|%1$d ث
 player_brightness|السطوع
 player_volume|مستوى الصوت
+paste_here_count|الصق هنا (%1$d)
+move_here_count|انقل إلى هنا (%1$d)
+conflict_in_folder|في المجلد "%1$s"
+drop_read_only|الأرشيف للقراءة فقط: لا يمكن اللصق هنا
+player_brightness_auto|تلقائي

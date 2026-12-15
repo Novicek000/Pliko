@@ -700,6 +700,10 @@
     <string name="tv_access_failed">Não funcionou. Inicie o Shizuku e permita o Pliko, ou use o comando ADB.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Brilho</string>
-    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Volume</string>
+    <string name="paste_here_count">Colar aqui (%1$d)</string>
+    <string name="move_here_count">Mover para cá (%1$d)</string>
+    <string name="conflict_in_folder">Na pasta \"%1$s\"</string>
+    <string name="drop_read_only">O arquivo compactado é somente leitura: não é possível colar aqui</string>
+    <string name="player_brightness_auto">Auto</string>
 </resources>

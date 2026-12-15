@@ -37,6 +37,8 @@ class FileOperations(
         onConflict: suspend (FileEntry) -> ConflictChoice,
         onProgress: (Progress) -> Unit = {},
         deleteSource: Boolean = false,
+        /** Name typed by the user for [ConflictChoice.KEEP_BOTH] ("Zmień nazwę"); null = automatic "name (1)". */
+        chosenName: (FileEntry) -> String? = { null },
     ): OperationResult {
         if (from === to || from.id == to.id) {
             for (item in items) {
@@ -66,8 +68,11 @@ class FileOperations(
                             doneBytes += measure(from, item)
                             return@forEachIndexed
                         }
-                        ConflictChoice.KEEP_BOTH -> name = FileNames.uniqueName(name, item.isDirectory) {
-                            to.exists(PathUtils.join(targetDir, it))
+                        ConflictChoice.KEEP_BOTH -> {
+                            val wanted = chosenName(item)?.trim()?.takeIf { it.isNotEmpty() && '/' !in it } ?: name
+                            name = FileNames.uniqueName(wanted, item.isDirectory) {
+                                to.exists(PathUtils.join(targetDir, it))
+                            }
                         }
                         ConflictChoice.REPLACE -> to.delete(existing.path)
                     }
