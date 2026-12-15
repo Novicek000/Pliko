@@ -35,7 +35,7 @@ log "== Instrumented UI tests"
 # The tests look for Polish texts; the emulator itself is English (LanguageTest covers the rest).
 adb shell cmd locale set-app-locales $PKG --user 0 --locales pl-PL 2>&1 | tee -a emulator.log
 adb logcat -c
-adb shell am instrument -w -r -e class app.pliko.V252Test,app.pliko.V2Test $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
+adb shell am instrument -w -r $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
 cat instrument.log >> emulator.log
 grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
 if ! grep -q "^OK (" instrument.log; then
