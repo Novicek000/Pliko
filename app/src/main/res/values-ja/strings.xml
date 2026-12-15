@@ -688,5 +688,6 @@
     <string name="tv_access_failed">うまくいきませんでした。Shizuku を起動して Pliko を許可するか、ADB コマンドを使ってください。</string>
     <string name="player_seconds">%1$d 秒</string>
     <string name="player_brightness">明るさ</string>
+    <string name="player_brightness_auto">自動</string>
     <string name="player_volume">音量</string>
 </resources>

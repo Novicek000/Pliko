@@ -706,5 +706,6 @@
     <string name="tv_access_failed">Nie udało się. Uruchom Shizuku i zezwól Pliko albo użyj polecenia ADB.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Jasność</string>
+    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Głośność</string>
 </resources>

@@ -694,5 +694,6 @@
     <string name="tv_access_failed">Dat is niet gelukt. Start Shizuku en sta Pliko toe, of gebruik de ADB-opdracht.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Helderheid</string>
+    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Volume</string>
 </resources>

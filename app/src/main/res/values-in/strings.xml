@@ -688,5 +688,6 @@
     <string name="tv_access_failed">Tidak berhasil. Jalankan Shizuku dan izinkan Pliko, atau gunakan perintah ADB.</string>
     <string name="player_seconds">%1$d dtk</string>
     <string name="player_brightness">Kecerahan</string>
+    <string name="player_brightness_auto">Otomatis</string>
     <string name="player_volume">Volume</string>
 </resources>

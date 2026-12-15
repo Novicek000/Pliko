@@ -706,5 +706,6 @@
     <string name="tv_access_failed">Не вдалося. Запустіть Shizuku й дозвольте Pliko або скористайтеся командою ADB.</string>
     <string name="player_seconds">%1$d с</string>
     <string name="player_brightness">Яскравість</string>
+    <string name="player_brightness_auto">Авто</string>
     <string name="player_volume">Гучність</string>
 </resources>

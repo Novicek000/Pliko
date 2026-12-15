@@ -694,5 +694,6 @@
     <string name="tv_access_failed">Olmadı. Shizuku\'yu başlatıp Pliko\'ya izin verin veya ADB komutunu kullanın.</string>
     <string name="player_seconds">%1$d sn</string>
     <string name="player_brightness">Parlaklık</string>
+    <string name="player_brightness_auto">Otomatik</string>
     <string name="player_volume">Ses düzeyi</string>
 </resources>

@@ -179,7 +179,9 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
 
     FullScreenWindow(onClose, immersive = !chrome) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-        val levels = remember(window) { VideoLevels(context, window) }
+        // Swiping brightness to the bottom switches to automatic brightness (phone only, not on TV).
+        val levels = remember(window) { VideoLevels(context, window, allowAuto = !tv) }
+        DisposableEffect(levels) { onDispose { levels.release() } }
         LaunchedEffect(chrome) {
             delay(60)
             runCatching { if (chrome) playFocus.requestFocus() else rootFocus.requestFocus() }
@@ -283,7 +285,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                 }
             }
             SeekHint(seekSide != 0, seekShownSide, seekSeconds, seekTap, seekAt)
-            LevelIndicator(levelShown, levelKind, level)
+            LevelIndicator(levelShown, levelKind, level, auto = levelKind == LevelKind.BRIGHTNESS && level <= 0f && !tv)
             AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxSize()) {
                     val current = items.getOrNull(ui.index)

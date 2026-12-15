@@ -163,8 +163,10 @@ class V241Test {
         }
         waitFor("brightness hud") { exists("video_level_hud") }
         TestPrep.screenshot("241-04-jasnosc")
-        val brightness = textOf("video_level_value")?.toIntOrNull() ?: -1
-        assertTrue("brightness level $brightness", brightness in 0..60)
+        val brightnessText = textOf("video_level_value")
+        val brightness = brightnessText?.toIntOrNull() ?: -1
+        // 2.5.1: at the very bottom the level turns into automatic brightness.
+        assertTrue("brightness level $brightnessText", brightness in 0..60 || brightnessText == "Auto")
         // The swipe did not pause, play or seek.
         waitFor("brightness hud gone", 5_000) { !exists("video_level_hud") }
         assertTrue(!exists("video_seek_hint"))

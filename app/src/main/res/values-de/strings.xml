@@ -694,5 +694,6 @@
     <string name="tv_access_failed">Das hat nicht geklappt. Starte Shizuku und erlaube Pliko, oder nutze den ADB-Befehl.</string>
     <string name="player_seconds">%1$d s</string>
     <string name="player_brightness">Helligkeit</string>
+    <string name="player_brightness_auto">Auto</string>
     <string name="player_volume">Lautstärke</string>
 </resources>
