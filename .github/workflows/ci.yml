@@ -104,6 +104,8 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew --no-daemon --stacktrace :app:assemblePhoneDebug :app:assemblePhoneDebugAndroidTest :app:assemblePhoneRelease 2>&1 | tee build.log
+      - name: Pre-install Android emulator (retries flaky downloads)
+        run: for i in 1 2 3 4 5; do yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator >/dev/null && break; echo "retry $i"; sleep 30; done
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -176,6 +178,8 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew --no-daemon --stacktrace :app:assembleTvDebug :app:assembleTvDebugAndroidTest :app:assembleTvRelease 2>&1 | tee build.log
+      - name: Pre-install Android emulator (retries flaky downloads)
+        run: for i in 1 2 3 4 5; do yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator >/dev/null && break; echo "retry $i"; sleep 30; done
       - name: Run on Google TV emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
