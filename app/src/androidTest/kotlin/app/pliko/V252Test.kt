@@ -172,7 +172,8 @@ class V252Test {
         rule.onNodeWithTag("drop_move").performClick()
         waitFor("conflict-2") { exists("conflict_dialog") }
         rule.onNodeWithTag("conflict_replace", useUnmergedTree = true).performClick()
-        waitFor("replaced") { File(B, "dup.txt").readText() == "nowy z gory" && !File(A, "dup.txt").exists() }
+        // Replacing deletes the old file first: it can be missing for a moment.
+        waitFor("replaced") { runCatching { File(B, "dup.txt").readText() }.getOrNull() == "nowy z gory" && !File(A, "dup.txt").exists() }
     }
 
     @Test
