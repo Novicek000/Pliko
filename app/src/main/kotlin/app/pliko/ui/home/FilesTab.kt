@@ -77,6 +77,7 @@ import app.pliko.R
 import app.pliko.data.Category
 import app.pliko.data.Settings
 import app.pliko.data.StorageVolumeInfo
+import app.pliko.ui.browser.springOpenTarget
 import app.pliko.ui.LocalNavigator
 import app.pliko.ui.Screen
 import app.pliko.ui.components.CardGroup
@@ -159,7 +160,8 @@ fun FilesTab(
                 if (v.needsAccess) {
                     UsbAccessCard(label) { runCatching { usbAccess.launch(UsbDrives.debugInitialUri) } }
                 } else if (v.mounted) {
-                    StorageCard(label, v, onManage = manage) { open(Screen.Browser(v.path, label, sourceId = v.sourceId)) }
+                    val openVol = { open(Screen.Browser(v.path, label, sourceId = v.sourceId)) }
+                    StorageCard(label, v, onManage = manage, modifier = Modifier.springOpenTarget(openVol), onClick = openVol)
                 } else {
                     UnreadableVolumeCard(label) { manage?.invoke() }
                 }
@@ -191,6 +193,9 @@ fun FilesTab(
                     onClick = {
                         open(Screen.Browser(container.storage.primaryRoot, deviceLabel, container.storage.downloadsPath()))
                     },
+                    modifier = Modifier.springOpenTarget {
+                        open(Screen.Browser(container.storage.primaryRoot, deviceLabel, container.storage.downloadsPath()))
+                    },
                     leading = { IconTile(Icons.Default.Download, CategoryColors.downloads) },
                     showDivider = bluetooth != null,
                 )
@@ -198,6 +203,7 @@ fun FilesTab(
                     ListRow(
                         title = stringResource(R.string.src_bluetooth),
                         onClick = { open(Screen.Browser(container.storage.primaryRoot, deviceLabel, path)) },
+                        modifier = Modifier.springOpenTarget { open(Screen.Browser(container.storage.primaryRoot, deviceLabel, path)) },
                         leading = { IconTile(Icons.Default.Bluetooth, CategoryColors.bluetooth) },
                     )
                 }
@@ -224,16 +230,19 @@ fun FilesTab(
             CardGroup {
                 ListRow(
                     title = stringResource(R.string.network), subtitle = stringResource(R.string.network_desc),
-                    onClick = { if (picker != null) navigator.pushForPane(Screen.Network, picker) else navigator.push(Screen.Network) }, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
+                    onClick = { if (picker != null) navigator.pushForPane(Screen.Network, picker) else navigator.push(Screen.Network) },
+                    modifier = Modifier.springOpenTarget { if (picker != null) navigator.pushForPane(Screen.Network, picker) else navigator.push(Screen.Network) }, leading = { IconTile(Icons.Default.Lan, CategoryColors.network) }, showDivider = true,
                 )
                 ListRow(
                     title = stringResource(R.string.cloud), subtitle = stringResource(R.string.cloud_desc),
-                    onClick = { if (picker != null) navigator.pushForPane(Screen.Cloud, picker) else navigator.push(Screen.Cloud) }, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
+                    onClick = { if (picker != null) navigator.pushForPane(Screen.Cloud, picker) else navigator.push(Screen.Cloud) },
+                    modifier = Modifier.springOpenTarget { if (picker != null) navigator.pushForPane(Screen.Cloud, picker) else navigator.push(Screen.Cloud) }, leading = { IconTile(Icons.Default.Cloud, CategoryColors.cloud) }, showDivider = true,
                 )
                 val systemLabel = stringResource(R.string.system_files)
                 ListRow(
                     title = systemLabel, subtitle = stringResource(R.string.system_files_desc),
                     onClick = { open(Screen.Browser("/", systemLabel)) },
+                    modifier = Modifier.springOpenTarget { open(Screen.Browser("/", systemLabel)) },
                     leading = { IconTile(Icons.Default.Memory, CategoryColors.system) }, showDivider = true,
                 )
                 // "System (Root)" appears only after root is allowed in Settings.
@@ -243,6 +252,7 @@ fun FilesTab(
                         title = rootLabel,
                         subtitle = stringResource(R.string.system_root_desc),
                         onClick = { open(Screen.Browser("/", rootLabel, sourceId = "root")) },
+                        modifier = Modifier.springOpenTarget { open(Screen.Browser("/", rootLabel, sourceId = "root")) },
                         leading = { IconTile(Icons.Default.Security, CategoryColors.root) }, showDivider = true,
                     )
                 }
@@ -272,7 +282,7 @@ fun FilesTab(
 }
 
 @Composable
-private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Unit)? = null, onClick: () -> Unit) {
+private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Unit)? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
     // Remote: the manage button sits inside the card, so the arrows alone never find it; Right/Left link them.
     val cardFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val manageFocus = remember { androidx.compose.ui.focus.FocusRequester() }
@@ -280,6 +290,7 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
         Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
+            .then(modifier)
             .clip(RoundedCornerShape(20.dp))
             .background(Pliko.colors.card)
             .focusRequester(cardFocus)

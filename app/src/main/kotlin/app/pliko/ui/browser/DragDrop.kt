@@ -54,6 +54,11 @@ import kotlin.math.roundToInt
  * Dragging selected files: hold a selected item and the whole selection sticks to the finger.
  * Holding it over a folder for a moment opens that folder (also in the other pane of split view),
  * and lifting the finger asks whether to move or copy the items into the folder under it or into the pane's current folder.
+ *
+ * There is one drag for the whole app (hosted around all screens in MainActivity), so the files stay under the finger
+ * while the user goes back to the home screen, opens another location (e.g. a USB drive) or even visits Settings.
+ * Every drop target carries the [DropHandler] of the browser screen it belongs to, so a drop is handled by
+ * the screen it lands on, not by the (maybe already closed) screen the files came from.
  */
 class FileDrag {
     var items by mutableStateOf<List<FileEntry>>(emptyList())
@@ -77,15 +82,25 @@ class FileDrag {
     var hover by mutableStateOf<DropTarget?>(null)
         private set
 
-    class DropTarget(val pane: PaneState, val entry: FileEntry, val bounds: Rect)
+    class DropTarget(val pane: PaneState, val entry: FileEntry, val bounds: Rect, val handler: DropHandler)
     /** [nested]: a pane of a screen shown inside a split pane (an archive); it covers that pane, so it wins. */
-    class PaneTarget(val pane: PaneState, val bounds: Rect, val nested: Boolean = false)
+    class PaneTarget(val pane: PaneState, val bounds: Rect, val nested: Boolean = false, val handler: DropHandler)
+    /** Something outside a file list (a storage card on the home screen...) that opens when the files rest on it. */
+    class SpringTarget(val bounds: Rect, val open: () -> Unit)
+
+    internal val springs = mutableStateMapOf<Any, SpringTarget>()
+    var hoverSpring by mutableStateOf<Any?>(null)
+        private set
+
+    /** Keeps an archive open while its files are carried, even after its screen closes. */
+    var holdSource: (String) -> Unit = {}
+    var releaseSource: (String) -> Unit = {}
+    private var heldSource: String? = null
 
     /** Where a drop happens: a folder, or a pane's current folder. */
-    data class Drop(val items: List<FileEntry>, val from: PaneState, val to: PaneState, val dir: String)
+    /** [held]: an archive kept open for this drop; the screen handling it gives it back with [releaseSource]. */
+    data class Drop(val items: List<FileEntry>, val from: PaneState, val to: PaneState, val dir: String, val held: String? = null)
 
-    var onDrop: (Drop) -> Unit = {}
-    var onSpringOpen: (PaneState, FileEntry) -> Unit = { _, _ -> }
 
     fun recentlyEnded() = SystemClock.uptimeMillis() - endedAt < 400
 
@@ -98,6 +113,7 @@ class FileDrag {
         startPos = at
         moved = false
         pointerId = null
+        heldSource = pane.source?.id?.also(holdSource)
     }
 
     fun move(to: Offset) {
@@ -106,6 +122,7 @@ class FileDrag {
         if ((to - startPos).getDistance() > 12f) moved = true
         val dragged = items.map { it.path }.toSet()
         hover = folders.values.firstOrNull { it.bounds.contains(to) && it.entry.path !in dragged }
+        hoverSpring = if (hover == null) springs.entries.firstOrNull { it.value.bounds.contains(to) }?.key else null
     }
 
     fun end(drop: Boolean) {
@@ -116,22 +133,41 @@ class FileDrag {
         items = emptyList()
         fromPane = null
         hover = null
+        hoverSpring = null
         pointerId = null
+        val held = heldSource
+        heldSource = null
         endedAt = SystemClock.uptimeMillis()
-        if (!drop || !moved || from == null) return
-        val d = when {
-            target != null -> Drop(list, from, target.pane, target.entry.path)
+        val (d, handler) = (if (!drop || !moved || from == null) null else when {
+            target != null -> Drop(list, from, target.pane, target.entry.path, held) to target.handler
             else -> panes.values.filter { it.bounds.contains(pointer) }.maxByOrNull { if (it.nested) 1 else 0 }
                 ?.takeIf { !it.pane.isPicker && it.pane.source != null }
-                ?.let { Drop(list, from, it.pane, it.pane.path) }
-        } ?: return
-        // Dropping where the items already are does nothing.
-        if (d.to === d.from && list.all { (it.parentPath ?: "") == d.dir }) return
-        onDrop(d)
+                ?.let { Drop(list, from, it.pane, it.pane.path, held) to it.handler }
+        })
+            // Dropping where the items already are does nothing.
+            ?.takeUnless { (d, _) -> d.to === d.from && list.all { (it.parentPath ?: "") == d.dir } }
+            ?: run { held?.let(releaseSource); return }
+        handler.onDrop(d)
+    }
+
+    internal fun springOpen() {
+        val key = hoverSpring ?: return
+        val t = springs[key] ?: return
+        hoverSpring = null
+        t.open()
     }
 }
 
+/** What a browser screen does with files dropped on it, and how it opens a folder the files rest on. */
+interface DropHandler {
+    fun onDrop(d: FileDrag.Drop)
+    fun onSpringOpen(pane: PaneState, entry: FileEntry)
+}
+
 val LocalFileDrag = staticCompositionLocalOf<FileDrag?> { null }
+
+/** The [DropHandler] of the browser screen around; set also inside a screen shown in a split pane (an archive). */
+val LocalDropHandler = staticCompositionLocalOf<DropHandler?> { null }
 
 /** Lets a selected item start a drag with a long press. */
 fun Modifier.dragSource(pane: PaneState, entry: FileEntry, enabled: Boolean): Modifier = composed {
@@ -159,18 +195,35 @@ fun Modifier.dragSource(pane: PaneState, entry: FileEntry, enabled: Boolean): Mo
 /** Registers a folder row as a drop target. */
 fun Modifier.dropTarget(pane: PaneState, entry: FileEntry): Modifier = composed {
     val drag = LocalFileDrag.current ?: return@composed this
+    val handler = LocalDropHandler.current ?: return@composed this
     if (!entry.isDirectory) return@composed this
     val key = remember(pane, entry.path) { Any() }
     DisposableEffect(key) { onDispose { drag.folders.remove(key) } }
-    this.onGloballyPositioned { drag.folders[key] = FileDrag.DropTarget(pane, entry, it.boundsInRoot()) }
+    this.onGloballyPositioned { drag.folders[key] = FileDrag.DropTarget(pane, entry, it.boundsInRoot(), handler) }
 }
 
 /** Registers a whole pane as a drop target (drops into its current folder). */
 fun Modifier.paneDropTarget(index: Int, pane: PaneState, nested: Boolean = false): Modifier = composed {
     val drag = LocalFileDrag.current ?: return@composed this
+    val handler = LocalDropHandler.current ?: return@composed this
     val key = remember(index, nested) { Any() }
     DisposableEffect(key) { onDispose { drag.panes.remove(key) } }
-    this.onGloballyPositioned { drag.panes[key] = FileDrag.PaneTarget(pane, it.boundsInRoot(), nested) }
+    this.onGloballyPositioned { drag.panes[key] = FileDrag.PaneTarget(pane, it.boundsInRoot(), nested, handler) }
+}
+
+/**
+ * Opens [onOpen] when carried files rest on this element for a moment (a storage card or a location
+ * on the home screen), so files can be taken anywhere without letting go of them.
+ */
+fun Modifier.springOpenTarget(onOpen: () -> Unit): Modifier = composed {
+    val drag = LocalFileDrag.current ?: return@composed this
+    val key = remember { Any() }
+    val open = androidx.compose.runtime.rememberUpdatedState(onOpen)
+    DisposableEffect(key) { onDispose { drag.springs.remove(key) } }
+    val highlight = drag.active && drag.hoverSpring === key
+    this
+        .onGloballyPositioned { drag.springs[key] = FileDrag.SpringTarget(it.boundsInRoot()) { open.value() } }
+        .then(if (highlight) Modifier.border(2.dp, Pliko.colors.accent, RoundedCornerShape(20.dp)) else Modifier)
 }
 
 /**
@@ -188,7 +241,16 @@ fun FileDragHost(drag: FileDrag, modifier: Modifier = Modifier, content: @Compos
         delay(900)
         if (drag.active && drag.hover?.entry?.path == h.entry.path) {
             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            drag.onSpringOpen(h.pane, h.entry)
+            h.handler.onSpringOpen(h.pane, h.entry)
+        }
+    }
+    val spring = drag.hoverSpring
+    LaunchedEffect(spring) {
+        spring ?: return@LaunchedEffect
+        delay(900)
+        if (drag.active && drag.hoverSpring === spring) {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            drag.springOpen()
         }
     }
     Box(

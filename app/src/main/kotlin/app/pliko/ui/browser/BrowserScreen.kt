@@ -334,29 +334,40 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     // Carrying selected files with a finger (drop into a folder or the other pane).
-    // A screen shown inside a split pane (an archive) shares the drag of the split screen around it,
+    // The drag lives for the whole app (MainActivity hosts it), so files stay under the finger on other screens.
+    // A screen shown inside a split pane (an archive) uses the drop handling of the split screen around it,
     // so files can be carried out of the archive into the other pane.
-    val parentDrag = LocalFileDrag.current
-    val nestedInPane = parentDrag != null
-    val fileDrag = parentDrag ?: remember { FileDrag() }
+    val parentHandler = LocalDropHandler.current
+    val nestedInPane = parentHandler != null
+    val appDrag = LocalFileDrag.current
+    val fileDrag = appDrag ?: remember { FileDrag() }
     // After the finger lifts, ask whether to move or copy.
     var pendingDrop by remember { mutableStateOf<FileDrag.Drop?>(null) }
-    if (!nestedInPane) {
-        fileDrag.onDrop = { d ->
-            val to = d.to.source
-            when {
-                d.from.source == null || to == null -> Unit
-                to.readOnly -> app.pliko.util.MainToast.makeText(context, R.string.drop_read_only, android.widget.Toast.LENGTH_SHORT).show()
-                else -> pendingDrop = d
+    val onDropNow by androidx.compose.runtime.rememberUpdatedState<(FileDrag.Drop) -> Unit> { d ->
+        val to = d.to.source
+        when {
+            d.from.source == null || to == null -> d.held?.let(fileDrag.releaseSource)
+            to.readOnly -> {
+                d.held?.let(fileDrag.releaseSource)
+                app.pliko.util.MainToast.makeText(context, R.string.drop_read_only, android.widget.Toast.LENGTH_SHORT).show()
             }
+            else -> pendingDrop = d
         }
-        fileDrag.onSpringOpen = { pane, entry ->
-            panes.indexOf(pane).takeIf { it >= 0 }?.let { activeIndex = it }
-            pane.navigateTo(entry.path)
+    }
+    val onSpringNow by androidx.compose.runtime.rememberUpdatedState<(PaneState, FileEntry) -> Unit> { pane, entry ->
+        panes.indexOf(pane).takeIf { it >= 0 }?.let { activeIndex = it }
+        pane.navigateTo(entry.path)
+    }
+    val dropHandler = parentHandler ?: remember {
+        object : DropHandler {
+            override fun onDrop(d: FileDrag.Drop) = onDropNow(d)
+            override fun onSpringOpen(pane: PaneState, entry: FileEntry) = onSpringNow(pane, entry)
         }
     }
     pendingDrop?.let { d ->
         val canMove = d.from.source?.readOnly != true
+        // An archive the files came from stays open until the transfer has taken it over (or the question is closed).
+        DisposableEffect(d) { onDispose { d.held?.let(fileDrag.releaseSource) } }
         DropChoiceDialog(d, onDismiss = { pendingDrop = null }, canMove = canMove) { move ->
             pendingDrop = null
             val from = d.from.source
@@ -376,9 +387,10 @@ fun BrowserScreen(screen: Screen.Browser) {
         controller.transfer(clip.items, clip.source, target, pane.path, clip.move) { refreshAll() }
     }
     val dragHost: @Composable (@Composable () -> Unit) -> Unit = { body ->
-        if (nestedInPane) body() else FileDragHost(fileDrag, Modifier.fillMaxSize()) { body() }
+        // Normally the app-wide host in MainActivity follows the finger; a screen shown on its own (tests) hosts its own.
+        if (appDrag != null) body() else FileDragHost(fileDrag, Modifier.fillMaxSize()) { body() }
     }
-    androidx.compose.runtime.CompositionLocalProvider(LocalFileDrag provides fileDrag) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalFileDrag provides fileDrag, LocalDropHandler provides dropHandler) {
     dragHost {
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         // ---------- Top bar ----------

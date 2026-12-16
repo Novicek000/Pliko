@@ -6,6 +6,8 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -624,21 +626,43 @@ private fun PlayerChoiceRow(
             Text(title, color = colors.text, style = MaterialTheme.typography.bodyLarge)
         }
         Spacer(Modifier.height(10.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // One full-width segmented switch: both halves always side by side, even with big system fonts
+        // (the old chips wrapped onto two lines and looked like two unrelated buttons).
+        Row(
+            Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(CircleShape).background(colors.search).padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             listOf(true to R.string.players_builtin, false to R.string.players_external).forEach { (value, label) ->
                 val sel = builtIn == value
-                Text(
-                    stringResource(label),
-                    color = if (sel) colors.onAccent else colors.text,
-                    maxLines = 1,
-                    softWrap = false,
-                    modifier = Modifier
+                val bg by androidx.compose.animation.animateColorAsState(if (sel) colors.accent else Color.Transparent, label = "seg_bg")
+                val fg by androidx.compose.animation.animateColorAsState(if (sel) colors.onAccent else colors.text, label = "seg_fg")
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                         .clip(CircleShape)
-                        .background(if (sel) colors.accent else colors.search)
+                        .background(bg)
                         .clickable { if (!sel) onChange(value) }
-                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                        .padding(horizontal = 10.dp, vertical = 9.dp)
                         .testTag(tag + if (value) "_builtin" else "_external"),
-                )
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    androidx.compose.animation.AnimatedVisibility(sel) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Check, null, tint = fg, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                        }
+                    }
+                    Text(
+                        stringResource(label),
+                        color = fg,
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                }
             }
         }
     }

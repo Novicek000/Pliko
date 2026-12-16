@@ -279,6 +279,15 @@ private fun App(
                 navigator.push(Screen.Browser(dir, file.parentFile?.name ?: "/", autoOpen = file.absolutePath))
             }
         }
+        // Files carried with a finger stay under it on every screen (home, another location, even Settings).
+        val fileDrag = remember {
+            app.pliko.ui.browser.FileDrag().apply {
+                holdSource = { container.sources.holdArchive(it) }
+                releaseSource = { container.sources.releaseArchive(it) }
+            }
+        }
+        CompositionLocalProvider(app.pliko.ui.browser.LocalFileDrag provides fileDrag) {
+        app.pliko.ui.browser.FileDragHost(fileDrag, Modifier.fillMaxSize()) {
         androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             // In landscape the navigation bar / camera cutout sit at the sides: keep content clear of them.
@@ -315,6 +324,8 @@ private fun App(
         // The built-in music player (card or bar) and the photo / video viewers.
         MusicHost(barBottomPadding = 76.dp)
         app.pliko.ui.player.ViewerHost()
+        }
+        }
         }
     }
     update?.let { UpdateDialog(it) { update = null } }
