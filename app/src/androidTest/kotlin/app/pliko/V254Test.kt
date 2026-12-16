@@ -140,7 +140,12 @@ class V254Test {
         assertTrue("fill $fill should overflow $box", fill.width > box.width + 2 || fill.height > box.height + 2)
         // The pinch is no tap and no swipe: no seek, no brightness / volume box.
         assertTrue("level hud during pinch", !exists("video_level_hud"))
-        assertTrue("position moved: ${position()} vs $before", position() == before)
+        val after = position()
+        // Still paused (no play / pause double tap) and no 10 s jump (no seek double tap).
+        val label = rule.onNodeWithTag("video_play").fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.ContentDescription) { null }?.joinToString()
+        assertTrue("playing after pinch: $label", label == "Odtwórz")
+        assertTrue("position moved: $after vs $before", kotlin.math.abs(after - before) <= 1)
 
         // Stays filled while playing on.
         waitFor("hint gone", 5_000) { !exists("video_zoom_hint") }
