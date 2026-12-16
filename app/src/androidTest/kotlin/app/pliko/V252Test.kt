@@ -35,7 +35,7 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class V252Test {
     companion object {
-        val DIR = File(Environment.getExternalStorageDirectory(), "AAG_Pliko252")
+        val DIR = File(Environment.getExternalStorageDirectory(), "AA0_Pliko252")
         val A = File(DIR, "Gorny")
         val B = File(DIR, "Dolny")
         private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
