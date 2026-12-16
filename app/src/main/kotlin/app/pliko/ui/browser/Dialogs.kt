@@ -62,6 +62,7 @@ import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material.icons.filled.SkipNext
 import app.pliko.R
@@ -164,12 +165,21 @@ fun ConflictDialog(request: ConflictRequest) {
                                 modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("conflict_name"),
                             )
                             Spacer(Modifier.height(8.dp))
-                            app.pliko.ui.components.DialogButton(
-                                primary = true,
-                                enabled = ok,
-                                onClick = { answer(ConflictChoice.KEEP_BOTH, value.text.trim()) },
-                                modifier = Modifier.align(Alignment.End).testTag("conflict_rename_ok"),
-                            ) { Text(stringResource(R.string.act_rename)) }
+                            // Same accent tile as "Kopiuj" in the move/copy question.
+                            Row(
+                                Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                                    .graphicsLayer { alpha = if (ok) 1f else 0.38f }
+                                    .background(colors.accent)
+                                    .clickable(enabled = ok) { answer(ConflictChoice.KEEP_BOTH, value.text.trim()) }
+                                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                                    .testTag("conflict_rename_ok"),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                Icon(Icons.Default.Check, null, tint = colors.onAccent, modifier = Modifier.size(20.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Text(stringResource(R.string.act_rename), color = colors.onAccent, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+                            }
                         }
                     }
                 } else {
