@@ -700,4 +700,6 @@
     <string name="conflict_in_folder">\"%1$s\" klasöründe</string>
     <string name="drop_read_only">Arşiv salt okunur: buraya yapıştırılamaz</string>
     <string name="player_brightness_auto">Otomatik</string>
+    <string name="player_zoom_fill">Ekranı doldur</string>
+    <string name="player_zoom_fit">Ekrana sığdır</string>
 </resources>

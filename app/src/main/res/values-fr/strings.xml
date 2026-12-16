@@ -706,4 +706,6 @@
     <string name="conflict_in_folder">Dans le dossier « %1$s »</string>
     <string name="drop_read_only">L’archive est en lecture seule : impossible d’y coller</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Remplir l\'écran</string>
+    <string name="player_zoom_fit">Adapter à l\'écran</string>
 </resources>

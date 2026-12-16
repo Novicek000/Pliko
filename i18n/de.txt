@@ -685,3 +685,5 @@ move_here_count|Hierher verschieben (%1$d)
 conflict_in_folder|Im Ordner „%1$s“
 drop_read_only|Das Archiv ist schreibgeschützt: hier kann nichts eingefügt werden
 player_brightness_auto|Auto
+player_zoom_fill|Bildschirm füllen
+player_zoom_fit|An Bildschirm anpassen

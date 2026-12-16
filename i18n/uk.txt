@@ -697,3 +697,5 @@ move_here_count|Перемістити сюди (%1$d)
 conflict_in_folder|У теці «%1$s»
 drop_read_only|Архів лише для читання: сюди нічого не можна вставити
 player_brightness_auto|Авто
+player_zoom_fill|Заповнити екран
+player_zoom_fit|Вмістити в екран

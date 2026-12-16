@@ -700,4 +700,6 @@
     <string name="conflict_in_folder">In map ‘%1$s’</string>
     <string name="drop_read_only">Het archief is alleen-lezen: hier kun je niets plakken</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Scherm vullen</string>
+    <string name="player_zoom_fit">Aan scherm aanpassen</string>
 </resources>

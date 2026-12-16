@@ -706,4 +706,6 @@
     <string name="conflict_in_folder">En la carpeta «%1$s»</string>
     <string name="drop_read_only">El archivo comprimido es de solo lectura: no se puede pegar aquí</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Llenar pantalla</string>
+    <string name="player_zoom_fit">Ajustar a la pantalla</string>
 </resources>

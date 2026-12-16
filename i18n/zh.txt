@@ -679,3 +679,5 @@ move_here_count|移动到此处 (%1$d)
 conflict_in_folder|位于文件夹“%1$s”
 drop_read_only|压缩包为只读：无法粘贴到这里
 player_brightness_auto|自动
+player_zoom_fill|填满屏幕
+player_zoom_fit|适应屏幕

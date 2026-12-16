@@ -706,4 +706,6 @@
     <string name="conflict_in_folder">Nella cartella «%1$s»</string>
     <string name="drop_read_only">L’archivio è di sola lettura: qui non si può incollare</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Riempi lo schermo</string>
+    <string name="player_zoom_fit">Adatta allo schermo</string>
 </resources>

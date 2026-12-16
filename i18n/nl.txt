@@ -685,3 +685,5 @@ move_here_count|Hierheen verplaatsen (%1$d)
 conflict_in_folder|In map ‘%1$s’
 drop_read_only|Het archief is alleen-lezen: hier kun je niets plakken
 player_brightness_auto|Auto
+player_zoom_fill|Scherm vullen
+player_zoom_fit|Aan scherm aanpassen

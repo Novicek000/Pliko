@@ -724,4 +724,6 @@
     <string name="conflict_in_folder">في المجلد \"%1$s\"</string>
     <string name="drop_read_only">الأرشيف للقراءة فقط: لا يمكن اللصق هنا</string>
     <string name="player_brightness_auto">تلقائي</string>
+    <string name="player_zoom_fill">ملء الشاشة</string>
+    <string name="player_zoom_fit">ملاءمة الشاشة</string>
 </resources>

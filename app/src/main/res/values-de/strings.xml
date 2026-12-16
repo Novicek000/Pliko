@@ -700,4 +700,6 @@
     <string name="conflict_in_folder">Im Ordner „%1$s“</string>
     <string name="drop_read_only">Das Archiv ist schreibgeschützt: hier kann nichts eingefügt werden</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Bildschirm füllen</string>
+    <string name="player_zoom_fit">An Bildschirm anpassen</string>
 </resources>

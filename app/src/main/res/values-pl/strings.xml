@@ -712,4 +712,6 @@
     <string name="conflict_in_folder">W folderze „%1$s”</string>
     <string name="drop_read_only">Archiwum jest tylko do odczytu: tutaj nic nie wkleisz</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Wypełnij ekran</string>
+    <string name="player_zoom_fit">Dopasuj do ekranu</string>
 </resources>

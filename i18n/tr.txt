@@ -685,3 +685,5 @@ move_here_count|Buraya taşı (%1$d)
 conflict_in_folder|"%1$s" klasöründe
 drop_read_only|Arşiv salt okunur: buraya yapıştırılamaz
 player_brightness_auto|Otomatik
+player_zoom_fill|Ekranı doldur
+player_zoom_fit|Ekrana sığdır
