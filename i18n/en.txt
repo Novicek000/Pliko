@@ -685,3 +685,5 @@ move_here_count|Move here (%1$d)
 conflict_in_folder|In folder "%1$s"
 drop_read_only|The archive is read-only: nothing can be pasted here
 player_brightness_auto|Auto
+player_zoom_fill|Fill screen
+player_zoom_fit|Fit to screen

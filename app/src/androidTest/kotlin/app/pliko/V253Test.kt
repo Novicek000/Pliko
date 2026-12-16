@@ -157,8 +157,8 @@ class V253Test {
         rule.onRoot().performTouchInput { up() }
         waitFor("drop-choice") { exists("drop_choice") }
         rule.onNodeWithTag("drop_copy").performClick()
-        waitFor("copied") { File(B, "niesiony.txt").exists() }
-        assertEquals("Pliko 2.5.3", File(B, "niesiony.txt").readText())
+        // The copy appears before its content is written: wait for the whole file.
+        waitFor("copied") { File(B, "niesiony.txt").let { it.exists() && it.readText() == "Pliko 2.5.3" } }
         assertTrue(File(A, "niesiony.txt").exists())
         waitFor("listed") { hasText("niesiony.txt") }
         assertFalse(exists("drag_stack"))

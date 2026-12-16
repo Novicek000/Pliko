@@ -679,3 +679,5 @@ move_here_count|Pindahkan ke sini (%1$d)
 conflict_in_folder|Di folder "%1$s"
 drop_read_only|Arsip hanya-baca: tidak bisa menempel di sini
 player_brightness_auto|Otomatis
+player_zoom_fill|Penuhi layar
+player_zoom_fit|Sesuaikan layar

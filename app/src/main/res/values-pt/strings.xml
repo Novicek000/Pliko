@@ -706,4 +706,6 @@
     <string name="conflict_in_folder">Na pasta \"%1$s\"</string>
     <string name="drop_read_only">O arquivo compactado é somente leitura: não é possível colar aqui</string>
     <string name="player_brightness_auto">Auto</string>
+    <string name="player_zoom_fill">Preencher a tela</string>
+    <string name="player_zoom_fit">Ajustar à tela</string>
 </resources>

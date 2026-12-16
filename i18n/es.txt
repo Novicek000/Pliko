@@ -691,3 +691,5 @@ move_here_count|Mover aquí (%1$d)
 conflict_in_folder|En la carpeta «%1$s»
 drop_read_only|El archivo comprimido es de solo lectura: no se puede pegar aquí
 player_brightness_auto|Auto
+player_zoom_fill|Llenar pantalla
+player_zoom_fit|Ajustar a la pantalla

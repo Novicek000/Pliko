@@ -691,3 +691,5 @@ move_here_count|Déplacer ici (%1$d)
 conflict_in_folder|Dans le dossier « %1$s »
 drop_read_only|L’archive est en lecture seule : impossible d’y coller
 player_brightness_auto|Auto
+player_zoom_fill|Remplir l'écran
+player_zoom_fit|Adapter à l'écran

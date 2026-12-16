@@ -694,4 +694,6 @@
     <string name="conflict_in_folder">Di folder \"%1$s\"</string>
     <string name="drop_read_only">Arsip hanya-baca: tidak bisa menempel di sini</string>
     <string name="player_brightness_auto">Otomatis</string>
+    <string name="player_zoom_fill">Penuhi layar</string>
+    <string name="player_zoom_fit">Sesuaikan layar</string>
 </resources>

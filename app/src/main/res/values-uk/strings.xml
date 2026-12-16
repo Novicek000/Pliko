@@ -712,4 +712,6 @@
     <string name="conflict_in_folder">У теці «%1$s»</string>
     <string name="drop_read_only">Архів лише для читання: сюди нічого не можна вставити</string>
     <string name="player_brightness_auto">Авто</string>
+    <string name="player_zoom_fill">Заповнити екран</string>
+    <string name="player_zoom_fit">Вмістити в екран</string>
 </resources>

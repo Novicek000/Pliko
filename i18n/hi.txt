@@ -685,3 +685,5 @@ move_here_count|यहाँ ले जाएँ (%1$d)
 conflict_in_folder|फ़ोल्डर "%1$s" में
 drop_read_only|आर्काइव केवल पढ़ने के लिए है: यहाँ पेस्ट नहीं किया जा सकता
 player_brightness_auto|ऑटो
+player_zoom_fill|स्क्रीन भरें
+player_zoom_fit|स्क्रीन में फ़िट करें

@@ -691,3 +691,5 @@ move_here_count|Mover para cá (%1$d)
 conflict_in_folder|Na pasta "%1$s"
 drop_read_only|O arquivo compactado é somente leitura: não é possível colar aqui
 player_brightness_auto|Auto
+player_zoom_fill|Preencher a tela
+player_zoom_fit|Ajustar à tela

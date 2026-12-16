@@ -24,6 +24,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.material.icons.filled.FitScreen
+import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -155,6 +162,19 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     var level by remember { mutableFloatStateOf(0f) }
     var levelShown by remember { mutableStateOf(false) }
     var levelReleased by remember { mutableIntStateOf(0) }
+    // Pinch with two fingers: spread to fill the whole screen (edges cut off), pinch to fit the video again.
+    var fill by remember { mutableStateOf(false) }
+    var zoomHint by remember { mutableIntStateOf(0) }
+    var zoomShown by remember { mutableStateOf(false) }
+    LaunchedEffect(zoomHint) {
+        if (zoomHint == 0) return@LaunchedEffect
+        zoomShown = true
+        delay(1200)
+        zoomShown = false
+    }
+    val fillFraction by androidx.compose.animation.core.animateFloatAsState(
+        if (fill) 1f else 0f, androidx.compose.animation.core.tween(220), label = "fill",
+    )
     LaunchedEffect(levelReleased) {
         if (levelReleased == 0) return@LaunchedEffect
         delay(700)
@@ -206,6 +226,35 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                 }
                 .focusRequester(rootFocus)
                 .focusable()
+                .pointerInput(Unit) {
+                    // Runs before the tap and swipe gestures (initial pass): once two fingers touch, they
+                    // belong to the pinch, so no seek, play / pause, brightness or volume change happens.
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        var start = 0f
+                        var pinched = false
+                        var decided = false
+                        do {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            val down = event.changes.filter { it.pressed }
+                            if (down.size >= 2) {
+                                val distance = (down[0].position - down[1].position).getDistance()
+                                if (!pinched) { pinched = true; start = distance }
+                                else if (!decided && start > 0f) {
+                                    val ratio = distance / start
+                                    if (ratio > 1.12f || ratio < 0.89f) {
+                                        decided = true
+                                        fill = ratio > 1f
+                                        zoomHint++
+                                        chrome = false
+                                    }
+                                }
+                            }
+                            // After a pinch, lifting the fingers one by one is not a tap either.
+                            if (pinched) event.changes.forEach { it.consume() }
+                        } while (event.changes.any { it.pressed })
+                    }
+                }
                 .pointerInput(Unit) {
                     fun side(o: Offset) = when {
                         o.x < size.width * 0.4f -> -1
@@ -259,8 +308,9 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
         ) {
             AndroidView(
                 factory = { ctx -> SurfaceView(ctx).also { engine.exo.setVideoSurfaceView(it) } },
-                modifier = Modifier.aspectRatio(aspect.coerceIn(0.2f, 5f)).testTag("video_surface"),
+                modifier = videoSize(boxSize, aspect.coerceIn(0.2f, 5f), fillFraction).testTag("video_surface"),
             )
+            ZoomHint(zoomShown, fill, Modifier.align(Alignment.TopCenter))
             if (ui.buffering && failed == null) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.testTag("video_buffering")) {
                     app.pliko.ui.update.PlikoProgress(null, Modifier.width(150.dp).height(10.dp))
@@ -355,6 +405,45 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Size of the picture: fitted inside the screen (black bars), filling it (the edges that do not fit are
+ * cut off) or, while switching, in between.
+ */
+@Composable
+private fun videoSize(box: androidx.compose.ui.unit.IntSize, aspect: Float, fill: Float): Modifier {
+    if (box.width == 0 || box.height == 0) return Modifier.aspectRatio(aspect)
+    val w = box.width.toFloat()
+    val h = box.height.toFloat()
+    val wider = w / h > aspect
+    val fitW = if (wider) h * aspect else w
+    val fitH = if (wider) h else w / aspect
+    val fillW = if (wider) w else h * aspect
+    val fillH = if (wider) w / aspect else h
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return with(density) {
+        Modifier.requiredSize((fitW + (fillW - fitW) * fill).toDp(), (fitH + (fillH - fitH) * fill).toDp())
+    }
+}
+
+/** Short note after a pinch: "Fill screen" or "Fit to screen". */
+@Composable
+private fun ZoomHint(visible: Boolean, fill: Boolean, modifier: Modifier) {
+    AnimatedVisibility(visible, enter = fadeIn(), exit = fadeOut(), modifier = modifier) {
+        Row(
+            Modifier.statusBarsPadding().padding(top = 24.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.6f))
+                .padding(horizontal = 16.dp, vertical = 9.dp).testTag("video_zoom_hint"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(if (fill) Icons.Default.ZoomOutMap else Icons.Default.FitScreen, null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(if (fill) R.string.player_zoom_fill else R.string.player_zoom_fit),
+                color = Color.White, fontSize = 14.sp, modifier = Modifier.testTag("video_zoom_text"),
+            )
         }
     }
 }

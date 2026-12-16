@@ -694,4 +694,6 @@
     <string name="conflict_in_folder">フォルダ「%1$s」内</string>
     <string name="drop_read_only">アーカイブは読み取り専用のため、ここには貼り付けできません</string>
     <string name="player_brightness_auto">自動</string>
+    <string name="player_zoom_fill">画面いっぱいに表示</string>
+    <string name="player_zoom_fit">画面に合わせる</string>
 </resources>
