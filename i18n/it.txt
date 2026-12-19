@@ -693,3 +693,11 @@ drop_read_only|L’archivio è di sola lettura: qui non si può incollare
 player_brightness_auto|Auto
 player_zoom_fill|Riempi lo schermo
 player_zoom_fit|Adatta allo schermo
+player_subtitles|Sottotitoli
+player_audio_track|Traccia audio
+player_subtitles_off|Disattivati
+player_track_n|Traccia %1$d
+player_subtitles_file|File: %1$s
+player_subtitles_embedded|Incorporati
+player_track_convert|tramite conversione
+player_subtitles_picture|a immagini, non durante la conversione

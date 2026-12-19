@@ -696,4 +696,12 @@
     <string name="player_brightness_auto">Otomatis</string>
     <string name="player_zoom_fill">Penuhi layar</string>
     <string name="player_zoom_fit">Sesuaikan layar</string>
+    <string name="player_subtitles">Subtitel</string>
+    <string name="player_audio_track">Trek audio</string>
+    <string name="player_subtitles_off">Mati</string>
+    <string name="player_track_n">Trek %1$d</string>
+    <string name="player_subtitles_file">File: %1$s</string>
+    <string name="player_subtitles_embedded">Bawaan</string>
+    <string name="player_track_convert">melalui konversi</string>
+    <string name="player_subtitles_picture">berbasis gambar, tidak saat konversi</string>
 </resources>

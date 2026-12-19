@@ -696,4 +696,12 @@
     <string name="player_brightness_auto">자동</string>
     <string name="player_zoom_fill">화면 채우기</string>
     <string name="player_zoom_fit">화면에 맞추기</string>
+    <string name="player_subtitles">자막</string>
+    <string name="player_audio_track">오디오 트랙</string>
+    <string name="player_subtitles_off">끄기</string>
+    <string name="player_track_n">트랙 %1$d</string>
+    <string name="player_subtitles_file">파일: %1$s</string>
+    <string name="player_subtitles_embedded">내장</string>
+    <string name="player_track_convert">변환으로 재생</string>
+    <string name="player_subtitles_picture">이미지 자막, 변환 중 사용 불가</string>
 </resources>

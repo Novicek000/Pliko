@@ -148,6 +148,7 @@ for ABI in "${ABIS[@]}"; do
     --enable-decoder=rv10,rv20,rv30,rv40,vp6,vp6f,vp6a,h261,huffyuv,ffvhuff,ffv1,dnxhd,msvideo1,indeo3,indeo4,qtrle,vp3,mjpegb \
     --enable-decoder=tiff,targa,psd,pcx,sgi,sunrast,qoi,dds,jpeg2000,xwd,xbm,pbm,pgm,ppm,pam,hdr,png,bmp,webp,exr \
     --enable-encoder=bmp \
+    --enable-decoder=subrip,srt,ass,ssa,mov_text,webvtt,text --enable-encoder=subrip,srt --enable-muxer=srt \
     --enable-parser=png,bmp,gsm,mlp,tak,rv34,vp3,cook,dvaudio \
     --extra-cflags="$EXTRA_CFLAGS -I$P/include" \
     --extra-ldflags="-L$P/lib $([ "$ABI" = host ] || echo -Wl,-z,max-page-size=16384)" \

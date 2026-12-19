@@ -687,3 +687,11 @@ drop_read_only|Arşiv salt okunur: buraya yapıştırılamaz
 player_brightness_auto|Otomatik
 player_zoom_fill|Ekranı doldur
 player_zoom_fit|Ekrana sığdır
+player_subtitles|Altyazı
+player_audio_track|Ses parçası
+player_subtitles_off|Kapalı
+player_track_n|Parça %1$d
+player_subtitles_file|Dosya: %1$s
+player_subtitles_embedded|Gömülü
+player_track_convert|dönüştürme ile
+player_subtitles_picture|görüntü tabanlı, dönüştürmede yok

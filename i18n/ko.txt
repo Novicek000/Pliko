@@ -681,3 +681,11 @@ drop_read_only|압축 파일은 읽기 전용이라 여기에 붙여넣을 수 �
 player_brightness_auto|자동
 player_zoom_fill|화면 채우기
 player_zoom_fit|화면에 맞추기
+player_subtitles|자막
+player_audio_track|오디오 트랙
+player_subtitles_off|끄기
+player_track_n|트랙 %1$d
+player_subtitles_file|파일: %1$s
+player_subtitles_embedded|내장
+player_track_convert|변환으로 재생
+player_subtitles_picture|이미지 자막, 변환 중 사용 불가

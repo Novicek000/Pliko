@@ -687,3 +687,11 @@ drop_read_only|Das Archiv ist schreibgeschützt: hier kann nichts eingefügt wer
 player_brightness_auto|Auto
 player_zoom_fill|Bildschirm füllen
 player_zoom_fit|An Bildschirm anpassen
+player_subtitles|Untertitel
+player_audio_track|Tonspur
+player_subtitles_off|Aus
+player_track_n|Spur %1$d
+player_subtitles_file|Datei: %1$s
+player_subtitles_embedded|Eingebettet
+player_track_convert|per Umwandlung
+player_subtitles_picture|Bilduntertitel, nicht beim Umwandeln

@@ -699,3 +699,11 @@ drop_read_only|Archiv je jen pro čtení: sem nelze nic vložit
 player_brightness_auto|Auto
 player_zoom_fill|Vyplnit obrazovku
 player_zoom_fit|Přizpůsobit obrazovce
+player_subtitles|Titulky
+player_audio_track|Zvuková stopa
+player_subtitles_off|Vypnuto
+player_track_n|Stopa %1$d
+player_subtitles_file|Soubor: %1$s
+player_subtitles_embedded|Vložené
+player_track_convert|přes převod
+player_subtitles_picture|obrázkové, ne při převodu

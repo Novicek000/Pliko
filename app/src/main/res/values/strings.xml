@@ -703,4 +703,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Fill screen</string>
     <string name="player_zoom_fit">Fit to screen</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="player_audio_track">Audio track</string>
+    <string name="player_subtitles_off">Off</string>
+    <string name="player_track_n">Track %1$d</string>
+    <string name="player_subtitles_file">File: %1$s</string>
+    <string name="player_subtitles_embedded">Built-in</string>
+    <string name="player_track_convert">via conversion</string>
+    <string name="player_subtitles_picture">picture-based, not while converting</string>
 </resources>

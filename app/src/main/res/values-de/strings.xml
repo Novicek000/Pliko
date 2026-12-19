@@ -702,4 +702,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Bildschirm füllen</string>
     <string name="player_zoom_fit">An Bildschirm anpassen</string>
+    <string name="player_subtitles">Untertitel</string>
+    <string name="player_audio_track">Tonspur</string>
+    <string name="player_subtitles_off">Aus</string>
+    <string name="player_track_n">Spur %1$d</string>
+    <string name="player_subtitles_file">Datei: %1$s</string>
+    <string name="player_subtitles_embedded">Eingebettet</string>
+    <string name="player_track_convert">per Umwandlung</string>
+    <string name="player_subtitles_picture">Bilduntertitel, nicht beim Umwandeln</string>
 </resources>

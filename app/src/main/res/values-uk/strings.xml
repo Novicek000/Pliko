@@ -714,4 +714,12 @@
     <string name="player_brightness_auto">Авто</string>
     <string name="player_zoom_fill">Заповнити екран</string>
     <string name="player_zoom_fit">Вмістити в екран</string>
+    <string name="player_subtitles">Субтитри</string>
+    <string name="player_audio_track">Звукова доріжка</string>
+    <string name="player_subtitles_off">Вимкнено</string>
+    <string name="player_track_n">Доріжка %1$d</string>
+    <string name="player_subtitles_file">Файл: %1$s</string>
+    <string name="player_subtitles_embedded">Вбудовані</string>
+    <string name="player_track_convert">через конвертацію</string>
+    <string name="player_subtitles_picture">графічні, не під час конвертації</string>
 </resources>

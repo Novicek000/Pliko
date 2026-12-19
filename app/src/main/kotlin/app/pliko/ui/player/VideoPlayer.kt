@@ -1,6 +1,15 @@
 package app.pliko.ui.player
 
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.material.icons.filled.RadioButtonChecked
+import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -30,6 +39,8 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.material.icons.filled.FitScreen
+import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -104,6 +115,11 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     var dragging by remember { mutableStateOf<Long?>(null) }
     val activity = context as? Activity
     var landscape by remember { mutableStateOf(false) }
+    // Subtitles and audio tracks (buttons at the top right open the list).
+    val tracks = remember(engine) { VideoTracks(context, engine) }
+    var picker by remember { mutableStateOf(TrackPicker.NONE) }
+    val subtitlesFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val audioFocus = remember { androidx.compose.ui.focus.FocusRequester() }
 
     DisposableEffect(engine) {
         engine.onFailed = { ref, _ -> failed = ref }
@@ -117,18 +133,35 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) { failed = null }
         }
         engine.exo.addListener(listener)
+        engine.exo.addListener(tracks.listener)
         val before = activity?.requestedOrientation
         onDispose {
             engine.exo.removeListener(listener)
+            engine.exo.removeListener(tracks.listener)
             engine.release()
             if (before != null) activity?.requestedOrientation = before
         }
     }
     LaunchedEffect(items, startIndex) { engine.setQueue(items, startIndex) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { engine.exo.pause() }
-    // Controls hide themselves while the video plays.
-    LaunchedEffect(chrome, ui.playing, interactions, dragging) {
-        if (chrome && ui.playing && dragging == null) {
+    LaunchedEffect(ui.index, items) { tracks.load(items.getOrNull(ui.index)) }
+    LaunchedEffect(tracks) {
+        while (true) {
+            tracks.poll()
+            delay(400)
+        }
+    }
+    // Subtitles Pliko draws itself follow the position closely.
+    var subtitleClock by remember { mutableStateOf(0L) }
+    LaunchedEffect(tracks.ownCues.isNotEmpty()) {
+        while (tracks.ownCues.isNotEmpty()) {
+            subtitleClock = player.currentPosition
+            delay(100)
+        }
+    }
+    // Controls hide themselves while the video plays (not while the subtitle / audio list is open).
+    LaunchedEffect(chrome, ui.playing, interactions, dragging, picker) {
+        if (chrome && ui.playing && dragging == null && picker == TrackPicker.NONE) {
             delay(3500)
             chrome = false
         }
@@ -334,6 +367,14 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                     }
                 }
             }
+            SubtitleOverlay(
+                lines = if (tracks.ownCues.isNotEmpty()) {
+                    app.pliko.core.media.Subtitles.at(tracks.ownCues, subtitleClock - tracks.ownOffset).map { it.text }
+                } else tracks.nativeCues.mapNotNull { c -> c.text?.toString()?.takeIf { it.isNotBlank() } },
+                pictures = if (tracks.ownCues.isNotEmpty()) emptyList() else tracks.nativeCues.filter { it.bitmap != null },
+                lifted = chrome,
+                box = boxSize,
+            )
             SeekHint(seekSide != 0, seekShownSide, seekSeconds, seekTap, seekAt)
             LevelIndicator(levelShown, levelKind, level, auto = levelKind == LevelKind.BRIGHTNESS && level <= 0f && !tv)
             AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
@@ -345,6 +386,16 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                             counter = if (items.size > 1) "${ui.index + 1} / ${items.size}" else null,
                             onClose = onClose,
                             onOpenWith = { current?.let { engine.exo.pause(); openElsewhere(context, it) } },
+                            actions = {
+                                if (tracks.hasSubtitles) IconButton(
+                                    onClick = { touch(); picker = TrackPicker.SUBTITLES },
+                                    modifier = Modifier.focusRequester(subtitlesFocus).testTag("video_subtitles"),
+                                ) { Icon(Icons.Default.Subtitles, stringResource(R.string.player_subtitles), tint = Color.White) }
+                                if (tracks.hasAudioChoice) IconButton(
+                                    onClick = { touch(); picker = TrackPicker.AUDIO },
+                                    modifier = Modifier.focusRequester(audioFocus).testTag("video_audio"),
+                                ) { Icon(Icons.Default.Audiotrack, stringResource(R.string.player_audio_track), tint = Color.White) }
+                            },
                         )
                     }
                     // Middle: 10 s back, play / pause, 10 s forward (and previous / next video).
@@ -405,6 +456,19 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                     }
                 }
             }
+            if (picker != TrackPicker.NONE) {
+                val subtitles = picker == TrackPicker.SUBTITLES
+                androidx.activity.compose.BackHandler { picker = TrackPicker.NONE }
+                TrackPanel(
+                    title = stringResource(if (subtitles) R.string.player_subtitles else R.string.player_audio_track),
+                    options = if (subtitles) tracks.subtitleOptions() else tracks.audioOptions(),
+                    onPick = { tracks.select(it); picker = TrackPicker.NONE },
+                    onDismiss = { picker = TrackPicker.NONE },
+                )
+                DisposableEffect(subtitles) {
+                    onDispose { runCatching { (if (subtitles) subtitlesFocus else audioFocus).requestFocus() } }
+                }
+            }
         }
     }
 }
@@ -459,5 +523,92 @@ private fun RoundControl(icon: androidx.compose.ui.graphics.vector.ImageVector, 
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, stringResource(label), tint = if (enabled) Color.White else Color.White.copy(alpha = 0.35f), modifier = Modifier.size(30.dp))
+    }
+}
+
+private enum class TrackPicker { NONE, SUBTITLES, AUDIO }
+
+/** Subtitles on top of the video: white with a black outline, above the controls while they are shown. */
+@Composable
+private fun SubtitleOverlay(
+    lines: List<String>,
+    pictures: List<androidx.media3.common.text.Cue>,
+    lifted: Boolean,
+    box: androidx.compose.ui.unit.IntSize,
+) {
+    if (lines.isEmpty() && pictures.isEmpty()) return
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val short = minOf(box.width, box.height).takeIf { it > 0 } ?: return
+    val size = with(density) { (short * 0.052f).toSp() }
+    val bottom by androidx.compose.animation.core.animateDpAsState(if (lifted) 112.dp else 22.dp, label = "subs")
+    Box(Modifier.fillMaxSize().navigationBarsPadding().padding(bottom = bottom, start = 24.dp, end = 24.dp), contentAlignment = Alignment.BottomCenter) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.testTag("video_subtitle_text")) {
+            pictures.forEach { cue ->
+                val bmp = cue.bitmap ?: return@forEach
+                val width = with(density) { (box.width * (if (cue.size > 0f && cue.size <= 1f) cue.size else 0.6f)).toDp() }
+                androidx.compose.foundation.Image(
+                    bmp.asImageBitmap(), null,
+                    modifier = Modifier.width(width).aspectRatio(bmp.width.toFloat() / bmp.height.coerceAtLeast(1)),
+                )
+            }
+            val text = lines.joinToString("\n")
+            if (text.isNotEmpty()) Box {
+                val base = TextStyle(fontSize = size, lineHeight = size * 1.18f, textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+                Text(text, style = base.copy(color = Color.Black, drawStyle = androidx.compose.ui.graphics.drawscope.Stroke(width = with(density) { (size.toPx() * 0.16f) }, join = androidx.compose.ui.graphics.StrokeJoin.Round)))
+                Text(text, style = base.copy(color = Color.White), modifier = Modifier.testTag("video_subtitle"))
+            }
+        }
+    }
+}
+
+/** List of subtitles or audio tracks sliding in from the right; tapping outside closes it. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+@Composable
+private fun TrackPanel(title: String, options: List<TrackOption>, onPick: (TrackOption) -> Unit, onDismiss: () -> Unit) {
+    val first = remember { androidx.compose.ui.focus.FocusRequester() }
+    Box(
+        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
+            .pointerInput(Unit) { detectTapGestures { onDismiss() } },
+    ) {
+        Column(
+            Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(340.dp)
+                .background(Color(0xF2181A1F))
+                .pointerInput(Unit) { detectTapGestures { } }
+                .focusProperties { exit = { androidx.compose.ui.focus.FocusRequester.Cancel } }
+                .focusGroup()
+                .statusBarsPadding().navigationBarsPadding().padding(vertical = 12.dp)
+                .testTag("track_panel"),
+        ) {
+            Text(title, color = Color.White, fontSize = 18.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp))
+            Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                val focusIndex = options.indexOfFirst { it.selected }.coerceAtLeast(0)
+                options.forEachIndexed { i, o ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .let { if (i == focusIndex) it.focusRequester(first) else it }
+                            .clickable(enabled = o.enabled) { onPick(o) }
+                            .semantics { selected = o.selected }
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
+                            .testTag("track_option"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            if (o.selected) Icons.Default.RadioButtonChecked else Icons.Default.RadioButtonUnchecked, null,
+                            tint = if (o.selected) Pliko.colors.accent else Color.White.copy(alpha = if (o.enabled) 0.7f else 0.3f),
+                            modifier = Modifier.size(22.dp),
+                        )
+                        Spacer(Modifier.width(16.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(o.title, color = Color.White.copy(alpha = if (o.enabled) 1f else 0.4f), fontSize = 16.sp)
+                            o.detail?.let { Text(it, color = Color.White.copy(alpha = if (o.enabled) 0.6f else 0.3f), fontSize = 13.sp) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    LaunchedEffect(Unit) {
+        delay(60)
+        runCatching { first.requestFocus() }
     }
 }

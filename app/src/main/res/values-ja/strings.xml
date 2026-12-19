@@ -696,4 +696,12 @@
     <string name="player_brightness_auto">自動</string>
     <string name="player_zoom_fill">画面いっぱいに表示</string>
     <string name="player_zoom_fit">画面に合わせる</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="player_audio_track">音声トラック</string>
+    <string name="player_subtitles_off">オフ</string>
+    <string name="player_track_n">トラック %1$d</string>
+    <string name="player_subtitles_file">ファイル: %1$s</string>
+    <string name="player_subtitles_embedded">内蔵</string>
+    <string name="player_track_convert">変換で再生</string>
+    <string name="player_subtitles_picture">画像字幕、変換中は不可</string>
 </resources>

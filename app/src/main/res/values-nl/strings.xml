@@ -702,4 +702,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Scherm vullen</string>
     <string name="player_zoom_fit">Aan scherm aanpassen</string>
+    <string name="player_subtitles">Ondertiteling</string>
+    <string name="player_audio_track">Audiospoor</string>
+    <string name="player_subtitles_off">Uit</string>
+    <string name="player_track_n">Spoor %1$d</string>
+    <string name="player_subtitles_file">Bestand: %1$s</string>
+    <string name="player_subtitles_embedded">Ingebouwd</string>
+    <string name="player_track_convert">via conversie</string>
+    <string name="player_subtitles_picture">als afbeelding, niet tijdens conversie</string>
 </resources>

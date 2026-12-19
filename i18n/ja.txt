@@ -681,3 +681,11 @@ drop_read_only|アーカイブは読み取り専用のため、ここには貼�
 player_brightness_auto|自動
 player_zoom_fill|画面いっぱいに表示
 player_zoom_fit|画面に合わせる
+player_subtitles|字幕
+player_audio_track|音声トラック
+player_subtitles_off|オフ
+player_track_n|トラック %1$d
+player_subtitles_file|ファイル: %1$s
+player_subtitles_embedded|内蔵
+player_track_convert|変換で再生
+player_subtitles_picture|画像字幕、変換中は不可

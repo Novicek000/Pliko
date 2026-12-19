@@ -681,3 +681,11 @@ drop_read_only|Arsip hanya-baca: tidak bisa menempel di sini
 player_brightness_auto|Otomatis
 player_zoom_fill|Penuhi layar
 player_zoom_fit|Sesuaikan layar
+player_subtitles|Subtitel
+player_audio_track|Trek audio
+player_subtitles_off|Mati
+player_track_n|Trek %1$d
+player_subtitles_file|File: %1$s
+player_subtitles_embedded|Bawaan
+player_track_convert|melalui konversi
+player_subtitles_picture|berbasis gambar, tidak saat konversi

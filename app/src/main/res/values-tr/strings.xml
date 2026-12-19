@@ -702,4 +702,12 @@
     <string name="player_brightness_auto">Otomatik</string>
     <string name="player_zoom_fill">Ekranı doldur</string>
     <string name="player_zoom_fit">Ekrana sığdır</string>
+    <string name="player_subtitles">Altyazı</string>
+    <string name="player_audio_track">Ses parçası</string>
+    <string name="player_subtitles_off">Kapalı</string>
+    <string name="player_track_n">Parça %1$d</string>
+    <string name="player_subtitles_file">Dosya: %1$s</string>
+    <string name="player_subtitles_embedded">Gömülü</string>
+    <string name="player_track_convert">dönüştürme ile</string>
+    <string name="player_subtitles_picture">görüntü tabanlı, dönüştürmede yok</string>
 </resources>

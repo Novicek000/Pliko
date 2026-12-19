@@ -69,6 +69,10 @@ class MediaEngine(context: Context, val video: Boolean) {
     /** Items now converted by FFmpeg: index → (job id, start of the current FFmpeg run). */
     private val converted = HashMap<Int, Pair<String, Long>>()
 
+    /** Audio and subtitle stream (FFmpeg's 0:a:N, 0:s:N; -1 = no subtitles) chosen for converted items, by index. */
+    private val convertedAudio = HashMap<Int, Int>()
+    private val convertedSubtitle = HashMap<Int, Int>()
+
     /** Set when an item can be played neither by the phone nor by FFmpeg. */
     var onFailed: ((MediaRef, PlaybackException?) -> Unit)? = null
 
@@ -147,6 +151,8 @@ class MediaEngine(context: Context, val video: Boolean) {
 
     private fun load(refs: List<MediaRef>, uris: List<Uri>, startIndex: Int, playWhenReady: Boolean, startMs: Long) {
         converted.clear()
+        convertedAudio.clear()
+        convertedSubtitle.clear()
         queue = refs
         exo.setMediaItems(refs.mapIndexed { i, r -> itemFor(i, r, uris[i]) }, startIndex.coerceIn(0, (refs.size - 1).coerceAtLeast(0)), startMs)
         exo.playWhenReady = playWhenReady
@@ -157,7 +163,7 @@ class MediaEngine(context: Context, val video: Boolean) {
     private fun convert(index: Int, startMs: Long) {
         val ref = queue.getOrNull(index) ?: return
         val job = converted[index]?.first
-        val uri = Transcoder.uri(ref, video, startMs, job)
+        val uri = Transcoder.uri(ref, video, startMs, job, convertedAudio[index] ?: 0, convertedSubtitle[index] ?: -1)
         converted[index] = Transcoder.jobId(uri)!! to startMs
         val play = exo.playWhenReady || exo.playbackState == Player.STATE_IDLE
         exo.replaceMediaItem(index, itemFor(index, ref, uri))
@@ -168,9 +174,34 @@ class MediaEngine(context: Context, val video: Boolean) {
 
     val isConverting: Boolean get() = converted.containsKey(exo.currentMediaItemIndex)
 
+    /** FFmpeg job id and start position of the current item when it is converted. */
+    val convertedRun: Pair<String, Long>? get() = converted[exo.currentMediaItemIndex]
+
+    /** Audio stream and subtitle stream (-1 = none) FFmpeg uses now for the current item. */
+    val convertedStreams: Pair<Int, Int> get() = exo.currentMediaItemIndex.let { (convertedAudio[it] ?: 0) to (convertedSubtitle[it] ?: -1) }
+
+    /**
+     * Switches the audio and / or subtitle stream FFmpeg uses (null = keep) and goes on from the same
+     * position. A file the phone played itself until now is converted from here on (an audio track it
+     * cannot decode, like DTS, was chosen).
+     */
+    fun convertWith(audio: Int? = null, subtitle: Int? = null) {
+        if (!Transcoder.available(app)) return
+        val i = exo.currentMediaItemIndex
+        audio?.let { convertedAudio[i] = it }
+        subtitle?.let { convertedSubtitle[i] = it }
+        convert(i, player.currentPosition.coerceAtLeast(0))
+    }
+
+    val canConvert: Boolean get() = Transcoder.available(app)
+
     fun release() {
         exo.release()
-        converted.values.forEach { Transcoder.durations.remove(it.first) }
+        converted.values.forEach {
+            Transcoder.durations.remove(it.first)
+            Transcoder.streams.remove(it.first)
+            Transcoder.subtitleFile(app, it.first).delete()
+        }
         converted.clear()
     }
 

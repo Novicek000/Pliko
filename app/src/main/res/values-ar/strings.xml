@@ -726,4 +726,12 @@
     <string name="player_brightness_auto">تلقائي</string>
     <string name="player_zoom_fill">ملء الشاشة</string>
     <string name="player_zoom_fit">ملاءمة الشاشة</string>
+    <string name="player_subtitles">الترجمة</string>
+    <string name="player_audio_track">المسار الصوتي</string>
+    <string name="player_subtitles_off">إيقاف</string>
+    <string name="player_track_n">المسار %1$d</string>
+    <string name="player_subtitles_file">الملف: %1$s</string>
+    <string name="player_subtitles_embedded">مدمجة</string>
+    <string name="player_track_convert">عبر التحويل</string>
+    <string name="player_subtitles_picture">صورية، غير متاحة أثناء التحويل</string>
 </resources>

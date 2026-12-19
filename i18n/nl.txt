@@ -687,3 +687,11 @@ drop_read_only|Het archief is alleen-lezen: hier kun je niets plakken
 player_brightness_auto|Auto
 player_zoom_fill|Scherm vullen
 player_zoom_fit|Aan scherm aanpassen
+player_subtitles|Ondertiteling
+player_audio_track|Audiospoor
+player_subtitles_off|Uit
+player_track_n|Spoor %1$d
+player_subtitles_file|Bestand: %1$s
+player_subtitles_embedded|Ingebouwd
+player_track_convert|via conversie
+player_subtitles_picture|als afbeelding, niet tijdens conversie

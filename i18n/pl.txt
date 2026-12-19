@@ -699,3 +699,11 @@ drop_read_only|Archiwum jest tylko do odczytu: tutaj nic nie wkleisz
 player_brightness_auto|Auto
 player_zoom_fill|Wypełnij ekran
 player_zoom_fit|Dopasuj do ekranu
+player_subtitles|Napisy
+player_audio_track|Ścieżka dźwiękowa
+player_subtitles_off|Wyłączone
+player_track_n|Ścieżka %1$d
+player_subtitles_file|Plik: %1$s
+player_subtitles_embedded|Wbudowane
+player_track_convert|przez konwersję
+player_subtitles_picture|obrazkowe, nie przy konwersji

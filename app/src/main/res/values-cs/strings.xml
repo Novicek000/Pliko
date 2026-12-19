@@ -714,4 +714,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Vyplnit obrazovku</string>
     <string name="player_zoom_fit">Přizpůsobit obrazovce</string>
+    <string name="player_subtitles">Titulky</string>
+    <string name="player_audio_track">Zvuková stopa</string>
+    <string name="player_subtitles_off">Vypnuto</string>
+    <string name="player_track_n">Stopa %1$d</string>
+    <string name="player_subtitles_file">Soubor: %1$s</string>
+    <string name="player_subtitles_embedded">Vložené</string>
+    <string name="player_track_convert">přes převod</string>
+    <string name="player_subtitles_picture">obrázkové, ne při převodu</string>
 </resources>

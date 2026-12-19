@@ -687,3 +687,11 @@ drop_read_only|आर्काइव केवल पढ़ने के लि�
 player_brightness_auto|ऑटो
 player_zoom_fill|स्क्रीन भरें
 player_zoom_fit|स्क्रीन में फ़िट करें
+player_subtitles|सबटाइटल
+player_audio_track|ऑडियो ट्रैक
+player_subtitles_off|बंद
+player_track_n|ट्रैक %1$d
+player_subtitles_file|फ़ाइल: %1$s
+player_subtitles_embedded|अंतर्निहित
+player_track_convert|रूपांतरण द्वारा
+player_subtitles_picture|चित्र-आधारित, रूपांतरण में नहीं

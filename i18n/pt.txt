@@ -693,3 +693,11 @@ drop_read_only|O arquivo compactado é somente leitura: não é possível colar 
 player_brightness_auto|Auto
 player_zoom_fill|Preencher a tela
 player_zoom_fit|Ajustar à tela
+player_subtitles|Legendas
+player_audio_track|Faixa de áudio
+player_subtitles_off|Desativadas
+player_track_n|Faixa %1$d
+player_subtitles_file|Arquivo: %1$s
+player_subtitles_embedded|Embutidas
+player_track_convert|por conversão
+player_subtitles_picture|em imagem, não durante a conversão

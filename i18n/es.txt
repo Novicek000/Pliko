@@ -693,3 +693,11 @@ drop_read_only|El archivo comprimido es de solo lectura: no se puede pegar aquí
 player_brightness_auto|Auto
 player_zoom_fill|Llenar pantalla
 player_zoom_fit|Ajustar a la pantalla
+player_subtitles|Subtítulos
+player_audio_track|Pista de audio
+player_subtitles_off|Desactivados
+player_track_n|Pista %1$d
+player_subtitles_file|Archivo: %1$s
+player_subtitles_embedded|Integrados
+player_track_convert|mediante conversión
+player_subtitles_picture|de imagen, no al convertir

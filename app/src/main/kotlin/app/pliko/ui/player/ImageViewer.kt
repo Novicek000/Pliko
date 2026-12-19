@@ -153,6 +153,7 @@ fun ViewerTopBar(
     onOpenWith: () -> Unit,
     closeFocus: androidx.compose.ui.focus.FocusRequester? = null,
     onDown: (() -> Unit)? = null,
+    actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
 ) {
     Row(
         Modifier.fillMaxWidth()
@@ -169,6 +170,7 @@ fun ViewerTopBar(
             Text(title, color = Color.White, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("viewer_title"))
             counter?.let { Text(it, color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, modifier = Modifier.testTag("viewer_counter")) }
         }
+        actions()
         IconButton(onClick = onOpenWith, modifier = Modifier.testTag("viewer_open_with")) {
             Icon(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.player_open_with), tint = Color.White)
         }

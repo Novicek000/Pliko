@@ -63,6 +63,9 @@ class TvRemoteTest {
             InstrumentationRegistry.getInstrumentation().context.assets.open("sample_long.mp4").use { i ->
                 File(DIR, "wideo.mp4").outputStream().use { i.copyTo(it) }
             }
+            InstrumentationRegistry.getInstrumentation().context.assets.open("sample_tracks.mkv").use { i ->
+                File(DIR, "sciezki.mkv").outputStream().use { i.copyTo(it) }
+            }
         }
 
         private fun wav(f: File, seconds: Int, hz: Double) {
@@ -357,6 +360,50 @@ class TvRemoteTest {
         remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
         assertNoProblems()
+    }
+
+    /** 2.5.5: subtitles and audio track lists at the top right, used with the arrows and OK. */
+    @Test
+    fun videoTracksWithRemote() {
+        openTestFolder()
+        open("sciezki.mkv")
+        waitTag("video_player", 20_000)
+        val polish = java.util.Locale("pl").getDisplayLanguage(java.util.Locale.getDefault()).replaceFirstChar { it.titlecase() }
+        val english = java.util.Locale("en").getDisplayLanguage(java.util.Locale.getDefault()).replaceFirstChar { it.titlecase() }
+        fun controls() {
+            if (rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+                remote.up()
+                waitTag("video_play")
+            }
+        }
+        controls()
+        waitTag("video_subtitles", 20_000)
+        remote.focusOn(hasTestTag("video_subtitles"), "subtitles button")
+        remote.ok()
+        waitTag("track_panel")
+        TestPrep.screenshot("tv-83-video-subtitles")
+        remote.focusOn(hasTestTag("track_option") and hasText(polish, substring = true), "polish subtitles")
+        remote.ok()
+        rule.waitUntil(15_000) { tagText("video_subtitle")?.startsWith("Napis polski") == true }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("track_panel", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        controls()
+        remote.focusOn(hasTestTag("video_audio"), "audio button")
+        remote.ok()
+        waitTag("track_panel")
+        remote.focusOn(hasTestTag("track_option") and hasText(english, substring = true), "english audio")
+        TestPrep.screenshot("tv-84-video-audio")
+        remote.ok()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("track_panel", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        // Back closes only the list.
+        controls()
+        remote.focusOn(hasTestTag("video_subtitles"), "subtitles button")
+        remote.ok()
+        waitTag("track_panel")
+        remote.back()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("track_panel", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        assertTrue("Back closed the player", rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        remote.back()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
     }
 
     @Test

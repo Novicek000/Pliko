@@ -711,3 +711,11 @@ drop_read_only|الأرشيف للقراءة فقط: لا يمكن اللصق ه
 player_brightness_auto|تلقائي
 player_zoom_fill|ملء الشاشة
 player_zoom_fit|ملاءمة الشاشة
+player_subtitles|الترجمة
+player_audio_track|المسار الصوتي
+player_subtitles_off|إيقاف
+player_track_n|المسار %1$d
+player_subtitles_file|الملف: %1$s
+player_subtitles_embedded|مدمجة
+player_track_convert|عبر التحويل
+player_subtitles_picture|صورية، غير متاحة أثناء التحويل

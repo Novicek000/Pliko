@@ -702,4 +702,12 @@
     <string name="player_brightness_auto">ऑटो</string>
     <string name="player_zoom_fill">स्क्रीन भरें</string>
     <string name="player_zoom_fit">स्क्रीन में फ़िट करें</string>
+    <string name="player_subtitles">सबटाइटल</string>
+    <string name="player_audio_track">ऑडियो ट्रैक</string>
+    <string name="player_subtitles_off">बंद</string>
+    <string name="player_track_n">ट्रैक %1$d</string>
+    <string name="player_subtitles_file">फ़ाइल: %1$s</string>
+    <string name="player_subtitles_embedded">अंतर्निहित</string>
+    <string name="player_track_convert">रूपांतरण द्वारा</string>
+    <string name="player_subtitles_picture">चित्र-आधारित, रूपांतरण में नहीं</string>
 </resources>

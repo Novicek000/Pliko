@@ -708,4 +708,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Preencher a tela</string>
     <string name="player_zoom_fit">Ajustar à tela</string>
+    <string name="player_subtitles">Legendas</string>
+    <string name="player_audio_track">Faixa de áudio</string>
+    <string name="player_subtitles_off">Desativadas</string>
+    <string name="player_track_n">Faixa %1$d</string>
+    <string name="player_subtitles_file">Arquivo: %1$s</string>
+    <string name="player_subtitles_embedded">Embutidas</string>
+    <string name="player_track_convert">por conversão</string>
+    <string name="player_subtitles_picture">em imagem, não durante a conversão</string>
 </resources>

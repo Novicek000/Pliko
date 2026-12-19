@@ -699,3 +699,11 @@ drop_read_only|Архів лише для читання: сюди нічого 
 player_brightness_auto|Авто
 player_zoom_fill|Заповнити екран
 player_zoom_fit|Вмістити в екран
+player_subtitles|Субтитри
+player_audio_track|Звукова доріжка
+player_subtitles_off|Вимкнено
+player_track_n|Доріжка %1$d
+player_subtitles_file|Файл: %1$s
+player_subtitles_embedded|Вбудовані
+player_track_convert|через конвертацію
+player_subtitles_picture|графічні, не під час конвертації

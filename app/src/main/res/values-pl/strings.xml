@@ -714,4 +714,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Wypełnij ekran</string>
     <string name="player_zoom_fit">Dopasuj do ekranu</string>
+    <string name="player_subtitles">Napisy</string>
+    <string name="player_audio_track">Ścieżka dźwiękowa</string>
+    <string name="player_subtitles_off">Wyłączone</string>
+    <string name="player_track_n">Ścieżka %1$d</string>
+    <string name="player_subtitles_file">Plik: %1$s</string>
+    <string name="player_subtitles_embedded">Wbudowane</string>
+    <string name="player_track_convert">przez konwersję</string>
+    <string name="player_subtitles_picture">obrazkowe, nie przy konwersji</string>
 </resources>

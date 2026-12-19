@@ -708,4 +708,12 @@
     <string name="player_brightness_auto">Auto</string>
     <string name="player_zoom_fill">Riempi lo schermo</string>
     <string name="player_zoom_fit">Adatta allo schermo</string>
+    <string name="player_subtitles">Sottotitoli</string>
+    <string name="player_audio_track">Traccia audio</string>
+    <string name="player_subtitles_off">Disattivati</string>
+    <string name="player_track_n">Traccia %1$d</string>
+    <string name="player_subtitles_file">File: %1$s</string>
+    <string name="player_subtitles_embedded">Incorporati</string>
+    <string name="player_track_convert">tramite conversione</string>
+    <string name="player_subtitles_picture">a immagini, non durante la conversione</string>
 </resources>

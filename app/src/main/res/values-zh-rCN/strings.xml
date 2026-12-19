@@ -696,4 +696,12 @@
     <string name="player_brightness_auto">自动</string>
     <string name="player_zoom_fill">填满屏幕</string>
     <string name="player_zoom_fit">适应屏幕</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="player_audio_track">音轨</string>
+    <string name="player_subtitles_off">关闭</string>
+    <string name="player_track_n">音轨 %1$d</string>
+    <string name="player_subtitles_file">文件：%1$s</string>
+    <string name="player_subtitles_embedded">内嵌</string>
+    <string name="player_track_convert">通过转换</string>
+    <string name="player_subtitles_picture">图像字幕，转换时不可用</string>
 </resources>
