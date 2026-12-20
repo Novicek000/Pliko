@@ -707,3 +707,12 @@ player_subtitles_file|Файл: %1$s
 player_subtitles_embedded|Вбудовані
 player_track_convert|через конвертацію
 player_subtitles_picture|графічні, не під час конвертації
+tv_interface|Інтерфейс ТВ (пульт)
+tv_interface_auto_on|Увімкнено автоматично, бо цей пристрій — телевізор
+tv_interface_auto_off|Увімкніть, щоб зручно керувати Pliko пультом (помітне виділення, утримання OK, кнопка Меню)
+tv_interface_manual_on|Увімкнено вручну
+tv_interface_manual_off|Вимкнено вручну, хоча цей пристрій — телевізор
+old_tv_app_title|Старий застосунок Pliko TV
+old_tv_app_text|Починаючи з версії 2.6, Pliko на телевізорі — це один застосунок разом із версією для телефона. Старий застосунок Pliko TV більше не потрібен, його можна видалити.
+old_tv_app_uninstall|Видалити
+old_tv_app_later|Не зараз

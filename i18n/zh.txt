@@ -689,3 +689,12 @@ player_subtitles_file|文件：%1$s
 player_subtitles_embedded|内嵌
 player_track_convert|通过转换
 player_subtitles_picture|图像字幕，转换时不可用
+tv_interface|电视界面（遥控器）
+tv_interface_auto_on|已自动开启，因为此设备是电视
+tv_interface_auto_off|开启后可用遥控器方便地操作 Pliko（清晰的焦点、长按确定键、菜单键）
+tv_interface_manual_on|已手动开启
+tv_interface_manual_off|已手动关闭，尽管此设备是电视
+old_tv_app_title|旧版 Pliko TV 应用
+old_tv_app_text|从 2.6 开始，电视上的 Pliko 与手机版是同一个应用。旧版 Pliko TV 应用已不再需要，可以卸载。
+old_tv_app_uninstall|卸载
+old_tv_app_later|以后再说

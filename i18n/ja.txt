@@ -689,3 +689,12 @@ player_subtitles_file|ファイル: %1$s
 player_subtitles_embedded|内蔵
 player_track_convert|変換で再生
 player_subtitles_picture|画像字幕、変換中は不可
+tv_interface|テレビ用インターフェース（リモコン）
+tv_interface_auto_on|このデバイスはテレビなので自動でオン
+tv_interface_auto_off|オンにするとリモコンで Pliko を快適に操作できます（見やすいフォーカス、OK 長押し、メニューボタン）
+tv_interface_manual_on|手動でオン
+tv_interface_manual_off|このデバイスはテレビですが手動でオフ
+old_tv_app_title|以前の Pliko TV アプリ
+old_tv_app_text|バージョン 2.6 から、テレビの Pliko はスマートフォン版と同じ 1 つのアプリになりました。以前の Pliko TV アプリは不要になったので、アンインストールできます。
+old_tv_app_uninstall|アンインストール
+old_tv_app_later|後で

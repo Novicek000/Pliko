@@ -695,3 +695,12 @@ player_subtitles_file|File: %1$s
 player_subtitles_embedded|Built-in
 player_track_convert|via conversion
 player_subtitles_picture|picture-based, not while converting
+tv_interface|TV interface (remote)
+tv_interface_auto_on|On automatically because this device is a TV
+tv_interface_auto_off|Turn on to control Pliko comfortably with a remote (clear focus, hold OK, Menu key)
+tv_interface_manual_on|Turned on manually
+tv_interface_manual_off|Turned off manually, although this device is a TV
+old_tv_app_title|Old Pliko TV app
+old_tv_app_text|Since 2.6 Pliko on a TV is one app together with the phone version. You no longer need the old Pliko TV app and can uninstall it.
+old_tv_app_uninstall|Uninstall
+old_tv_app_later|Not now

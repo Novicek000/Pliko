@@ -689,3 +689,12 @@ player_subtitles_file|File: %1$s
 player_subtitles_embedded|Bawaan
 player_track_convert|melalui konversi
 player_subtitles_picture|berbasis gambar, tidak saat konversi
+tv_interface|Antarmuka TV (remote)
+tv_interface_auto_on|Aktif otomatis karena perangkat ini adalah TV
+tv_interface_auto_off|Aktifkan untuk mengendalikan Pliko dengan nyaman memakai remote (fokus jelas, tahan OK, tombol Menu)
+tv_interface_manual_on|Diaktifkan manual
+tv_interface_manual_off|Dimatikan manual, meskipun perangkat ini adalah TV
+old_tv_app_title|Aplikasi lama Pliko TV
+old_tv_app_text|Sejak 2.6, Pliko di TV adalah satu aplikasi bersama versi ponsel. Aplikasi lama Pliko TV tidak diperlukan lagi dan bisa dicopot.
+old_tv_app_uninstall|Copot
+old_tv_app_later|Nanti saja

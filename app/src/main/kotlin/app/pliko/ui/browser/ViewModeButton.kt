@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.tv.remoteSlider
 import app.pliko.ui.tv.plikoClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -185,7 +186,14 @@ private fun ViewPanel(settings: Settings, store: AppSettings) {
                     inactiveTrackColor = colors.search,
                     activeTickColor = colors.onAccent.copy(alpha = 0.6f), inactiveTickColor = colors.textSecondary.copy(alpha = 0.5f),
                 ),
-                modifier = Modifier.weight(1f).padding(horizontal = 8.dp).testTag("view_size_slider"),
+                modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
+                    .remoteSlider(step.toFloat(), 0f..ViewMode.MAX_SIZE.toFloat(), ViewMode.MAX_SIZE - 1, {
+                        val v = it.roundToInt().coerceIn(0, ViewMode.MAX_SIZE)
+                        if (v != step) {
+                            step = v
+                            scope.launch { store.setViewSize(mode, v) }
+                        }
+                    }).testTag("view_size_slider"),
             )
             Icon(Icons.Default.Image, null, tint = colors.textSecondary, modifier = Modifier.size(26.dp))
         }

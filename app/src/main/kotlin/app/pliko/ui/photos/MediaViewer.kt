@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -62,7 +62,7 @@ fun MediaViewer(entry: FileEntry, video: Boolean, onClose: () -> Unit) {
         Box(Modifier.fillMaxSize().background(Color.Black).testTag("media_viewer")) {
             if (video) VideoPlayer(entry) else ZoomableImage(entry)
             Box(Modifier.fillMaxWidth().statusBarsPadding().background(Color.Black.copy(alpha = 0.35f))) {
-                IconButton(onClick = onClose, modifier = Modifier.padding(4.dp)) {
+                PlikoIconButton(onClick = onClose, modifier = Modifier.padding(4.dp)) {
                     Icon(Icons.Default.Close, stringResource(R.string.close), tint = Color.White)
                 }
                 Text(

@@ -1,5 +1,6 @@
 package app.pliko.ui.player
 
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.semantics.selected
@@ -60,7 +61,7 @@ import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -220,6 +221,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     val tv = app.pliko.ui.tv.LocalTv.current
     val rootFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val playFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    var playFocused by remember { mutableStateOf(false) }
     var boxSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     fun togglePlay() {
         when {
@@ -237,8 +239,13 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
         DisposableEffect(levels) { onDispose { levels.release() } }
         LaunchedEffect(chrome) {
             delay(60)
-            runCatching { if (chrome) playFocus.requestFocus() else rootFocus.requestFocus() }
+            // Retried: right after the video opens the window may not take focus yet, and the remote's focus
+            // then ended up on the buttons at the top.
+            if (chrome) app.pliko.ui.tv.requestUntilFocused(playFocus, tries = 30) { playFocused }
+            else runCatching { rootFocus.requestFocus() }
         }
+        // TV: Back first hides the controls; with the controls hidden, Back closes the video.
+        androidx.activity.compose.BackHandler(enabled = tv && chrome && picker == TrackPicker.NONE) { chrome = false }
         Box(
             Modifier.fillMaxSize().background(Color.Black)
                 .onSizeChanged { boxSize = it }
@@ -387,11 +394,11 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                             onClose = onClose,
                             onOpenWith = { current?.let { engine.exo.pause(); openElsewhere(context, it) } },
                             actions = {
-                                if (tracks.hasSubtitles) IconButton(
+                                if (tracks.hasSubtitles) PlikoIconButton(
                                     onClick = { touch(); picker = TrackPicker.SUBTITLES },
                                     modifier = Modifier.focusRequester(subtitlesFocus).testTag("video_subtitles"),
                                 ) { Icon(Icons.Default.Subtitles, stringResource(R.string.player_subtitles), tint = Color.White) }
-                                if (tracks.hasAudioChoice) IconButton(
+                                if (tracks.hasAudioChoice) PlikoIconButton(
                                     onClick = { touch(); picker = TrackPicker.AUDIO },
                                     modifier = Modifier.focusRequester(audioFocus).testTag("video_audio"),
                                 ) { Icon(Icons.Default.Audiotrack, stringResource(R.string.player_audio_track), tint = Color.White) }
@@ -407,7 +414,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                         if (items.size > 1) RoundControl(Icons.Default.SkipPrevious, R.string.player_previous, enabled = ui.index > 0) { touch(); player.seekToPreviousMediaItem() }
                         RoundControl(Icons.Default.Replay10, R.string.player_back10) { touch(); player.seekBack() }
                         Box(
-                            Modifier.size(68.dp).focusRequester(playFocus).clip(CircleShape).background(Pliko.colors.accent)
+                            Modifier.size(68.dp).focusRequester(playFocus).onFocusChanged { playFocused = it.isFocused }.clip(CircleShape).background(Pliko.colors.accent)
                                 .clickable {
                                     touch()
                                     togglePlay()
@@ -440,7 +447,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                             )
                             Spacer(Modifier.weight(1f))
                             // A TV does not rotate.
-                            if (!tv) IconButton(onClick = {
+                            if (!tv) PlikoIconButton(onClick = {
                                 touch()
                                 landscape = !landscape
                                 activity?.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED

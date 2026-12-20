@@ -707,3 +707,12 @@ player_subtitles_file|Plik: %1$s
 player_subtitles_embedded|Wbudowane
 player_track_convert|przez konwersję
 player_subtitles_picture|obrazkowe, nie przy konwersji
+tv_interface|Interfejs TV (pilot)
+tv_interface_auto_on|Włączony sam, bo to urządzenie jest telewizorem
+tv_interface_auto_off|Włącz, by wygodnie sterować Pliko pilotem (wyraźne zaznaczenie, przytrzymanie OK, przycisk Menu)
+tv_interface_manual_on|Włączony ręcznie
+tv_interface_manual_off|Wyłączony ręcznie, choć to urządzenie jest telewizorem
+old_tv_app_title|Stara aplikacja Pliko TV
+old_tv_app_text|Od wersji 2.6 Pliko na telewizorze to jedna aplikacja razem z wersją na telefon. Starej aplikacji Pliko TV już nie potrzebujesz i możesz ją odinstalować.
+old_tv_app_uninstall|Odinstaluj
+old_tv_app_later|Nie teraz

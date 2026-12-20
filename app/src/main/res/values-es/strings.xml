@@ -716,4 +716,13 @@
     <string name="player_subtitles_embedded">Integrados</string>
     <string name="player_track_convert">mediante conversión</string>
     <string name="player_subtitles_picture">de imagen, no al convertir</string>
+    <string name="tv_interface">Interfaz de TV (mando)</string>
+    <string name="tv_interface_auto_on">Activada automáticamente porque este dispositivo es un televisor</string>
+    <string name="tv_interface_auto_off">Actívala para manejar Pliko cómodamente con un mando (foco visible, mantener OK, tecla Menú)</string>
+    <string name="tv_interface_manual_on">Activada manualmente</string>
+    <string name="tv_interface_manual_off">Desactivada manualmente, aunque este dispositivo es un televisor</string>
+    <string name="old_tv_app_title">Antigua app Pliko TV</string>
+    <string name="old_tv_app_text">Desde la versión 2.6, Pliko en el televisor es una sola app junto con la versión para móvil. Ya no necesitas la antigua app Pliko TV y puedes desinstalarla.</string>
+    <string name="old_tv_app_uninstall">Desinstalar</string>
+    <string name="old_tv_app_later">Ahora no</string>
 </resources>

@@ -10,7 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -66,7 +66,7 @@ fun PasswordField(
         keyboardType = if (numeric) KeyboardType.NumberPassword else KeyboardType.Password,
         container = container,
         trailing = {
-            IconButton(onClick = { visible = !visible }) {
+            PlikoIconButton(onClick = { visible = !visible }) {
                 Icon(if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility, stringResource(R.string.show_password), tint = Pliko.colors.textSecondary)
             }
         },

@@ -1,5 +1,7 @@
 package app.pliko.ui.editor
 
+import app.pliko.ui.tv.forRemote
+import app.pliko.ui.tv.okOpensKeyboard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -37,7 +39,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -223,7 +225,7 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         if (searchOpen) {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { searchOpen = false }) { Icon(Icons.Default.Close, stringResource(R.string.close), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { searchOpen = false }) { Icon(Icons.Default.Close, stringResource(R.string.close), tint = Pliko.colors.text) }
                 TextField(
                     value = query,
                     onValueChange = { query = it },
@@ -234,14 +236,15 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                         focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent, cursorColor = Pliko.colors.accent,
                     ),
                     shape = RoundedCornerShape(24.dp),
-                    modifier = Modifier.weight(1f).testTag("editor_find"),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions.Default.forRemote(),
+                    modifier = Modifier.weight(1f).okOpensKeyboard().testTag("editor_find"),
                 )
-                IconButton(onClick = { findNext(false) }) { Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.editor_prev), tint = Pliko.colors.text) }
-                IconButton(onClick = { findNext(true) }) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.editor_next), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { findNext(false) }) { Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.editor_prev), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { findNext(true) }) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.editor_next), tint = Pliko.colors.text) }
             }
         } else {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { leave() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { leave() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Pliko.colors.text) }
                 Column(Modifier.weight(1f).padding(start = 8.dp)) {
                     Text((if (dirty) "• " else "") + screen.name, color = Pliko.colors.text, fontSize = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     ok?.let {
@@ -259,22 +262,22 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                 }
                 if (ok != null) {
                     if (state.undo.isNotEmpty() && !readOnly && state.editing && !state.preview) {
-                        IconButton(onClick = { state.undo.removeLastOrNull()?.let { state.value = it } }) {
+                        PlikoIconButton(onClick = { state.undo.removeLastOrNull()?.let { state.value = it } }) {
                             Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.editor_undo), tint = Pliko.colors.text)
                         }
                     }
-                    IconButton(onClick = { searchOpen = true }) { Icon(Icons.Default.Search, stringResource(R.string.search), tint = Pliko.colors.text) }
+                    PlikoIconButton(onClick = { searchOpen = true }) { Icon(Icons.Default.Search, stringResource(R.string.search), tint = Pliko.colors.text) }
                     if (dirty) {
-                        IconButton(onClick = { save() }, enabled = !saving) { Icon(Icons.Default.Save, stringResource(R.string.save), tint = Pliko.colors.accent) }
+                        PlikoIconButton(onClick = { save() }, enabled = !saving) { Icon(Icons.Default.Save, stringResource(R.string.save), tint = Pliko.colors.accent) }
                     } else if (!readOnly) {
                         val editingNow = state.editing && !state.preview
-                        IconButton(onClick = { state.preview = false; state.editing = !editingNow }) {
+                        PlikoIconButton(onClick = { state.preview = false; state.editing = !editingNow }) {
                             Icon(if (editingNow) Icons.Default.Visibility else Icons.Default.Edit, stringResource(if (editingNow) R.string.editor_view else R.string.editor_edit), tint = Pliko.colors.text)
                         }
                     }
                 }
                 Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
+                    PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                         if (TextFiles.isMarkdown(screen.name)) {
                             DropdownMenuItem(
@@ -368,8 +371,8 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                                             textStyle = textStyle,
                                             cursorBrush = SolidColor(Pliko.colors.accent),
                                             onTextLayout = { layout = it },
-                                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
-                                            modifier = (if (state.wrap) Modifier.fillMaxWidth() else Modifier.widthIn(min = 400.dp))
+                                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false).forRemote(),
+                                            modifier = (if (state.wrap) Modifier.fillMaxWidth() else Modifier.widthIn(min = 400.dp)).okOpensKeyboard()
                                                 .drawBehind {
                                                     if (!numbers) return@drawBehind
                                                     val gutter = gutterDp.toPx()

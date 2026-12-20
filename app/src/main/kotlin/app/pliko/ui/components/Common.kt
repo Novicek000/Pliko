@@ -1,6 +1,7 @@
 package app.pliko.ui.components
 
 import app.pliko.ui.tv.plikoClickable
+import app.pliko.ui.tv.focusRing
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -59,9 +60,11 @@ fun SearchPill(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .height(48.dp)
+            // Remote focus: a ring in the pill's own shape (the default ring has smaller corners and was cut off).
+            .then(Modifier.focusRing(RoundedCornerShape(24.dp)))
             .clip(RoundedCornerShape(24.dp))
             .background(Pliko.colors.search)
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = null, indication = androidx.compose.material3.ripple(), onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

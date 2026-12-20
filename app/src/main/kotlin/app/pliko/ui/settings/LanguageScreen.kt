@@ -1,5 +1,6 @@
 package app.pliko.ui.settings
 
+import app.pliko.ui.tv.focusFirstOnTv
 import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -46,7 +47,7 @@ fun LanguageScreen() {
 
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.language))
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
             CardGroup {
                 ListRow(
                     title = stringResource(R.string.language_system),

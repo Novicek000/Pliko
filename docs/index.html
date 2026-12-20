@@ -495,13 +495,13 @@
   fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rel => {
-      // Phone APK on the main buttons; the Android TV APK (Pliko-TV-x.apk) gets its own small link.
+      // Since 2.6 one APK (Pliko-x.apk) for phones and Android TV; the small "Android TV" link points to it too.
+      // (Pliko-TV-x.apk in a release is a copy for the old TV app's update check.)
       const isTv = a => /[-_]tv/i.test(a.name);
       const apks = (rel.assets || []).filter(a => a.name.toLowerCase().endsWith(".apk"));
-      const tv = apks.find(isTv);
-      if (tv) document.querySelectorAll("[data-download-tv]").forEach(a => { a.href = tv.browser_download_url; a.hidden = false; });
       const apk = apks.find(a => !isTv(a));
       if (!apk) return;
+      document.querySelectorAll("[data-download-tv]").forEach(a => { a.href = apk.browser_download_url; a.hidden = false; });
       apkUrl = apk.browser_download_url;
       document.querySelectorAll("[data-download]").forEach(a => a.href = apkUrl);
       release = { rel, apk };

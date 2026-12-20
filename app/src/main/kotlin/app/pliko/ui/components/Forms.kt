@@ -9,6 +9,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import app.pliko.ui.tv.arrowsLeaveField
+import app.pliko.ui.tv.forRemote
+import app.pliko.ui.tv.focusFirstOnTv
+import app.pliko.ui.tv.okOpensKeyboard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -74,7 +77,7 @@ fun SubScreen(
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (onBack != null) onBack() else navigator.pop() }, title, actions = actions)
         val body = Modifier.weight(1f).fillMaxWidth().imePadding()
         Column(
-            (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding(),
+            (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding().focusFirstOnTv(),
             content = content,
         )
     }
@@ -129,9 +132,9 @@ fun PlikoTextField(
             if (value.isEmpty() && placeholder != null) Text(placeholder, style = style, color = Pliko.colors.textSecondary.copy(alpha = 0.6f))
             BasicTextField(
                 value = value, onValueChange = onChange, singleLine = singleLine, textStyle = style,
-                cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
+                cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions.forRemote(), keyboardActions = keyboardActions,
                 visualTransformation = visualTransformation, interactionSource = interaction,
-                modifier = Modifier.fillMaxWidth().let { if (singleLine) it.arrowsLeaveField() else it },
+                modifier = Modifier.fillMaxWidth().okOpensKeyboard().let { if (singleLine) it.arrowsLeaveField() else it },
                 decorationBox = { inner -> Suffixed(suffix, style) { inner() } },
             )
         }
@@ -155,8 +158,8 @@ fun PlikoTextField(
     FieldFrame(label, isError, supporting, container, null, modifier) { interaction, style ->
         BasicTextField(
             value = value, onValueChange = onChange, singleLine = true, textStyle = style,
-            cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
-            interactionSource = interaction, modifier = Modifier.fillMaxWidth().arrowsLeaveField(),
+            cursorBrush = SolidColor(Pliko.colors.accent), keyboardOptions = keyboardOptions.forRemote(), keyboardActions = keyboardActions,
+            interactionSource = interaction, modifier = Modifier.fillMaxWidth().okOpensKeyboard().arrowsLeaveField(),
             decorationBox = { inner -> Suffixed(suffix, style) { inner() } },
         )
     }

@@ -722,4 +722,13 @@
     <string name="player_subtitles_embedded">Вбудовані</string>
     <string name="player_track_convert">через конвертацію</string>
     <string name="player_subtitles_picture">графічні, не під час конвертації</string>
+    <string name="tv_interface">Інтерфейс ТВ (пульт)</string>
+    <string name="tv_interface_auto_on">Увімкнено автоматично, бо цей пристрій — телевізор</string>
+    <string name="tv_interface_auto_off">Увімкніть, щоб зручно керувати Pliko пультом (помітне виділення, утримання OK, кнопка Меню)</string>
+    <string name="tv_interface_manual_on">Увімкнено вручну</string>
+    <string name="tv_interface_manual_off">Вимкнено вручну, хоча цей пристрій — телевізор</string>
+    <string name="old_tv_app_title">Старий застосунок Pliko TV</string>
+    <string name="old_tv_app_text">Починаючи з версії 2.6, Pliko на телевізорі — це один застосунок разом із версією для телефона. Старий застосунок Pliko TV більше не потрібен, його можна видалити.</string>
+    <string name="old_tv_app_uninstall">Видалити</string>
+    <string name="old_tv_app_later">Не зараз</string>
 </resources>

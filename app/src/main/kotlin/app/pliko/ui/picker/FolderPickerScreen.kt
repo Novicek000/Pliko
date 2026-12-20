@@ -1,5 +1,6 @@
 package app.pliko.ui.picker
 
+import app.pliko.ui.tv.focusFirstOnTv
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,7 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -105,7 +106,7 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (!up()) navigator.pop() }, screen.title) {
             if (src != null && !src.readOnly) {
-                IconButton(onClick = { newFolder = true }) { Icon(Icons.Default.CreateNewFolder, stringResource(R.string.menu_new_folder), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { newFolder = true }) { Icon(Icons.Default.CreateNewFolder, stringResource(R.string.menu_new_folder), tint = Pliko.colors.text) }
             }
         }
         if (loc == null || src == null) {
@@ -136,7 +137,7 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
                 list == null -> CircularProgressIndicator(color = Pliko.colors.accent, modifier = Modifier.align(Alignment.Center))
                 error != null -> EmptyState(stringResource(R.string.load_failed) + "\n" + error)
                 list.isEmpty() -> EmptyState(stringResource(R.string.no_subfolders))
-                else -> LazyColumn(Modifier.fillMaxSize()) {
+                else -> LazyColumn(Modifier.fillMaxSize().focusFirstOnTv(state.path)) {
                     items(list, key = { it.path }) { f ->
                         Row(
                             Modifier.fillMaxWidth().clickable { state.path = f.path }.padding(horizontal = 20.dp, vertical = 12.dp),

@@ -28,7 +28,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.BrokenImage
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -163,7 +163,7 @@ fun ViewerTopBar(
             .statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onClose, modifier = Modifier.testTag("viewer_close").let { m -> closeFocus?.let { m.focusRequester(it) } ?: m }) {
+        PlikoIconButton(onClick = onClose, modifier = Modifier.testTag("viewer_close").let { m -> closeFocus?.let { m.focusRequester(it) } ?: m }) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.close), tint = Color.White)
         }
         Column(Modifier.weight(1f).padding(start = 4.dp)) {
@@ -171,7 +171,7 @@ fun ViewerTopBar(
             counter?.let { Text(it, color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, modifier = Modifier.testTag("viewer_counter")) }
         }
         actions()
-        IconButton(onClick = onOpenWith, modifier = Modifier.testTag("viewer_open_with")) {
+        PlikoIconButton(onClick = onOpenWith, modifier = Modifier.testTag("viewer_open_with")) {
             Icon(Icons.AutoMirrored.Filled.OpenInNew, stringResource(R.string.player_open_with), tint = Color.White)
         }
     }

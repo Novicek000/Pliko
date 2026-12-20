@@ -43,7 +43,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -172,7 +172,7 @@ private fun MusicCard(player: Player, ui: PlaybackUi) {
                 val sub = if (ui.count > 1) stringResource(R.string.player_track_of, ui.index + 1, ui.count) else stringResource(R.string.player_music)
                 Text(sub, color = colors.textSecondary, fontSize = 13.sp, maxLines = 1)
             }
-            IconButton(onClick = { MusicPlayer.close(context) }, modifier = Modifier.testTag("music_close")) {
+            PlikoIconButton(onClick = { MusicPlayer.close(context) }, modifier = Modifier.testTag("music_close")) {
                 Icon(Icons.Default.Close, stringResource(R.string.close), tint = colors.text)
             }
         }
@@ -197,10 +197,10 @@ private fun MusicCard(player: Player, ui: PlaybackUi) {
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(end = 10.dp)) {
             if (ui.count > 1) {
-                IconButton(onClick = { player.seekToPreviousMediaItem() }, enabled = ui.index > 0, modifier = Modifier.testTag("music_prev")) {
+                PlikoIconButton(onClick = { player.seekToPreviousMediaItem() }, enabled = ui.index > 0, modifier = Modifier.testTag("music_prev")) {
                     Icon(Icons.Default.SkipPrevious, stringResource(R.string.player_previous), tint = if (ui.index > 0) colors.text else colors.textSecondary.copy(alpha = 0.4f))
                 }
-                IconButton(onClick = { player.seekToNextMediaItem() }, enabled = ui.index < ui.count - 1, modifier = Modifier.testTag("music_next")) {
+                PlikoIconButton(onClick = { player.seekToNextMediaItem() }, enabled = ui.index < ui.count - 1, modifier = Modifier.testTag("music_next")) {
                     Icon(Icons.Default.SkipNext, stringResource(R.string.player_next), tint = if (ui.index < ui.count - 1) colors.text else colors.textSecondary.copy(alpha = 0.4f))
                 }
             }
@@ -251,7 +251,7 @@ private fun MusicBar(player: Player, ui: PlaybackUi) {
                 formatTime(ui.position), color = colors.textSecondary, fontSize = 12.sp,
                 style = TextStyle(fontFeatureSettings = "tnum"), modifier = Modifier.padding(start = 10.dp),
             )
-            IconButton(onClick = { MusicPlayer.close(context) }, modifier = Modifier.testTag("music_bar_close")) {
+            PlikoIconButton(onClick = { MusicPlayer.close(context) }, modifier = Modifier.testTag("music_bar_close")) {
                 Icon(Icons.Default.Close, stringResource(R.string.close), tint = colors.textSecondary)
             }
         }

@@ -39,21 +39,8 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
-    // Two APKs per release: "phone" (phones and tablets) and "tv" (Android TV / Google TV, remote control).
-    // The TV app has its own id (app.pliko.tv) so both can be installed and each updates from its own asset.
-    flavorDimensions += "device"
-    productFlavors {
-        create("phone") {
-            dimension = "device"
-            isDefault = true
-            buildConfigField("boolean", "TV", "false")
-        }
-        create("tv") {
-            dimension = "device"
-            applicationIdSuffix = ".tv"
-            buildConfigField("boolean", "TV", "true")
-        }
-    }
+    // One APK for phones, tablets and Android TV (since 2.6): the TV interface turns on by itself on a TV
+    // (ui/tv/Tv.kt) and can be switched in Settings. Releases until 2.5.5 had a separate "tv" flavor (app.pliko.tv).
 
     // ci/build-ffmpeg.sh puts the FFmpeg tool here as lib/<abi>/libffmpeg.so (not in git).
     sourceSets["main"].jniLibs.srcDir("ffmpeg-bin")

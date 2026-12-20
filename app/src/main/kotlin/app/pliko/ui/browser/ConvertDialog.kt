@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.tv.remoteSlider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -81,6 +82,7 @@ fun ConvertDialog(
                     Slider(
                         value = quality.toFloat(), onValueChange = { quality = it.toInt() }, valueRange = 40f..100f,
                         colors = SliderDefaults.colors(thumbColor = colors.accent, activeTrackColor = colors.accent),
+                        modifier = Modifier.remoteSlider(quality.toFloat(), 40f..100f, 11, { quality = it.toInt() }),
                     )
                 }
                 if (target.hasBitrate) {

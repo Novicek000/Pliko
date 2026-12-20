@@ -695,3 +695,12 @@ player_subtitles_file|फ़ाइल: %1$s
 player_subtitles_embedded|अंतर्निहित
 player_track_convert|रूपांतरण द्वारा
 player_subtitles_picture|चित्र-आधारित, रूपांतरण में नहीं
+tv_interface|TV इंटरफ़ेस (रिमोट)
+tv_interface_auto_on|अपने आप चालू, क्योंकि यह डिवाइस एक TV है
+tv_interface_auto_off|रिमोट से Pliko को आराम से चलाने के लिए चालू करें (साफ़ फ़ोकस, OK दबाए रखें, मेन्यू बटन)
+tv_interface_manual_on|हाथ से चालू किया गया
+tv_interface_manual_off|हाथ से बंद किया गया, जबकि यह डिवाइस एक TV है
+old_tv_app_title|पुराना Pliko TV ऐप
+old_tv_app_text|2.6 से TV पर Pliko फ़ोन वाले वर्शन के साथ एक ही ऐप है। पुराने Pliko TV ऐप की अब ज़रूरत नहीं है, आप उसे अनइंस्टॉल कर सकते हैं।
+old_tv_app_uninstall|अनइंस्टॉल करें
+old_tv_app_later|अभी नहीं

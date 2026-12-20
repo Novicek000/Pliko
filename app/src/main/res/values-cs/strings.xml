@@ -722,4 +722,13 @@
     <string name="player_subtitles_embedded">Vložené</string>
     <string name="player_track_convert">přes převod</string>
     <string name="player_subtitles_picture">obrázkové, ne při převodu</string>
+    <string name="tv_interface">Rozhraní TV (dálkový ovladač)</string>
+    <string name="tv_interface_auto_on">Zapnuto automaticky, protože toto zařízení je televizor</string>
+    <string name="tv_interface_auto_off">Zapněte pro pohodlné ovládání Pliko dálkovým ovladačem (zřetelný výběr, podržení OK, tlačítko Menu)</string>
+    <string name="tv_interface_manual_on">Zapnuto ručně</string>
+    <string name="tv_interface_manual_off">Vypnuto ručně, i když je toto zařízení televizor</string>
+    <string name="old_tv_app_title">Stará aplikace Pliko TV</string>
+    <string name="old_tv_app_text">Od verze 2.6 je Pliko na televizoru jedna aplikace společně s verzí pro telefon. Starou aplikaci Pliko TV už nepotřebujete a můžete ji odinstalovat.</string>
+    <string name="old_tv_app_uninstall">Odinstalovat</string>
+    <string name="old_tv_app_later">Teď ne</string>
 </resources>

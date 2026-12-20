@@ -128,7 +128,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             val settings by container.settings.flow.collectAsState(initial = null)
             val s = settings
-            if (s != null) PlikoTheme(accent = Color(s.accentArgb), mode = s.themeMode) {
+            if (s != null) PlikoTheme(accent = Color(s.accentArgb), mode = s.themeMode, tvChoice = s.tvInterface) {
                 val dark = Pliko.colors.isDark
                 DisposableEffect(dark) {
                     val style = if (dark) SystemBarStyle.dark(Color.Transparent.toArgb())
@@ -241,6 +241,8 @@ private fun App(
     }
     val navigator = remember { Navigator() }
     MainActivity.debugNavigator = navigator
+    // 2.6: the separate TV app of earlier versions is no longer needed.
+    app.pliko.ui.tv.OldTvAppPrompt()
     // Back after an hour in the background with nothing running: start again from the home screen.
     val leftAt = remember { longArrayOf(0L) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { leftAt[0] = android.os.SystemClock.elapsedRealtime() }

@@ -80,6 +80,8 @@ data class Settings(
     val builtInImages: Boolean = true,
     val builtInVideo: Boolean = true,
     val builtInAudio: Boolean = true,
+    /** TV interface (remote control): null = automatic (on when Android says this is a TV), true/false = chosen in Settings. */
+    val tvInterface: Boolean? = null,
 ) {
     val gridView: Boolean get() = viewMode.isGrid
     fun viewSize(mode: ViewMode = viewMode): Int = viewSizes[mode] ?: ViewMode.DEFAULT_SIZE
@@ -133,6 +135,7 @@ class AppSettings(private val context: Context) {
         val animOn = booleanPreferencesKey("animations_enabled")
         val animStyle = stringPreferencesKey("animation_style")
         val animSpeed = androidx.datastore.preferences.core.floatPreferencesKey("animation_speed")
+        val tvInterface = booleanPreferencesKey("tv_interface")
     }
 
     val flow: Flow<Settings> = context.dataStore.data.map { p ->
@@ -150,6 +153,7 @@ class AppSettings(private val context: Context) {
             ),
             autoCheckUpdates = p[Keys.autoUpdates] ?: true,
             updateIntervalHours = p[Keys.updateInterval] ?: UpdateChecker.DEFAULT_INTERVAL_HOURS,
+            tvInterface = p[Keys.tvInterface],
             useShizuku = p[Keys.useShizuku] ?: false,
             rootEnabled = p[Keys.root] ?: false,
             trashEnabled = p[Keys.trash] ?: true,
@@ -205,6 +209,8 @@ class AppSettings(private val context: Context) {
     }
     suspend fun setAutoCheckUpdates(v: Boolean) = context.dataStore.edit { it[Keys.autoUpdates] = v }
     suspend fun setUpdateIntervalHours(v: Int) = context.dataStore.edit { it[Keys.updateInterval] = v }
+    /** null = automatic again. */
+    suspend fun setTvInterface(v: Boolean?) = context.dataStore.edit { if (v == null) it.remove(Keys.tvInterface) else it[Keys.tvInterface] = v }
     suspend fun setUseShizuku(v: Boolean) = context.dataStore.edit { it[Keys.useShizuku] = v }
     suspend fun setRootEnabled(v: Boolean) = context.dataStore.edit { it[Keys.root] = v }
     suspend fun setTrashEnabled(v: Boolean) = context.dataStore.edit { it[Keys.trash] = v }

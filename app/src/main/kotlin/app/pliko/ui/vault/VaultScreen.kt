@@ -1,5 +1,6 @@
 package app.pliko.ui.vault
 
+import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.plikoClickable
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -44,7 +45,7 @@ import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -159,7 +160,7 @@ private fun VaultSetup(onDone: () -> Unit) {
     val tooShort = pw.isNotEmpty() && pw.length < 4
     val mismatch = pw2.isNotEmpty() && pw != pw2
     VaultFrame(stringResource(R.string.private_safe)) {
-        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
             LockHeader(stringResource(R.string.vault_setup_intro))
             PasswordField(pw, { pw = it }, stringResource(R.string.vault_password), isError = tooShort, supporting = if (tooShort) stringResource(R.string.vault_password_short) else null, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
             PasswordField(pw2, { pw2 = it }, stringResource(R.string.vault_password_repeat), isError = mismatch, supporting = if (mismatch) stringResource(R.string.vault_password_mismatch) else null, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
@@ -214,7 +215,7 @@ private fun VaultUnlock() {
     LaunchedEffect(Unit) { if (bio) tryBiometric() }
 
     VaultFrame(title) {
-        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
             LockHeader(stringResource(R.string.vault_enter_password))
             Box(Modifier.padding(horizontal = 16.dp, vertical = 5.dp)) {
                 PasswordField(
@@ -347,10 +348,10 @@ private fun VaultContent() {
             }
         } else {
             TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.private_safe)) {
-                IconButton(onClick = { picker.launch("*/*") }) { Icon(Icons.Default.Add, stringResource(R.string.vault_add), tint = Pliko.colors.text) }
-                IconButton(onClick = { vault.lock(); openCacheDir(context).deleteRecursively() }) { Icon(Icons.Default.Lock, stringResource(R.string.vault_lock), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { picker.launch("*/*") }) { Icon(Icons.Default.Add, stringResource(R.string.vault_add), tint = Pliko.colors.text) }
+                PlikoIconButton(onClick = { vault.lock(); openCacheDir(context).deleteRecursively() }) { Icon(Icons.Default.Lock, stringResource(R.string.vault_lock), tint = Pliko.colors.text) }
                 Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.text) }
+                    PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.text) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                         val bioOn = vault.biometricKeyStored()
                         val canBio = BiometricManager.from(context).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
@@ -392,7 +393,7 @@ private fun VaultContent() {
                 HelpText(stringResource(R.string.vault_empty_help))
             }
         } else {
-            LazyColumn(Modifier.weight(1f)) {
+            LazyColumn(Modifier.weight(1f).focusFirstOnTv()) {
                 items(shown, key = { it.id }) { item ->
                     val isSel = item.id in selected
                     Row(

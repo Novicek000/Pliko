@@ -32,8 +32,11 @@ data class GithubRelease(
     val prerelease: Boolean = false,
     val assets: List<GithubAsset> = emptyList(),
 ) {
-    /** The APK for this build: Pliko-X.apk for phones, Pliko-TV-X.apk for the Android TV build. */
-    val apk: GithubAsset? get() = apkFor(app.pliko.BuildConfig.TV)
+    /**
+     * The APK to install: Pliko-X.apk. Since 2.6 one APK serves phones and TVs; releases still carry a copy
+     * named Pliko-TV-X.apk, which the separate TV app of 2.5.x (app.pliko.tv) looks for.
+     */
+    val apk: GithubAsset? get() = apkFor(false) ?: apkFor(true)
 
     fun apkFor(tv: Boolean): GithubAsset? = assets.firstOrNull {
         it.name.endsWith(".apk", ignoreCase = true) && isTvAsset(it.name) == tv

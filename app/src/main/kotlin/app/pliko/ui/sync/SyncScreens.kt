@@ -13,7 +13,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -109,7 +109,7 @@ fun SyncScreen() {
 
     SubScreen(
         stringResource(R.string.sync),
-        actions = { IconButton(onClick = { navigator.push(Screen.SyncEdit(null)) }) { Icon(Icons.Default.Add, stringResource(R.string.sync_add), tint = Pliko.colors.text) } },
+        actions = { PlikoIconButton(onClick = { navigator.push(Screen.SyncEdit(null)) }) { Icon(Icons.Default.Add, stringResource(R.string.sync_add), tint = Pliko.colors.text) } },
     ) {
         HelpText(stringResource(R.string.sync_help))
         if (jobs.isEmpty()) {
@@ -130,7 +130,7 @@ fun SyncScreen() {
                         trailing = {
                             if (running != null) CircularProgressIndicator(color = Pliko.colors.accent)
                             Box {
-                                IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
+                                PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
                                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.sync_now)) }, enabled = running == null, onClick = { menu = false; runSyncNow(context, job) })
                                     DropdownMenuItem(text = { Text(stringResource(if (job.enabled) R.string.sync_pause else R.string.sync_resume)) }, onClick = {

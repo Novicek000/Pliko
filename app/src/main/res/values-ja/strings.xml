@@ -704,4 +704,13 @@
     <string name="player_subtitles_embedded">内蔵</string>
     <string name="player_track_convert">変換で再生</string>
     <string name="player_subtitles_picture">画像字幕、変換中は不可</string>
+    <string name="tv_interface">テレビ用インターフェース（リモコン）</string>
+    <string name="tv_interface_auto_on">このデバイスはテレビなので自動でオン</string>
+    <string name="tv_interface_auto_off">オンにするとリモコンで Pliko を快適に操作できます（見やすいフォーカス、OK 長押し、メニューボタン）</string>
+    <string name="tv_interface_manual_on">手動でオン</string>
+    <string name="tv_interface_manual_off">このデバイスはテレビですが手動でオフ</string>
+    <string name="old_tv_app_title">以前の Pliko TV アプリ</string>
+    <string name="old_tv_app_text">バージョン 2.6 から、テレビの Pliko はスマートフォン版と同じ 1 つのアプリになりました。以前の Pliko TV アプリは不要になったので、アンインストールできます。</string>
+    <string name="old_tv_app_uninstall">アンインストール</string>
+    <string name="old_tv_app_later">後で</string>
 </resources>

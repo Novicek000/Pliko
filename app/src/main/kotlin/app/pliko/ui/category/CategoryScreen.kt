@@ -1,5 +1,6 @@
 package app.pliko.ui.category
 
+import app.pliko.ui.tv.focusFirstOnTv
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
@@ -92,7 +93,7 @@ fun CategoryScreen(screen: Screen.CategoryList) {
             grid -> LazyVerticalGrid(
                 GridCells.Adaptive(110.dp),
                 contentPadding = PaddingValues(4.dp),
-                modifier = Modifier.fillMaxSize().navigationBarsPadding(),
+                modifier = Modifier.fillMaxSize().navigationBarsPadding().focusFirstOnTv(),
             ) {
                 items(list, key = { it.path }) { e ->
                     Column(Modifier.padding(2.dp).aspectRatio(1f).clickable { FileIntents.openLocal(context, navigator, e) }.semantics { contentDescription = e.name }) {
@@ -100,7 +101,7 @@ fun CategoryScreen(screen: Screen.CategoryList) {
                     }
                 }
             }
-            else -> LazyColumn(Modifier.fillMaxSize().navigationBarsPadding()) {
+            else -> LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().focusFirstOnTv()) {
                 items(list, key = { it.path }) { e ->
                     Column(Modifier.fillMaxWidth().clickable { FileIntents.openLocal(context, navigator, e) }) {
                         Row(Modifier.padding(start = 24.dp, end = 16.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
