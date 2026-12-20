@@ -67,8 +67,10 @@ class V26Test {
         rule.waitUntil(5_000) { runBlocking { TestPrep.container.settings.flow.first() }.tvInterface == true }
         rule.waitUntil(5_000) { rule.onAllNodesWithText(s(R.string.tv_interface_manual_on)).fetchSemanticsNodes().isNotEmpty() }
         TestPrep.screenshot("v26-02-tv-switch-on")
-        // Off again = back to automatic (this is not a TV).
-        rule.onNodeWithTag("settings_tv", useUnmergedTree = true).performClick()
+        // Off again = back to automatic (this is not a TV). Turning the TV interface on put the focus on the
+        // first setting, which scrolled the screen up: scroll back to the row first.
+        Thread.sleep(800)
+        rule.onNodeWithTag("settings_tv", useUnmergedTree = true).performScrollTo().performClick()
         rule.waitUntil(5_000) { runBlocking { TestPrep.container.settings.flow.first() }.tvInterface == null }
         rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
     }
