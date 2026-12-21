@@ -74,6 +74,14 @@ class V234Test {
 
     @After
     fun reset() {
+        // If the system folder picker (or its "Allow" dialog) is still open after a failure, close it: left on
+        // top, it took every later test's taps and Back presses (V235, V255 failed after this one did).
+        val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        repeat(4) {
+            if (device.currentPackageName == context.packageName) return@repeat
+            device.pressBack()
+            device.waitForIdle(1_000)
+        }
         UsbDrives.debugHiddenUuids = emptySet()
         UsbDrives.debugPlugged = null
         UsbDrives.debugInitialUri = null
