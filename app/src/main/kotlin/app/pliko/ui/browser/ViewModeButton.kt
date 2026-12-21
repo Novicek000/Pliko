@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.components.PlikoMenu
 import app.pliko.ui.tv.remoteSlider
 import app.pliko.ui.tv.plikoClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -24,7 +25,6 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.ViewHeadline
 import androidx.compose.material.icons.filled.ViewModule
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -107,13 +107,11 @@ fun ViewModeButton(settings: Settings, store: AppSettings) {
             val next = settings.viewMode.next()
             Icon(next.icon(), stringResource(R.string.view_switch_to, next.label()), tint = colors.text)
         }
-        DropdownMenu(
+        PlikoMenu(
             expanded = panel,
             onDismissRequest = { panel = false },
-            shape = RoundedCornerShape(18.dp),
-            containerColor = colors.card,
             offset = DpOffset((-8).dp, 0.dp),
-            modifier = Modifier.padding(horizontal = 6.dp).testTag("view_panel"),
+            modifier = Modifier.testTag("view_panel"),
         ) {
             ViewPanel(settings, store)
         }

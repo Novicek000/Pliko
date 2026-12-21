@@ -1,5 +1,8 @@
 package app.pliko.ui.tags
 
+import app.pliko.ui.components.GlassScaffold
+import app.pliko.ui.theme.cardSurface
+import app.pliko.ui.components.PlikoMenu
 import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.plikoClickable
 import android.content.Context
@@ -24,7 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -84,8 +86,7 @@ fun TagCard(tag: Tag, onOpen: () -> Unit, onRename: () -> Unit, onDelete: () -> 
         Row(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
-                .background(Pliko.colors.card)
+                .cardSurface(18.dp)
                 .plikoClickable(onClick = onOpen, onLongClick = { menu = true })
                 .padding(horizontal = 20.dp, vertical = 22.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -99,7 +100,7 @@ fun TagCard(tag: Tag, onOpen: () -> Unit, onRename: () -> Unit, onDelete: () -> 
             Spacer(Modifier.width(8.dp))
             Chevron()
         }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+        PlikoMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(stringResource(if (tag.pinned) R.string.tag_unpin else R.string.tag_pin)) }, onClick = { menu = false; onPin() })
             DropdownMenuItem(text = { Text(stringResource(R.string.tag_rename)) }, onClick = { menu = false; onRename() })
             DropdownMenuItem(text = { Text(stringResource(R.string.tag_delete)) }, onClick = { menu = false; onDelete() })
@@ -126,12 +127,12 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
         entries = withContext(Dispatchers.IO) { files.mapNotNull { container.localSource.stat(it) } }
     }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, tag?.let { tagDisplayName(it) } ?: "")
+    GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, tag?.let { tagDisplayName(it) } ?: "") }) { insets ->
+        Column(Modifier.fillMaxSize()) {
         if (entries.isEmpty()) {
-            EmptyState(stringResource(R.string.tag_empty))
+            EmptyState(stringResource(R.string.tag_empty), Modifier.padding(insets))
         } else {
-            LazyColumn(Modifier.weight(1f).focusFirstOnTv()) {
+            LazyColumn(Modifier.weight(1f).focusFirstOnTv(), contentPadding = insets) {
                 items(entries, key = { it.path }) { e ->
                     Box {
                         Column(Modifier.fillMaxWidth().plikoClickable(
@@ -150,7 +151,7 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
                             }
                             HorizontalDivider(Modifier.padding(start = 96.dp, end = 24.dp), color = Pliko.colors.divider)
                         }
-                        DropdownMenu(expanded = menuFor == e, onDismissRequest = { menuFor = null }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                        PlikoMenu(expanded = menuFor == e, onDismissRequest = { menuFor = null }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.tag_remove_file)) }, onClick = {
                                 menuFor = null
                                 scope.launch { container.tags.removeFiles(screen.tagId, listOf(e.path)) }
@@ -166,6 +167,7 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
             }
         }
         Spacer(Modifier.height(8.dp).navigationBarsPadding())
+        }
     }
     if (renaming && tag != null) {
         NameDialog(

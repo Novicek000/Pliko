@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.theme.glassOr
 import app.pliko.ui.tv.plikoClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -224,7 +225,7 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
     val colors = Pliko.colors
     androidx.compose.ui.window.Dialog(onDismissRequest = {}, properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Column(
-            Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp)).background(colors.card)
+            Modifier.fillMaxWidth().glassOr(colors.card, 28.dp)
                 .padding(horizontal = 22.dp, vertical = 20.dp).testTag("operation_dialog"),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -380,7 +381,7 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
         Column(
             Modifier.padding(horizontal = 16.dp).widthIn(max = 520.dp).fillMaxWidth()
                 .shadow(10.dp, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp)).background(colors.card)
+                .glassOr(colors.card, 22.dp)
                 .offset { androidx.compose.ui.unit.IntOffset(swipe.value.roundToInt(), 0) }
                 .graphicsLayer { alpha = (1f - kotlin.math.abs(swipe.value) / (size.width.coerceAtLeast(1f) * 0.9f)).coerceIn(0f, 1f) }
                 .pointerInput(Unit) {
@@ -435,7 +436,7 @@ fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, canMove: Boolea
     val target = app.pliko.core.fs.PathUtils.name(drop.dir).ifEmpty { drop.dir }
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         Column(
-            Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp)).background(colors.card)
+            Modifier.fillMaxWidth().glassOr(colors.card, 28.dp)
                 .padding(horizontal = 22.dp, vertical = 20.dp).testTag("drop_choice"),
         ) {
             Text(stringResource(R.string.drop_title), color = colors.text, fontSize = 20.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)

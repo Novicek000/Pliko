@@ -1,5 +1,7 @@
 package app.pliko.ui.trash
 
+import app.pliko.ui.components.barBackground
+import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.plikoClickable
 import android.widget.Toast
@@ -101,7 +103,8 @@ fun TrashScreen() {
         confirm = { run({ container.trash.deleteForever(it) }, targets, R.string.trash_deleted) }
     }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+    GlassScaffold(
+        top = {
         if (selecting) {
             TopRow(Icons.Default.Close, { selected.clear() }, stringResource(R.string.selected_count, selected.size)) {
                 TextButton(onClick = { if (selected.size == items.size) selected.clear() else { selected.clear(); selected.addAll(items.map { it.id }) } }) {
@@ -124,10 +127,22 @@ fun TrashScreen() {
             }
         }
         HelpText(stringResource(R.string.trash_help, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)))
+        },
+        bottom = if (!selecting) null else ({
+            Row(
+                Modifier.fillMaxWidth().barBackground(Pliko.colors.card).navigationBarsPadding().padding(vertical = 6.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                BarAction(Icons.Default.Restore, stringResource(R.string.trash_restore), enabled = !busy) { restore(selection) }
+                BarAction(Icons.Default.DeleteForever, stringResource(R.string.delete_forever), enabled = !busy, tint = Red) { deleteForever(selection) }
+            }
+        }),
+        topEstimate = 130.dp,
+    ) { insets ->
         if (items.isEmpty()) {
-            EmptyState(stringResource(R.string.trash_none), Modifier.weight(1f))
+            EmptyState(stringResource(R.string.trash_none), Modifier.fillMaxSize().padding(insets))
         } else {
-            LazyColumn(Modifier.weight(1f).focusFirstOnTv()) {
+            LazyColumn(Modifier.fillMaxSize().focusFirstOnTv(), contentPadding = insets) {
                 items(items, key = { it.id }) { item ->
                     val isSel = item.id in selected
                     Row(
@@ -162,15 +177,6 @@ fun TrashScreen() {
                         }
                     }
                 }
-            }
-        }
-        if (selecting) {
-            Row(
-                Modifier.fillMaxWidth().background(Pliko.colors.card).navigationBarsPadding().padding(vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-            ) {
-                BarAction(Icons.Default.Restore, stringResource(R.string.trash_restore), enabled = !busy) { restore(selection) }
-                BarAction(Icons.Default.DeleteForever, stringResource(R.string.delete_forever), enabled = !busy, tint = Red) { deleteForever(selection) }
             }
         }
     }

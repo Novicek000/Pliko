@@ -27,6 +27,8 @@ data class PlikoColors(
     val onAccent: Color,
     val selection: Color,
     val isDark: Boolean,
+    /** [card] for places that must stay opaque; differs only while a glass effect makes cards see-through. */
+    val cardSolid: Color = card,
 )
 
 val LocalPlikoColors = staticCompositionLocalOf {
@@ -105,20 +107,26 @@ fun PlikoTheme(accent: Color, mode: ThemeMode, tvChoice: Boolean? = null, conten
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val colors = if (dark) darkPliko(accent) else lightPliko(accent)
+    val glass = GlassState.mode
+    val solid = if (dark) darkPliko(accent) else lightPliko(accent)
+    val colors = when {
+        glass == GlassMode.OFF -> solid
+        dark -> solid.copy(card = Color(0xFF3A3A40).copy(alpha = 0.50f), search = Color(0x4D8A8A94), selection = accent.copy(alpha = 0.22f), textSecondary = Color(0xFFA6A6AD))
+        else -> solid.copy(card = Color.White.copy(alpha = 0.60f), search = Color(0x26787880), textSecondary = Color(0xFF63636A))
+    }
     val scheme = if (dark) {
         darkColorScheme(
             primary = accent, onPrimary = colors.onAccent, background = colors.background,
-            surface = colors.card, onSurface = colors.text, onBackground = colors.text,
-            surfaceContainer = colors.card, surfaceContainerHigh = Color(0xFF2C2C2E),
+            surface = solid.card, onSurface = colors.text, onBackground = colors.text,
+            surfaceContainer = solid.card, surfaceContainerHigh = Color(0xFF2C2C2E),
             surfaceContainerHighest = Color(0xFF2C2C2E), secondaryContainer = colors.selection,
             onSurfaceVariant = colors.textSecondary, outline = colors.textSecondary,
         )
     } else {
         lightColorScheme(
             primary = accent, onPrimary = colors.onAccent, background = colors.background,
-            surface = colors.card, onSurface = colors.text, onBackground = colors.text,
-            surfaceContainer = colors.card, surfaceContainerHigh = Color.White,
+            surface = solid.card, onSurface = colors.text, onBackground = colors.text,
+            surfaceContainer = solid.card, surfaceContainerHigh = Color.White,
             surfaceContainerHighest = Color.White, secondaryContainer = colors.selection,
             onSurfaceVariant = colors.textSecondary, outline = colors.textSecondary,
         )
@@ -133,7 +141,7 @@ fun PlikoTheme(accent: Color, mode: ThemeMode, tvChoice: Boolean? = null, conten
         bodySmall = base.bodySmall.copy(fontSize = 13.sp),
     )
     val tv = app.pliko.ui.tv.Tv.isTv(androidx.compose.ui.platform.LocalContext.current, tvChoice)
-    CompositionLocalProvider(LocalPlikoColors provides colors, app.pliko.ui.tv.LocalTv provides tv) {
+    CompositionLocalProvider(LocalPlikoColors provides colors, LocalGlass provides glass, app.pliko.ui.tv.LocalTv provides tv) {
         MaterialTheme(colorScheme = scheme, typography = typography) {
             // Focus (remote, keyboard) must be easy to see: an accent ring on plain clickables and a stronger
             // focus layer on Material buttons. Touch never focuses these, so phones look the same.

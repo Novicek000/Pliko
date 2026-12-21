@@ -719,4 +719,8 @@
     <string name="old_tv_app_text">Seit 2.6 ist Pliko auf dem Fernseher eine App zusammen mit der Handyversion. Die alte Pliko-TV-App wird nicht mehr gebraucht und kann deinstalliert werden.</string>
     <string name="old_tv_app_uninstall">Deinstallieren</string>
     <string name="old_tv_app_later">Nicht jetzt</string>
+    <string name="glass_test_title">Glaseffekt (Test)</string>
+    <string name="glass_off">Aus</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

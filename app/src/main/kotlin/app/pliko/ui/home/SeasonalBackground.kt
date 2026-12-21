@@ -1,5 +1,7 @@
 package app.pliko.ui.home
 
+import app.pliko.ui.theme.GlassState
+import app.pliko.ui.theme.GlassMode
 import android.content.Context
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
@@ -55,6 +57,7 @@ object SeasonState {
         testMenuVisible = until > now
         val forced = p.getString("forced", null)?.let { runCatching { Season.valueOf(it) }.getOrNull() }
         forcedActive = testMenuVisible && forced != null
+        GlassState.load(p, testMenuVisible)
         season = if (testMenuVisible && forced != null) forced else Seasons.byDate(LocalDate.now())
         if (!testMenuVisible && (until != 0L || forced != null)) p.edit().remove("testUntil").remove("forced").apply()
     }
@@ -62,6 +65,12 @@ object SeasonState {
     /** Opens the test menu for a day. */
     fun unlockTestMenu(context: Context) {
         prefs(context).edit().putLong("testUntil", System.currentTimeMillis() + Seasons.TEST_MENU_MS).apply()
+        refresh(context)
+    }
+
+    /** Blur / liquid glass from the test menu (one at a time); ends with the menu. */
+    fun setGlass(context: Context, value: GlassMode) {
+        GlassState.save(prefs(context), value)
         refresh(context)
     }
 
@@ -78,7 +87,7 @@ private class Particle(var x: Float, var y: Float, val size: Float, val speed: F
 
 /** Falling snow / pumpkins / Easter eggs behind the home screen content. */
 @Composable
-fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
+fun SeasonalBackground(season: Season, modifier: Modifier = Modifier, onFrame: () -> Unit = {}) {
     if (season == Season.NONE) return
     val dark = Pliko.colors.isDark
     val count = when (season) {
@@ -107,6 +116,7 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier) {
                 val dt = if (last == 0L) 0f else ((now - last) / 1e9f).coerceAtMost(0.1f)
                 last = now
                 time += dt
+                onFrame()
                 for (p in particles) {
                     p.y += p.speed * dt
                     if (p.y > 1.08f) { p.y = -0.08f; p.x = Random.nextFloat() }

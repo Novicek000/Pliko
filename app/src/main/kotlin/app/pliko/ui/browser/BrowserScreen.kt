@@ -1,5 +1,11 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.components.GlassScaffold
+import app.pliko.ui.components.barBackground
+import app.pliko.ui.theme.GlassMode
+import app.pliko.ui.theme.LocalGlass
+import app.pliko.ui.theme.cardSurface
+import app.pliko.ui.components.PlikoMenu
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -49,7 +55,6 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -394,7 +399,17 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
     androidx.compose.runtime.CompositionLocalProvider(LocalFileDrag provides fileDrag, LocalDropHandler provides dropHandler) {
     dragHost {
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+        // With a glass effect on and one folder open, its list scrolls under the bars and the path row joins the top bar.
+        val glass = LocalGlass.current != GlassMode.OFF
+        val headerInBar = glass && !split && !active.isPicker
+        // Bars at the bottom: actions for the selection, or paste. A screen open inside the active pane shows its own.
+        val clip = controller.clipboard
+        val paneScreenShown = split && active.nav?.showing == true
+        val showBottom = !paneScreenShown && activeSource != null && (active.selectionMode || (clip != null && !readOnly))
+        GlassScaffold(
+        under = !split,
+        topEstimate = if (headerInBar) 146.dp else 64.dp,
+        top = {
         // ---------- Top bar ----------
         if (searchOpen && !active.isPicker) {
             SearchBar(
@@ -444,7 +459,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 }
                 Box {
                     PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                    PlikoMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         val clipboard = controller.clipboard
                         if (clipboard != null && !active.isPicker && !readOnly && !(split && active.nav?.showing == true)) {
                             // Files copied in another window (or the other pane) can be pasted here.
@@ -486,129 +501,21 @@ fun BrowserScreen(screen: Screen.Browser) {
             }
         }
 
-        // ---------- Panes ----------
-        // Side by side when the screen is wider than tall (landscape, tablets), stacked otherwise;
-        // rotating the device switches between the two.
-        val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-        val sideBySide = configuration.screenWidthDp > configuration.screenHeightDp
-        val paneBody: @Composable (Int, PaneState, Modifier) -> Unit = { index, pane, mod ->
-            Column(
-                mod.graphicsLayer {
-                    // The pane about to close fades and shrinks a little as the bar nears its edge.
-                    if (split) {
-                        val closing = if (index == 1) ((splitFraction - 0.72f) / 0.18f) else ((0.28f - splitFraction) / 0.18f)
-                        val p = closing.coerceIn(0f, 1f)
-                        alpha = 1f - 0.55f * p
-                        val sc = 1f - 0.05f * p
-                        scaleX = sc; scaleY = sc
-                    }
-                }.paneDropTarget(index, pane, nestedInPane)
-                    // Remote: moving focus into a pane makes it the active one too.
-                    .onFocusChanged { if (it.hasFocus) activate(index) }
-                    .pointerInput(index) {
-                    // Any touch inside a pane makes it the active one (back, menu and actions follow it).
-                    awaitEachGesture {
-                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-                        activate(index)
-                    }
-                },
-            ) {
-            val inPane = if (split) paneNav(pane) else null
-            if (inPane != null && inPane.showing) {
-                // A screen opened from this pane (Sieć, Chmura, Ustawienia, Kosz...) shows inside it.
-                val depth = inPane.stack.lastIndex
-                val shown = inPane.stack.last()
-                androidx.compose.runtime.CompositionLocalProvider(
-                    app.pliko.ui.LocalNavigator provides inPane,
-                    app.pliko.ui.LocalScreenDepth provides depth,
-                ) {
-                    Box(
-                        Modifier.weight(1f).fillMaxWidth()
-                            .consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.systemBars)
-                            .testTag("pane_screen"),
-                    ) {
-                        androidx.compose.runtime.key(depth, shown) { app.pliko.ScreenContent(shown) }
-                    }
-                }
-            } else if (pane.isPicker) {
-                // The second window shows Pliko's home screen; storage places open inside this pane.
-                androidx.compose.runtime.CompositionLocalProvider(app.pliko.ui.LocalNavigator provides (inPane ?: navigator)) {
-                    Box(Modifier.testTag("pane_home")) {
-                        app.pliko.ui.home.FilesTab(
-                            picker = { activeIndex = index; pickLocation(pane, it) },
-                            // A tap on an empty spot activates the pane. Not a clickable: the remote must not focus the whole pane.
-                            modifier = Modifier.pointerInput(index) { detectTapGestures { activeIndex = index } },
-                        )
-                    }
-                }
-            } else {
-                PaneHeader(
-                    pane = pane,
-                    active = index == activeIndex,
-                    showActiveMarker = split,
-                    onSortChange = { scope.launch { container.settings.setSort(it) } },
-                    onActivate = { activeIndex = index },
-                    onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
-                )
-                val src = pane.source
-                if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
-                    ShizukuHint { navFor(pane).push(Screen.Settings) }
-                }
-                PaneContent(
-                    pane = pane,
-                    mode = settings.viewMode,
-                    sizeStep = settings.viewSize(),
-                    onOpen = { open(it, pane) },
-                    onActivate = {
-                        if (activeIndex != index) {
-                            panes[activeIndex].clearSelection()
-                            activeIndex = index
-                        }
-                    },
-                    backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }) },
-                    modifier = Modifier.weight(1f),
-                    focusOnOpen = index == activeIndex,
-                )
-            }
-
-            }
-        }
-        val divider: @Composable () -> Unit = {
-            SplitDivider(
-                vertical = sideBySide,
-                nearEdge = splitFraction > 0.88f || splitFraction < 0.12f,
-                onDrag = { delta ->
-                    if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.04f, 0.96f)
-                },
-                onDragEnd = { finishSplitDrag() },
+        if (headerInBar) {
+            PaneHeader(
+                pane = active,
+                active = true,
+                showActiveMarker = false,
+                onSortChange = { scope.launch { container.settings.setSort(it) } },
+                onActivate = { activeIndex = 0 },
             )
-        }
-        fun weightOf(index: Int) = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
-        val measure = Modifier.onGloballyPositioned { c ->
-            // Along the split axis: start and length of the pane area.
-            panesTop = if (sideBySide) c.positionInWindow().x else c.positionInWindow().y
-            panesHeight = if (sideBySide) c.size.width.toFloat() else c.size.height.toFloat()
-        }
-        if (sideBySide) {
-            Row(Modifier.weight(1f).then(measure)) {
-                panes.forEachIndexed { index, pane ->
-                    if (index > 0) divider()
-                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxHeight())
-                }
-            }
-        } else {
-            Column(Modifier.weight(1f).then(measure)) {
-                panes.forEachIndexed { index, pane ->
-                    if (index > 0) divider()
-                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxWidth())
-                }
+            if (activeSource != null && activeSource.id == "local" && container.localSource.needsShizuku(active.path)) {
+                ShizukuHint { navigator.push(Screen.Settings) }
             }
         }
-
+        },
+        bottom = if (glass && !showBottom) null else ({
         // ---------- Bottom bars ----------
-        val clip = controller.clipboard
-        // A screen open inside the active pane (an archive...) shows its own bars there.
-        val paneScreenShown = split && active.nav?.showing == true
         when {
             paneScreenShown -> Spacer(Modifier.navigationBarsPadding())
             active.selectionMode && activeSource != null -> {
@@ -643,7 +550,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     }
                     Box(Modifier.weight(1f)) {
                         BottomAction(Icons.Default.MoreVert, stringResource(R.string.act_more), Modifier.fillMaxWidth(), enabled = selected.isNotEmpty()) { more = true }
-                        DropdownMenu(expanded = more, onDismissRequest = { more = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                        PlikoMenu(expanded = more, onDismissRequest = { more = false }) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.act_copy)) }, onClick = {
                                 more = false
                                 controller.clipboard = Clipboard(activeSource, selected, move = false)
@@ -725,7 +632,7 @@ fun BrowserScreen(screen: Screen.Browser) {
             }
             clip != null && activeSource != null && !readOnly -> {
                 Row(
-                    Modifier.fillMaxWidth().background(Pliko.colors.card).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+                    Modifier.fillMaxWidth().barBackground(Pliko.colors.card).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -751,7 +658,129 @@ fun BrowserScreen(screen: Screen.Browser) {
             }
             else -> Spacer(Modifier.navigationBarsPadding())
         }
-    }
+        }),
+        ) { insets ->
+        // ---------- Panes ----------
+        // Side by side when the screen is wider than tall (landscape, tablets), stacked otherwise;
+        // rotating the device switches between the two.
+        val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+        val sideBySide = configuration.screenWidthDp > configuration.screenHeightDp
+        val paneBody: @Composable (Int, PaneState, Modifier) -> Unit = { index, pane, mod ->
+            Column(
+                mod.graphicsLayer {
+                    // The pane about to close fades and shrinks a little as the bar nears its edge.
+                    if (split) {
+                        val closing = if (index == 1) ((splitFraction - 0.72f) / 0.18f) else ((0.28f - splitFraction) / 0.18f)
+                        val p = closing.coerceIn(0f, 1f)
+                        alpha = 1f - 0.55f * p
+                        val sc = 1f - 0.05f * p
+                        scaleX = sc; scaleY = sc
+                    }
+                }.paneDropTarget(index, pane, nestedInPane)
+                    // Remote: moving focus into a pane makes it the active one too.
+                    .onFocusChanged { if (it.hasFocus) activate(index) }
+                    .pointerInput(index) {
+                    // Any touch inside a pane makes it the active one (back, menu and actions follow it).
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        activate(index)
+                    }
+                },
+            ) {
+            val inPane = if (split) paneNav(pane) else null
+            if (inPane != null && inPane.showing) {
+                // A screen opened from this pane (Sieć, Chmura, Ustawienia, Kosz...) shows inside it.
+                val depth = inPane.stack.lastIndex
+                val shown = inPane.stack.last()
+                androidx.compose.runtime.CompositionLocalProvider(
+                    app.pliko.ui.LocalNavigator provides inPane,
+                    app.pliko.ui.LocalScreenDepth provides depth,
+                ) {
+                    Box(
+                        Modifier.weight(1f).fillMaxWidth()
+                            .consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.systemBars)
+                            .testTag("pane_screen"),
+                    ) {
+                        androidx.compose.runtime.key(depth, shown) { app.pliko.ScreenContent(shown) }
+                    }
+                }
+            } else if (pane.isPicker) {
+                // The second window shows Pliko's home screen; storage places open inside this pane.
+                androidx.compose.runtime.CompositionLocalProvider(app.pliko.ui.LocalNavigator provides (inPane ?: navigator)) {
+                    Box(Modifier.testTag("pane_home")) {
+                        app.pliko.ui.home.FilesTab(
+                            picker = { activeIndex = index; pickLocation(pane, it) },
+                            // A tap on an empty spot activates the pane. Not a clickable: the remote must not focus the whole pane.
+                            modifier = Modifier.pointerInput(index) { detectTapGestures { activeIndex = index } },
+                        )
+                    }
+                }
+            } else {
+                if (!headerInBar) PaneHeader(
+                    pane = pane,
+                    active = index == activeIndex,
+                    showActiveMarker = split,
+                    onSortChange = { scope.launch { container.settings.setSort(it) } },
+                    onActivate = { activeIndex = index },
+                    onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
+                )
+                val src = pane.source
+                if (!headerInBar && src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
+                    ShizukuHint { navFor(pane).push(Screen.Settings) }
+                }
+                PaneContent(
+                    pane = pane,
+                    mode = settings.viewMode,
+                    sizeStep = settings.viewSize(),
+                    onOpen = { open(it, pane) },
+                    onActivate = {
+                        if (activeIndex != index) {
+                            panes[activeIndex].clearSelection()
+                            activeIndex = index
+                        }
+                    },
+                    backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }) },
+                    modifier = Modifier.weight(1f),
+                    focusOnOpen = index == activeIndex,
+                    insets = insets,
+                )
+            }
+
+            }
+        }
+        val divider: @Composable () -> Unit = {
+            SplitDivider(
+                vertical = sideBySide,
+                nearEdge = splitFraction > 0.88f || splitFraction < 0.12f,
+                onDrag = { delta ->
+                    if (panesHeight > 0f) splitFraction = (splitFraction + delta / panesHeight).coerceIn(0.04f, 0.96f)
+                },
+                onDragEnd = { finishSplitDrag() },
+            )
+        }
+        fun weightOf(index: Int) = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
+        val measure = Modifier.onGloballyPositioned { c ->
+            // Along the split axis: start and length of the pane area.
+            panesTop = if (sideBySide) c.positionInWindow().x else c.positionInWindow().y
+            panesHeight = if (sideBySide) c.size.width.toFloat() else c.size.height.toFloat()
+        }
+        if (sideBySide) {
+            Row(Modifier.fillMaxSize().then(measure)) {
+                panes.forEachIndexed { index, pane ->
+                    if (index > 0) divider()
+                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxHeight())
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxSize().then(measure)) {
+                panes.forEachIndexed { index, pane ->
+                    if (index > 0) divider()
+                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxWidth())
+                }
+            }
+        }
+
+        }
     }
     }
 
@@ -914,8 +943,7 @@ private fun ShizukuHint(onClick: () -> Unit) {
         Modifier
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(Pliko.colors.card)
+            .cardSurface(14.dp)
             .clickable(onClick = onClick)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -978,7 +1006,7 @@ private fun SearchBar(onQuery: (String) -> Unit, onClose: () -> Unit) {
 @Composable
 private fun BottomActions(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
     Row(
-        Modifier.fillMaxWidth().background(Pliko.colors.background).navigationBarsPadding().padding(vertical = 6.dp),
+        Modifier.fillMaxWidth().barBackground(Pliko.colors.background).navigationBarsPadding().padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )

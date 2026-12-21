@@ -713,4 +713,8 @@
     <string name="old_tv_app_text">2.6부터 TV의 Pliko는 휴대폰 버전과 하나의 앱입니다. 이전 Pliko TV 앱은 더 이상 필요 없으니 제거해도 됩니다.</string>
     <string name="old_tv_app_uninstall">제거</string>
     <string name="old_tv_app_later">나중에</string>
+    <string name="glass_test_title">유리 효과 (테스트)</string>
+    <string name="glass_off">끔</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

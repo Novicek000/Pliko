@@ -716,3 +716,7 @@ old_tv_app_title|Stara aplikacja Pliko TV
 old_tv_app_text|Od wersji 2.6 Pliko na telewizorze to jedna aplikacja razem z wersją na telefon. Starej aplikacji Pliko TV już nie potrzebujesz i możesz ją odinstalować.
 old_tv_app_uninstall|Odinstaluj
 old_tv_app_later|Nie teraz
+glass_test_title|Efekt szkła (test)
+glass_off|Wyłączony
+glass_blur|Blur
+glass_liquid|Liquid Glass

@@ -1,5 +1,6 @@
 package app.pliko.ui.components
 
+import app.pliko.ui.theme.cardSurface
 import app.pliko.ui.tv.plikoClickable
 import app.pliko.ui.tv.focusRing
 import androidx.compose.foundation.Canvas
@@ -90,8 +91,7 @@ fun CardGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
         modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(Pliko.colors.card),
+            .cardSurface(18.dp),
         content = content,
     )
 }

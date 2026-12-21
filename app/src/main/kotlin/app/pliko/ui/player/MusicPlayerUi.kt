@@ -1,5 +1,6 @@
 package app.pliko.ui.player
 
+import app.pliko.ui.theme.glassOr
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.focus.FocusRequester
@@ -153,7 +154,7 @@ private fun MusicCard(player: Player, ui: PlaybackUi) {
         Modifier.windowInsetsPadding(WindowInsets.navigationBars)
             .padding(horizontal = 12.dp, vertical = 12.dp).widthIn(max = 560.dp).fillMaxWidth()
             .shadow(16.dp, RoundedCornerShape(28.dp))
-            .clip(RoundedCornerShape(28.dp)).background(colors.card)
+            .glassOr(colors.card, 28.dp)
             .pointerInput(Unit) { detectTapGestures { } }
             // Remote: the focus stays inside the card while it is open (Back sends it to the background).
             .focusProperties { exit = { FocusRequester.Cancel } }
@@ -190,7 +191,7 @@ private fun MusicCard(player: Player, ui: PlaybackUi) {
             Text(if (ui.duration > 0) formatTime(ui.duration) else "–:––", color = colors.textSecondary, fontSize = 13.sp, style = tnum)
         }
         SeekBar(
-            ui.position, ui.duration, ui.buffered, colors.accent, colors.search, colors.card,
+            ui.position, ui.duration, ui.buffered, colors.accent, colors.search, colors.cardSolid,
             onSeek = { player.seekTo(it) }, onDragging = { dragging = it },
             modifier = Modifier.padding(end = 10.dp),
         )
@@ -224,7 +225,7 @@ private fun MusicBar(player: Player, ui: PlaybackUi) {
     Column(
         Modifier.padding(horizontal = 16.dp).widthIn(max = 520.dp).fillMaxWidth()
             .shadow(10.dp, RoundedCornerShape(22.dp))
-            .clip(RoundedCornerShape(22.dp)).background(colors.card)
+            .glassOr(colors.card, 22.dp)
             .clickable { MusicPlayer.bringToFront() }
             .padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 8.dp)
             .testTag("music_bar"),

@@ -713,4 +713,8 @@
     <string name="old_tv_app_text">バージョン 2.6 から、テレビの Pliko はスマートフォン版と同じ 1 つのアプリになりました。以前の Pliko TV アプリは不要になったので、アンインストールできます。</string>
     <string name="old_tv_app_uninstall">アンインストール</string>
     <string name="old_tv_app_later">後で</string>
+    <string name="glass_test_title">ガラス効果（テスト）</string>
+    <string name="glass_off">オフ</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

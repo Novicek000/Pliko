@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.components.PlikoMenu
 import app.pliko.ui.tv.plikoClickable
 import app.pliko.ui.tv.focusFirstOnTv
 import androidx.compose.ui.focus.focusRequester
@@ -52,7 +53,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -172,7 +172,7 @@ private fun SortSelector(sort: SortOrder, onChange: (SortOrder) -> Unit) {
             Text(label, color = Pliko.colors.text, style = MaterialTheme.typography.bodyMedium)
             Icon(if (open) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown, null, tint = Pliko.colors.textSecondary)
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+        PlikoMenu(expanded = open, onDismissRequest = { open = false }) {
             listOf(SortField.DATE, SortField.SIZE, SortField.NAME, SortField.TYPE).forEach { field ->
                 val selected = field == sort.field
                 DropdownMenuItem(
@@ -216,7 +216,11 @@ fun PaneContent(
     backgroundMenu: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
     /** TV: the remote's focus goes to the first item when a folder opens (only in the active pane). */
     focusOnOpen: Boolean = true,
+    /** Room taken by glass bars the list scrolls under. */
+    insets: PaddingValues = PaddingValues(),
 ) {
+    val above = insets.calculateTopPadding()
+    val below = insets.calculateBottomPadding()
     val items = if (pane.searchQuery != null) pane.searchResults else pane.entries
     // Where the finger held an empty spot: the menu opens there.
     var menuAt by remember(pane) { mutableStateOf<androidx.compose.ui.geometry.Offset?>(null) }
@@ -290,7 +294,8 @@ fun PaneContent(
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(cell),
                     state = state,
-                    contentPadding = if (gallery) PaddingValues(horizontal = 10.dp, vertical = 6.dp) else PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    contentPadding = if (gallery) PaddingValues(start = 10.dp, end = 10.dp, top = 6.dp + above, bottom = 6.dp + below)
+                        else PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp + above, bottom = 8.dp + below),
                     modifier = Modifier.fillMaxSize().focusFirstOnTv(
                         pane.path, focusOnOpen, ready = { !pane.loading && pane.entries.isNotEmpty() },
                         preferred = { focusCameFrom(cameFrom, pane.entries, cameFromFocus) { state.firstVisibleItemIndex until state.firstVisibleItemIndex + state.layoutInfo.visibleItemsInfo.size to state::scrollToItem } },
@@ -321,7 +326,7 @@ fun PaneContent(
                         pane.path, focusOnOpen, ready = { !pane.loading && pane.entries.isNotEmpty() },
                         preferred = { focusCameFrom(cameFrom, pane.entries, cameFromFocus) { state.firstVisibleItemIndex until state.firstVisibleItemIndex + state.layoutInfo.visibleItemsInfo.size to state::scrollToItem } },
                     ).testTag("files_list"),
-                    contentPadding = PaddingValues(bottom = 16.dp),
+                    contentPadding = PaddingValues(top = above, bottom = 16.dp + below),
                 ) {
                     items(items, key = { it.path }) { e ->
                         val sel = pane.selection.containsKey(e.path)
@@ -338,12 +343,10 @@ fun PaneContent(
         if (backgroundMenu != null && at != null) {
             // A tiny anchor under the finger, so the menu opens where the spot was held.
             Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(at.x.toInt(), at.y.toInt()) }.size(1.dp)) {
-                DropdownMenu(
+                PlikoMenu(
                     expanded = true,
                     onDismissRequest = { menuAt = null },
-                    shape = RoundedCornerShape(18.dp),
-                    containerColor = Pliko.colors.card,
-                    modifier = Modifier.padding(horizontal = 6.dp).testTag("pane_menu"),
+                    modifier = Modifier.testTag("pane_menu"),
                 ) { backgroundMenu { menuAt = null } }
             }
         }

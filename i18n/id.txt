@@ -698,3 +698,7 @@ old_tv_app_title|Aplikasi lama Pliko TV
 old_tv_app_text|Sejak 2.6, Pliko di TV adalah satu aplikasi bersama versi ponsel. Aplikasi lama Pliko TV tidak diperlukan lagi dan bisa dicopot.
 old_tv_app_uninstall|Copot
 old_tv_app_later|Nanti saja
+glass_test_title|Efek kaca (uji)
+glass_off|Mati
+glass_blur|Blur
+glass_liquid|Liquid Glass

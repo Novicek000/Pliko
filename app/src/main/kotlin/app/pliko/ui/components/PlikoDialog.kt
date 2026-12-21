@@ -1,5 +1,6 @@
 package app.pliko.ui.components
 
+import app.pliko.ui.theme.glassOr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -62,7 +63,7 @@ fun PlikoDialog(
     val colors = Pliko.colors
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
         Column(
-            modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(colors.card)
+            modifier.fillMaxWidth().glassOr(colors.card, 28.dp)
                 .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp),
         ) {
             CompositionLocalProvider(LocalContentColor provides colors.text, LocalFieldContainer provides colors.search) {

@@ -1,5 +1,18 @@
 package app.pliko.ui.home
 
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.onSizeChanged
+import app.pliko.ui.components.GlassBottomBar
+import app.pliko.ui.theme.backdropSource
+import app.pliko.ui.theme.rememberBackdrop
+import app.pliko.ui.theme.LocalCardBackdrop
+import app.pliko.ui.theme.LocalGlass
+import app.pliko.ui.theme.GlassMode
+import app.pliko.ui.theme.screenBackground
+import app.pliko.ui.components.PlikoMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +30,6 @@ import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import app.pliko.ui.components.PlikoIconButton
@@ -58,20 +70,26 @@ fun HomeScreen() {
             val settings by (context.applicationContext as app.pliko.PlikoApplication).container.settings.flow
                 .collectAsState(initial = app.pliko.data.Settings())
             // The switch in Settings turns them off; a season picked in the test menu still shows.
-            if (settings.seasonalThemes || SeasonState.forcedActive) SeasonalBackground(SeasonState.season)
-            when (tab) {
-                0 -> FilesTab()
-                1 -> RecentTab()
-                else -> TagsTab()
+            val season = if (settings.seasonalThemes || SeasonState.forcedActive) SeasonState.season else app.pliko.core.season.Season.NONE
+            // Glass cards blur what falls behind them.
+            val behind = if (season == app.pliko.core.season.Season.NONE) null else rememberBackdrop()
+            if (behind == null) SeasonalBackground(season)
+            else Box(Modifier.fillMaxSize().backdropSource(behind).screenBackground()) { SeasonalBackground(season, onFrame = { behind.invalidate() }) }
+            androidx.compose.runtime.CompositionLocalProvider(LocalCardBackdrop provides behind) {
+                when (tab) {
+                    0 -> FilesTab()
+                    1 -> RecentTab()
+                    else -> TagsTab()
+                }
             }
         }
     }
     if (app.pliko.ui.components.Adaptive.landscape() || app.pliko.ui.components.Adaptive.wide()) {
         // Landscape and tablets: tabs in a side rail, content centred at a readable width.
-        androidx.compose.foundation.layout.Row(Modifier.fillMaxSize().background(Pliko.colors.background)) {
+        androidx.compose.foundation.layout.Row(Modifier.fillMaxSize().screenBackground()) {
             androidx.compose.material3.NavigationRail(
-                containerColor = Pliko.colors.background,
-                modifier = Modifier.statusBarsPadding().testTag("home_rail"),
+                containerColor = if (LocalGlass.current == GlassMode.OFF) Pliko.colors.background else Color.Transparent,
+                modifier = Modifier.statusBarsPadding().navigationBarsPadding().testTag("home_rail"),
             ) {
                 Spacer(Modifier.weight(1f))
                 RailItem(tab == 0, Icons.Filled.Folder, Icons.Outlined.Folder, stringResource(R.string.tab_files)) { navigator.homeTab = 0 }
@@ -85,12 +103,105 @@ fun HomeScreen() {
         }
         return
     }
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background)) {
+    val glass = LocalGlass.current
+    if (glass != GlassMode.OFF) {
+        GlassHome(glass, tab, { navigator.homeTab = it }, tabs)
+        return
+    }
+    Column(Modifier.fillMaxSize().screenBackground()) {
         Box(Modifier.weight(1f).statusBarsPadding()) { tabs() }
         NavigationBar(containerColor = Pliko.colors.background, tonalElevation = 0.dp) {
             TabItem(tab == 0, Icons.Filled.Folder, Icons.Outlined.Folder, stringResource(R.string.tab_files)) { navigator.homeTab = 0 }
             TabItem(tab == 1, Icons.Filled.Schedule, Icons.Outlined.Schedule, stringResource(R.string.tab_recent)) { navigator.homeTab = 1 }
             TabItem(tab == 2, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, stringResource(R.string.tab_tags)) { navigator.homeTab = 2 }
+        }
+    }
+}
+
+/** Room the glass bottom bar takes over the tabs' content. */
+val LocalHomeBarInset = androidx.compose.runtime.compositionLocalOf { 0.dp }
+
+private data class HomeTab(val selectedIcon: ImageVector, val icon: ImageVector, val label: Int)
+
+private val homeTabs = listOf(
+    HomeTab(Icons.Filled.Folder, Icons.Outlined.Folder, R.string.tab_files),
+    HomeTab(Icons.Filled.Schedule, Icons.Outlined.Schedule, R.string.tab_recent),
+    HomeTab(Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, R.string.tab_tags),
+)
+
+/** The home screen with a glass bottom bar the content scrolls under. */
+@Composable
+private fun GlassHome(mode: GlassMode, tab: Int, onTab: (Int) -> Unit, tabs: @Composable () -> Unit) {
+    val backdrop = rememberBackdrop()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var barHeight by remember { mutableStateOf(80.dp) }
+    val tv = app.pliko.ui.tv.LocalTv.current
+    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().backdropSource(backdrop).screenBackground()) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalHomeBarInset provides if (tv) 0.dp else barHeight) {
+                // A remote must not focus items hidden under the bar, so on a TV the content ends above it.
+                Box(Modifier.statusBarsPadding().padding(bottom = if (tv) barHeight else 0.dp)) { tabs() }
+            }
+        }
+        GlassBottomBar(
+            backdrop,
+            Modifier.align(Alignment.BottomCenter).onSizeChanged { barHeight = with(density) { it.height.toDp() } },
+        ) {
+            if (mode == GlassMode.LIQUID) LiquidTabs(tab, onTab)
+            else NavigationBar(containerColor = Color.Transparent, tonalElevation = 0.dp) {
+                homeTabs.forEachIndexed { i, t -> TabItem(tab == i, t.selectedIcon, t.icon, stringResource(t.label)) { onTab(i) } }
+            }
+        }
+    }
+}
+
+/** Tabs of the liquid glass capsule: the highlight flows to the chosen tab like a drop, stretching on the way. */
+@Composable
+private fun LiquidTabs(tab: Int, onTab: (Int) -> Unit) {
+    val colors = Pliko.colors
+    // The leading edge of the drop moves faster than the trailing one.
+    val motion = app.pliko.ui.theme.LocalMotion.current
+    var previous by remember { androidx.compose.runtime.mutableIntStateOf(tab) }
+    val forward = tab >= previous
+    androidx.compose.runtime.LaunchedEffect(tab) { previous = tab }
+    fun edge(fast: Boolean): androidx.compose.animation.core.AnimationSpec<Float> =
+        if (!motion.enabled) androidx.compose.animation.core.snap()
+        else androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = (if (fast) 700f else 260f) * motion.speed)
+    val start by androidx.compose.animation.core.animateFloatAsState(tab.toFloat(), edge(!forward), label = "drop_start")
+    val end by androidx.compose.animation.core.animateFloatAsState(tab + 1f, edge(forward), label = "drop_end")
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    Row(
+        Modifier.fillMaxWidth().height(64.dp).drawBehind {
+            val cell = size.width / homeTabs.size
+            val gap = 5.dp.toPx()
+            val left = if (rtl) size.width - end * cell else start * cell
+            val area = androidx.compose.ui.geometry.Size(((end - start) * cell - 2 * gap).coerceAtLeast(1f), size.height - 2 * gap)
+            val at = androidx.compose.ui.geometry.Offset(left + gap, gap)
+            val round = androidx.compose.ui.geometry.CornerRadius(area.height / 2f)
+            drawRoundRect(colors.accent.copy(alpha = if (colors.isDark) 0.30f else 0.18f), at, area, round)
+            drawRoundRect(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(Color.White.copy(alpha = if (colors.isDark) 0.35f else 0.9f), Color.White.copy(alpha = 0.1f)), at.y, at.y + area.height,
+                ),
+                at, area, round, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()),
+            )
+        },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        homeTabs.forEachIndexed { i, t ->
+            val selected = i == tab
+            Column(
+                Modifier.weight(1f).fillMaxHeight().clip(androidx.compose.foundation.shape.CircleShape)
+                    .selectable(selected, role = androidx.compose.ui.semantics.Role.Tab) { onTab(i) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+            ) {
+                Icon(if (selected) t.selectedIcon else t.icon, null, tint = if (selected) colors.accent else colors.text)
+                Text(
+                    stringResource(t.label), color = if (selected) colors.accent else colors.text, maxLines = 1,
+                    style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+                )
+            }
         }
     }
 }
@@ -145,7 +256,7 @@ fun HomeTopActions(extra: List<Pair<String, () -> Unit>> = emptyList()) {
         Box(Modifier.weight(1f))
         Box {
             PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+            PlikoMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 extra.forEach { (label, action) ->
                     DropdownMenuItem(text = { Text(label) }, onClick = { menu = false; action() })
                 }

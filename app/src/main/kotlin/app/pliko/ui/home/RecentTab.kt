@@ -1,5 +1,6 @@
 package app.pliko.ui.home
 
+import app.pliko.ui.theme.cardSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -126,7 +127,7 @@ fun RecentTab() {
                 }
             }
         }
-        item { Spacer(Modifier.height(24.dp)) }
+        item { Spacer(Modifier.height(24.dp + LocalHomeBarInset.current)) }
     }
 }
 
@@ -138,8 +139,7 @@ private fun RecentCard(g: RecentGroup, onFolder: () -> Unit, onFile: (RecentFile
         Modifier
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(Pliko.colors.card)
+            .cardSurface(18.dp)
             .padding(vertical = 14.dp),
     ) {
         Row(Modifier.fillMaxWidth().clickable(onClick = onFolder).padding(horizontal = 20.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

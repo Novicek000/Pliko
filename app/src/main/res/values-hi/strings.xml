@@ -719,4 +719,8 @@
     <string name="old_tv_app_text">2.6 से TV पर Pliko फ़ोन वाले वर्शन के साथ एक ही ऐप है। पुराने Pliko TV ऐप की अब ज़रूरत नहीं है, आप उसे अनइंस्टॉल कर सकते हैं।</string>
     <string name="old_tv_app_uninstall">अनइंस्टॉल करें</string>
     <string name="old_tv_app_later">अभी नहीं</string>
+    <string name="glass_test_title">ग्लास प्रभाव (परीक्षण)</string>
+    <string name="glass_off">बंद</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

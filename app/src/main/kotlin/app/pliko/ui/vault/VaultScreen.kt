@@ -1,5 +1,9 @@
 package app.pliko.ui.vault
 
+import androidx.compose.foundation.layout.PaddingValues
+import app.pliko.ui.components.barBackground
+import app.pliko.ui.components.GlassScaffold
+import app.pliko.ui.components.PlikoMenu
 import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.plikoClickable
 import android.net.Uri
@@ -42,7 +46,6 @@ import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import app.pliko.ui.components.PlikoIconButton
@@ -131,12 +134,9 @@ fun VaultScreen() {
 }
 
 @Composable
-private fun VaultFrame(title: String, actions: @Composable () -> Unit = {}, content: @Composable () -> Unit) {
+private fun VaultFrame(title: String, actions: @Composable () -> Unit = {}, content: @Composable (PaddingValues) -> Unit) {
     val navigator = LocalNavigator.current
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions = actions)
-        content()
-    }
+    GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions = actions) }) { insets -> content(insets) }
 }
 
 @Composable
@@ -159,8 +159,8 @@ private fun VaultSetup(onDone: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     val tooShort = pw.isNotEmpty() && pw.length < 4
     val mismatch = pw2.isNotEmpty() && pw != pw2
-    VaultFrame(stringResource(R.string.private_safe)) {
-        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
+    VaultFrame(stringResource(R.string.private_safe)) { insets ->
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
             LockHeader(stringResource(R.string.vault_setup_intro))
             PasswordField(pw, { pw = it }, stringResource(R.string.vault_password), isError = tooShort, supporting = if (tooShort) stringResource(R.string.vault_password_short) else null, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
             PasswordField(pw2, { pw2 = it }, stringResource(R.string.vault_password_repeat), isError = mismatch, supporting = if (mismatch) stringResource(R.string.vault_password_mismatch) else null, modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp), container = Pliko.colors.card)
@@ -214,8 +214,8 @@ private fun VaultUnlock() {
     }
     LaunchedEffect(Unit) { if (bio) tryBiometric() }
 
-    VaultFrame(title) {
-        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
+    VaultFrame(title) { insets ->
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
             LockHeader(stringResource(R.string.vault_enter_password))
             Box(Modifier.padding(horizontal = 16.dp, vertical = 5.dp)) {
                 PasswordField(
@@ -339,7 +339,8 @@ private fun VaultContent() {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+    GlassScaffold(
+        top = {
         if (selecting) {
             TopRow(Icons.Default.Close, { selected.clear() }, stringResource(R.string.selected_count, selected.size)) {
                 TextButton(onClick = { val all = shown.map { it.id }; if (selected.containsAll(all)) selected.clear() else { selected.clear(); selected.addAll(all) } }) {
@@ -352,7 +353,7 @@ private fun VaultContent() {
                 PlikoIconButton(onClick = { vault.lock(); openCacheDir(context).deleteRecursively() }) { Icon(Icons.Default.Lock, stringResource(R.string.vault_lock), tint = Pliko.colors.text) }
                 Box {
                     PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.text) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                    PlikoMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         val bioOn = vault.biometricKeyStored()
                         val canBio = BiometricManager.from(context).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
                         if (bioOn) {
@@ -387,13 +388,25 @@ private fun VaultContent() {
             app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).height(14.dp))
             Text(it, color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 20.dp), maxLines = 1)
         }
+        },
+        bottom = if (!selecting) null else ({
+            Row(
+                Modifier.fillMaxWidth().barBackground(Pliko.colors.card).navigationBarsPadding().padding(vertical = 6.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                VaultAction(Icons.Default.LockOpen, stringResource(R.string.vault_move_out), progress == null) { moveOut(selection) }
+                VaultAction(Icons.Default.Delete, stringResource(R.string.delete), progress == null, Red) { confirmDelete = true }
+            }
+        }),
+        topEstimate = 128.dp,
+    ) { insets ->
         if (shown.isEmpty()) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.fillMaxSize().padding(insets)) {
                 EmptyState(stringResource(R.string.vault_empty))
                 HelpText(stringResource(R.string.vault_empty_help))
             }
         } else {
-            LazyColumn(Modifier.weight(1f).focusFirstOnTv()) {
+            LazyColumn(Modifier.fillMaxSize().focusFirstOnTv(), contentPadding = insets) {
                 items(shown, key = { it.id }) { item ->
                     val isSel = item.id in selected
                     Row(
@@ -417,15 +430,6 @@ private fun VaultContent() {
                         }
                     }
                 }
-            }
-        }
-        if (selecting) {
-            Row(
-                Modifier.fillMaxWidth().background(Pliko.colors.card).navigationBarsPadding().padding(vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-            ) {
-                VaultAction(Icons.Default.LockOpen, stringResource(R.string.vault_move_out), progress == null) { moveOut(selection) }
-                VaultAction(Icons.Default.Delete, stringResource(R.string.delete), progress == null, Red) { confirmDelete = true }
             }
         }
     }

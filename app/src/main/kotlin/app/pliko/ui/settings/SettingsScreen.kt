@@ -1,5 +1,7 @@
 package app.pliko.ui.settings
 
+import app.pliko.ui.theme.GlassMode
+import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.remoteSlider
 import android.content.Intent
@@ -100,9 +102,8 @@ fun SettingsScreen() {
     var versionTaps by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     androidx.compose.runtime.LaunchedEffect(Unit) { app.pliko.ui.home.SeasonState.refresh(context) }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings))
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
+    GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings)) }) { insets ->
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
             CardGroup {
                 SwitchRow(stringResource(R.string.show_hidden), s.showHidden, divider = true) { v -> scope.launch { container.settings.setShowHidden(v) } }
                 SwitchRow(stringResource(R.string.show_safe_shortcut), s.showSafeShortcut) { v -> scope.launch { container.settings.setShowSafeShortcut(v) } }
@@ -541,6 +542,21 @@ private fun SeasonTestMenu() {
             selected = forced,
             onSelect = { forced = it; app.pliko.ui.home.SeasonState.force(context, it) },
             modifier = Modifier.padding(bottom = 8.dp),
+        )
+        Text(
+            stringResource(R.string.glass_test_title), color = Pliko.colors.text, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp),
+        )
+        // One choice, so blur and liquid glass can't be on together.
+        app.pliko.ui.components.ChipChoice(
+            listOf(
+                GlassMode.OFF to stringResource(R.string.glass_off),
+                GlassMode.BLUR to stringResource(R.string.glass_blur),
+                GlassMode.LIQUID to stringResource(R.string.glass_liquid),
+            ),
+            selected = app.pliko.ui.theme.GlassState.mode,
+            onSelect = { app.pliko.ui.home.SeasonState.setGlass(context, it) },
+            modifier = Modifier.padding(bottom = 8.dp).testTag("glass_test"),
         )
     }
 }
