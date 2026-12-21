@@ -695,3 +695,12 @@ player_subtitles_file|Datei: %1$s
 player_subtitles_embedded|Eingebettet
 player_track_convert|per Umwandlung
 player_subtitles_picture|Bilduntertitel, nicht beim Umwandeln
+tv_interface|TV-Oberfläche (Fernbedienung)
+tv_interface_auto_on|Automatisch an, weil dieses Gerät ein Fernseher ist
+tv_interface_auto_off|Einschalten, um Pliko bequem mit der Fernbedienung zu steuern (deutlicher Fokus, OK halten, Menütaste)
+tv_interface_manual_on|Manuell eingeschaltet
+tv_interface_manual_off|Manuell ausgeschaltet, obwohl dieses Gerät ein Fernseher ist
+old_tv_app_title|Alte Pliko-TV-App
+old_tv_app_text|Seit 2.6 ist Pliko auf dem Fernseher eine App zusammen mit der Handyversion. Die alte Pliko-TV-App wird nicht mehr gebraucht und kann deinstalliert werden.
+old_tv_app_uninstall|Deinstallieren
+old_tv_app_later|Nicht jetzt

@@ -716,4 +716,13 @@
     <string name="player_subtitles_embedded">Intégrés</string>
     <string name="player_track_convert">par conversion</string>
     <string name="player_subtitles_picture">en images, pas pendant la conversion</string>
+    <string name="tv_interface">Interface TV (télécommande)</string>
+    <string name="tv_interface_auto_on">Activée automatiquement car cet appareil est un téléviseur</string>
+    <string name="tv_interface_auto_off">Activez-la pour piloter Pliko confortablement avec une télécommande (focus visible, appui long sur OK, touche Menu)</string>
+    <string name="tv_interface_manual_on">Activée manuellement</string>
+    <string name="tv_interface_manual_off">Désactivée manuellement, bien que cet appareil soit un téléviseur</string>
+    <string name="old_tv_app_title">Ancienne application Pliko TV</string>
+    <string name="old_tv_app_text">Depuis la version 2.6, Pliko sur un téléviseur est une seule application avec la version mobile. L’ancienne application Pliko TV n’est plus nécessaire et peut être désinstallée.</string>
+    <string name="old_tv_app_uninstall">Désinstaller</string>
+    <string name="old_tv_app_later">Pas maintenant</string>
 </resources>

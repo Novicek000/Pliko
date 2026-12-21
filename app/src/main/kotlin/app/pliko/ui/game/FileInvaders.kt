@@ -26,7 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -561,7 +561,7 @@ fun FileInvadersScreen() {
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = { navigator.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Color.White) }
+            PlikoIconButton(onClick = { navigator.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Color.White) }
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.game_score, hudScore), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text(stringResource(R.string.game_level_best, hudLevel, best), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp)
@@ -569,7 +569,7 @@ fun FileInvadersScreen() {
             repeat(hudLives) {
                 Canvas(Modifier.padding(horizontal = 2.dp).size(18.dp)) { drawShip(this, size.width / 2f, size.height / 2f, size.width / 1.4f, folder, flame = 0f) }
             }
-            IconButton(onClick = { muted = !muted; sounds.muted = muted }) {
+            PlikoIconButton(onClick = { muted = !muted; sounds.muted = muted }) {
                 Icon(if (muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.game_sound), tint = Color.White)
             }
         }

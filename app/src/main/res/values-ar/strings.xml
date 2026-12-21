@@ -734,4 +734,13 @@
     <string name="player_subtitles_embedded">مدمجة</string>
     <string name="player_track_convert">عبر التحويل</string>
     <string name="player_subtitles_picture">صورية، غير متاحة أثناء التحويل</string>
+    <string name="tv_interface">واجهة التلفاز (جهاز التحكم)</string>
+    <string name="tv_interface_auto_on">مفعّلة تلقائيًا لأن هذا الجهاز تلفاز</string>
+    <string name="tv_interface_auto_off">فعّلها للتحكم في Pliko بسهولة عبر جهاز التحكم (تحديد واضح، الضغط المطوّل على OK، زر القائمة)</string>
+    <string name="tv_interface_manual_on">مفعّلة يدويًا</string>
+    <string name="tv_interface_manual_off">معطّلة يدويًا رغم أن هذا الجهاز تلفاز</string>
+    <string name="old_tv_app_title">تطبيق Pliko TV القديم</string>
+    <string name="old_tv_app_text">منذ الإصدار 2.6 أصبح Pliko على التلفاز تطبيقًا واحدًا مع إصدار الهاتف. لم تعد بحاجة إلى تطبيق Pliko TV القديم ويمكنك إلغاء تثبيته.</string>
+    <string name="old_tv_app_uninstall">إلغاء التثبيت</string>
+    <string name="old_tv_app_later">ليس الآن</string>
 </resources>

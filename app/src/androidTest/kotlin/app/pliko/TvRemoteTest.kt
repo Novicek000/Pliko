@@ -43,6 +43,8 @@ class TvRemoteTest {
         @JvmStatic
         @BeforeClass
         fun prepare() {
+            // One APK since 2.6: these tests need a real TV (the CI job "Android TV emulator"); skipped on phones.
+            org.junit.Assume.assumeTrue(app.pliko.ui.tv.Tv.detected(InstrumentationRegistry.getInstrumentation().targetContext))
             TestPrep.shell("appops set ${InstrumentationRegistry.getInstrumentation().targetContext.packageName} MANAGE_EXTERNAL_STORAGE allow")
             TestPrep.skipStartup()
             DIR.deleteRecursively()
@@ -357,6 +359,12 @@ class TvRemoteTest {
         val f = remote.focused()
         assertTrue("Controls should take the focus (play), focus: ${f?.let(remote::label)}", f != null && remote.label(f).contains("video_play"))
         checkReachable("82-video-controls")
+        // 2.6: Back first hides the controls, the next Back closes the video.
+        if (rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) remote.up()
+        waitTag("video_play")
+        remote.back()
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        assertTrue("First Back closed the video", rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
         assertNoProblems()
@@ -402,8 +410,90 @@ class TvRemoteTest {
         remote.back()
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("track_panel", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
         assertTrue("Back closed the player", rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        remote.back()
+        // Controls still shown: Back hides them first, then closes the video.
+        repeat(2) { if (rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) { remote.back(); remote.settle() } }
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("video_player", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+    }
+
+    private fun focusedLabel(): String = remote.focused()?.let(remote::label) ?: "nothing"
+
+    /** 2.6: Adrian's remote fixes (focus on the list, no keyboard on focus, sliders, video Back, TV switch). */
+    @Test
+    fun v26_remoteFixes() {
+        // Home starts on the internal storage, not on ⋮.
+        rule.waitUntil(5_000) { focusedLabel().contains(s(R.string.device_storage)) }
+
+        // A folder opens with the first item focused; going up focuses the folder just left.
+        open(s(R.string.device_storage))
+        waitText(DIR.name)
+        rule.waitUntil(5_000) { remote.focused()?.let { f -> f.boundsInWindow.top > 150f } == true }
+        open(DIR.name)
+        waitText("obraz_1.jpg")
+        rule.waitUntil(5_000) { focusedLabel().contains("Filmy") }
+        TestPrep.screenshot("tv-90-first-item")
+        remote.ok()
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("obraz_1.jpg").fetchSemanticsNodes().isEmpty() }
+        remote.back()
+        waitText("obraz_1.jpg")
+        rule.waitUntil(5_000) { focusedLabel().contains("Filmy") }
+        // Up from the first item reaches the top bar.
+        repeat(3) { remote.up() }
+        assertTrue("Up should reach the top bar, focus: ${focusedLabel()}", (remote.focused()?.boundsInWindow?.top ?: 999f) < 150f)
+        TestPrep.screenshot("tv-91-top-button-ring")
+
+        // Text field: focus alone does not open the keyboard, OK does.
+        remote.menu()
+        waitText(s(R.string.menu_new_folder))
+        open(s(R.string.menu_new_folder))
+        rule.waitUntil(5_000) { rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(1500)
+        TestPrep.screenshot("tv-92-field-no-keyboard")
+        assertTrue("Keyboard opened on focus", !remote.imeShown())
+        remote.focusOn(hasSetTextAction(), "name field")
+        remote.ok()
+        val shown = runCatching { rule.waitUntil(5_000) { remote.imeShown() } }.isSuccess
+        TestPrep.screenshot("tv-93-field-ok-keyboard")
+        if (!shown) problems += "OK on the text field did not open the keyboard"
+        remote.closeIme()
+        remote.back()
+        rule.waitUntil(5_000) { rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty() }
+
+        // Sliders move with Left / Right (Settings → update frequency).
+        resetUi()
+        val before = runBlocking { TestPrep.container.settings.flow.first() }
+        runBlocking { TestPrep.container.settings.setAutoCheckUpdates(true) }
+        remote.menu()
+        waitText(s(R.string.settings))
+        open(s(R.string.settings))
+        waitTag("settings_tv")
+        rule.waitUntil(5_000) { remote.focused() != null }
+        remote.focusOn(hasTestTag("update_interval"), "update interval slider")
+        val hours = runBlocking { TestPrep.container.settings.flow.first() }.updateIntervalHours
+        remote.left()
+        rule.waitUntil(5_000) { runBlocking { TestPrep.container.settings.flow.first() }.updateIntervalHours != hours }
+        TestPrep.screenshot("tv-94-slider")
+        remote.down()
+        assertTrue("Down should leave the slider", remote.focused()?.let { remote.label(it).contains("update_interval") } != true)
+        runBlocking {
+            TestPrep.container.settings.setUpdateIntervalHours(before.updateIntervalHours)
+            TestPrep.container.settings.setAutoCheckUpdates(before.autoCheckUpdates)
+        }
+
+        // The TV interface switch: on by itself on a TV, OK on the row turns it off.
+        remote.focusOn(hasTestTag("settings_tv"), "TV switch")
+        TestPrep.screenshot("tv-95-tv-switch")
+        remote.ok()
+        rule.waitUntil(5_000) { runBlocking { TestPrep.container.settings.flow.first() }.tvInterface == false }
+        runBlocking { TestPrep.container.settings.setTvInterface(null) }
+        remote.settle()
+
+        // Video: the play button has the focus right away; Back hides the controls, then closes.
+        resetUi()
+        openTestFolder()
+        open("wideo.mp4")
+        waitTag("video_player", 20_000)
+        rule.waitUntil(5_000) { focusedLabel().contains("video_play") }
+        assertNoProblems()
     }
 
     @Test

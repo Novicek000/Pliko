@@ -695,3 +695,12 @@ player_subtitles_file|Dosya: %1$s
 player_subtitles_embedded|Gömülü
 player_track_convert|dönüştürme ile
 player_subtitles_picture|görüntü tabanlı, dönüştürmede yok
+tv_interface|TV arayüzü (kumanda)
+tv_interface_auto_on|Bu cihaz bir TV olduğu için otomatik olarak açık
+tv_interface_auto_off|Pliko'yu kumandayla rahatça kullanmak için açın (belirgin odak, OK'yi basılı tutma, Menü tuşu)
+tv_interface_manual_on|Elle açıldı
+tv_interface_manual_off|Bu cihaz bir TV olmasına rağmen elle kapatıldı
+old_tv_app_title|Eski Pliko TV uygulaması
+old_tv_app_text|2.6 sürümünden beri Pliko TV'de telefon sürümüyle birlikte tek bir uygulamadır. Eski Pliko TV uygulamasına artık ihtiyacınız yok, kaldırabilirsiniz.
+old_tv_app_uninstall|Kaldır
+old_tv_app_later|Şimdi değil

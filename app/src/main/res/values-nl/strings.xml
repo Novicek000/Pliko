@@ -710,4 +710,13 @@
     <string name="player_subtitles_embedded">Ingebouwd</string>
     <string name="player_track_convert">via conversie</string>
     <string name="player_subtitles_picture">als afbeelding, niet tijdens conversie</string>
+    <string name="tv_interface">Tv-interface (afstandsbediening)</string>
+    <string name="tv_interface_auto_on">Automatisch aan, omdat dit apparaat een tv is</string>
+    <string name="tv_interface_auto_off">Zet aan om Pliko makkelijk met een afstandsbediening te bedienen (duidelijke focus, OK ingedrukt houden, Menu-toets)</string>
+    <string name="tv_interface_manual_on">Handmatig aangezet</string>
+    <string name="tv_interface_manual_off">Handmatig uitgezet, hoewel dit apparaat een tv is</string>
+    <string name="old_tv_app_title">Oude Pliko TV-app</string>
+    <string name="old_tv_app_text">Sinds 2.6 is Pliko op een tv één app samen met de telefoonversie. De oude Pliko TV-app heb je niet meer nodig en kun je verwijderen.</string>
+    <string name="old_tv_app_uninstall">Verwijderen</string>
+    <string name="old_tv_app_later">Niet nu</string>
 </resources>

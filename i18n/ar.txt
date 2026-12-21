@@ -719,3 +719,12 @@ player_subtitles_file|الملف: %1$s
 player_subtitles_embedded|مدمجة
 player_track_convert|عبر التحويل
 player_subtitles_picture|صورية، غير متاحة أثناء التحويل
+tv_interface|واجهة التلفاز (جهاز التحكم)
+tv_interface_auto_on|مفعّلة تلقائيًا لأن هذا الجهاز تلفاز
+tv_interface_auto_off|فعّلها للتحكم في Pliko بسهولة عبر جهاز التحكم (تحديد واضح، الضغط المطوّل على OK، زر القائمة)
+tv_interface_manual_on|مفعّلة يدويًا
+tv_interface_manual_off|معطّلة يدويًا رغم أن هذا الجهاز تلفاز
+old_tv_app_title|تطبيق Pliko TV القديم
+old_tv_app_text|منذ الإصدار 2.6 أصبح Pliko على التلفاز تطبيقًا واحدًا مع إصدار الهاتف. لم تعد بحاجة إلى تطبيق Pliko TV القديم ويمكنك إلغاء تثبيته.
+old_tv_app_uninstall|إلغاء التثبيت
+old_tv_app_later|ليس الآن

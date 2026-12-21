@@ -711,4 +711,13 @@
     <string name="player_subtitles_embedded">Built-in</string>
     <string name="player_track_convert">via conversion</string>
     <string name="player_subtitles_picture">picture-based, not while converting</string>
+    <string name="tv_interface">TV interface (remote)</string>
+    <string name="tv_interface_auto_on">On automatically because this device is a TV</string>
+    <string name="tv_interface_auto_off">Turn on to control Pliko comfortably with a remote (clear focus, hold OK, Menu key)</string>
+    <string name="tv_interface_manual_on">Turned on manually</string>
+    <string name="tv_interface_manual_off">Turned off manually, although this device is a TV</string>
+    <string name="old_tv_app_title">Old Pliko TV app</string>
+    <string name="old_tv_app_text">Since 2.6 Pliko on a TV is one app together with the phone version. You no longer need the old Pliko TV app and can uninstall it.</string>
+    <string name="old_tv_app_uninstall">Uninstall</string>
+    <string name="old_tv_app_later">Not now</string>
 </resources>

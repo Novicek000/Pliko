@@ -13,7 +13,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -86,7 +86,7 @@ fun NetworkScreen() {
     SubScreen(
         stringResource(R.string.network),
         actions = {
-            IconButton(onClick = { navigator.push(Screen.ServerEdit(null)) }) {
+            PlikoIconButton(onClick = { navigator.push(Screen.ServerEdit(null)) }) {
                 Icon(Icons.Default.Add, stringResource(R.string.add_server), tint = Pliko.colors.text)
             }
         },
@@ -105,7 +105,7 @@ fun NetworkScreen() {
                         leading = { IconTile(Icons.Default.Lan, CategoryColors.network) },
                         trailing = {
                             Box {
-                                IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
+                                PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
                                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.edit)) }, onClick = { menu = false; navigator.push(Screen.ServerEdit(s.id)) })
                                     DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, onClick = { menu = false; confirmDelete = s })

@@ -10,6 +10,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.focus.onFocusChanged
 import app.pliko.ui.tv.arrowsLeaveField
+import app.pliko.ui.tv.forRemote
+import app.pliko.ui.tv.okOpensKeyboard
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.background
@@ -51,7 +53,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -406,7 +408,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 onNav = { active.clearSelection() },
                 title = if (active.selection.isEmpty()) stringResource(R.string.select_items) else stringResource(R.string.selected_count, active.selection.size),
             ) {
-                IconButton(onClick = { active.selectAll() }) {
+                PlikoIconButton(onClick = { active.selectAll() }) {
                     Icon(
                         if (active.selection.size == list.size && list.isNotEmpty()) Icons.Default.CheckBox else Icons.Default.CheckBoxOutlineBlank,
                         stringResource(R.string.select_all),
@@ -423,7 +425,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 onNav = { handleBack() },
                 title = title,
                 extraNav = {
-                    IconButton(onClick = {
+                    PlikoIconButton(onClick = {
                         navigator.homeTab = 0
                         navigator.popToHome()
                     }, modifier = Modifier.testTag("browser_home")) {
@@ -432,16 +434,16 @@ fun BrowserScreen(screen: Screen.Browser) {
                 },
             ) {
                 if (screen.archive != null) {
-                    IconButton(onClick = { startExtract(null, null) }) {
+                    PlikoIconButton(onClick = { startExtract(null, null) }) {
                         Icon(Icons.Default.Unarchive, stringResource(R.string.extract_all), tint = Pliko.colors.text)
                     }
                 }
                 ViewModeButton(settings, container.settings)
-                IconButton(onClick = { if (!active.isPicker) searchOpen = true }, enabled = !active.isPicker) {
+                PlikoIconButton(onClick = { if (!active.isPicker) searchOpen = true }, enabled = !active.isPicker) {
                     Icon(Icons.Default.Search, stringResource(R.string.search), tint = Pliko.colors.text)
                 }
                 Box {
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
+                    PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
                         val clipboard = controller.clipboard
                         if (clipboard != null && !active.isPicker && !readOnly && !(split && active.nav?.showing == true)) {
@@ -565,6 +567,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     },
                     backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }) },
                     modifier = Modifier.weight(1f),
+                    focusOnOpen = index == activeIndex,
                 )
             }
 
@@ -931,7 +934,7 @@ fun TopRow(
     actions: @Composable () -> Unit = {},
 ) {
     Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onNav) { Icon(navIcon, stringResource(R.string.back), tint = Pliko.colors.text) }
+        PlikoIconButton(onClick = onNav) { Icon(navIcon, stringResource(R.string.back), tint = Pliko.colors.text) }
         extraNav?.invoke()
         Text(
             title,
@@ -952,13 +955,13 @@ private fun SearchBar(onQuery: (String) -> Unit, onClose: () -> Unit) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { requestFocusSafely(focus) }
     Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Pliko.colors.text) }
+        PlikoIconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Pliko.colors.text) }
         TextField(
             value = text,
             onValueChange = { text = it; onQuery(it) },
             placeholder = { Text(stringResource(R.string.search_hint)) },
             singleLine = true,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search).forRemote(),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = Pliko.colors.search,
                 unfocusedContainerColor = Pliko.colors.search,
@@ -967,7 +970,7 @@ private fun SearchBar(onQuery: (String) -> Unit, onClose: () -> Unit) {
                 cursorColor = Pliko.colors.accent,
             ),
             shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.weight(1f).padding(end = 12.dp).focusRequester(focus).arrowsLeaveField(),
+            modifier = Modifier.weight(1f).padding(end = 12.dp).focusRequester(focus).okOpensKeyboard().arrowsLeaveField(),
         )
     }
 }

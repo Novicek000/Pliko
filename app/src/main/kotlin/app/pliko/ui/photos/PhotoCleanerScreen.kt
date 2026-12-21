@@ -46,7 +46,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.pliko.ui.components.PlikoIconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -171,7 +171,7 @@ fun PhotoCleanerScreen(videos: Boolean = false) {
 
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { if (state.reviewing) { state.reviewing = false; if (photos != null && state.index >= photos.size) undo() } else navigator.pop() }) {
+            PlikoIconButton(onClick = { if (state.reviewing) { state.reviewing = false; if (photos != null && state.index >= photos.size) undo() } else navigator.pop() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Pliko.colors.text)
             }
             Column(Modifier.weight(1f).padding(start = 8.dp)) {

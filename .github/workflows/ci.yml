@@ -46,7 +46,7 @@ jobs:
       - name: Build and test
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :core:test :app:testPhoneDebugUnitTest :app:assemblePhoneDebug :app:assembleTvDebug :app:lintPhoneDebug 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug 2>&1 | tee build.log
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log core/build/test-results app/build/test-results
@@ -54,7 +54,7 @@ jobs:
         if: always()
         with:
           name: debug-apk
-          path: app/build/outputs/apk/*/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
@@ -103,7 +103,7 @@ jobs:
       - name: Build APKs
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :app:assemblePhoneDebug :app:assemblePhoneDebugAndroidTest :app:assemblePhoneRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease 2>&1 | tee build.log
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -172,11 +172,13 @@ jobs:
         run: |
           sudo apt-get install -y nasm autotools-dev >/dev/null
           bash ci/build-ffmpeg.sh
-      - name: Build TV APKs
+      - name: Build APKs
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace :app:assembleTvDebug :app:assembleTvDebugAndroidTest :app:assembleTvRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease 2>&1 | tee build.log
       - name: Run on Google TV emulator
+        id: tv1
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -187,6 +189,26 @@ jobs:
           sdcard-path-or-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
+      # The Google TV image sometimes drops adb right after booting; then the runner's own unlock step
+      # (input keyevent 82) fails before our script starts (no emulator.log). Boot once more in that case.
+      - name: Run on Google TV emulator (again after a failed boot)
+        id: tv2
+        if: steps.tv1.outcome == 'failure' && hashFiles('emulator.log') == ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google-tv
+          arch: x86_64
+          profile: tv_1080p
+          disable-animations: true
+          sdcard-path-or-size: 512M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
+      - name: TV emulator result
+        if: steps.tv1.outcome == 'failure' && (steps.tv2.outcome == 'failure' || steps.tv2.outcome == 'skipped')
+        run: |
+          echo "::error::Android TV emulator tests failed (see emulator.log)"
+          exit 1
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log emulator.log

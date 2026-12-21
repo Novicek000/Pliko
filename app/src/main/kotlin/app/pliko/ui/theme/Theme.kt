@@ -99,7 +99,7 @@ object CategoryColors {
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun PlikoTheme(accent: Color, mode: ThemeMode, content: @Composable () -> Unit) {
+fun PlikoTheme(accent: Color, mode: ThemeMode, tvChoice: Boolean? = null, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
         ThemeMode.LIGHT -> false
@@ -132,7 +132,7 @@ fun PlikoTheme(accent: Color, mode: ThemeMode, content: @Composable () -> Unit) 
         bodyMedium = base.bodyMedium.copy(fontSize = 15.sp),
         bodySmall = base.bodySmall.copy(fontSize = 13.sp),
     )
-    val tv = app.pliko.ui.tv.Tv.isTv(androidx.compose.ui.platform.LocalContext.current)
+    val tv = app.pliko.ui.tv.Tv.isTv(androidx.compose.ui.platform.LocalContext.current, tvChoice)
     CompositionLocalProvider(LocalPlikoColors provides colors, app.pliko.ui.tv.LocalTv provides tv) {
         MaterialTheme(colorScheme = scheme, typography = typography) {
             // Focus (remote, keyboard) must be easy to see: an accent ring on plain clickables and a stronger

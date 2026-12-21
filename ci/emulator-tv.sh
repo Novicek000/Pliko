@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Android TV job (Google TV emulator): remote-control tests of the TV APK. All output also goes to emulator.log.
+# Android TV job (Google TV emulator): remote-control tests of the APK on a TV. All output also goes to emulator.log.
 set -u
-PKG=app.pliko.tv.debug
+PKG=app.pliko.debug
 status=0
 log() { echo "$@" | tee -a emulator.log; }
 : > emulator.log
@@ -19,8 +19,8 @@ adb shell wm size | tee -a emulator.log
 adb shell wm density | tee -a emulator.log
 
 log "== Install"
-adb install -r -g app/build/outputs/apk/tv/debug/app-tv-debug.apk 2>&1 | tee -a emulator.log
-adb install -r -g app/build/outputs/apk/androidTest/tv/debug/app-tv-debug-androidTest.apk 2>&1 | tee -a emulator.log
+adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulator.log
+adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee -a emulator.log
 
 log "== TV launcher entry"
 if adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER | grep -q "$PKG"; then
@@ -86,19 +86,19 @@ if grep -q "$PKG" crash-monkey.log; then log "FATAL EXCEPTION during monkey:"; c
 adb shell screencap -p /sdcard/after-monkey.png && adb pull /sdcard/after-monkey.png screenshots/99-after-monkey.png >/dev/null 2>&1 || true
 
 log "== Release build (minified), started from the TV launcher"
-REL=app/build/outputs/apk/tv/release/app-tv-release.apk
+REL=app/build/outputs/apk/release/app-release.apk
 if [ -f $REL ]; then
   adb install -r -g $REL 2>&1 | tee -a emulator.log
-  adb shell appops set app.pliko.tv MANAGE_EXTERNAL_STORAGE allow
+  adb shell appops set app.pliko MANAGE_EXTERNAL_STORAGE allow
   adb logcat -c
-  adb shell monkey -p app.pliko.tv -c android.intent.category.LEANBACK_LAUNCHER 1 >/dev/null 2>&1
+  adb shell monkey -p app.pliko -c android.intent.category.LEANBACK_LAUNCHER 1 >/dev/null 2>&1
   sleep 6
   adb shell screencap -p /sdcard/rel.png && adb pull /sdcard/rel.png screenshots/98-release-start.png >/dev/null 2>&1 || true
-  monkey_keys app.pliko.tv 7 1500 monkey-release.log
+  monkey_keys app.pliko 7 1500 monkey-release.log
   tail -5 monkey-release.log | tee -a emulator.log
   if grep -q "// CRASH" monkey-release.log; then log "Monkey found a crash in the release build"; sed -n '/\/\/ CRASH/,/^\/\/ $/p' monkey-release.log | head -80 >> emulator.log; status=1; fi
   adb logcat -d -b crash > crash-release.log || true
-  if grep -q "app.pliko.tv" crash-release.log; then log "FATAL EXCEPTION in release build:"; cat crash-release.log >> emulator.log; status=1; fi
+  if grep -q "Process: app.pliko," crash-release.log; then log "FATAL EXCEPTION in release build:"; cat crash-release.log >> emulator.log; status=1; fi
 fi
 log "== Done, status $status"
 exit $status

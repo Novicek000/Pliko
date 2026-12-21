@@ -1,5 +1,7 @@
 package app.pliko.ui.settings
 
+import app.pliko.ui.tv.focusFirstOnTv
+import app.pliko.ui.tv.remoteSlider
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -100,7 +102,7 @@ fun SettingsScreen() {
 
     Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings))
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
             CardGroup {
                 SwitchRow(stringResource(R.string.show_hidden), s.showHidden, divider = true) { v -> scope.launch { container.settings.setShowHidden(v) } }
                 SwitchRow(stringResource(R.string.show_safe_shortcut), s.showSafeShortcut) { v -> scope.launch { container.settings.setShowSafeShortcut(v) } }
@@ -114,6 +116,24 @@ fun SettingsScreen() {
                     onClick = { navigator.push(Screen.Language) },
                     modifier = Modifier.testTag("settings_language"),
                 )
+            }
+            Spacer(Modifier.height(12.dp))
+            CardGroup {
+                // One APK for phones and TVs: on by itself on a TV; a row (not only the switch), so OK on a remote
+                // reaches it even while the phone interface is shown.
+                val tvOn = app.pliko.ui.tv.LocalTv.current
+                val detected = remember { app.pliko.ui.tv.Tv.detected(context) }
+                SwitchRow(
+                    stringResource(R.string.tv_interface), tvOn, modifier = Modifier.testTag("settings_tv"),
+                    subtitle = stringResource(
+                        when {
+                            s.tvInterface == null && detected -> R.string.tv_interface_auto_on
+                            s.tvInterface == null -> R.string.tv_interface_auto_off
+                            tvOn -> R.string.tv_interface_manual_on
+                            else -> R.string.tv_interface_manual_off
+                        },
+                    ),
+                ) { v -> scope.launch { container.settings.setTvInterface(if (v == detected) null else v) } }
             }
             Spacer(Modifier.height(12.dp))
             CardGroup {
@@ -160,6 +180,10 @@ fun SettingsScreen() {
                                 scope.launch { container.settings.setAccent(argb) }
                             },
                             valueRange = 0f..360f,
+                            modifier = Modifier.remoteSlider(hue, 0f..360f, 35, { hue = it }) {
+                                val argb = android.graphics.Color.HSVToColor(floatArrayOf(hue, 0.82f, 0.92f))
+                                scope.launch { container.settings.setAccent(argb) }
+                            },
                             colors = SliderDefaults.colors(
                                 thumbColor = Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, 0.82f, 0.92f))),
                                 activeTrackColor = Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, 0.82f, 0.92f))),
@@ -353,7 +377,10 @@ fun SettingsScreen() {
                                 inactiveTrackColor = Pliko.colors.search,
                                 activeTickColor = Pliko.colors.onAccent.copy(alpha = 0.6f), inactiveTickColor = Pliko.colors.textSecondary.copy(alpha = 0.5f),
                             ),
-                            modifier = Modifier.padding(horizontal = 14.dp).testTag("trash_days"),
+                            modifier = Modifier.padding(horizontal = 14.dp)
+                                .remoteSlider(dayIndex.toFloat(), 0f..dayOptions.lastIndex.toFloat(), dayOptions.size - 2, { dayIndex = it.roundToInt().coerceIn(0, dayOptions.lastIndex) }) {
+                                    scope.launch { container.settings.setTrashDays(dayOptions[dayIndex]) }
+                                }.testTag("trash_days"),
                         )
                         androidx.compose.material3.HorizontalDivider(Modifier.padding(top = 2.dp, start = 20.dp, end = 20.dp), color = Pliko.colors.divider)
                     }
@@ -452,7 +479,10 @@ fun SettingsScreen() {
                                 inactiveTrackColor = Pliko.colors.search,
                                 activeTickColor = Pliko.colors.onAccent.copy(alpha = 0.6f), inactiveTickColor = Pliko.colors.textSecondary.copy(alpha = 0.5f),
                             ),
-                            modifier = Modifier.padding(horizontal = 14.dp).testTag("update_interval"),
+                            modifier = Modifier.padding(horizontal = 14.dp)
+                                .remoteSlider(intervalIndex.toFloat(), 0f..hourOptions.lastIndex.toFloat(), hourOptions.size - 2, { intervalIndex = it.roundToInt().coerceIn(0, hourOptions.lastIndex) }) {
+                                    scope.launch { container.settings.setUpdateIntervalHours(hourOptions[intervalIndex]) }
+                                }.testTag("update_interval"),
                         )
                     }
                 }
@@ -598,7 +628,7 @@ private fun AnimationSettings(s: app.pliko.data.Settings, onChange: (app.pliko.d
             valueRange = 0.5f..2f,
             steps = 5,
             colors = SliderDefaults.colors(thumbColor = colors.accent, activeTrackColor = colors.accent),
-            modifier = Modifier.testTag("anim_speed"),
+            modifier = Modifier.remoteSlider(speed, 0.5f..2f, 5, { speed = (it * 4).let { v -> kotlin.math.round(v) } / 4f }) { onChange(null, speed) }.testTag("anim_speed"),
         )
         Row(Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.anim_slower), color = colors.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
@@ -670,8 +700,9 @@ private fun PlayerChoiceRow(
 }
 
 @Composable
-private fun SwitchRow(title: String, checked: Boolean, divider: Boolean = false, subtitle: String? = null, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(title: String, checked: Boolean, divider: Boolean = false, subtitle: String? = null, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
     ListRow(
+        modifier = modifier,
         title = title,
         subtitle = subtitle,
         onClick = { onChange(!checked) },

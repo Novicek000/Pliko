@@ -286,20 +286,29 @@ class AppTest {
         assertTrue(File(TEST_DIR, "plik1.txt").exists())
     }
 
+    /**
+     * The view button changes its description after each tap (next layout); click only once the new one is
+     * in the merged tree, else a tap right after the previous one finds nothing (failed now and then in CI).
+     */
+    private fun clickViewButton(description: String) {
+        rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithContentDescription(description).performClick()
+        rule.waitForIdle()
+    }
+
     @Test
     fun gridViewAndSort() {
         openTestFolder()
         // A tap moves to the next layout: List → Compact → Grid.
-        rule.onNodeWithContentDescription("Przełącz na: Kompakt").performClick()
-        rule.onNodeWithContentDescription("Przełącz na: Siatka").performClick()
-        rule.waitForIdle()
+        clickViewButton("Przełącz na: Kompakt")
+        clickViewButton("Przełącz na: Siatka")
         screenshot("09-grid")
         text("Nazwa pliku").performClick()
         waitText("Rozmiar")
         screenshot("10-sort-menu")
         text("Rozmiar").performClick()
-        rule.onNodeWithContentDescription("Przełącz na: Galeria").performClick()
-        rule.onNodeWithContentDescription("Przełącz na: Lista").performClick()
+        clickViewButton("Przełącz na: Galeria")
+        clickViewButton("Przełącz na: Lista")
     }
 
     @Test

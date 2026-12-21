@@ -1,5 +1,6 @@
 package app.pliko.ui.trash
 
+import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.plikoClickable
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -126,7 +127,7 @@ fun TrashScreen() {
         if (items.isEmpty()) {
             EmptyState(stringResource(R.string.trash_none), Modifier.weight(1f))
         } else {
-            LazyColumn(Modifier.weight(1f)) {
+            LazyColumn(Modifier.weight(1f).focusFirstOnTv()) {
                 items(items, key = { it.id }) { item ->
                     val isSel = item.id in selected
                     Row(

@@ -710,4 +710,13 @@
     <string name="player_subtitles_embedded">Gömülü</string>
     <string name="player_track_convert">dönüştürme ile</string>
     <string name="player_subtitles_picture">görüntü tabanlı, dönüştürmede yok</string>
+    <string name="tv_interface">TV arayüzü (kumanda)</string>
+    <string name="tv_interface_auto_on">Bu cihaz bir TV olduğu için otomatik olarak açık</string>
+    <string name="tv_interface_auto_off">Pliko\'yu kumandayla rahatça kullanmak için açın (belirgin odak, OK\'yi basılı tutma, Menü tuşu)</string>
+    <string name="tv_interface_manual_on">Elle açıldı</string>
+    <string name="tv_interface_manual_off">Bu cihaz bir TV olmasına rağmen elle kapatıldı</string>
+    <string name="old_tv_app_title">Eski Pliko TV uygulaması</string>
+    <string name="old_tv_app_text">2.6 sürümünden beri Pliko TV\'de telefon sürümüyle birlikte tek bir uygulamadır. Eski Pliko TV uygulamasına artık ihtiyacınız yok, kaldırabilirsiniz.</string>
+    <string name="old_tv_app_uninstall">Kaldır</string>
+    <string name="old_tv_app_later">Şimdi değil</string>
 </resources>

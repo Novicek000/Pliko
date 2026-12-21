@@ -1,6 +1,8 @@
 package app.pliko.ui.browser
 
 import app.pliko.ui.tv.plikoClickable
+import app.pliko.ui.tv.focusFirstOnTv
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -212,6 +214,8 @@ fun PaneContent(
     modifier: Modifier = Modifier,
     /** Items of the menu that a long press on an empty spot opens (paste, new folder...). */
     backgroundMenu: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
+    /** TV: the remote's focus goes to the first item when a folder opens (only in the active pane). */
+    focusOnOpen: Boolean = true,
 ) {
     val items = if (pane.searchQuery != null) pane.searchResults else pane.entries
     // Where the finger held an empty spot: the menu opens there.
@@ -240,9 +244,14 @@ fun PaneContent(
     var shownPath by remember(pane) { mutableStateOf(pane.path) }
     var forward by remember(pane) { mutableStateOf(true) }
     val enter = remember(pane) { Animatable(1f) }
+    // TV: after going up, the remote's focus lands on the folder just left (else on the first item).
+    var cameFrom by remember(pane) { mutableStateOf<String?>(null) }
+    val cameFromFocus = remember(pane) { androidx.compose.ui.focus.FocusRequester() }
     LaunchedEffect(pane, pane.path) {
         if (pane.path == shownPath) return@LaunchedEffect
         forward = PathUtils.isSameOrDescendant(shownPath, pane.path)
+        val parent = pane.path.trimEnd('/') + "/"
+        cameFrom = if (shownPath.startsWith(parent)) parent + shownPath.removePrefix(parent).substringBefore('/') else null
         shownPath = pane.path
         if (!motion.enabled) { enter.snapTo(1f); return@LaunchedEffect }
         enter.snapTo(0f)
@@ -282,11 +291,15 @@ fun PaneContent(
                     columns = GridCells.Adaptive(cell),
                     state = state,
                     contentPadding = if (gallery) PaddingValues(horizontal = 10.dp, vertical = 6.dp) else PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                    modifier = Modifier.fillMaxSize().testTag("files_grid"),
+                    modifier = Modifier.fillMaxSize().focusFirstOnTv(
+                        pane.path, focusOnOpen, ready = { !pane.loading && pane.entries.isNotEmpty() },
+                        preferred = { focusCameFrom(cameFrom, pane.entries, cameFromFocus) { state.firstVisibleItemIndex until state.firstVisibleItemIndex + state.layoutInfo.visibleItemsInfo.size to state::scrollToItem } },
+                    ).testTag("files_grid"),
                 ) {
                     items(items, key = { it.path }) { e ->
                         val sel = pane.selection.containsKey(e.path)
                         val m = Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel)
+                            .let { if (e.path == cameFrom) it.focusRequester(cameFromFocus) else it }
                         val lc = { longClick(e) }.takeUnless { selecting && sel }
                         if (gallery) GalleryItem(e, selecting, sel, { click(e) }, lc, m)
                         else GridItem(e, selecting, sel, GRID_ICON[sizeStep.coerceIn(0, ViewMode.MAX_SIZE)], { click(e) }, lc, m)
@@ -302,10 +315,18 @@ fun PaneContent(
                         .collect { pane.scrollMemory[key] = it }
                 }
                 val step = sizeStep.coerceIn(0, ViewMode.MAX_SIZE)
-                LazyColumn(state = state, modifier = Modifier.fillMaxSize().testTag("files_list"), contentPadding = PaddingValues(bottom = 16.dp)) {
+                LazyColumn(
+                    state = state,
+                    modifier = Modifier.fillMaxSize().focusFirstOnTv(
+                        pane.path, focusOnOpen, ready = { !pane.loading && pane.entries.isNotEmpty() },
+                        preferred = { focusCameFrom(cameFrom, pane.entries, cameFromFocus) { state.firstVisibleItemIndex until state.firstVisibleItemIndex + state.layoutInfo.visibleItemsInfo.size to state::scrollToItem } },
+                    ).testTag("files_list"),
+                    contentPadding = PaddingValues(bottom = 16.dp),
+                ) {
                     items(items, key = { it.path }) { e ->
                         val sel = pane.selection.containsKey(e.path)
                         val m = Modifier.dropTarget(pane, e).dragSource(pane, e, selecting && sel)
+                            .let { if (e.path == cameFrom) it.focusRequester(cameFromFocus) else it }
                         val lc = { longClick(e) }.takeUnless { selecting && sel }
                         if (mode == ViewMode.COMPACT) CompactItemRow(e, selecting, sel, pane.searchQuery != null, step, { click(e) }, lc, m)
                         else ListItemRow(e, selecting, sel, pane.searchQuery != null, step, { click(e) }, lc, m)
@@ -327,6 +348,27 @@ fun PaneContent(
             }
         }
     }
+}
+
+/**
+ * The folder just left, scrolled into view, for [focusFirstOnTv]: [list] gives the visible index range and a
+ * scroll function of the list or grid.
+ */
+private suspend fun focusCameFrom(
+    path: String?,
+    entries: List<FileEntry>,
+    requester: androidx.compose.ui.focus.FocusRequester,
+    list: () -> Pair<IntRange, suspend (Int, Int) -> Unit>,
+): androidx.compose.ui.focus.FocusRequester? {
+    if (path == null) return null
+    val index = entries.indexOfFirst { it.path == path }
+    if (index < 0) return null
+    val (visible, scroll) = list()
+    if (index !in visible) {
+        scroll(index, 0)
+        kotlinx.coroutines.delay(60)
+    }
+    return requester
 }
 
 /** Sizes per slider step (0 = smallest, ViewMode.DEFAULT_SIZE = the look of earlier versions). */

@@ -1,5 +1,6 @@
 package app.pliko.ui.tags
 
+import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.plikoClickable
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -130,7 +131,7 @@ fun TagFilesScreen(screen: Screen.TagFiles) {
         if (entries.isEmpty()) {
             EmptyState(stringResource(R.string.tag_empty))
         } else {
-            LazyColumn(Modifier.weight(1f)) {
+            LazyColumn(Modifier.weight(1f).focusFirstOnTv()) {
                 items(entries, key = { it.path }) { e ->
                     Box {
                         Column(Modifier.fillMaxWidth().plikoClickable(

@@ -2,6 +2,7 @@ package app.pliko.ui.home
 
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -161,7 +162,8 @@ fun FilesTab(
                     UsbAccessCard(label) { runCatching { usbAccess.launch(UsbDrives.debugInitialUri) } }
                 } else if (v.mounted) {
                     val openVol = { open(Screen.Browser(v.path, label, sourceId = v.sourceId)) }
-                    StorageCard(label, v, onManage = manage, modifier = Modifier.springOpenTarget(openVol), onClick = openVol)
+                    // TV: the remote starts on the first storage (not on ⋮ above the title).
+                    StorageCard(label, v, onManage = manage, modifier = Modifier.springOpenTarget(openVol), focusOnStart = picker == null && v == volumes.firstOrNull { it.mounted && !it.needsAccess }, onClick = openVol)
                 } else {
                     UnreadableVolumeCard(label) { manage?.invoke() }
                 }
@@ -282,9 +284,13 @@ fun FilesTab(
 }
 
 @Composable
-private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Unit)? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Unit)? = null, modifier: Modifier = Modifier, focusOnStart: Boolean = false, onClick: () -> Unit) {
     // Remote: the manage button sits inside the card, so the arrows alone never find it; Right/Left link them.
     val cardFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    var cardFocused by remember { mutableStateOf(false) }
+    if (focusOnStart && app.pliko.ui.tv.LocalTv.current) {
+        LaunchedEffect(Unit) { app.pliko.ui.tv.requestUntilFocused(cardFocus) { cardFocused } }
+    }
     val manageFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Column(
         Modifier
@@ -294,6 +300,7 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
             .clip(RoundedCornerShape(20.dp))
             .background(Pliko.colors.card)
             .focusRequester(cardFocus)
+            .onFocusChanged { cardFocused = it.isFocused }
             .focusProperties { if (onManage != null) right = manageFocus }
             .clickable(onClick = onClick)
             .padding(20.dp),
