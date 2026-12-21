@@ -70,7 +70,7 @@ class V261Test {
     private fun waitText(text: String) = rule.waitUntil(20_000) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
 
     /** Compose first, or the picture shows the state before the last action. */
-    private fun shot(name: String) { rule.waitForIdle(); TestPrep.screenshot(name) }
+    private fun shot(name: String) { rule.waitForIdle(); Thread.sleep(1200); TestPrep.screenshot(name) }
 
     @Before
     fun home() {

@@ -475,7 +475,7 @@ private fun GalleryItem(e: FileEntry, selecting: Boolean, selected: Boolean, onC
                 )
             }
             if (selecting) {
-                Box(Modifier.align(Alignment.TopEnd).padding(6.dp).clip(CircleShape).background(colors.card.copy(alpha = 0.85f))) {
+                Box(Modifier.align(Alignment.TopEnd).padding(6.dp).clip(CircleShape).background(colors.cardSolid.copy(alpha = 0.85f))) {
                     SelectMark(selected, size = 22.dp)
                 }
             }

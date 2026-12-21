@@ -223,15 +223,20 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
                     kind == GlassKind.BAR -> 8.dp.toPx()
                     else -> 5.dp.toPx()
                 }
-                // A margin around the surface, so the blur at its edge sees what is really next to it.
+                // A margin around the surface, so the blur at its edge sees what is really next to it. It ends where
+                // the content ends (screen edges), otherwise the plain background would bleed in as a pale fringe.
                 val pad = ceil(blur * 1.5f)
                 val offset = own.positionOnScreen() - source.positionOnScreen()
-                layer.renderEffect = effects.get(size, pad, blur, radius.toPx(), density)
-                layer.record(size = IntSize(ceil(size.width + 2 * pad).toInt(), ceil(size.height + 2 * pad).toInt())) {
+                val left = offset.x.coerceIn(0f, pad)
+                val top = offset.y.coerceIn(0f, pad)
+                val right = (source.size.width - offset.x - size.width).coerceIn(0f, pad)
+                val bottom = (source.size.height - offset.y - size.height).coerceIn(0f, pad)
+                layer.renderEffect = effects.get(size, left, top, blur, radius.toPx(), density)
+                layer.record(size = IntSize(ceil(size.width + left + right).toInt(), ceil(size.height + top + bottom).toInt())) {
                     drawRect(colors.background)
-                    translate(pad - offset.x, pad - offset.y) { drawLayer(backdrop.layer) }
+                    translate(left - offset.x, top - offset.y) { drawLayer(backdrop.layer) }
                 }
-                translate(-pad, -pad) { drawLayer(layer) }
+                translate(-left, -top) { drawLayer(layer) }
             }
             drawRect(tint)
         }
@@ -280,8 +285,8 @@ private class EffectCache(private val mode: GlassMode) {
     private var key: List<Float>? = null
     private var effect: RenderEffect? = null
 
-    fun get(size: Size, pad: Float, blur: Float, radius: Float, density: Float): RenderEffect {
-        val k = listOf(size.width, size.height, pad, blur, radius, density)
+    fun get(size: Size, left: Float, top: Float, blur: Float, radius: Float, density: Float): RenderEffect {
+        val k = listOf(size.width, size.height, left, top, blur, radius, density)
         effect?.let { if (key == k) return it }
         // Colours behind frosted glass look washed out: bring some saturation back.
         val vivid = AndroidRenderEffect.createColorFilterEffect(
@@ -289,7 +294,7 @@ private class EffectCache(private val mode: GlassMode) {
             AndroidRenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP),
         )
         val out = if (mode == GlassMode.LIQUID && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            lens(vivid, size, pad, radius, density)
+            lens(vivid, size, left, top, radius, density)
         } else {
             vivid
         }
@@ -298,10 +303,10 @@ private class EffectCache(private val mode: GlassMode) {
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun lens(input: AndroidRenderEffect, size: Size, pad: Float, radius: Float, density: Float): AndroidRenderEffect {
+private fun lens(input: AndroidRenderEffect, size: Size, left: Float, top: Float, radius: Float, density: Float): AndroidRenderEffect {
     val shader = RuntimeShader(LENS)
     shader.setFloatUniform("size", size.width, size.height)
-    shader.setFloatUniform("pad", pad)
+    shader.setFloatUniform("pad", left, top)
     shader.setFloatUniform("radius", minOf(radius, size.minDimension / 2f))
     shader.setFloatUniform("edge", minOf(18f * density, size.minDimension / 2f))
     shader.setFloatUniform("bend", minOf(30f * density, size.minDimension * 0.6f))
@@ -315,14 +320,14 @@ private fun lens(input: AndroidRenderEffect, size: Size, pad: Float, radius: Flo
 private const val LENS = """
 uniform shader content;
 uniform float2 size;
-uniform float pad;
+uniform float2 pad;
 uniform float radius;
 uniform float edge;
 uniform float bend;
 
 half4 main(float2 xy) {
     float2 h = size * 0.5;
-    float2 p = xy - float2(pad) - h;
+    float2 p = xy - pad - h;
     float2 q = abs(p) - h + float2(radius);
     float d = min(max(q.x, q.y), 0.0) + length(max(q, float2(0.0))) - radius;
     float e = clamp(1.0 + d / edge, 0.0, 1.0);

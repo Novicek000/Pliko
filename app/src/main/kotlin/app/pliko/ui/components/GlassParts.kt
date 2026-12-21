@@ -1,5 +1,9 @@
 package app.pliko.ui.components
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.layout.onConsumedWindowInsetsChanged
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.background
@@ -127,12 +131,16 @@ fun GlassScaffold(
 @Composable
 private fun GlassTopBar(backdrop: Backdrop?, status: Dp, modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
     if (LocalGlass.current == GlassMode.LIQUID) {
-        // A floating pane; the status bar above it stays readable thanks to a soft fade.
-        val base = Pliko.colors.background
+        // A floating pane; the status bar above it stays readable because the content fades into the wallpaper there.
         Box(modifier.fillMaxWidth().blockTouches()) {
             Box(
                 Modifier.fillMaxWidth().height(status + 16.dp)
-                    .background(Brush.verticalGradient(0f to base.copy(alpha = 0.96f), 0.6f to base.copy(alpha = 0.85f), 1f to base.copy(alpha = 0f))),
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        drawRect(Brush.verticalGradient(0f to Color.Black, 0.6f to Color.Black.copy(alpha = 0.88f), 1f to Color.Transparent), blendMode = BlendMode.DstIn)
+                    }
+                    .screenBackground(),
             )
             Column(
                 Modifier.statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 8.dp).fillMaxWidth()

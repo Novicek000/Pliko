@@ -102,8 +102,10 @@ fun SettingsScreen() {
     var versionTaps by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     androidx.compose.runtime.LaunchedEffect(Unit) { app.pliko.ui.home.SeasonState.refresh(context) }
 
+    // Kept outside the scaffold: switching the glass effect rebuilds it, and the list must not jump to the top.
+    val scroll = rememberScrollState()
     GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings)) }) { insets ->
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
             CardGroup {
                 SwitchRow(stringResource(R.string.show_hidden), s.showHidden, divider = true) { v -> scope.launch { container.settings.setShowHidden(v) } }
                 SwitchRow(stringResource(R.string.show_safe_shortcut), s.showSafeShortcut) { v -> scope.launch { container.settings.setShowSafeShortcut(v) } }
