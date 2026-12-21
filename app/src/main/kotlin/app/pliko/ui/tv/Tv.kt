@@ -271,17 +271,46 @@ private class FocusRingNode(
 fun androidx.compose.foundation.text.KeyboardOptions.forRemote(): androidx.compose.foundation.text.KeyboardOptions =
     if (LocalTv.current) copy(showKeyboardOnFocus = false) else this
 
-/** OK on a focused text field opens the keyboard (with [forRemote] it does not open on focus alone). */
+/**
+ * OK on a focused text field opens the keyboard (with [forRemote] it does not open on focus alone). Android
+ * itself also pops the keyboard up when a window with a focused editor gets focus on a big screen, so on a TV
+ * the window is set to keep it hidden and a keyboard that shows on focus alone is closed again.
+ */
 @Composable
 fun Modifier.okOpensKeyboard(): Modifier {
     if (!LocalTv.current) return this
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-    return onPreviewKeyEvent { e ->
-        if (e.type == KeyEventType.KeyUp && (e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter)) {
-            keyboard?.show()
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(view) {
+        val window = (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+            ?: (view.context as? android.app.Activity)?.window
+            ?: generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }
+                .filterIsInstance<android.app.Activity>().firstOrNull()?.window
+        window?.let { w ->
+            val adjust = w.attributes.softInputMode and android.view.WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
+            w.setSoftInputMode(adjust or android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         }
-        false
+        onDispose {}
     }
+    // Focus gained without OK: hide whatever opened the keyboard right after (focus, window, input start).
+    val okPressed = remember { BooleanArray(1) }
+    val focused = remember { androidx.compose.runtime.mutableStateOf(false) }
+    LaunchedEffect(focused.value) {
+        if (!focused.value) { okPressed[0] = false; return@LaunchedEffect }
+        for (wait in longArrayOf(0, 120, 300, 600)) {
+            delay(wait)
+            if (okPressed[0]) return@LaunchedEffect
+            keyboard?.hide()
+        }
+    }
+    return onFocusChanged { focused.value = it.isFocused }
+        .onPreviewKeyEvent { e ->
+            if (e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter) {
+                okPressed[0] = true
+                if (e.type == KeyEventType.KeyUp) keyboard?.show()
+            }
+            false
+        }
 }
 
 /**
