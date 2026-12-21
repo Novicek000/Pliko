@@ -220,6 +220,7 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
                 val blur = when {
                     mode == GlassMode.BLUR -> 24.dp.toPx()
                     kind == GlassKind.PANEL -> 10.dp.toPx()
+                    kind == GlassKind.BAR -> 8.dp.toPx()
                     else -> 5.dp.toPx()
                 }
                 // A margin around the surface, so the blur at its edge sees what is really next to it.
@@ -244,7 +245,7 @@ private class GlassSelf {
 
 private fun glassTint(mode: GlassMode, kind: GlassKind, dark: Boolean): Color {
     val alpha = when (kind) {
-        GlassKind.BAR -> if (mode == GlassMode.BLUR) 0.60f else 0.50f
+        GlassKind.BAR -> if (mode == GlassMode.BLUR) 0.62f else 0.58f
         GlassKind.PANEL -> if (mode == GlassMode.BLUR) 0.74f else 0.64f
         GlassKind.CARD -> if (mode == GlassMode.BLUR) 0.58f else 0.44f
     }

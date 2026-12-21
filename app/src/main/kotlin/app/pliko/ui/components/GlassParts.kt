@@ -132,7 +132,7 @@ private fun GlassTopBar(backdrop: Backdrop?, status: Dp, modifier: Modifier, con
         Box(modifier.fillMaxWidth().blockTouches()) {
             Box(
                 Modifier.fillMaxWidth().height(status + 16.dp)
-                    .background(Brush.verticalGradient(listOf(base.copy(alpha = 0.85f), base.copy(alpha = 0f)))),
+                    .background(Brush.verticalGradient(0f to base.copy(alpha = 0.96f), 0.6f to base.copy(alpha = 0.85f), 1f to base.copy(alpha = 0f))),
             )
             Column(
                 Modifier.statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 8.dp).fillMaxWidth()

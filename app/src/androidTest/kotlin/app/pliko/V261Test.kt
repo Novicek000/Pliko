@@ -69,6 +69,9 @@ class V261Test {
 
     private fun waitText(text: String) = rule.waitUntil(20_000) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Compose first, or the picture shows the state before the last action. */
+    private fun shot(name: String) { rule.waitForIdle(); TestPrep.screenshot(name) }
+
     @Before
     fun home() {
         waitText(s(R.string.device_storage))
@@ -90,10 +93,11 @@ class V261Test {
         version.performTouchInput { longClick() }
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("glass_test").fetchSemanticsNodes().isNotEmpty() }
         assertEquals(GlassMode.OFF, GlassState.mode)
-        rule.onNodeWithText("Blur").performScrollTo().performClick()
+        rule.onNodeWithTag("glass_test").performScrollTo()
+        rule.onNodeWithText("Blur").performClick()
         rule.waitUntil(5_000) { GlassState.mode == GlassMode.BLUR }
-        TestPrep.screenshot("v261-00-menu")
-        rule.onNodeWithText("Liquid Glass").performScrollTo().performClick()
+        shot("v261-00-menu")
+        rule.onNodeWithText("Liquid Glass").performClick()
         rule.waitUntil(5_000) { GlassState.mode == GlassMode.LIQUID }
         // The menu lasts a day; the effect ends with it.
         rule.runOnUiThread { SeasonState.refresh(context, System.currentTimeMillis() + 25 * 3_600_000L) }
@@ -108,44 +112,64 @@ class V261Test {
     @Test fun liquidLight() = tour(GlassMode.LIQUID, ThemeMode.LIGHT)
     @Test fun liquidDark() = tour(GlassMode.LIQUID, ThemeMode.DARK)
 
+    @Test
+    fun landscape() {
+        val device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        rule.runOnUiThread { SeasonState.unlockTestMenu(context); SeasonState.setGlass(context, GlassMode.LIQUID) }
+        try {
+            device.setOrientationLeft()
+            waitText(s(R.string.device_storage))
+            shot("v261-landscape-1-home")
+            rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
+            waitText(s(R.string.appearance))
+            shot("v261-landscape-2-settings")
+            rule.runOnUiThread { MainActivity.debugNavigator?.popToHome(); MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
+            waitText("obraz_00.png")
+            shot("v261-landscape-3-browser")
+        } finally {
+            device.setOrientationNatural()
+            device.unfreezeRotation()
+        }
+    }
+
     private fun tour(mode: GlassMode, theme: ThemeMode) {
         val name = "v261-" + mode.name.lowercase() + "-" + theme.name.lowercase()
         rule.runOnUiThread { SeasonState.unlockTestMenu(context); SeasonState.setGlass(context, mode) }
         runBlocking { settings.setTheme(theme); settings.setViewMode(ViewMode.GALLERY) }
         rule.waitUntil(5_000) { GlassState.mode == mode }
-        TestPrep.screenshot("$name-1-home")
+        shot("$name-1-home")
         rule.onNodeWithText(s(R.string.tab_recent)).performClick()
         waitText(s(R.string.search))
         rule.onNodeWithText(s(R.string.tab_files)).performClick()
         rule.waitForIdle()
         rule.onAllNodesWithTag("home_list")[0].performTouchInput { swipeUp() }
-        TestPrep.screenshot("$name-2-home-scrolled")
+        shot("$name-2-home-scrolled")
 
         rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
         waitText("obraz_00.png")
         Thread.sleep(1500)
-        TestPrep.screenshot("$name-3-browser")
+        shot("$name-3-browser")
         rule.onNodeWithTag("files_grid").performTouchInput { swipeUp(startY = centerY, endY = centerY - 500f) }
-        TestPrep.screenshot("$name-4-browser-scrolled")
+        shot("$name-4-browser-scrolled")
         rule.onAllNodesWithContentDescription(s(R.string.more))[0].performClick()
         waitText(s(R.string.menu_new_folder))
-        TestPrep.screenshot("$name-5-menu")
+        shot("$name-5-menu")
         rule.onNodeWithText(s(R.string.menu_new_folder)).performClick()
         waitText(s(R.string.cancel))
-        TestPrep.screenshot("$name-6-dialog")
+        shot("$name-6-dialog")
         rule.onNodeWithText(s(R.string.cancel)).performClick()
         rule.waitForIdle()
         rule.onAllNodesWithText("obraz_1", substring = true)[1].performTouchInput { longClick() }
         waitText(s(R.string.act_share))
-        TestPrep.screenshot("$name-7-selection")
+        shot("$name-7-selection")
 
         rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
         waitText(s(R.string.appearance))
         rule.onNodeWithTag("settings_version").performScrollTo()
-        TestPrep.screenshot("$name-8-settings")
+        shot("$name-8-settings")
         rule.runOnUiThread { MainActivity.debugNavigator?.popToHome(); MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name, split = true)) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().size == 2 }
-        TestPrep.screenshot("$name-9-split")
+        shot("$name-9-split")
         rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
         rule.waitForIdle()
     }
