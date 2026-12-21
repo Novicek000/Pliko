@@ -177,6 +177,8 @@ jobs:
           set -o pipefail
           ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease 2>&1 | tee build.log
       - name: Run on Google TV emulator
+        id: tv1
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -187,6 +189,26 @@ jobs:
           sdcard-path-or-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
+      # The Google TV image sometimes drops adb right after booting; then the runner's own unlock step
+      # (input keyevent 82) fails before our script starts (no emulator.log). Boot once more in that case.
+      - name: Run on Google TV emulator (again after a failed boot)
+        id: tv2
+        if: steps.tv1.outcome == 'failure' && hashFiles('emulator.log') == ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google-tv
+          arch: x86_64
+          profile: tv_1080p
+          disable-animations: true
+          sdcard-path-or-size: 512M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
+      - name: TV emulator result
+        if: steps.tv1.outcome == 'failure' && (steps.tv2.outcome == 'failure' || steps.tv2.outcome == 'skipped')
+        run: |
+          echo "::error::Android TV emulator tests failed (see emulator.log)"
+          exit 1
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log emulator.log
