@@ -411,8 +411,11 @@ class FeaturesTest {
     @Test
     fun systemFilesBrowse() {
         openFromHome("System")
-        waitText("system", 20_000)
-        // The list can be longer than the screen: scroll to the last folder.
+        // The list can be longer than the screen, in any order: scroll to the folders.
+        waitFor("system folder", 20_000) {
+            runCatching { rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("system")) }.isSuccess
+        }
+        waitText("system")
         rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("vendor"))
         waitText("vendor")
         screenshot("38-system")
