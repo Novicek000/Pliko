@@ -1,5 +1,6 @@
 package app.pliko.ui.photos
 
+import app.pliko.ui.theme.screenBackground
 import app.pliko.ui.tv.plikoClickable
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -169,7 +170,7 @@ fun PhotoCleanerScreen(videos: Boolean = false) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().screenBackground().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             PlikoIconButton(onClick = { if (state.reviewing) { state.reviewing = false; if (photos != null && state.index >= photos.size) undo() } else navigator.pop() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Pliko.colors.text)
@@ -322,7 +323,7 @@ private fun SwipeDeck(photos: List<FileEntry>, index: Int, videos: Boolean, onDe
 private fun PhotoCard(photo: FileEntry, video: Boolean, modifier: Modifier) {
     val context = LocalContext.current
     Box(
-        modifier.fillMaxSize().shadow(10.dp, RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)).background(Pliko.colors.card),
+        modifier.fillMaxSize().shadow(10.dp, RoundedCornerShape(24.dp)).clip(RoundedCornerShape(24.dp)).background(Pliko.colors.cardSolid),
     ) {
         AsyncImage(
             model = ImageRequest.Builder(context).data(File(photo.path)).size(1440).crossfade(true).build(),
@@ -353,7 +354,7 @@ private fun Stamp(text: String, color: Color, alpha: Float, modifier: Modifier) 
 @Composable
 private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, color: Color, size: androidx.compose.ui.unit.Dp, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
-        Modifier.size(size).shadow(6.dp, CircleShape).clip(CircleShape).background(Pliko.colors.card)
+        Modifier.size(size).shadow(6.dp, CircleShape).clip(CircleShape).background(Pliko.colors.cardSolid)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

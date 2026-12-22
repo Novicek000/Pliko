@@ -1,5 +1,6 @@
 package app.pliko.ui.sync
 
+import app.pliko.ui.components.PlikoMenu
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
@@ -10,7 +11,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import app.pliko.ui.components.PlikoIconButton
@@ -131,7 +131,7 @@ fun SyncScreen() {
                             if (running != null) CircularProgressIndicator(color = Pliko.colors.accent)
                             Box {
                                 PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, null, tint = Pliko.colors.textSecondary) }
-                                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                                PlikoMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                     DropdownMenuItem(text = { Text(stringResource(R.string.sync_now)) }, enabled = running == null, onClick = { menu = false; runSyncNow(context, job) })
                                     DropdownMenuItem(text = { Text(stringResource(if (job.enabled) R.string.sync_pause else R.string.sync_resume)) }, onClick = {
                                         menu = false

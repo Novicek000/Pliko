@@ -1,5 +1,6 @@
 package app.pliko.ui.home
 
+import app.pliko.ui.theme.cardSurface
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -140,7 +141,7 @@ fun FilesTab(
         else navigator.push(b)
     }
 
-    LazyColumn(modifier.fillMaxWidth()) {
+    LazyColumn(modifier.fillMaxWidth().testTag("home_list")) {
         if (picker == null) item { HomeTopActions() } else item { Spacer(Modifier.height(12.dp)) }
         item { HomeLogoTitle() }
         item {
@@ -278,7 +279,7 @@ fun FilesTab(
                     onClick = { navigator.push(Screen.NetworkDrive) }, leading = { IconTile(Icons.Default.Router, CategoryColors.network) },
                 )
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(24.dp + LocalHomeBarInset.current))
         }
     }
 }
@@ -297,8 +298,7 @@ private fun StorageCard(label: String, v: StorageVolumeInfo, onManage: (() -> Un
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .then(modifier)
-            .clip(RoundedCornerShape(20.dp))
-            .background(Pliko.colors.card)
+            .cardSurface(20.dp)
             .focusRequester(cardFocus)
             .onFocusChanged { cardFocused = it.isFocused }
             .focusProperties { if (onManage != null) right = manageFocus }
@@ -355,8 +355,7 @@ private fun UsbAccessCard(label: String, onClick: () -> Unit) {
         Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(Pliko.colors.card)
+            .cardSurface(20.dp)
             .clickable(onClick = onClick)
             .padding(20.dp)
             .testTag("usb_access_card"),
@@ -382,8 +381,7 @@ private fun UnreadableVolumeCard(label: String, onClick: () -> Unit) {
         Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(Pliko.colors.card)
+            .cardSurface(20.dp)
             .clickable(onClick = onClick)
             .padding(20.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -402,8 +400,7 @@ private fun UnreadableVolumeCard(label: String, onClick: () -> Unit) {
 private fun CategoryCard(label: String, count: Int?, icon: ImageVector, color: Color, modifier: Modifier, onClick: () -> Unit) {
     Column(
         modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(Pliko.colors.card)
+            .cardSurface(18.dp)
             .clickable(onClick = onClick)
             .padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

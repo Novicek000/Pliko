@@ -1,5 +1,6 @@
 package app.pliko.ui.storage
 
+import app.pliko.ui.theme.cardSurface
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
@@ -121,8 +122,7 @@ fun VolumeScreen(screen: Screen.Volume) {
     SubScreen(screen.label) {
         // Summary card.
         Column(
-            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp))
-                .background(Pliko.colors.card).padding(20.dp),
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().cardSurface(20.dp).padding(20.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconTile(if (volume?.isUsb == true) Icons.Default.Usb else Icons.Default.SdCard, CategoryColors.system)

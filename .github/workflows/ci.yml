@@ -114,7 +114,10 @@ jobs:
           disable-animations: true
           # A real removable SD card (public volume) for StorageTest.
           sdcard-path-or-size: 512M
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # Not swiftshader_indirect: its old OpenGL renderer (SwiftShader 4.0) crashes the whole emulator, with a
+          # segfault inside its own generated shader code, on the blur effects of V261Test. swangle draws OpenGL
+          # through ANGLE and the maintained Vulkan SwiftShader.
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           script: bash ci/emulator.sh
       - name: Annotate failures
         if: failure()

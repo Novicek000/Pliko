@@ -731,4 +731,8 @@
     <string name="old_tv_app_text">Od verze 2.6 je Pliko na televizoru jedna aplikace společně s verzí pro telefon. Starou aplikaci Pliko TV už nepotřebujete a můžete ji odinstalovat.</string>
     <string name="old_tv_app_uninstall">Odinstalovat</string>
     <string name="old_tv_app_later">Teď ne</string>
+    <string name="glass_test_title">Efekt skla (test)</string>
+    <string name="glass_off">Vypnuto</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

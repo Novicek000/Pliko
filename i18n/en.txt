@@ -704,3 +704,7 @@ old_tv_app_title|Old Pliko TV app
 old_tv_app_text|Since 2.6 Pliko on a TV is one app together with the phone version. You no longer need the old Pliko TV app and can uninstall it.
 old_tv_app_uninstall|Uninstall
 old_tv_app_later|Not now
+glass_test_title|Glass effect (test)
+glass_off|Off
+glass_blur|Blur
+glass_liquid|Liquid Glass

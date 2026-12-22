@@ -68,14 +68,14 @@ fun TagsTab() {
                     onPin = { scope.launch { container.tags.togglePin(tag.id) } },
                 )
             }
-            item { Spacer(Modifier.height(96.dp)) }
+            item { Spacer(Modifier.height(96.dp + LocalHomeBarInset.current)) }
         }
         FloatingActionButton(
             onClick = { creating = true },
             containerColor = Pliko.colors.accent,
             contentColor = Pliko.colors.onAccent,
             shape = CircleShape,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(24.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = LocalHomeBarInset.current).padding(24.dp),
         ) { Icon(Icons.Default.Add, stringResource(R.string.new_tag)) }
     }
     if (creating) {

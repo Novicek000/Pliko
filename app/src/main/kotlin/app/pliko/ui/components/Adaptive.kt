@@ -1,5 +1,6 @@
 package app.pliko.ui.components
 
+import app.pliko.ui.theme.screenBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -29,7 +30,7 @@ object Adaptive {
  */
 @Composable
 fun ReadableWidth(maxWidth: Dp = 760.dp, content: @Composable () -> Unit) {
-    Box(Modifier.fillMaxSize().background(Pliko.colors.background), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().screenBackground(), contentAlignment = Alignment.TopCenter) {
         Box(Modifier.widthIn(max = maxWidth).fillMaxWidth().fillMaxHeight()) { content() }
     }
 }

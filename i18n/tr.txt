@@ -704,3 +704,7 @@ old_tv_app_title|Eski Pliko TV uygulaması
 old_tv_app_text|2.6 sürümünden beri Pliko TV'de telefon sürümüyle birlikte tek bir uygulamadır. Eski Pliko TV uygulamasına artık ihtiyacınız yok, kaldırabilirsiniz.
 old_tv_app_uninstall|Kaldır
 old_tv_app_later|Şimdi değil
+glass_test_title|Cam efekti (test)
+glass_off|Kapalı
+glass_blur|Blur
+glass_liquid|Liquid Glass

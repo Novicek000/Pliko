@@ -73,11 +73,12 @@ fun SubScreen(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalNavigator.current
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (onBack != null) onBack() else navigator.pop() }, title, actions = actions)
-        val body = Modifier.weight(1f).fillMaxWidth().imePadding()
+    GlassScaffold(
+        top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (onBack != null) onBack() else navigator.pop() }, title, actions = actions) },
+    ) { insets ->
+        val body = Modifier.fillMaxSize().imePadding()
         Column(
-            (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding().focusFirstOnTv(),
+            (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding().padding(insets).focusFirstOnTv(),
             content = content,
         )
     }

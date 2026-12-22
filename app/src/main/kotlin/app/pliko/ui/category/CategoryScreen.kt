@@ -1,5 +1,6 @@
 package app.pliko.ui.category
 
+import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.tv.focusFirstOnTv
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -73,7 +74,7 @@ fun CategoryScreen(screen: Screen.CategoryList) {
         }
     )
     val grid = screen.category == Category.PHOTOS || screen.category == Category.VIDEOS
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+    GlassScaffold(top = {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, title, actions = {
             if (grid && !files.isNullOrEmpty()) {
                 val videos = screen.category == Category.VIDEOS
@@ -84,15 +85,16 @@ fun CategoryScreen(screen: Screen.CategoryList) {
                 }
             }
         })
+    }) { insets ->
         val list = files
         when {
-            list == null -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            list == null -> Column(Modifier.fillMaxSize().padding(insets), horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator(Modifier.padding(48.dp), color = Pliko.colors.accent)
             }
-            list.isEmpty() -> EmptyState(stringResource(R.string.empty_folder))
+            list.isEmpty() -> EmptyState(stringResource(R.string.empty_folder), Modifier.padding(insets))
             grid -> LazyVerticalGrid(
                 GridCells.Adaptive(110.dp),
-                contentPadding = PaddingValues(4.dp),
+                contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp + insets.calculateTopPadding(), bottom = 4.dp + insets.calculateBottomPadding()),
                 modifier = Modifier.fillMaxSize().navigationBarsPadding().focusFirstOnTv(),
             ) {
                 items(list, key = { it.path }) { e ->
@@ -101,7 +103,7 @@ fun CategoryScreen(screen: Screen.CategoryList) {
                     }
                 }
             }
-            else -> LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().focusFirstOnTv()) {
+            else -> LazyColumn(Modifier.fillMaxSize().navigationBarsPadding().focusFirstOnTv(), contentPadding = insets) {
                 items(list, key = { it.path }) { e ->
                     Column(Modifier.fillMaxWidth().clickable { FileIntents.openLocal(context, navigator, e) }) {
                         Row(Modifier.padding(start = 24.dp, end = 16.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -1,5 +1,6 @@
 package app.pliko.ui.settings
 
+import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.tv.focusFirstOnTv
 import android.app.Activity
 import androidx.compose.foundation.background
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -45,9 +47,8 @@ fun LanguageScreen() {
         AppLanguage.set(context, tag, context as? Activity)
     }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.language))
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().focusFirstOnTv()) {
+    GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.language)) }) { insets ->
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
             CardGroup {
                 ListRow(
                     title = stringResource(R.string.language_system),

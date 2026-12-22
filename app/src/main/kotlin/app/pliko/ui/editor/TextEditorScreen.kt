@@ -1,5 +1,7 @@
 package app.pliko.ui.editor
 
+import app.pliko.ui.theme.screenBackground
+import app.pliko.ui.components.PlikoMenu
 import app.pliko.ui.tv.forRemote
 import app.pliko.ui.tv.okOpensKeyboard
 import androidx.activity.compose.BackHandler
@@ -36,7 +38,6 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import app.pliko.ui.components.PlikoIconButton
@@ -222,7 +223,7 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().screenBackground().statusBarsPadding()) {
         if (searchOpen) {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 PlikoIconButton(onClick = { searchOpen = false }) { Icon(Icons.Default.Close, stringResource(R.string.close), tint = Pliko.colors.text) }
@@ -278,7 +279,7 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                 }
                 Box {
                     PlikoIconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more), tint = Pliko.colors.text) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), containerColor = app.pliko.ui.theme.Pliko.colors.card, modifier = Modifier.padding(horizontal = 6.dp)) {
+                    PlikoMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         if (TextFiles.isMarkdown(screen.name)) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(if (state.preview) R.string.editor_source else R.string.editor_preview)) },

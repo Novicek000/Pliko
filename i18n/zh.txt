@@ -698,3 +698,7 @@ old_tv_app_title|旧版 Pliko TV 应用
 old_tv_app_text|从 2.6 开始，电视上的 Pliko 与手机版是同一个应用。旧版 Pliko TV 应用已不再需要，可以卸载。
 old_tv_app_uninstall|卸载
 old_tv_app_later|以后再说
+glass_test_title|玻璃效果（测试）
+glass_off|关闭
+glass_blur|Blur
+glass_liquid|Liquid Glass

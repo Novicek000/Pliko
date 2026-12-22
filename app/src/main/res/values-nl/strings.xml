@@ -719,4 +719,8 @@
     <string name="old_tv_app_text">Sinds 2.6 is Pliko op een tv één app samen met de telefoonversie. De oude Pliko TV-app heb je niet meer nodig en kun je verwijderen.</string>
     <string name="old_tv_app_uninstall">Verwijderen</string>
     <string name="old_tv_app_later">Niet nu</string>
+    <string name="glass_test_title">Glaseffect (test)</string>
+    <string name="glass_off">Uit</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

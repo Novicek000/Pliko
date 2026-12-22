@@ -743,4 +743,8 @@
     <string name="old_tv_app_text">منذ الإصدار 2.6 أصبح Pliko على التلفاز تطبيقًا واحدًا مع إصدار الهاتف. لم تعد بحاجة إلى تطبيق Pliko TV القديم ويمكنك إلغاء تثبيته.</string>
     <string name="old_tv_app_uninstall">إلغاء التثبيت</string>
     <string name="old_tv_app_later">ليس الآن</string>
+    <string name="glass_test_title">تأثير الزجاج (تجربة)</string>
+    <string name="glass_off">إيقاف</string>
+    <string name="glass_blur">Blur</string>
+    <string name="glass_liquid">Liquid Glass</string>
 </resources>

@@ -340,7 +340,7 @@ private fun DragStack(drag: FileDrag, host: LayoutCoordinates?) {
         ) {
             Box(
                 Modifier.size(64.dp).shadow(if (lead) 14.dp else 6.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
-                    .background(Pliko.colors.card)
+                    .background(Pliko.colors.cardSolid)
                     .then(if (lead) Modifier.border(2.dp, Pliko.colors.accent, RoundedCornerShape(16.dp)) else Modifier),
                 contentAlignment = Alignment.Center,
             ) { FileIcon(entry, 44.dp) }

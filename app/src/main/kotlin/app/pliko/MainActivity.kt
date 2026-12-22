@@ -1,5 +1,7 @@
 package app.pliko
 
+import app.pliko.ui.theme.screenBackground
+import app.pliko.ui.theme.backdropSource
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
@@ -125,6 +127,8 @@ class MainActivity : FragmentActivity() {
         if (savedInstanceState == null) takeViewIntent(intent)
         val freshStart = savedInstanceState == null
         val container = (application as PlikoApplication).container
+        // The test menu's glass effect applies from the first frame.
+        app.pliko.ui.home.SeasonState.refresh(this)
         setContent {
             val settings by container.settings.flow.collectAsState(initial = null)
             val s = settings
@@ -281,6 +285,9 @@ private fun App(
                 navigator.push(Screen.Browser(dir, file.parentFile?.name ?: "/", autoOpen = file.absolutePath))
             }
         }
+        // Glass menus, dialogs and floating bars show the app's content behind them.
+        val appBackdrop = app.pliko.ui.theme.rememberBackdrop()
+        val glass = app.pliko.ui.theme.LocalGlass.current != app.pliko.ui.theme.GlassMode.OFF
         // Files carried with a finger stay under it on every screen (home, another location, even Settings).
         val fileDrag = remember {
             app.pliko.ui.browser.FileDrag().apply {
@@ -288,13 +295,16 @@ private fun App(
                 releaseSource = { container.sources.releaseArchive(it) }
             }
         }
-        CompositionLocalProvider(app.pliko.ui.browser.LocalFileDrag provides fileDrag) {
+        CompositionLocalProvider(app.pliko.ui.browser.LocalFileDrag provides fileDrag, app.pliko.ui.theme.LocalAppBackdrop provides appBackdrop) {
         app.pliko.ui.browser.FileDragHost(fileDrag, Modifier.fillMaxSize()) {
         androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             // In landscape the navigation bar / camera cutout sit at the sides: keep content clear of them.
-            modifier = Modifier.fillMaxSize().background(app.pliko.ui.theme.Pliko.colors.background).windowInsetsPadding(
-                WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+            modifier = Modifier.fillMaxSize().backdropSource(appBackdrop).screenBackground().windowInsetsPadding(
+                WindowInsets.displayCutout.union(WindowInsets.navigationBars).only(
+                    // Glass bars reach the bottom edge; the screens keep their content clear of the navigation bar themselves.
+                    if (glass) WindowInsetsSides.Horizontal else WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
+                ),
             ),
             targetState = navigator.stack.lastIndex to navigator.current,
             transitionSpec = {

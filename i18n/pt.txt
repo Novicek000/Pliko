@@ -710,3 +710,7 @@ old_tv_app_title|App antigo Pliko TV
 old_tv_app_text|Desde a versão 2.6, o Pliko na TV é um único app junto com a versão para celular. Você não precisa mais do app antigo Pliko TV e pode desinstalá-lo.
 old_tv_app_uninstall|Desinstalar
 old_tv_app_later|Agora não
+glass_test_title|Efeito vidro (teste)
+glass_off|Desativado
+glass_blur|Blur
+glass_liquid|Liquid Glass

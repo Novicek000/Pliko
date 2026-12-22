@@ -728,3 +728,7 @@ old_tv_app_title|تطبيق Pliko TV القديم
 old_tv_app_text|منذ الإصدار 2.6 أصبح Pliko على التلفاز تطبيقًا واحدًا مع إصدار الهاتف. لم تعد بحاجة إلى تطبيق Pliko TV القديم ويمكنك إلغاء تثبيته.
 old_tv_app_uninstall|إلغاء التثبيت
 old_tv_app_later|ليس الآن
+glass_test_title|تأثير الزجاج (تجربة)
+glass_off|إيقاف
+glass_blur|Blur
+glass_liquid|Liquid Glass

@@ -365,7 +365,7 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.padding(32.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
-                        .background(Pliko.colors.card).padding(22.dp).testTag("video_error"),
+                        .background(Pliko.colors.cardSolid).padding(22.dp).testTag("video_error"),
                 ) {
                     Text(stringResource(R.string.player_cannot_play, ref.name), color = Pliko.colors.text, fontSize = 15.sp)
                     Spacer(Modifier.height(14.dp))

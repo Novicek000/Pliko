@@ -46,7 +46,7 @@ import kotlinx.coroutines.withContext
  * split view and by the folder picker.
  */
 @Composable
-fun LocationsList(onPick: (Location) -> Unit, modifier: Modifier = Modifier, header: (@Composable () -> Unit)? = null) {
+fun LocationsList(onPick: (Location) -> Unit, modifier: Modifier = Modifier, header: (@Composable () -> Unit)? = null, insets: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues()) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
@@ -59,7 +59,7 @@ fun LocationsList(onPick: (Location) -> Unit, modifier: Modifier = Modifier, hea
     val deviceLabel = stringResource(R.string.device_storage)
     val sdLabel = stringResource(R.string.sd_card)
 
-    LazyColumn(modifier.fillMaxSize()) {
+    LazyColumn(modifier.fillMaxSize(), contentPadding = insets) {
         if (header != null) item { header() }
         item {
             SectionHeader(stringResource(R.string.storage))

@@ -1,5 +1,6 @@
 package app.pliko.ui.picker
 
+import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.tv.focusFirstOnTv
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -103,12 +104,36 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
     }
     BackHandler { if (!up()) navigator.pop() }
 
-    Column(Modifier.fillMaxSize().background(Pliko.colors.background).statusBarsPadding()) {
+    GlassScaffold(
+        top = {
         TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (!up()) navigator.pop() }, screen.title) {
             if (src != null && !src.readOnly) {
                 PlikoIconButton(onClick = { newFolder = true }) { Icon(Icons.Default.CreateNewFolder, stringResource(R.string.menu_new_folder), tint = Pliko.colors.text) }
             }
         }
+        if (loc != null && src != null) {
+            // Breadcrumb
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(loc.label, color = Pliko.colors.accent, modifier = Modifier.clickable { state.path = loc.rootPath })
+                PathUtils.segmentsBelow(loc.rootPath, state.path).forEach { (name, path) ->
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Pliko.colors.textSecondary, modifier = Modifier.size(18.dp))
+                    Text(name, color = Pliko.colors.accent, modifier = Modifier.clickable { state.path = path })
+                }
+            }
+        }
+        },
+        bottom = if (loc == null || src == null) null else ({
+            Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp)) {
+                PrimaryButton(stringResource(R.string.pick_this_folder), {
+                    navigator.deliverPick(screen.requestId, loc.copy(startPath = state.path))
+                })
+            }
+        }),
+        topEstimate = if (loc == null) 64.dp else 102.dp,
+    ) { insets ->
         if (loc == null || src == null) {
             LocationsList(onPick = { l ->
                 val s = container.sources.get(l.sourceId)
@@ -117,27 +142,16 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
                     state.location = l
                     state.path = l.startPath
                 }
-            }, modifier = Modifier.weight(1f))
-            return@Column
+            }, insets = insets)
+            return@GlassScaffold
         }
-        // Breadcrumb
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(loc.label, color = Pliko.colors.accent, modifier = Modifier.clickable { state.path = loc.rootPath })
-            PathUtils.segmentsBelow(loc.rootPath, state.path).forEach { (name, path) ->
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Pliko.colors.textSecondary, modifier = Modifier.size(18.dp))
-                Text(name, color = Pliko.colors.accent, modifier = Modifier.clickable { state.path = path })
-            }
-        }
-        Box(Modifier.weight(1f)) {
+        Box(Modifier.fillMaxSize()) {
             val list = folders
             when {
                 list == null -> CircularProgressIndicator(color = Pliko.colors.accent, modifier = Modifier.align(Alignment.Center))
-                error != null -> EmptyState(stringResource(R.string.load_failed) + "\n" + error)
-                list.isEmpty() -> EmptyState(stringResource(R.string.no_subfolders))
-                else -> LazyColumn(Modifier.fillMaxSize().focusFirstOnTv(state.path)) {
+                error != null -> EmptyState(stringResource(R.string.load_failed) + "\n" + error, Modifier.padding(insets))
+                list.isEmpty() -> EmptyState(stringResource(R.string.no_subfolders), Modifier.padding(insets))
+                else -> LazyColumn(Modifier.fillMaxSize().focusFirstOnTv(state.path), contentPadding = insets) {
                     items(list, key = { it.path }) { f ->
                         Row(
                             Modifier.fillMaxWidth().clickable { state.path = f.path }.padding(horizontal = 20.dp, vertical = 12.dp),
@@ -150,11 +164,6 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
                     }
                 }
             }
-        }
-        Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp)) {
-            PrimaryButton(stringResource(R.string.pick_this_folder), {
-                navigator.deliverPick(screen.requestId, loc.copy(startPath = state.path))
-            })
         }
     }
 
