@@ -13,6 +13,8 @@ adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 # Hide "Pixel Launcher isn't responding" dialogs of the slow CI emulator
 adb shell settings put global hide_error_dialogs 1
+# Android's own "Viewing full screen" hint would cover the video player in its tests
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 
 log "== Install"
