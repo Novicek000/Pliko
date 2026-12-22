@@ -348,8 +348,13 @@ class TvRemoteTest {
         waitTag("video_player", 20_000)
         waitTag("video_play")
         TestPrep.screenshot("tv-80-video-controls")
-        // The controls hide while playing; then Right jumps 10 s forward.
-        rule.waitUntil(15_000) { rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        // The controls hide while playing; then Right jumps 10 s forward. The test clock moves 16 ms per frame, so the
+        // 3.5 s delay takes over 200 frames: with a full-screen video on a software-drawn emulator that can be 20 s.
+        val hidden = runCatching {
+            rule.waitUntil(45_000) { rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        }.isSuccess
+        if (!hidden) TestPrep.screenshot("tv-80-fail-controls-stay")
+        assertTrue("Controls did not hide, position ${tagText("video_position")}", hidden)
         remote.right()
         TestPrep.screenshot("tv-81-video-seek")
         remote.up()
