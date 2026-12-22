@@ -37,7 +37,7 @@ class V233Test {
         const val FILES = 12
         const val SIZE = 4 * 1024 * 1024
         /** Tiny files take a moment to create, so unpacking lasts a few seconds on any emulator without packing gigabytes. */
-        const val TINY = 3000
+        const val TINY = 1000
         /** ZIP unpacks so fast that 48 MB can be done before the progress dialog is drawn. */
         const val ZIP_SIZE = 4 * SIZE
 

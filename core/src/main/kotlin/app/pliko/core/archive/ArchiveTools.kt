@@ -86,6 +86,9 @@ object ArchiveTools {
         val wanted = items.map { it.path }.toHashSet()
         val plan = HashMap<String, String?>()
         for (item in items) plan[item.path] = targetFor(item)
+        // Asked once per folder: looking a folder up counts its files, which got slower with every file unpacked into it.
+        val ready = HashSet<String>()
+        fun dirReady(dir: String) { if (ready.add(dir)) ensureDirs(target, dir) }
 
         reader.forEach({ it.path in wanted }) { item, input ->
             ctx.ensureActive()
@@ -97,9 +100,9 @@ object ArchiveTools {
             }
             try {
                 if (item.isDirectory) {
-                    ensureDirs(target, dest)
+                    dirReady(dest)
                 } else {
-                    ensureDirs(target, PathUtils.parent(dest) ?: "/")
+                    dirReady(PathUtils.parent(dest) ?: "/")
                     target.openOutput(dest).use { out ->
                         copy(input!!, out) { n ->
                             ctx.ensureActive()
