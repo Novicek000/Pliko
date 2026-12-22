@@ -1,18 +1,27 @@
 package app.pliko.ui.theme
 
+import android.app.Activity
+import android.content.ContextWrapper
 import android.content.SharedPreferences
+import android.graphics.Bitmap
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.RenderEffect as AndroidRenderEffect
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
+import android.view.View
+import android.view.Window
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -28,7 +37,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.RenderEffect
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.GraphicsLayer
@@ -42,10 +53,14 @@ import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
 import kotlin.math.ceil
 
 /** Look of the interface's surfaces. OFF is the normal opaque look. */
@@ -203,6 +218,7 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
     val self = remember { GlassSelf() }
     val effects = remember(mode) { EffectCache(mode) }
     val tint = glassTint(mode, kind, colors.isDark)
+    val shot = windowShot()
     // Menus and dialogs open with a scale animation of their window: line up with the content behind once they settle.
     LaunchedEffect(kind) {
         if (kind == GlassKind.PANEL) for (wait in longArrayOf(32, 100, 200)) { delay(wait); self.tick++ }
@@ -212,11 +228,16 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
         .drawBehind {
             // Read here, so a change redraws only this surface.
             self.tick
-            backdrop.tick
+            val picture = shot?.value
+            if (shot == null) backdrop.tick
             val source = backdrop.coordinates
             val own = self.coordinates
             drawRect(colors.background)
-            if (backdrop.recorded && !backdrop.layer.isReleased && source?.isAttached == true && own?.isAttached == true && size.width >= 1f && size.height >= 1f) {
+            val ready = if (shot != null) picture != null
+            else backdrop.recorded && !backdrop.layer.isReleased && source?.isAttached == true
+            if (ready && own?.isAttached == true && size.width >= 1f && size.height >= 1f) {
+                val sourceAt = picture?.at ?: source!!.positionOnScreen()
+                val sourceSize = picture?.size ?: source!!.size
                 val blur = when {
                     mode == GlassMode.BLUR -> 24.dp.toPx()
                     kind == GlassKind.PANEL -> 10.dp.toPx()
@@ -226,21 +247,66 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
                 // A margin around the surface, so the blur at its edge sees what is really next to it. It ends where
                 // the content ends (screen edges), otherwise the plain background would bleed in as a pale fringe.
                 val pad = ceil(blur * 1.5f)
-                val offset = own.positionOnScreen() - source.positionOnScreen()
+                val offset = own.positionOnScreen() - sourceAt
                 val left = offset.x.coerceIn(0f, pad)
                 val top = offset.y.coerceIn(0f, pad)
-                val right = (source.size.width - offset.x - size.width).coerceIn(0f, pad)
-                val bottom = (source.size.height - offset.y - size.height).coerceIn(0f, pad)
+                val right = (sourceSize.width - offset.x - size.width).coerceIn(0f, pad)
+                val bottom = (sourceSize.height - offset.y - size.height).coerceIn(0f, pad)
                 layer.renderEffect = effects.get(size, left, top, blur, radius.toPx(), density)
                 layer.record(size = IntSize(ceil(size.width + left + right).toInt(), ceil(size.height + top + bottom).toInt())) {
                     drawRect(colors.background)
-                    translate(left - offset.x, top - offset.y) { drawLayer(backdrop.layer) }
+                    translate(left - offset.x, top - offset.y) {
+                        if (picture != null) drawImage(picture.image, dstSize = picture.size) else drawLayer(backdrop.layer)
+                    }
                 }
                 translate(-left, -top) { drawLayer(layer) }
             }
             drawRect(tint)
         }
         .glassRim(radius)
+}
+
+/** The app's window as it was on the screen, for glass in another window. */
+private class WindowShot(val image: ImageBitmap, val at: Offset, val size: IntSize)
+
+/**
+ * Menus and dialogs live in their own window. Drawing the app's live layers there too renders everything twice, and
+ * with liquid glass it froze the graphics driver of the Android 15 emulator. They get a still picture of the app's
+ * window instead: it can't be used while they are open anyway. null = this surface is in the app's own window.
+ */
+@Composable
+private fun windowShot(): State<WindowShot?>? {
+    val view = LocalView.current
+    val window = remember(view) {
+        generateSequence(view.context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()?.window
+    }
+    val decor = window?.peekDecorView()
+    val shot = remember(view) { mutableStateOf<WindowShot?>(null) }
+    if (decor == null || view.rootView === decor) return null
+    val configuration = LocalConfiguration.current
+    LaunchedEffect(view, configuration) {
+        // Right after a rotation the window may have nothing to copy yet.
+        for (wait in longArrayOf(0, 100, 300)) {
+            delay(wait)
+            copyWindow(window, decor)?.let { shot.value = it; return@LaunchedEffect }
+        }
+    }
+    return shot
+}
+
+/** Half the size is plenty for something that gets blurred. */
+private suspend fun copyWindow(window: Window, decor: View): WindowShot? {
+    if (decor.width < 2 || decor.height < 2) return null
+    val at = IntArray(2).also { decor.getLocationOnScreen(it) }
+    val size = IntSize(decor.width, decor.height)
+    val bitmap = Bitmap.createBitmap(size.width / 2, size.height / 2, Bitmap.Config.ARGB_8888)
+    val copied = suspendCancellableCoroutine { done ->
+        // Throws when the window has no surface (the app is just going to the background).
+        runCatching {
+            PixelCopy.request(window, bitmap, { result -> done.resume(result == PixelCopy.SUCCESS) }, Handler(Looper.getMainLooper()))
+        }.onFailure { done.resume(false) }
+    }
+    return if (copied) WindowShot(bitmap.asImageBitmap(), Offset(at[0].toFloat(), at[1].toFloat()), size) else null
 }
 
 private class GlassSelf {
