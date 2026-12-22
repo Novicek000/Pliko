@@ -131,6 +131,7 @@ class FeaturesTest {
         home()
         waitText("Pamięć urządzenia")
         rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(label))
+        rule.liftAboveTabBar(label)
         text(label).performClick()
     }
 
