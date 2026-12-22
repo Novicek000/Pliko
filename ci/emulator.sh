@@ -43,25 +43,6 @@ logcat_pid=$!
     sleep 5
   done ) > memory.txt 2>/dev/null &
 memory_pid=$!
-# When Android stops answering: what is the emulator process busy with?
-( sudo apt-get install -y gdb >/dev/null 2>&1
-  emu=$(pgrep -f qemu-system | head -1); exe=$(sudo readlink "/proc/$emu/exe")
-  sudo sysctl -q kernel.core_pattern=/mnt/core.%p
-  sudo prlimit --pid "$emu" --core=unlimited
-  while sleep 4; do
-    timeout 12 adb shell true >/dev/null 2>&1 && continue
-    q=$(pgrep -f qemu-system | head -1); [ -n "$q" ] || { echo "$(date +%T) no emulator process"; break; }
-    echo "$(date +%T) not answering, process $q"
-    top -H -b -n 2 -d 2 -p "$q" | tail -n +8 | awk '$9 > 3' | head -40
-    # A crashed one stays around for a while, writing its memory to the disk.
-    for i in $(seq 1 45); do [ -d "/proc/$q" ] || break; sleep 2; done
-    core=$(sudo ls /mnt | grep "^core" | head -1)
-    echo "core: $core"
-    [ -n "$core" ] && sudo timeout 200 gdb "$exe" "/mnt/$core" -batch -ex "bt 40" -ex "info registers rip" 2>/dev/null | grep -E "signal|^#|^rip"
-    touch hang.done
-    break
-  done ) > hang.txt 2>&1 &
-hang_pid=$!
 adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
 cat instrument.log >> emulator.log
 grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
@@ -72,14 +53,19 @@ fi
 kill $logcat_pid $memory_pid 2>/dev/null
 if ! timeout 20 adb shell true 2>/dev/null; then
   log "THE EMULATOR DIED during the UI tests"
-  for i in $(seq 1 100); do [ -e hang.done ] && break; sleep 3; done
-  { echo "-- memory"; tail -30 memory.txt; echo "-- kernel"; sudo dmesg | tail -30; echo "-- hang"; head -3000 hang.txt; echo "-- frames"; grep -E "TestRunner|EGL_emulation|captureDisplay" logcat.txt | tail -1500; echo "-- logcat"; tail -400 logcat.txt; } >> emulator.log
+  # The emulator saves a small crash dump of itself; print where it crashed.
+  for i in $(seq 1 30); do pgrep -f qemu-system >/dev/null || break; sleep 2; done
+  sudo apt-get install -y lldb >/dev/null 2>&1
+  find /tmp/android-runner -path "*emu-crash*" -type f | xargs -r ls -la > crash.txt 2>&1
+  for d in $(find /tmp/android-runner -path "*emu-crash*" -name "*.dmp" | head -2); do
+    timeout 200 lldb --batch -c "$d" -o "thread info" -o "bt 40" 2>&1 | grep -vE "^\(lldb\)" | cut -c1-260 | head -80 >> crash.txt
+  done
+  { echo "-- memory"; tail -30 memory.txt; echo "-- kernel"; sudo dmesg | tail -30; echo "-- crash"; cat crash.txt; echo "-- frames"; grep -E "TestRunner|EGL_emulation|captureDisplay" logcat.txt | tail -1500; echo "-- logcat"; tail -400 logcat.txt; } >> emulator.log
   exit 1
 fi
 adb logcat -d -b crash > crash1.log || true
 if grep -q "$PKG" crash1.log; then log "FATAL EXCEPTION during UI tests:"; cat crash1.log >> emulator.log; status=1; fi
 
-kill $hang_pid 2>/dev/null
 log "== Pull screenshots"
 adb pull /sdcard/Download/pliko-ci/. screenshots/ >/dev/null 2>&1 || true
 ls screenshots | tee -a emulator.log
