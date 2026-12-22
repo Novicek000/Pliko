@@ -142,7 +142,8 @@ class V261Test {
         waitText(s(R.string.search))
         rule.onNodeWithText(s(R.string.tab_files)).performClick()
         rule.waitForIdle()
-        rule.onAllNodesWithTag("home_list")[0].performTouchInput { swipeUp() }
+        // Not from the very bottom: with blur the tab bar covers it and rightly takes the touch.
+        rule.onAllNodesWithTag("home_list")[0].performTouchInput { swipeUp(startY = height * 0.75f) }
         shot("$name-2-home-scrolled")
 
         rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
