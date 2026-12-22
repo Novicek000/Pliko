@@ -720,3 +720,6 @@ glass_test_title|Efekt skla (test)
 glass_off|Vypnuto
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Pozadí pod sklem (test)
+glass_wallpaper_on|Barevné
+glass_wallpaper_off|Vypnuto

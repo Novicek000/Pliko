@@ -708,3 +708,6 @@ glass_test_title|Cam efekti (test)
 glass_off|Kapalı
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Camın altındaki arka plan (test)
+glass_wallpaper_on|Renkli
+glass_wallpaper_off|Kapalı

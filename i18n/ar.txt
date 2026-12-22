@@ -732,3 +732,6 @@ glass_test_title|تأثير الزجاج (تجربة)
 glass_off|إيقاف
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|الخلفية تحت الزجاج (تجربة)
+glass_wallpaper_on|ملوّنة
+glass_wallpaper_off|إيقاف

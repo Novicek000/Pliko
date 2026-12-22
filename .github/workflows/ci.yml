@@ -149,9 +149,14 @@ jobs:
           if-no-files-found: ignore
 
   tv-emulator:
-    name: Android TV emulator (remote control)
+    name: Android TV emulator (remote control, part ${{ matrix.part }})
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    # The remote-control tests are slow on this emulator (almost an hour together): three emulators share them.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -191,7 +196,7 @@ jobs:
           disable-animations: true
           sdcard-path-or-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
+          script: TV_SKIP_SUITE=1 TV_PART=${{ matrix.part }} TV_PARTS=3 bash ci/emulator-tv.sh
       # The Google TV image sometimes drops adb right after booting; then the runner's own unlock step
       # (input keyevent 82) fails before our script starts (no emulator.log). Boot once more in that case.
       - name: Run on Google TV emulator (again after a failed boot)
@@ -206,7 +211,7 @@ jobs:
           disable-animations: true
           sdcard-path-or-size: 512M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: TV_SKIP_SUITE=1 bash ci/emulator-tv.sh
+          script: TV_SKIP_SUITE=1 TV_PART=${{ matrix.part }} TV_PARTS=3 bash ci/emulator-tv.sh
       - name: TV emulator result
         if: steps.tv1.outcome == 'failure' && (steps.tv2.outcome == 'failure' || steps.tv2.outcome == 'skipped')
         run: |
@@ -215,24 +220,27 @@ jobs:
       - name: Annotate failures
         if: failure()
         run: python3 ci/annotate.py build.log emulator.log
+      # Part 0 goes to ci-screenshots-tv, the others to ci-screenshots-tv-1 and -2.
       - name: Publish screenshots to ci-screenshots-tv branch
         if: always()
+        env:
+          SHOTS_BRANCH: ci-screenshots-tv${{ matrix.part > 0 && format('-{0}', matrix.part) || '' }}
         run: |
           mkdir -p /tmp/shots
           cp screenshots/*.png /tmp/shots/ 2>/dev/null || true
           cp emulator.log /tmp/shots/ 2>/dev/null || echo "::warning::no emulator.log"
           cd /tmp/shots
-          git init -q -b ci-screenshots-tv
+          git init -q -b "$SHOTS_BRANCH"
           git config user.name "pliko-ci"
           git config user.email "pliko-ci@users.noreply.github.com"
           echo "Commit ${GITHUB_SHA} on ${GITHUB_REF_NAME}" > README.md
           git add -A
           git commit -q -m "TV screenshots for ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-screenshots-tv || echo "::warning::screenshot push failed"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:"$SHOTS_BRANCH" || echo "::warning::screenshot push failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tv-emulator-results
+          name: tv-emulator-results-${{ matrix.part }}
           path: |
             emulator.log
             screenshots/

@@ -112,7 +112,7 @@ fun PlikoTheme(accent: Color, mode: ThemeMode, tvChoice: Boolean? = null, conten
     val colors = when {
         glass == GlassMode.OFF -> solid
         dark -> solid.copy(card = Color(0xFF3A3A40).copy(alpha = 0.50f), search = Color(0x4D8A8A94), selection = accent.copy(alpha = 0.22f), textSecondary = Color(0xFFA6A6AD))
-        else -> solid.copy(card = Color.White.copy(alpha = 0.60f), search = Color(0x26787880), textSecondary = Color(0xFF56565D))
+        else -> solid.copy(card = Color.White.copy(alpha = if (GlassState.wallpaper) 0.60f else 0.88f), search = Color(0x26787880), textSecondary = Color(0xFF56565D))
     }
     val scheme = if (dark) {
         darkColorScheme(

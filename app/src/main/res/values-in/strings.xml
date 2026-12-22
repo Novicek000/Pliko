@@ -717,4 +717,7 @@
     <string name="glass_off">Mati</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Latar di bawah kaca (uji)</string>
+    <string name="glass_wallpaper_on">Berwarna</string>
+    <string name="glass_wallpaper_off">Mati</string>
 </resources>

@@ -702,3 +702,6 @@ glass_test_title|ガラス効果（テスト）
 glass_off|オフ
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|ガラスの下の背景（テスト）
+glass_wallpaper_on|カラフル
+glass_wallpaper_off|オフ

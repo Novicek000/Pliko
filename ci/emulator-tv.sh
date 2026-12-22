@@ -49,7 +49,7 @@ run_tests() { # $1 = name, rest = extra instrument args
 }
 
 adb shell cmd locale set-app-locales $PKG --user 0 --locales pl-PL 2>&1 | tee -a emulator.log
-run_tests remote -e class app.pliko.TvRemoteTest || status=1
+run_tests remote -e class app.pliko.TvRemoteTest -e numShards "${TV_PARTS:-1}" -e shardIndex "${TV_PART:-0}" || status=1
 adb logcat -d -s PlikoTv:D > focus-trace.log || true
 log "== Focus trace (PlikoTv)"; cat focus-trace.log >> emulator.log
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
@@ -66,6 +66,9 @@ fi
 log "== Pull screenshots"
 adb pull /sdcard/Download/pliko-ci/. screenshots/ >/dev/null 2>&1 || true
 ls screenshots | tee -a emulator.log
+
+# The checks below are the same for every part of the tests: only the first one runs them.
+if [ "${TV_PART:-0}" != 0 ]; then log "== Done, status $status"; exit $status; fi
 
 monkey_keys() { # $1 = package, $2 = seed, $3 = events, $4 = log
   # Remote only: arrows, OK, Back, Menu (no touch).

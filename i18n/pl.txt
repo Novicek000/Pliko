@@ -720,3 +720,6 @@ glass_test_title|Efekt szkła (test)
 glass_off|Wyłączony
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Tło pod szkłem (test)
+glass_wallpaper_on|Kolorowe
+glass_wallpaper_off|Wyłączone

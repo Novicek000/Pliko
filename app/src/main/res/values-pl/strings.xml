@@ -735,4 +735,7 @@
     <string name="glass_off">Wyłączony</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Tło pod szkłem (test)</string>
+    <string name="glass_wallpaper_on">Kolorowe</string>
+    <string name="glass_wallpaper_off">Wyłączone</string>
 </resources>

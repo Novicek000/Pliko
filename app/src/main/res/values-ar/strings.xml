@@ -747,4 +747,7 @@
     <string name="glass_off">إيقاف</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">الخلفية تحت الزجاج (تجربة)</string>
+    <string name="glass_wallpaper_on">ملوّنة</string>
+    <string name="glass_wallpaper_off">إيقاف</string>
 </resources>

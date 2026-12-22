@@ -702,3 +702,6 @@ glass_test_title|Efek kaca (uji)
 glass_off|Mati
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Latar di bawah kaca (uji)
+glass_wallpaper_on|Berwarna
+glass_wallpaper_off|Mati
