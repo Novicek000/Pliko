@@ -19,6 +19,8 @@ data class TransferState(
     val titleRes: Int = 0,
     /** Estimated time left in ms (null until known). */
     val remainingMs: Long? = null,
+    /** elapsedRealtime when the operation began. */
+    val startedAt: Long = android.os.SystemClock.elapsedRealtime(),
 )
 
 /**

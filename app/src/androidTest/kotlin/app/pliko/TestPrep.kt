@@ -1,6 +1,7 @@
 package app.pliko
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -50,4 +51,11 @@ fun ComposeTestRule.liftAboveTabBar(text: String) {
     if (hidden <= 0f) return
     list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, hidden) }
     waitForIdle()
+}
+
+/** The copy of [text] furthest down the screen (split view shows the same names twice, and the bar's title again). */
+fun ComposeTestRule.lowest(text: String): SemanticsNodeInteraction {
+    val all = onAllNodesWithText(text)
+    val tops = all.fetchSemanticsNodes().map { it.boundsInRoot.top }
+    return all[tops.indices.maxBy { tops[it] }]
 }
