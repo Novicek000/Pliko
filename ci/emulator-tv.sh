@@ -7,7 +7,28 @@ log() { echo "$@" | tee -a emulator.log; }
 : > emulator.log
 mkdir -p screenshots
 
+# Right after booting, adb can drop the emulator for a few seconds ("device offline"): wait until it answers
+# five times in a row, then install, trying again if the connection was lost meanwhile.
+wait_adb() {
+  local ok=0
+  for _ in $(seq 1 90); do
+    if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then ok=$((ok + 1)); else ok=0; fi
+    [ $ok -ge 5 ] && return 0
+    sleep 1
+  done
+  log "adb does not answer"; return 1
+}
+install_apk() {
+  for _ in 1 2 3; do
+    adb install -r -g "$1" > install.log 2>&1; cat install.log | tee -a emulator.log
+    grep -q "^Success" install.log && return 0
+    wait_adb
+  done
+  log "INSTALL FAILED: $1"; return 1
+}
+
 adb wait-for-device
+wait_adb || exit 1
 adb logcat -G 16M || true
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
@@ -19,8 +40,8 @@ adb shell wm size | tee -a emulator.log
 adb shell wm density | tee -a emulator.log
 
 log "== Install"
-adb install -r -g app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee -a emulator.log
-adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee -a emulator.log
+install_apk app/build/outputs/apk/debug/app-debug.apk || exit 1
+install_apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk || exit 1
 
 log "== TV launcher entry"
 if adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER | grep -q "$PKG"; then
