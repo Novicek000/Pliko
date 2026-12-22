@@ -43,6 +43,17 @@ logcat_pid=$!
     sleep 5
   done ) > memory.txt 2>/dev/null &
 memory_pid=$!
+# When Android stops answering: what is the emulator process busy with?
+( sudo apt-get install -y gdb >/dev/null 2>&1
+  while sleep 4; do
+    timeout 12 adb shell true >/dev/null 2>&1 && continue
+    q=$(pgrep -f qemu-system | head -1); [ -n "$q" ] || { echo "$(date +%T) no emulator process"; break; }
+    echo "$(date +%T) not answering, process $q"
+    top -H -b -n 2 -d 2 -p "$q" | tail -n +8 | awk '$9 > 3' | head -40
+    sudo timeout 60 gdb -p "$q" -batch -ex "thread apply all bt 25" 2>/dev/null | grep -E "^Thread|^#"
+    break
+  done ) > hang.txt 2>&1 &
+hang_pid=$!
 adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
 cat instrument.log >> emulator.log
 grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
@@ -50,10 +61,10 @@ if ! grep -q "^OK (" instrument.log; then
   log "INSTRUMENTATION FAILED"
   status=1
 fi
-kill $logcat_pid $memory_pid 2>/dev/null
+kill $logcat_pid $memory_pid $hang_pid 2>/dev/null
 if ! timeout 20 adb shell true 2>/dev/null; then
   log "THE EMULATOR DIED during the UI tests"
-  { echo "-- memory"; tail -30 memory.txt; echo "-- kernel"; sudo dmesg | tail -30; echo "-- logcat"; tail -400 logcat.txt; } >> emulator.log
+  { echo "-- memory"; tail -30 memory.txt; echo "-- kernel"; sudo dmesg | tail -30; echo "-- hang"; head -3000 hang.txt; echo "-- frames"; grep -E "TestRunner|EGL_emulation|captureDisplay" logcat.txt | tail -1500; echo "-- logcat"; tail -400 logcat.txt; } >> emulator.log
   exit 1
 fi
 adb logcat -d -b crash > crash1.log || true
