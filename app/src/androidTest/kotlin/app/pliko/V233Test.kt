@@ -36,6 +36,8 @@ class V233Test {
         val DIR = File(Environment.getExternalStorageDirectory(), "AAC_Pliko233")
         const val FILES = 12
         const val SIZE = 4 * 1024 * 1024
+        /** Tiny files take a moment to create, so unpacking lasts a few seconds on any emulator without packing gigabytes. */
+        const val TINY = 3000
         /** ZIP unpacks so fast that 48 MB can be done before the progress dialog is drawn. */
         const val ZIP_SIZE = 4 * SIZE
 
@@ -84,12 +86,15 @@ class V233Test {
     }
 
     private fun makeArchive(format: ArchiveFormat): File {
+        val tiny = (1..TINY).map { "maly$it.txt" to byteArrayOf(1) }
         // One file at a time for ZIP: all of them would not fit in memory.
-        val files = if (format == ArchiveFormat.ZIP) emptyList() else (1..FILES).map { "plik$it.bin" to data(it) }
+        val files = if (format == ArchiveFormat.ZIP) emptyList() else (1..FILES).map { "plik$it.bin" to data(it) } + tiny
         return when (format) {
             ArchiveFormat.RAR -> File(DIR, "duze.rar").also { writeRar(it, files) }
             ArchiveFormat.ZIP -> File(DIR, "duze.zip").also { f ->
-                ZipOutputStream(f.outputStream().buffered()).use { z -> (1..FILES).forEach { z.putNextEntry(ZipEntry("plik$it.bin")); z.write(data(it, ZIP_SIZE)); z.closeEntry() } }
+                ZipOutputStream(f.outputStream().buffered()).use { z -> (1..FILES).forEach { z.putNextEntry(ZipEntry("plik$it.bin")); z.write(data(it, ZIP_SIZE)); z.closeEntry() }
+                    tiny.forEach { (n, b) -> z.putNextEntry(ZipEntry(n)); z.write(b); z.closeEntry() }
+                }
             }
             else -> {
                 val src = File(DIR, "src").apply { mkdirs() }
@@ -115,7 +120,8 @@ class V233Test {
         rule.onNodeWithContentDescription("Wypakuj wszystko").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("Do folderu", substring = true).fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText("Wypakuj").onLast().performClick()
-        assertTrue("$format: no progress dialog, ${Transfers.state.value}", runCatching { waitText("W tle", 10_000) }.isSuccess)
+        val dialog = runCatching { waitText("W tle", 10_000) }.isSuccess
+        assertTrue("$format: no progress dialog, ${Transfers.state.value}", dialog)
         rule.onAllNodesWithText("W tle").onLast().performClick()
         // Leave the archive screen while extraction is still running.
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
