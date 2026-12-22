@@ -40,7 +40,7 @@ adb logcat -c
 # If the emulator itself dies, this is the only trace left of what it was doing.
 adb logcat -v time > logcat.txt 2>/dev/null &
 logcat_pid=$!
-adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
+adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest -e numShards "${TEST_PARTS:-1}" -e shardIndex "${TEST_PART:-0}" $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
 cat instrument.log >> emulator.log
 grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
 if ! grep -q "^OK (" instrument.log; then
@@ -59,6 +59,9 @@ if grep -q "$PKG" crash1.log; then log "FATAL EXCEPTION during UI tests:"; cat c
 log "== Pull screenshots"
 adb pull /sdcard/Download/pliko-ci/. screenshots/ >/dev/null 2>&1 || true
 ls screenshots | tee -a emulator.log
+
+# The checks below are the same for every part of the tests: only the first one runs them.
+if [ "${TEST_PART:-0}" != 0 ]; then log "== Done, status $status"; exit $status; fi
 
 log "== Monkey stress test"
 adb shell pm clear $PKG >/dev/null 2>&1 || true

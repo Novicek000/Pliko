@@ -27,7 +27,7 @@ się w pozostałych językach. Strona internetowa ma tłumaczenia w `docs/i18n/<
 ## Testy
 
 Każdy push uruchamia w GitHub Actions: testy jednostkowe, lint, testy UI na emulatorze
-(Android 15) ze zrzutami ekranu (gałąź `ci-screenshots`) oraz test losowych dotknięć (monkey).
+(Android 15) ze zrzutami ekranu (gałęzie `ci-screenshots`, `-1` i `-2`) oraz test losowych dotknięć (monkey).
 
 ## Wydanie nowej wersji
 
