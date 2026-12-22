@@ -55,7 +55,10 @@ class V22Test {
         assertTrue(trash.items.value.isEmpty())
         // The files go away in the background.
         rule.waitUntil(60_000) { trash.pendingPurge().isEmpty() }
-        assertTrue(File(android.os.Environment.getExternalStorageDirectory(), Trash.TRASH_DIR).listFiles().orEmpty().none { it.name != ".nomedia" })
+        // The empty holding folder itself goes a moment after the last file in it.
+        rule.waitUntil(5_000) {
+            File(android.os.Environment.getExternalStorageDirectory(), Trash.TRASH_DIR).listFiles().orEmpty().none { it.name != ".nomedia" }
+        }
         File(DIR).deleteRecursively()
     }
 }
