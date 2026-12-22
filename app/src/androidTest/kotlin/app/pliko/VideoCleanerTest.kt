@@ -114,7 +114,8 @@ class VideoCleanerTest {
         waitText("Do usunięcia")
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("review_item").fetchSemanticsNodes().size == 1 }
         rule.onAllNodesWithText("Przenieś do kosza", substring = true).onFirst().performClick()
-        rule.waitUntil(15_000) { !videos[0].exists() }
+        // exists() alone can be false for a moment while Android is still renaming the file: wait until it is in the trash.
+        rule.waitUntil(15_000) { TestPrep.container.trash.items.value.any { it.name == videos[0].name } }
         assertFalse(videos[0].exists())
         assertTrue(videos[1].exists())
     }
