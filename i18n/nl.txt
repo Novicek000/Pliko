@@ -652,6 +652,9 @@ season_none|Geen
 season_test_unlocked|Testmenu voor thema's 1 dag ingeschakeld
 seasonal_themes|Seizoensthema's
 seasonal_themes_desc|Sneeuw in december, pompoenen met Halloween en paaseieren met Pasen op het startscherm
+blur_effect|Vervaging
+blur_effect_desc|Balken, menu's en vensters vervagen wat erachter ligt
+blur_strength|Sterkte van de vervaging
 players_section|Afspelen
 players_images|Foto’s
 players_video|Video’s
@@ -706,7 +709,6 @@ old_tv_app_uninstall|Verwijderen
 old_tv_app_later|Niet nu
 glass_test_title|Glaseffect (test)
 glass_off|Uit
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Achtergrond onder het glas (test)
 glass_wallpaper_on|Gekleurd

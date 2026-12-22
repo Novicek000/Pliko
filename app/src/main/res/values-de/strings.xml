@@ -667,6 +667,9 @@
     <string name="season_test_unlocked">Testmenü für Designs für 1 Tag aktiviert</string>
     <string name="seasonal_themes">Saisonale Designs</string>
     <string name="seasonal_themes_desc">Schnee im Dezember, Kürbisse zu Halloween und Ostereier zu Ostern auf dem Startbildschirm</string>
+    <string name="blur_effect">Unschärfe (Blur)</string>
+    <string name="blur_effect_desc">Leisten, Menüs und Dialoge zeichnen den Inhalt dahinter weich</string>
+    <string name="blur_strength">Stärke der Unschärfe</string>
     <string name="players_section">Wiedergabe</string>
     <string name="players_images">Fotos</string>
     <string name="players_video">Videos</string>
@@ -721,7 +724,6 @@
     <string name="old_tv_app_later">Nicht jetzt</string>
     <string name="glass_test_title">Glaseffekt (Test)</string>
     <string name="glass_off">Aus</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Hintergrund unter dem Glas (Test)</string>
     <string name="glass_wallpaper_on">Farbig</string>

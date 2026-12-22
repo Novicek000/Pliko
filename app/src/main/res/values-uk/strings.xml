@@ -679,6 +679,9 @@
     <string name="season_test_unlocked">Тестове меню тем увімкнено на 1 день</string>
     <string name="seasonal_themes">Святкові теми</string>
     <string name="seasonal_themes_desc">Сніг у грудні, гарбузи на Гелловін і писанки на Великдень на головному екрані</string>
+    <string name="blur_effect">Розмиття</string>
+    <string name="blur_effect_desc">Панелі, меню та вікна розмивають те, що під ними</string>
+    <string name="blur_strength">Сила розмиття</string>
     <string name="players_section">Відтворення</string>
     <string name="players_images">Фото</string>
     <string name="players_video">Відео</string>
@@ -733,7 +736,6 @@
     <string name="old_tv_app_later">Не зараз</string>
     <string name="glass_test_title">Ефект скла (тест)</string>
     <string name="glass_off">Вимкнено</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Тло під склом (тест)</string>
     <string name="glass_wallpaper_on">Кольорове</string>

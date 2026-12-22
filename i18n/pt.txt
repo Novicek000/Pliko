@@ -658,6 +658,9 @@ season_none|Nenhum
 season_test_unlocked|Menu de teste de temas ativado por 1 dia
 seasonal_themes|Temas sazonais
 seasonal_themes_desc|Neve em dezembro, abóboras no Halloween e ovos de Páscoa na tela inicial
+blur_effect|Desfoque
+blur_effect_desc|Barras, menus e janelas desfocam o que está atrás
+blur_strength|Intensidade do desfoque
 players_section|Reprodução
 players_images|Fotos
 players_video|Vídeos
@@ -712,7 +715,6 @@ old_tv_app_uninstall|Desinstalar
 old_tv_app_later|Agora não
 glass_test_title|Efeito vidro (teste)
 glass_off|Desativado
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Fundo sob o vidro (teste)
 glass_wallpaper_on|Colorido

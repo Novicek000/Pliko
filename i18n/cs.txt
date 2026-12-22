@@ -664,6 +664,9 @@ season_none|Žádný
 season_test_unlocked|Testovací menu motivů zapnuto na 1 den
 seasonal_themes|Příležitostné motivy
 seasonal_themes_desc|Sníh v prosinci, dýně na Halloween a kraslice o Velikonocích na hlavní obrazovce
+blur_effect|Rozostření
+blur_effect_desc|Lišty, nabídky a okna rozostří to, co je pod nimi
+blur_strength|Síla rozostření
 players_section|Přehrávání
 players_images|Fotky
 players_video|Videa
@@ -718,7 +721,6 @@ old_tv_app_uninstall|Odinstalovat
 old_tv_app_later|Teď ne
 glass_test_title|Efekt skla (test)
 glass_off|Vypnuto
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Pozadí pod sklem (test)
 glass_wallpaper_on|Barevné

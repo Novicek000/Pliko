@@ -691,6 +691,9 @@
     <string name="season_test_unlocked">تم تفعيل قائمة تجربة السمات ليوم واحد</string>
     <string name="seasonal_themes">سمات المناسبات</string>
     <string name="seasonal_themes_desc">ثلج في ديسمبر ويقطين في الهالوين وبيض في عيد الفصح على الشاشة الرئيسية</string>
+    <string name="blur_effect">التمويه</string>
+    <string name="blur_effect_desc">تموّه الأشرطة والقوائم والنوافذ ما خلفها</string>
+    <string name="blur_strength">شدة التمويه</string>
     <string name="players_section">التشغيل</string>
     <string name="players_images">الصور</string>
     <string name="players_video">الفيديوهات</string>
@@ -745,7 +748,6 @@
     <string name="old_tv_app_later">ليس الآن</string>
     <string name="glass_test_title">تأثير الزجاج (تجربة)</string>
     <string name="glass_off">إيقاف</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">الخلفية تحت الزجاج (تجربة)</string>
     <string name="glass_wallpaper_on">ملوّنة</string>

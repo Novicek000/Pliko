@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import app.pliko.data.Settings
 import app.pliko.data.ThemeMode
 import app.pliko.data.ViewMode
 import app.pliko.ui.Screen
@@ -34,7 +35,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 
-/** Pliko 2.6.1: blur and liquid glass from the hidden test menu, on the main screens in both themes. */
+/** Blur (a normal setting since 2.6.3) and liquid glass from the hidden test menu, on the main screens in both themes. */
 @RunWith(AndroidJUnit4::class)
 class V261Test {
     companion object {
@@ -81,36 +82,36 @@ class V261Test {
     fun restore() {
         clearMenu()
         rule.runOnUiThread { SeasonState.refresh(context) }
-        runBlocking { settings.setTheme(ThemeMode.SYSTEM); settings.setViewMode(ViewMode.LIST) }
+        runBlocking {
+            settings.setTheme(ThemeMode.SYSTEM); settings.setViewMode(ViewMode.LIST)
+            settings.setBlur(null); settings.setBlurStrength(Settings.DEFAULT_BLUR_STRENGTH)
+        }
     }
 
     @Test
-    fun menuTurnsOnOneEffectAtATime() {
+    fun testMenuTurnsOnLiquidGlass() {
         rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("settings_version").fetchSemanticsNodes().isNotEmpty() }
         val version = rule.onNodeWithTag("settings_version").performScrollTo()
         repeat(10) { version.performClick() }
         version.performTouchInput { longClick() }
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("glass_test").fetchSemanticsNodes().isNotEmpty() }
-        assertEquals(GlassMode.OFF, GlassState.mode)
+        assertEquals(GlassMode.OFF, GlassState.test)
         rule.onNodeWithTag("glass_test").performScrollTo()
-        rule.onNodeWithText("Blur").performClick()
-        rule.waitUntil(5_000) { GlassState.mode == GlassMode.BLUR }
-        shot("v261-00-menu")
         rule.onNodeWithText("Liquid Glass").performClick()
-        rule.waitUntil(5_000) { GlassState.mode == GlassMode.LIQUID }
+        rule.waitUntil(5_000) { GlassState.test == GlassMode.LIQUID }
         // The background under the glass can be turned off on its own.
         rule.onNodeWithTag("glass_wallpaper").performScrollTo()
         rule.onNodeWithText(s(R.string.glass_wallpaper_off)).performClick()
         rule.waitUntil(5_000) { !GlassState.wallpaper }
-        assertEquals(GlassMode.LIQUID, GlassState.mode)
+        assertEquals(GlassMode.LIQUID, GlassState.test)
         shot("v262-00-menu")
         // The menu lasts a day; the effect ends with it.
         rule.runOnUiThread { SeasonState.refresh(context, System.currentTimeMillis() + 25 * 3_600_000L) }
-        assertEquals(GlassMode.OFF, GlassState.mode)
+        assertEquals(GlassMode.OFF, GlassState.test)
         rule.runOnUiThread { SeasonState.refresh(context) }
-        assertEquals(GlassMode.OFF, GlassState.mode)
-        assertEquals(true, GlassState.wallpaper)
+        assertEquals(GlassMode.OFF, GlassState.test)
+        assertEquals(false, GlassState.wallpaper)
         rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
     }
 
@@ -119,11 +120,12 @@ class V261Test {
     @Test fun liquidLight() = tour(GlassMode.LIQUID, ThemeMode.LIGHT)
     @Test fun liquidDark() = tour(GlassMode.LIQUID, ThemeMode.DARK)
 
-    /** Both effects on the theme's plain background. */
+    /** Liquid glass on the theme's plain background (blur is always on it). */
     @Test
     fun plainBackground() {
         runBlocking { settings.setViewMode(ViewMode.GALLERY) }
-        for (theme in listOf(ThemeMode.DARK, ThemeMode.LIGHT)) for (mode in listOf(GlassMode.BLUR, GlassMode.LIQUID)) {
+        for (theme in listOf(ThemeMode.DARK, ThemeMode.LIGHT)) {
+            val mode = GlassMode.LIQUID
             val name = "v262-plain-" + mode.name.lowercase() + "-" + theme.name.lowercase()
             rule.runOnUiThread {
                 SeasonState.unlockTestMenu(context)
@@ -131,7 +133,7 @@ class V261Test {
                 SeasonState.setGlassWallpaper(context, false)
             }
             runBlocking { settings.setTheme(theme) }
-            rule.waitUntil(5_000) { GlassState.mode == mode && !GlassState.wallpaper }
+            rule.waitUntil(5_000) { GlassState.test == mode && !GlassState.wallpaper }
             waitText(s(R.string.device_storage))
             shot("$name-1-home")
             rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
@@ -174,9 +176,10 @@ class V261Test {
 
     private fun tour(mode: GlassMode, theme: ThemeMode) {
         val name = "v261-" + mode.name.lowercase() + "-" + theme.name.lowercase()
-        rule.runOnUiThread { SeasonState.unlockTestMenu(context); SeasonState.setGlass(context, mode) }
+        // Blur is on by itself, without the test menu.
+        if (mode == GlassMode.LIQUID) rule.runOnUiThread { SeasonState.unlockTestMenu(context); SeasonState.setGlass(context, mode) }
         runBlocking { settings.setTheme(theme); settings.setViewMode(ViewMode.GALLERY) }
-        rule.waitUntil(5_000) { GlassState.mode == mode }
+        rule.waitUntil(5_000) { GlassState.test == (if (mode == GlassMode.LIQUID) mode else GlassMode.OFF) }
         shot("$name-1-home")
         rule.onNodeWithText(s(R.string.tab_recent)).performClick()
         waitText(s(R.string.search))

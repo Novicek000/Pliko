@@ -679,6 +679,9 @@
     <string name="season_test_unlocked">Testovací menu motivů zapnuto na 1 den</string>
     <string name="seasonal_themes">Příležitostné motivy</string>
     <string name="seasonal_themes_desc">Sníh v prosinci, dýně na Halloween a kraslice o Velikonocích na hlavní obrazovce</string>
+    <string name="blur_effect">Rozostření</string>
+    <string name="blur_effect_desc">Lišty, nabídky a okna rozostří to, co je pod nimi</string>
+    <string name="blur_strength">Síla rozostření</string>
     <string name="players_section">Přehrávání</string>
     <string name="players_images">Fotky</string>
     <string name="players_video">Videa</string>
@@ -733,7 +736,6 @@
     <string name="old_tv_app_later">Teď ne</string>
     <string name="glass_test_title">Efekt skla (test)</string>
     <string name="glass_off">Vypnuto</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Pozadí pod sklem (test)</string>
     <string name="glass_wallpaper_on">Barevné</string>

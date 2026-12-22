@@ -1006,7 +1006,7 @@ private fun SearchBar(onQuery: (String) -> Unit, onClose: () -> Unit) {
 @Composable
 private fun BottomActions(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
     Row(
-        Modifier.fillMaxWidth().barBackground(Pliko.colors.background).navigationBarsPadding().padding(vertical = 6.dp),
+        Modifier.fillMaxWidth().barBackground(Pliko.colors.background).navigationBarsPadding().padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
@@ -1020,7 +1020,12 @@ private fun BottomAction(icon: ImageVector, label: String, modifier: Modifier = 
     ) {
         val tint = if (enabled) Pliko.colors.text else Pliko.colors.textSecondary.copy(alpha = 0.5f)
         Icon(icon, label, tint = tint, modifier = Modifier.size(24.dp))
-        Text(label, color = tint, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+        // With a large system font a long word shrinks instead of touching its neighbour or the screen's edge.
+        val style = MaterialTheme.typography.labelSmall
+        androidx.compose.foundation.text.BasicText(
+            label, Modifier.padding(horizontal = 2.dp), style = style.copy(color = tint), maxLines = 1,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
+        )
     }
 }
 

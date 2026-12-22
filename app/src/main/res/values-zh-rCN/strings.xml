@@ -661,6 +661,9 @@
     <string name="season_test_unlocked">主题测试菜单已开启 1 天</string>
     <string name="seasonal_themes">节日主题</string>
     <string name="seasonal_themes_desc">主屏幕上十二月飘雪、万圣节南瓜、复活节彩蛋</string>
+    <string name="blur_effect">模糊效果</string>
+    <string name="blur_effect_desc">栏、菜单和对话框会模糊其后面的内容</string>
+    <string name="blur_strength">模糊强度</string>
     <string name="players_section">播放</string>
     <string name="players_images">照片</string>
     <string name="players_video">视频</string>
@@ -715,7 +718,6 @@
     <string name="old_tv_app_later">以后再说</string>
     <string name="glass_test_title">玻璃效果（测试）</string>
     <string name="glass_off">关闭</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">玻璃下的背景（测试）</string>
     <string name="glass_wallpaper_on">彩色</string>

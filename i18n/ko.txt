@@ -646,6 +646,9 @@ season_none|없음
 season_test_unlocked|테마 테스트 메뉴가 1일 동안 켜졌습니다
 seasonal_themes|계절 테마
 seasonal_themes_desc|홈 화면에 12월에는 눈, 핼러윈에는 호박, 부활절에는 달걀
+blur_effect|흐림 효과
+blur_effect_desc|막대, 메뉴, 대화상자 뒤의 내용을 흐리게 표시합니다
+blur_strength|흐림 강도
 players_section|재생
 players_images|사진
 players_video|동영상
@@ -700,7 +703,6 @@ old_tv_app_uninstall|제거
 old_tv_app_later|나중에
 glass_test_title|유리 효과 (테스트)
 glass_off|끔
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|유리 아래 배경 (테스트)
 glass_wallpaper_on|컬러

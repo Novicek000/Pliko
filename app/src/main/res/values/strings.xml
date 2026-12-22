@@ -668,6 +668,9 @@
     <string name="season_test_unlocked">Theme test menu enabled for 1 day</string>
     <string name="seasonal_themes">Seasonal themes</string>
     <string name="seasonal_themes_desc">Snow in December, pumpkins at Halloween and Easter eggs at Easter on the home screen</string>
+    <string name="blur_effect">Blur</string>
+    <string name="blur_effect_desc">Bars, menus and dialogs blur what is behind them</string>
+    <string name="blur_strength">Blur strength</string>
     <string name="players_section">Playback</string>
     <string name="players_images">Photos</string>
     <string name="players_video">Videos</string>
@@ -722,7 +725,6 @@
     <string name="old_tv_app_later">Not now</string>
     <string name="glass_test_title">Glass effect (test)</string>
     <string name="glass_off">Off</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Background under the glass (test)</string>
     <string name="glass_wallpaper_on">Colourful</string>

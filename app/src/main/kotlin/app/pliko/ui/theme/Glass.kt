@@ -1,6 +1,7 @@
 package app.pliko.ui.theme
 
 import android.app.Activity
+import android.content.Context
 import android.content.ContextWrapper
 import android.content.SharedPreferences
 import android.graphics.Bitmap
@@ -29,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -59,6 +61,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.pliko.data.Settings
+import app.pliko.ui.tv.Tv
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
@@ -67,24 +71,45 @@ import kotlin.math.ceil
 /** Look of the interface's surfaces. OFF is the normal opaque look. */
 enum class GlassMode { OFF, BLUR, LIQUID }
 
+/** Real blur exists since Android 12; below it the surfaces stay opaque. */
+val blurSupported: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+/** Blur when nothing was chosen in Settings: on, except on a TV (weak graphics, and nobody scrolls by hand there). */
+fun blurByDefault(context: Context): Boolean = !Tv.detected(context)
+
+/** The effect to use: the one being tried in the test menu, else blur as set in Settings ([blur], null = automatic). */
+@Composable
+fun glassMode(context: Context, blur: Boolean?): GlassMode {
+    val automatic = remember(context) { blurByDefault(context) }
+    return when {
+        GlassState.test != GlassMode.OFF -> GlassState.test
+        blurSupported && (blur ?: automatic) -> GlassMode.BLUR
+        else -> GlassMode.OFF
+    }
+}
+
+/** How strong the blur is, in percent (Settings). */
+val LocalBlurStrength = staticCompositionLocalOf { Settings.DEFAULT_BLUR_STRENGTH }
+
 /**
- * Experimental: chosen in the hidden test menu (Settings → 10 taps on the version, then hold) and gone together
- * with that menu after a day. One value, so blur and liquid glass can never be on at the same time.
+ * Experimental: liquid glass, chosen in the hidden test menu (Settings → 10 taps on the version, then hold) and gone
+ * together with that menu after a day. While it is on it takes the place of the normal blur.
  */
 object GlassState {
     private const val KEY = "glass"
     private const val KEY_WALLPAPER = "glassWallpaper"
-    var mode by mutableStateOf(GlassMode.OFF)
+    var test by mutableStateOf(GlassMode.OFF)
         private set
-    /** The colourful background under the glass; off = the theme's plain one (black in the dark theme). */
-    var wallpaper by mutableStateOf(true)
+    /** The colourful background under liquid glass; off = the theme's plain one (black in the dark theme). */
+    var wallpaper by mutableStateOf(false)
         private set
 
     /** Called by SeasonState.refresh, which owns the test menu and its expiry. */
     fun load(prefs: SharedPreferences, menuVisible: Boolean) {
         val saved = prefs.getString(KEY, null)
-        mode = if (menuVisible) saved?.let { runCatching { GlassMode.valueOf(it) }.getOrNull() } ?: GlassMode.OFF else GlassMode.OFF
-        wallpaper = !menuVisible || prefs.getBoolean(KEY_WALLPAPER, true)
+        // Blur was here too until 2.6.2; now it is a normal setting.
+        test = if (menuVisible && saved == GlassMode.LIQUID.name) GlassMode.LIQUID else GlassMode.OFF
+        wallpaper = test != GlassMode.OFF && prefs.getBoolean(KEY_WALLPAPER, true)
         if (!menuVisible && (saved != null || prefs.contains(KEY_WALLPAPER))) prefs.edit().remove(KEY).remove(KEY_WALLPAPER).apply()
     }
 
@@ -208,29 +233,32 @@ fun Modifier.glassOr(
     return if (LocalGlass.current == GlassMode.OFF) clip(shape).background(color) else glass(radius, kind, backdrop)
 }
 
-/** A card on the screen. With the effects on: a see-through tint, plus real blur when something moves behind it. */
+/** A card on the screen. With liquid glass: a see-through tint, plus real blur when something moves behind it. */
 @Composable
 fun Modifier.cardSurface(radius: Dp): Modifier {
     val shape = RoundedCornerShape(radius)
-    if (LocalGlass.current == GlassMode.OFF) return clip(shape).background(Pliko.colors.card)
+    // Cards lie on the plain background: with blur alone there is nothing under them worth blurring.
+    if (LocalGlass.current != GlassMode.LIQUID) return clip(shape).background(Pliko.colors.card)
     val backdrop = LocalCardBackdrop.current
     if (backdrop != null) return glass(radius, GlassKind.CARD, backdrop)
     return clip(shape).background(Pliko.colors.card).glassRim(radius)
 }
 
+/** @param line for a bar that spans the whole width: draw only this edge (towards the content), not a frame. */
 @Composable
-fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
+fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?, line: Alignment.Vertical? = null): Modifier {
     val mode = LocalGlass.current
     val colors = Pliko.colors
     val shape = RoundedCornerShape(radius)
     if (backdrop == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
         val solid = if (kind == GlassKind.CARD) colors.card else colors.cardSolid.copy(alpha = 0.95f)
-        return clip(shape).background(solid).glassRim(radius)
+        return clip(shape).background(solid).glassEdge(radius, line)
     }
     val layer = rememberGraphicsLayer()
     val self = remember { GlassSelf() }
     val effects = remember(mode) { EffectCache(mode) }
     val tint = glassTint(mode, kind, colors.isDark)
+    val strength = LocalBlurStrength.current
     val shot = windowShot()
     // Menus and dialogs open with a scale animation of their window: line up with the content behind once they settle.
     LaunchedEffect(kind) {
@@ -252,7 +280,7 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
                 val sourceAt = picture?.at ?: source!!.positionOnScreen()
                 val sourceSize = picture?.size ?: source!!.size
                 val blur = when {
-                    mode == GlassMode.BLUR -> 24.dp.toPx()
+                    mode == GlassMode.BLUR -> (MAX_BLUR * (strength / 100f)).toPx()
                     kind == GlassKind.PANEL -> 10.dp.toPx()
                     kind == GlassKind.BAR -> 8.dp.toPx()
                     else -> 5.dp.toPx()
@@ -276,7 +304,7 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
             }
             drawRect(tint)
         }
-        .glassRim(radius)
+        .glassEdge(radius, line)
 }
 
 /** The app's window as it was on the screen, for glass in another window. */
@@ -322,6 +350,9 @@ private suspend fun copyWindow(window: Window, decor: View): WindowShot? {
     return if (copied) WindowShot(bitmap.asImageBitmap(), Offset(at[0].toFloat(), at[1].toFloat()), size) else null
 }
 
+/** At 100 %; the default 50 % is 24 dp. */
+private val MAX_BLUR = 48.dp
+
 private class GlassSelf {
     var coordinates: LayoutCoordinates? = null
     var tick by mutableIntStateOf(0)
@@ -336,6 +367,17 @@ private fun glassTint(mode: GlassMode, kind: GlassKind, dark: Boolean): Color {
         GlassKind.CARD -> if (mode == GlassMode.BLUR) 0.58f else 0.44f
     }
     return if (dark) Color(0xFF1C1C1E).copy(alpha = (alpha + 0.04f)) else Color.White.copy(alpha = alpha)
+}
+
+@Composable
+private fun Modifier.glassEdge(radius: Dp, line: Alignment.Vertical?): Modifier {
+    if (line == null) return glassRim(radius)
+    val color = if (Pliko.colors.isDark) Color.White.copy(alpha = 0.14f) else Color.Black.copy(alpha = 0.09f)
+    return drawWithContent {
+        drawContent()
+        val h = 0.5.dp.toPx().coerceAtLeast(1f)
+        drawRect(color, Offset(0f, if (line == Alignment.Top) 0f else size.height - h), Size(size.width, h))
+    }
 }
 
 /** The lit edge of the glass: a hairline for blur, a brighter line catching light in two corners for liquid glass. */

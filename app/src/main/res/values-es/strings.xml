@@ -673,6 +673,9 @@
     <string name="season_test_unlocked">Menú de prueba de temas activado durante 1 día</string>
     <string name="seasonal_themes">Temas de temporada</string>
     <string name="seasonal_themes_desc">Nieve en diciembre, calabazas en Halloween y huevos de Pascua en la pantalla de inicio</string>
+    <string name="blur_effect">Desenfoque</string>
+    <string name="blur_effect_desc">Las barras, los menús y los diálogos desenfocan lo que hay detrás</string>
+    <string name="blur_strength">Intensidad del desenfoque</string>
     <string name="players_section">Reproducción</string>
     <string name="players_images">Fotos</string>
     <string name="players_video">Vídeos</string>
@@ -727,7 +730,6 @@
     <string name="old_tv_app_later">Ahora no</string>
     <string name="glass_test_title">Efecto cristal (prueba)</string>
     <string name="glass_off">Desactivado</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Fondo bajo el cristal (prueba)</string>
     <string name="glass_wallpaper_on">De color</string>

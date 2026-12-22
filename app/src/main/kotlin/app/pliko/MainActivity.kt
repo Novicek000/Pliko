@@ -132,7 +132,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             val settings by container.settings.flow.collectAsState(initial = null)
             val s = settings
-            if (s != null) PlikoTheme(accent = Color(s.accentArgb), mode = s.themeMode, tvChoice = s.tvInterface) {
+            if (s != null) PlikoTheme(accent = Color(s.accentArgb), mode = s.themeMode, tvChoice = s.tvInterface, blur = s.blur, blurStrength = s.blurStrength) {
                 val dark = Pliko.colors.isDark
                 DisposableEffect(dark) {
                     val style = if (dark) SystemBarStyle.dark(Color.Transparent.toArgb())

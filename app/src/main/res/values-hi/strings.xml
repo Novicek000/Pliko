@@ -667,6 +667,9 @@
     <string name="season_test_unlocked">थीम टेस्ट मेनू 1 दिन के लिए चालू</string>
     <string name="seasonal_themes">मौसमी थीम</string>
     <string name="seasonal_themes_desc">होम स्क्रीन पर दिसंबर में बर्फ़, हैलोवीन पर कद्दू और ईस्टर पर अंडे</string>
+    <string name="blur_effect">धुंधलापन</string>
+    <string name="blur_effect_desc">बार, मेन्यू और विंडो अपने पीछे की चीज़ों को धुंधला करते हैं</string>
+    <string name="blur_strength">धुंधलेपन की तीव्रता</string>
     <string name="players_section">प्लेबैक</string>
     <string name="players_images">फ़ोटो</string>
     <string name="players_video">वीडियो</string>
@@ -721,7 +724,6 @@
     <string name="old_tv_app_later">अभी नहीं</string>
     <string name="glass_test_title">ग्लास प्रभाव (परीक्षण)</string>
     <string name="glass_off">बंद</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">ग्लास के नीचे की पृष्ठभूमि (परीक्षण)</string>
     <string name="glass_wallpaper_on">रंगीन</string>

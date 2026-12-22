@@ -646,6 +646,9 @@ season_none|Tidak ada
 season_test_unlocked|Menu uji tema aktif selama 1 hari
 seasonal_themes|Tema musiman
 seasonal_themes_desc|Salju di bulan Desember, labu saat Halloween, dan telur Paskah di layar utama
+blur_effect|Buram
+blur_effect_desc|Bilah, menu, dan dialog memburamkan apa yang ada di belakangnya
+blur_strength|Kekuatan buram
 players_section|Pemutaran
 players_images|Foto
 players_video|Video
@@ -700,7 +703,6 @@ old_tv_app_uninstall|Copot
 old_tv_app_later|Nanti saja
 glass_test_title|Efek kaca (uji)
 glass_off|Mati
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Latar di bawah kaca (uji)
 glass_wallpaper_on|Berwarna
