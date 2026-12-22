@@ -252,7 +252,7 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
                 val top = offset.y.coerceIn(0f, pad)
                 val right = (sourceSize.width - offset.x - size.width).coerceIn(0f, pad)
                 val bottom = (sourceSize.height - offset.y - size.height).coerceIn(0f, pad)
-                layer.renderEffect = effects.get(size, left, top, blur, radius.toPx(), density)
+                layer.renderEffect = effects.get(size, left, top, blur, radius.toPx(), density, bent = shot == null)
                 layer.record(size = IntSize(ceil(size.width + left + right).toInt(), ceil(size.height + top + bottom).toInt())) {
                     drawRect(colors.background)
                     translate(left - offset.x, top - offset.y) {
@@ -270,9 +270,10 @@ fun Modifier.glass(radius: Dp, kind: GlassKind, backdrop: Backdrop?): Modifier {
 private class WindowShot(val image: ImageBitmap, val at: Offset, val size: IntSize)
 
 /**
- * Menus and dialogs live in their own window. Drawing the app's live layers there too renders everything twice, and
- * with liquid glass it froze the graphics driver of the Android 15 emulator. They get a still picture of the app's
- * window instead: it can't be used while they are open anyway. null = this surface is in the app's own window.
+ * Menus and dialogs live in their own window. Drawing the app's live layers there too would render everything twice,
+ * so they get a still picture of the app's window: it can't be used while they are open anyway. They are blurred but
+ * not bent at the edges: the lens in a second window crashed the software graphics of the Android 15 emulator.
+ * null = this surface is in the app's own window.
  */
 @Composable
 private fun windowShot(): State<WindowShot?>? {
@@ -351,7 +352,7 @@ private class EffectCache(private val mode: GlassMode) {
     private var key: List<Float>? = null
     private var effect: RenderEffect? = null
 
-    fun get(size: Size, left: Float, top: Float, blur: Float, radius: Float, density: Float): RenderEffect {
+    fun get(size: Size, left: Float, top: Float, blur: Float, radius: Float, density: Float, bent: Boolean): RenderEffect {
         val k = listOf(size.width, size.height, left, top, blur, radius, density)
         effect?.let { if (key == k) return it }
         // Colours behind frosted glass look washed out: bring some saturation back.
@@ -359,7 +360,7 @@ private class EffectCache(private val mode: GlassMode) {
             ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(if (mode == GlassMode.LIQUID) 1.4f else 1.6f) }),
             AndroidRenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP),
         )
-        val out = if (mode == GlassMode.LIQUID && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val out = if (bent && mode == GlassMode.LIQUID && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             lens(vivid, size, left, top, radius, density)
         } else {
             vivid

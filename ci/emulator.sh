@@ -45,12 +45,20 @@ logcat_pid=$!
 memory_pid=$!
 # When Android stops answering: what is the emulator process busy with?
 ( sudo apt-get install -y gdb >/dev/null 2>&1
+  emu=$(pgrep -f qemu-system | head -1); exe=$(sudo readlink "/proc/$emu/exe")
+  sudo sysctl -q kernel.core_pattern=/mnt/core.%p
+  sudo prlimit --pid "$emu" --core=unlimited
   while sleep 4; do
     timeout 12 adb shell true >/dev/null 2>&1 && continue
     q=$(pgrep -f qemu-system | head -1); [ -n "$q" ] || { echo "$(date +%T) no emulator process"; break; }
     echo "$(date +%T) not answering, process $q"
     top -H -b -n 2 -d 2 -p "$q" | tail -n +8 | awk '$9 > 3' | head -40
-    sudo timeout 60 gdb -p "$q" -batch -ex "thread apply all bt 25" 2>/dev/null | grep -E "^Thread|^#"
+    # A crashed one stays around for a while, writing its memory to the disk.
+    for i in $(seq 1 45); do [ -d "/proc/$q" ] || break; sleep 2; done
+    core=$(sudo ls /mnt | grep "^core" | head -1)
+    echo "core: $core"
+    [ -n "$core" ] && sudo timeout 200 gdb "$exe" "/mnt/$core" -batch -ex "bt 40" -ex "info registers rip" 2>/dev/null | grep -E "signal|^#|^rip"
+    touch hang.done
     break
   done ) > hang.txt 2>&1 &
 hang_pid=$!
@@ -61,15 +69,17 @@ if ! grep -q "^OK (" instrument.log; then
   log "INSTRUMENTATION FAILED"
   status=1
 fi
-kill $logcat_pid $memory_pid $hang_pid 2>/dev/null
+kill $logcat_pid $memory_pid 2>/dev/null
 if ! timeout 20 adb shell true 2>/dev/null; then
   log "THE EMULATOR DIED during the UI tests"
+  for i in $(seq 1 100); do [ -e hang.done ] && break; sleep 3; done
   { echo "-- memory"; tail -30 memory.txt; echo "-- kernel"; sudo dmesg | tail -30; echo "-- hang"; head -3000 hang.txt; echo "-- frames"; grep -E "TestRunner|EGL_emulation|captureDisplay" logcat.txt | tail -1500; echo "-- logcat"; tail -400 logcat.txt; } >> emulator.log
   exit 1
 fi
 adb logcat -d -b crash > crash1.log || true
 if grep -q "$PKG" crash1.log; then log "FATAL EXCEPTION during UI tests:"; cat crash1.log >> emulator.log; status=1; fi
 
+kill $hang_pid 2>/dev/null
 log "== Pull screenshots"
 adb pull /sdcard/Download/pliko-ci/. screenshots/ >/dev/null 2>&1 || true
 ls screenshots | tee -a emulator.log
