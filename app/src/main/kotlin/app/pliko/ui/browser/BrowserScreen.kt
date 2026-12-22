@@ -1023,7 +1023,7 @@ private fun BottomAction(icon: ImageVector, label: String, modifier: Modifier = 
         // With a large system font a long word shrinks instead of touching its neighbour or the screen's edge.
         val style = MaterialTheme.typography.labelSmall
         androidx.compose.foundation.text.BasicText(
-            label, Modifier.padding(horizontal = 2.dp), style = style.copy(color = tint), maxLines = 1,
+            label, Modifier.padding(horizontal = 4.dp), style = style.copy(color = tint), maxLines = 1,
             autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
         )
     }
