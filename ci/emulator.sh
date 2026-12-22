@@ -35,19 +35,9 @@ log "== Instrumented UI tests"
 # The tests look for Polish texts; the emulator itself is English (LanguageTest covers the rest).
 adb shell cmd locale set-app-locales $PKG --user 0 --locales pl-PL 2>&1 | tee -a emulator.log
 adb logcat -c
-# If the emulator itself dies, these are the only traces left of what it was doing.
-emu=$(pgrep -f qemu-system | head -1)
-emu_exe=$(readlink "/proc/$emu/exe")
-mkdir -p "$HOME/cores"
-sudo sysctl -q kernel.core_uses_pid=0 kernel.core_pattern="$HOME/cores/core"
-sudo prlimit --pid "$emu" --core=unlimited
+# If the emulator itself dies, this is the only trace left of what it was doing.
 adb logcat -v time > logcat.txt 2>/dev/null &
 logcat_pid=$!
-( while true; do
-    echo "$(date +%T) $(free -m | awk '/^Mem/ {print "free=" $7 "MB"}') $(ps -eo rss,comm --sort=-rss | awk '/qemu/ {print "qemu=" int($1/1024) "MB"; exit}')"
-    sleep 5
-  done ) > memory.txt 2>/dev/null &
-memory_pid=$!
 adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
 cat instrument.log >> emulator.log
 grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
@@ -55,15 +45,10 @@ if ! grep -q "^OK (" instrument.log; then
   log "INSTRUMENTATION FAILED"
   status=1
 fi
-kill $logcat_pid $memory_pid 2>/dev/null
+kill $logcat_pid 2>/dev/null
 if ! timeout 20 adb shell true 2>/dev/null; then
   log "THE EMULATOR DIED during the UI tests"
-  for i in $(seq 1 60); do pgrep -f qemu-system >/dev/null || break; sleep 2; done
-  sudo apt-get install -y gdb >/dev/null 2>&1
-  { ls -la "$HOME/cores"
-    timeout 280 gdb "$emu_exe" "$HOME/cores/core" -batch -ex "bt 45" -ex "x/3i \$rip" 2>&1 | grep -vE "New LWP|warning|debuginfo" | cut -c1-260 | head -120
-  } > crash.txt 2>&1
-  { echo "-- memory"; tail -30 memory.txt; echo "-- kernel"; sudo dmesg | tail -30; echo "-- crash"; cat crash.txt; echo "-- frames"; grep -E "TestRunner|EGL_emulation|captureDisplay" logcat.txt | tail -1500; echo "-- logcat"; tail -400 logcat.txt; } >> emulator.log
+  tail -400 logcat.txt >> emulator.log
   exit 1
 fi
 adb logcat -d -b crash > crash1.log || true
