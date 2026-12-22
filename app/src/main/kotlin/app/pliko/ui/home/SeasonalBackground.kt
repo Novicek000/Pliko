@@ -74,6 +74,12 @@ object SeasonState {
         refresh(context)
     }
 
+    /** The colourful background under the glass, or the theme's plain one. */
+    fun setGlassWallpaper(context: Context, on: Boolean) {
+        GlassState.saveWallpaper(prefs(context), on)
+        refresh(context)
+    }
+
     /** null = by date again. */
     fun force(context: Context, value: Season?) {
         prefs(context).edit().apply { if (value == null) remove("forced") else putString("forced", value.name) }.apply()

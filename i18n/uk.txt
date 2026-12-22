@@ -720,3 +720,6 @@ glass_test_title|Ефект скла (тест)
 glass_off|Вимкнено
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Тло під склом (тест)
+glass_wallpaper_on|Кольорове
+glass_wallpaper_off|Вимкнено

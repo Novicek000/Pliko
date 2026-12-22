@@ -99,11 +99,18 @@ class V261Test {
         shot("v261-00-menu")
         rule.onNodeWithText("Liquid Glass").performClick()
         rule.waitUntil(5_000) { GlassState.mode == GlassMode.LIQUID }
+        // The background under the glass can be turned off on its own.
+        rule.onNodeWithTag("glass_wallpaper").performScrollTo()
+        rule.onNodeWithText(s(R.string.glass_wallpaper_off)).performClick()
+        rule.waitUntil(5_000) { !GlassState.wallpaper }
+        assertEquals(GlassMode.LIQUID, GlassState.mode)
+        shot("v262-00-menu")
         // The menu lasts a day; the effect ends with it.
         rule.runOnUiThread { SeasonState.refresh(context, System.currentTimeMillis() + 25 * 3_600_000L) }
         assertEquals(GlassMode.OFF, GlassState.mode)
         rule.runOnUiThread { SeasonState.refresh(context) }
         assertEquals(GlassMode.OFF, GlassState.mode)
+        assertEquals(true, GlassState.wallpaper)
         rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
     }
 
@@ -111,6 +118,39 @@ class V261Test {
     @Test fun blurDark() = tour(GlassMode.BLUR, ThemeMode.DARK)
     @Test fun liquidLight() = tour(GlassMode.LIQUID, ThemeMode.LIGHT)
     @Test fun liquidDark() = tour(GlassMode.LIQUID, ThemeMode.DARK)
+
+    /** Both effects on the theme's plain background. */
+    @Test
+    fun plainBackground() {
+        runBlocking { settings.setViewMode(ViewMode.GALLERY) }
+        for (theme in listOf(ThemeMode.DARK, ThemeMode.LIGHT)) for (mode in listOf(GlassMode.BLUR, GlassMode.LIQUID)) {
+            val name = "v262-plain-" + mode.name.lowercase() + "-" + theme.name.lowercase()
+            rule.runOnUiThread {
+                SeasonState.unlockTestMenu(context)
+                SeasonState.setGlass(context, mode)
+                SeasonState.setGlassWallpaper(context, false)
+            }
+            runBlocking { settings.setTheme(theme) }
+            rule.waitUntil(5_000) { GlassState.mode == mode && !GlassState.wallpaper }
+            waitText(s(R.string.device_storage))
+            shot("$name-1-home")
+            rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
+            waitText("obraz_00.png")
+            rule.onNodeWithTag("files_grid").performTouchInput { swipeUp(startY = centerY, endY = centerY - 500f) }
+            rule.onAllNodesWithContentDescription(s(R.string.more))[0].performClick()
+            waitText(s(R.string.menu_new_folder))
+            shot("$name-2-menu")
+            rule.onNodeWithText(s(R.string.menu_new_folder)).performClick()
+            waitText(s(R.string.cancel))
+            rule.onNodeWithText(s(R.string.cancel)).performClick()
+            rule.waitForIdle()
+            rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
+            waitText(s(R.string.appearance))
+            shot("$name-3-settings")
+            rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
+            rule.waitForIdle()
+        }
+    }
 
     @Test
     fun landscape() {

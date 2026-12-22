@@ -560,6 +560,19 @@ private fun SeasonTestMenu() {
             onSelect = { app.pliko.ui.home.SeasonState.setGlass(context, it) },
             modifier = Modifier.padding(bottom = 8.dp).testTag("glass_test"),
         )
+        // Only the glass changes the background, so without it there is nothing to turn off.
+        if (app.pliko.ui.theme.GlassState.mode != GlassMode.OFF) {
+            Text(
+                stringResource(R.string.glass_wallpaper_title), color = Pliko.colors.text, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp),
+            )
+            app.pliko.ui.components.ChipChoice(
+                listOf(true to stringResource(R.string.glass_wallpaper_on), false to stringResource(R.string.glass_wallpaper_off)),
+                selected = app.pliko.ui.theme.GlassState.wallpaper,
+                onSelect = { app.pliko.ui.home.SeasonState.setGlassWallpaper(context, it) },
+                modifier = Modifier.padding(bottom = 8.dp).testTag("glass_wallpaper"),
+            )
+        }
     }
 }
 

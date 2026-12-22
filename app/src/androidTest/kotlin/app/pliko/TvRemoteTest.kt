@@ -348,8 +348,13 @@ class TvRemoteTest {
         waitTag("video_player", 20_000)
         waitTag("video_play")
         TestPrep.screenshot("tv-80-video-controls")
-        // The controls hide while playing; then Right jumps 10 s forward.
-        rule.waitUntil(15_000) { rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        // The controls hide while playing; then Right jumps 10 s forward. The test clock moves 16 ms per frame, so the
+        // 3.5 s delay takes over 200 frames: with a full-screen video on a software-drawn emulator that can be 20 s.
+        val hidden = runCatching {
+            rule.waitUntil(45_000) { rule.onAllNodesWithTag("video_play", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+        }.isSuccess
+        if (!hidden) TestPrep.screenshot("tv-80-fail-controls-stay")
+        assertTrue("Controls did not hide, position ${tagText("video_position")}", hidden)
         remote.right()
         TestPrep.screenshot("tv-81-video-seek")
         remote.up()
@@ -509,6 +514,33 @@ class TvRemoteTest {
 
     @Test
     fun photoCleanerWithRemote() {
+        // Left and Right on the card sort a photo, and the walk below presses them many times: with only a few
+        // photos it would get to the summary before it has tried the buttons.
+        val extra = File(Environment.getExternalStorageDirectory(), "AAA_PlikoTV_zdjecia")
+        extra.mkdirs()
+        val files = (1..40).map { i ->
+            File(extra, "zdjecie_$i.jpg").also { f ->
+                val bmp = Bitmap.createBitmap(160, 90, Bitmap.Config.ARGB_8888)
+                bmp.eraseColor(android.graphics.Color.HSVToColor(floatArrayOf(i * 9f, 0.5f, 0.9f)))
+                FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.JPEG, 80, it) }
+            }
+        }
+        scan(files)
+        try {
+            cleanPhotosWithRemote()
+        } finally {
+            extra.deleteRecursively()
+            scan(files)
+        }
+    }
+
+    private fun scan(files: List<File>) {
+        val left = java.util.concurrent.CountDownLatch(files.size)
+        android.media.MediaScannerConnection.scanFile(rule.activity, files.map { it.path }.toTypedArray(), null) { _, _ -> left.countDown() }
+        assertTrue("media scan", left.await(60, java.util.concurrent.TimeUnit.SECONDS))
+    }
+
+    private fun cleanPhotosWithRemote() {
         open(s(R.string.cat_photos))
         Thread.sleep(800)
         open(s(R.string.cleaner_title))

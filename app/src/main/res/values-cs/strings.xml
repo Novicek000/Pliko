@@ -735,4 +735,7 @@
     <string name="glass_off">Vypnuto</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Pozadí pod sklem (test)</string>
+    <string name="glass_wallpaper_on">Barevné</string>
+    <string name="glass_wallpaper_off">Vypnuto</string>
 </resources>

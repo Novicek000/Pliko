@@ -708,3 +708,6 @@ glass_test_title|ग्लास प्रभाव (परीक्षण)
 glass_off|बंद
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|ग्लास के नीचे की पृष्ठभूमि (परीक्षण)
+glass_wallpaper_on|रंगीन
+glass_wallpaper_off|बंद

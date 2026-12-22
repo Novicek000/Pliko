@@ -717,4 +717,7 @@
     <string name="glass_off">끔</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">유리 아래 배경 (테스트)</string>
+    <string name="glass_wallpaper_on">컬러</string>
+    <string name="glass_wallpaper_off">끔</string>
 </resources>

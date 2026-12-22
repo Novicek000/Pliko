@@ -723,4 +723,7 @@
     <string name="glass_off">Kapalı</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Camın altındaki arka plan (test)</string>
+    <string name="glass_wallpaper_on">Renkli</string>
+    <string name="glass_wallpaper_off">Kapalı</string>
 </resources>

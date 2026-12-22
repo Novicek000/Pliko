@@ -729,4 +729,7 @@
     <string name="glass_off">Desativado</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Fundo sob o vidro (teste)</string>
+    <string name="glass_wallpaper_on">Colorido</string>
+    <string name="glass_wallpaper_off">Desativado</string>
 </resources>

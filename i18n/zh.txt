@@ -702,3 +702,6 @@ glass_test_title|玻璃效果（测试）
 glass_off|关闭
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|玻璃下的背景（测试）
+glass_wallpaper_on|彩色
+glass_wallpaper_off|关闭

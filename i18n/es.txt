@@ -714,3 +714,6 @@ glass_test_title|Efecto cristal (prueba)
 glass_off|Desactivado
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Fondo bajo el cristal (prueba)
+glass_wallpaper_on|De color
+glass_wallpaper_off|Desactivado

@@ -723,4 +723,7 @@
     <string name="glass_off">Aus</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Hintergrund unter dem Glas (Test)</string>
+    <string name="glass_wallpaper_on">Farbig</string>
+    <string name="glass_wallpaper_off">Aus</string>
 </resources>

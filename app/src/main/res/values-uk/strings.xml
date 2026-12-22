@@ -735,4 +735,7 @@
     <string name="glass_off">Вимкнено</string>
     <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
+    <string name="glass_wallpaper_title">Тло під склом (тест)</string>
+    <string name="glass_wallpaper_on">Кольорове</string>
+    <string name="glass_wallpaper_off">Вимкнено</string>
 </resources>

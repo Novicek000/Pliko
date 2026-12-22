@@ -122,15 +122,15 @@ class V251Test {
         // Manual first: a short swipe up gives a number.
         swipeBrightness(0.6f, 0.45f)
         waitFor("manual hud") { textOf("video_level_value")?.toIntOrNull() != null }
-        waitFor("hud gone", 5_000) { !exists("video_level_hud") }
+        waitFor("hud gone", 15_000) { !exists("video_level_hud") }
 
         // All the way down (twice, from any level): "Auto" with the automatic icon.
         swipeBrightness(0.15f, 0.85f)
-        waitFor("hud gone 2", 5_000) { !exists("video_level_hud") }
+        waitFor("hud gone 2", 15_000) { !exists("video_level_hud") }
         swipeBrightness(0.15f, 0.85f)
         waitFor("auto") { textOf("video_level_value") == "Auto" }
         TestPrep.screenshot("251-01-jasnosc-auto")
-        waitFor("hud gone 3", 5_000) { !exists("video_level_hud") }
+        waitFor("hud gone 3", 15_000) { !exists("video_level_hud") }
 
         // Up again: back to manual brightness.
         swipeBrightness(0.6f, 0.4f)

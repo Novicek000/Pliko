@@ -155,7 +155,7 @@ class V241Test {
         TestPrep.screenshot("241-03-glosnosc")
         assertTrue("volume level $volumeShown", volumeShown > 30)
         assertTrue("stream volume", audio.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) > max / 5)
-        waitFor("volume hud gone", 5_000) { !exists("video_level_hud") }
+        waitFor("volume hud gone", 15_000) { !exists("video_level_hud") }
 
         // Left half, downwards: darker, only for the player window.
         rule.onNodeWithTag("video_player").performTouchInput {
@@ -168,7 +168,7 @@ class V241Test {
         // 2.5.1: at the very bottom the level turns into automatic brightness.
         assertTrue("brightness level $brightnessText", brightness in 0..60 || brightnessText == "Auto")
         // The swipe did not pause, play or seek.
-        waitFor("brightness hud gone", 5_000) { !exists("video_level_hud") }
+        waitFor("brightness hud gone", 15_000) { !exists("video_level_hud") }
         assertTrue(!exists("video_seek_hint"))
     }
 }

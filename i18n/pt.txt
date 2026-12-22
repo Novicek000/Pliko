@@ -714,3 +714,6 @@ glass_test_title|Efeito vidro (teste)
 glass_off|Desativado
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Fundo sob o vidro (teste)
+glass_wallpaper_on|Colorido
+glass_wallpaper_off|Desativado

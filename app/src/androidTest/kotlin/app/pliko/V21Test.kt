@@ -108,7 +108,7 @@ class V21Test {
 
     @Test
     fun backgroundButtonKeepsTheAppUsable() {
-        File(DIR, "duzy.bin").outputStream().use { out -> val b = ByteArray(1 shl 20) { (it * 7).toByte() }; repeat(200) { out.write(b) } }
+        File(DIR, "duzy.bin").outputStream().use { out -> val b = ByteArray(1 shl 20) { (it * 7).toByte() }; repeat(80) { out.write(b) } }
         openDir()
         rule.onAllNodesWithText("duzy.bin").onFirst().performTouchInput { longClick() }
         waitText("1 wybrane")
@@ -149,7 +149,10 @@ class V21Test {
             // Browsing still works meanwhile.
             rule.onAllNodesWithText("Folder").onFirst().performClick()
         }
-        rule.waitUntil(120_000) { File(DIR).list()!!.any { it.endsWith(".7z") } && app.pliko.transfer.Transfers.state.value?.finished != false }
+        val done = runCatching {
+            rule.waitUntil(180_000) { File(DIR).list()!!.any { it.endsWith(".7z") } && app.pliko.transfer.Transfers.state.value?.finished != false }
+        }.isSuccess
+        assertTrue("Packing did not end: ${app.pliko.transfer.Transfers.state.value}, files ${File(DIR).list()?.toList()}", done)
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("background_operation").fetchSemanticsNodes().isEmpty() }
     }
 

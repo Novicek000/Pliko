@@ -32,6 +32,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -72,18 +73,27 @@ enum class GlassMode { OFF, BLUR, LIQUID }
  */
 object GlassState {
     private const val KEY = "glass"
+    private const val KEY_WALLPAPER = "glassWallpaper"
     var mode by mutableStateOf(GlassMode.OFF)
+        private set
+    /** The colourful background under the glass; off = the theme's plain one (black in the dark theme). */
+    var wallpaper by mutableStateOf(true)
         private set
 
     /** Called by SeasonState.refresh, which owns the test menu and its expiry. */
     fun load(prefs: SharedPreferences, menuVisible: Boolean) {
         val saved = prefs.getString(KEY, null)
         mode = if (menuVisible) saved?.let { runCatching { GlassMode.valueOf(it) }.getOrNull() } ?: GlassMode.OFF else GlassMode.OFF
-        if (!menuVisible && saved != null) prefs.edit().remove(KEY).apply()
+        wallpaper = !menuVisible || prefs.getBoolean(KEY_WALLPAPER, true)
+        if (!menuVisible && (saved != null || prefs.contains(KEY_WALLPAPER))) prefs.edit().remove(KEY).remove(KEY_WALLPAPER).apply()
     }
 
     fun save(prefs: SharedPreferences, value: GlassMode) {
         prefs.edit().putString(KEY, value.name).apply()
+    }
+
+    fun saveWallpaper(prefs: SharedPreferences, on: Boolean) {
+        prefs.edit().putBoolean(KEY_WALLPAPER, on).apply()
     }
 }
 
@@ -145,7 +155,7 @@ fun Modifier.backdropSource(backdrop: Backdrop?): Modifier {
 @Composable
 fun Modifier.screenBackground(): Modifier {
     val colors = Pliko.colors
-    if (LocalGlass.current == GlassMode.OFF) return background(colors.background)
+    if (LocalGlass.current == GlassMode.OFF || !GlassState.wallpaper) return background(colors.background)
     var at by remember { mutableStateOf(Offset.Zero) }
     var root by remember { mutableStateOf(Size.Zero) }
     val palette = remember(colors.accent, colors.isDark) { wallpaperColors(colors.accent, colors.isDark) }
@@ -153,13 +163,16 @@ fun Modifier.screenBackground(): Modifier {
         at = it.positionInRoot()
         val r = it.findRootCoordinates().size
         root = Size(r.width.toFloat(), r.height.toFloat())
-    }.drawBehind {
-        drawRect(colors.background)
+    }.drawWithCache {
         val area = if (root == Size.Zero) size else root
         val radius = maxOf(area.width, area.height)
-        for ((color, x, y, r) in palette) {
-            val center = Offset(area.width * x, area.height * y) - at
-            drawRect(Brush.radialGradient(listOf(color, color.copy(alpha = 0f)), center, radius * r))
+        // Kept between frames: with falling snow this is drawn all the time.
+        val glows = palette.map { (color, x, y, r) ->
+            Brush.radialGradient(listOf(color, color.copy(alpha = 0f)), Offset(area.width * x, area.height * y) - at, (radius * r).coerceAtLeast(1f))
+        }
+        onDrawBehind {
+            drawRect(colors.background)
+            glows.forEach { drawRect(it) }
         }
     }
 }
@@ -315,6 +328,8 @@ private class GlassSelf {
 }
 
 private fun glassTint(mode: GlassMode, kind: GlassKind, dark: Boolean): Color {
+    // On the plain light grey a see-through white card would hardly stand out.
+    if (kind == GlassKind.CARD && !dark && !GlassState.wallpaper) return Color.White.copy(alpha = 0.88f)
     val alpha = when (kind) {
         GlassKind.BAR -> if (mode == GlassMode.BLUR) 0.62f else 0.58f
         GlassKind.PANEL -> if (mode == GlassMode.BLUR) 0.74f else 0.64f
@@ -328,6 +343,8 @@ private fun glassTint(mode: GlassMode, kind: GlassKind, dark: Boolean): Color {
 private fun Modifier.glassRim(radius: Dp): Modifier {
     val dark = Pliko.colors.isDark
     val shape = RoundedCornerShape(radius)
+    // A white edge can't be seen on the plain light background.
+    if (!dark && !GlassState.wallpaper) return border(if (LocalGlass.current == GlassMode.LIQUID) 1.dp else 0.5.dp, Color.Black.copy(alpha = 0.09f), shape)
     return if (LocalGlass.current == GlassMode.LIQUID) {
         val k = if (dark) 0.5f else 1f
         border(

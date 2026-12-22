@@ -714,3 +714,6 @@ glass_test_title|Effetto vetro (test)
 glass_off|Disattivato
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Sfondo sotto il vetro (test)
+glass_wallpaper_on|Colorato
+glass_wallpaper_off|Disattivato

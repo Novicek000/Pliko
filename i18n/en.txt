@@ -708,3 +708,6 @@ glass_test_title|Glass effect (test)
 glass_off|Off
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|Background under the glass (test)
+glass_wallpaper_on|Colourful
+glass_wallpaper_off|Off

@@ -702,3 +702,6 @@ glass_test_title|유리 효과 (테스트)
 glass_off|끔
 glass_blur|Blur
 glass_liquid|Liquid Glass
+glass_wallpaper_title|유리 아래 배경 (테스트)
+glass_wallpaper_on|컬러
+glass_wallpaper_off|끔
