@@ -514,6 +514,33 @@ class TvRemoteTest {
 
     @Test
     fun photoCleanerWithRemote() {
+        // Left and Right on the card sort a photo, and the walk below presses them many times: with only a few
+        // photos it would get to the summary before it has tried the buttons.
+        val extra = File(Environment.getExternalStorageDirectory(), "AAA_PlikoTV_zdjecia")
+        extra.mkdirs()
+        val files = (1..40).map { i ->
+            File(extra, "zdjecie_$i.jpg").also { f ->
+                val bmp = Bitmap.createBitmap(160, 90, Bitmap.Config.ARGB_8888)
+                bmp.eraseColor(android.graphics.Color.HSVToColor(floatArrayOf(i * 9f, 0.5f, 0.9f)))
+                FileOutputStream(f).use { bmp.compress(Bitmap.CompressFormat.JPEG, 80, it) }
+            }
+        }
+        scan(files)
+        try {
+            cleanPhotosWithRemote()
+        } finally {
+            extra.deleteRecursively()
+            scan(files)
+        }
+    }
+
+    private fun scan(files: List<File>) {
+        val left = java.util.concurrent.CountDownLatch(files.size)
+        android.media.MediaScannerConnection.scanFile(rule.activity, files.map { it.path }.toTypedArray(), null) { _, _ -> left.countDown() }
+        assertTrue("media scan", left.await(60, java.util.concurrent.TimeUnit.SECONDS))
+    }
+
+    private fun cleanPhotosWithRemote() {
         open(s(R.string.cat_photos))
         Thread.sleep(800)
         open(s(R.string.cleaner_title))
