@@ -646,6 +646,9 @@ season_none|无
 season_test_unlocked|主题测试菜单已开启 1 天
 seasonal_themes|节日主题
 seasonal_themes_desc|主屏幕上十二月飘雪、万圣节南瓜、复活节彩蛋
+blur_effect|模糊效果
+blur_effect_desc|栏、菜单和对话框会模糊其后面的内容
+blur_strength|模糊强度
 players_section|播放
 players_images|照片
 players_video|视频
@@ -700,7 +703,6 @@ old_tv_app_uninstall|卸载
 old_tv_app_later|以后再说
 glass_test_title|玻璃效果（测试）
 glass_off|关闭
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|玻璃下的背景（测试）
 glass_wallpaper_on|彩色

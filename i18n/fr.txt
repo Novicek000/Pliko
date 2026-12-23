@@ -658,6 +658,9 @@ season_none|Aucun
 season_test_unlocked|Menu de test des thèmes activé pour 1 jour
 seasonal_themes|Thèmes saisonniers
 seasonal_themes_desc|Neige en décembre, citrouilles à Halloween et œufs à Pâques sur l'écran d'accueil
+blur_effect|Flou
+blur_effect_desc|Les barres, menus et fenêtres floutent ce qui se trouve derrière
+blur_strength|Intensité du flou
 players_section|Lecture
 players_images|Photos
 players_video|Vidéos
@@ -712,7 +715,6 @@ old_tv_app_uninstall|Désinstaller
 old_tv_app_later|Pas maintenant
 glass_test_title|Effet verre (test)
 glass_off|Désactivé
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Arrière-plan sous le verre (test)
 glass_wallpaper_on|Coloré

@@ -658,6 +658,9 @@ season_none|Nessuno
 season_test_unlocked|Menu di prova dei temi attivo per 1 giorno
 seasonal_themes|Temi stagionali
 seasonal_themes_desc|Neve a dicembre, zucche ad Halloween e uova a Pasqua nella schermata principale
+blur_effect|Sfocatura
+blur_effect_desc|Barre, menu e finestre sfocano ciò che sta dietro
+blur_strength|Intensità della sfocatura
 players_section|Riproduzione
 players_images|Foto
 players_video|Video
@@ -712,7 +715,6 @@ old_tv_app_uninstall|Disinstalla
 old_tv_app_later|Non ora
 glass_test_title|Effetto vetro (test)
 glass_off|Disattivato
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Sfondo sotto il vetro (test)
 glass_wallpaper_on|Colorato

@@ -652,6 +652,9 @@ season_none|Keins
 season_test_unlocked|Testmenü für Designs für 1 Tag aktiviert
 seasonal_themes|Saisonale Designs
 seasonal_themes_desc|Schnee im Dezember, Kürbisse zu Halloween und Ostereier zu Ostern auf dem Startbildschirm
+blur_effect|Unschärfe (Blur)
+blur_effect_desc|Leisten, Menüs und Dialoge zeichnen den Inhalt dahinter weich
+blur_strength|Stärke der Unschärfe
 players_section|Wiedergabe
 players_images|Fotos
 players_video|Videos
@@ -706,7 +709,6 @@ old_tv_app_uninstall|Deinstallieren
 old_tv_app_later|Nicht jetzt
 glass_test_title|Glaseffekt (Test)
 glass_off|Aus
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Hintergrund unter dem Glas (Test)
 glass_wallpaper_on|Farbig

@@ -1,6 +1,8 @@
 package app.pliko.ui.settings
 
 import app.pliko.ui.theme.GlassMode
+import app.pliko.ui.theme.backdropSource
+import app.pliko.ui.theme.glass
 import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.remoteSlider
@@ -227,6 +229,11 @@ fun SettingsScreen() {
                 SwitchRow(stringResource(R.string.intro_every_launch), s.introEveryLaunch, subtitle = stringResource(R.string.intro_every_launch_desc)) { v ->
                     scope.launch { container.settings.setIntroEveryLaunch(v) }
                 }
+            }
+
+            if (app.pliko.ui.theme.blurSupported) {
+                Spacer(Modifier.height(12.dp))
+                CardGroup { BlurSettings(s, { v -> scope.launch { container.settings.setBlur(v) } }, { v -> scope.launch { container.settings.setBlurStrength(v) } }) }
             }
 
             SectionHeader(stringResource(R.string.anim_section))
@@ -549,19 +556,17 @@ private fun SeasonTestMenu() {
             stringResource(R.string.glass_test_title), color = Pliko.colors.text, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp),
         )
-        // One choice, so blur and liquid glass can't be on together.
         app.pliko.ui.components.ChipChoice(
             listOf(
                 GlassMode.OFF to stringResource(R.string.glass_off),
-                GlassMode.BLUR to stringResource(R.string.glass_blur),
                 GlassMode.LIQUID to stringResource(R.string.glass_liquid),
             ),
-            selected = app.pliko.ui.theme.GlassState.mode,
+            selected = app.pliko.ui.theme.GlassState.test,
             onSelect = { app.pliko.ui.home.SeasonState.setGlass(context, it) },
             modifier = Modifier.padding(bottom = 8.dp).testTag("glass_test"),
         )
         // Only the glass changes the background, so without it there is nothing to turn off.
-        if (app.pliko.ui.theme.GlassState.mode != GlassMode.OFF) {
+        if (app.pliko.ui.theme.GlassState.test != GlassMode.OFF) {
             Text(
                 stringResource(R.string.glass_wallpaper_title), color = Pliko.colors.text, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp),
@@ -590,6 +595,64 @@ private fun animationDesc(style: app.pliko.data.AnimationStyle) = when (style) {
     app.pliko.data.AnimationStyle.ZOOM -> R.string.anim_zoom_desc
     app.pliko.data.AnimationStyle.LIFT -> R.string.anim_lift_desc
     app.pliko.data.AnimationStyle.CLASSIC -> R.string.anim_classic_desc
+}
+
+/** Blur on/off, how strong it is, and a preview of it. */
+@Composable
+private fun BlurSettings(s: Settings, onBlur: (Boolean) -> Unit, onStrength: (Int) -> Unit) {
+    val colors = Pliko.colors
+    val context = LocalContext.current
+    val automatic = remember { app.pliko.ui.theme.blurByDefault(context) }
+    val on = s.blur ?: automatic
+    SwitchRow(
+        stringResource(R.string.blur_effect), on, divider = on, subtitle = stringResource(R.string.blur_effect_desc),
+        modifier = Modifier.testTag("settings_blur"), onChange = onBlur,
+    )
+    if (!on) return
+    var strength by remember(s.blurStrength) { mutableStateOf(s.blurStrength) }
+    fun step(v: Float) = ((v / 10).roundToInt() * 10).coerceIn(10, 100)
+    Column(Modifier.padding(20.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.blur_strength), color = colors.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Text("$strength%", color = colors.accent, style = MaterialTheme.typography.bodyMedium)
+        }
+        Slider(
+            value = strength.toFloat(),
+            // The preview follows the finger; the rest of the app changes once it is let go.
+            onValueChange = { strength = step(it) },
+            onValueChangeFinished = { onStrength(strength) },
+            valueRange = 10f..100f,
+            steps = 8,
+            colors = SliderDefaults.colors(thumbColor = colors.accent, activeTrackColor = colors.accent),
+            modifier = Modifier.remoteSlider(strength.toFloat(), 10f..100f, 8, { strength = step(it) }) { onStrength(strength) }.testTag("blur_strength"),
+        )
+        Spacer(Modifier.height(8.dp))
+        androidx.compose.runtime.CompositionLocalProvider(app.pliko.ui.theme.LocalBlurStrength provides strength) { BlurPreview() }
+    }
+}
+
+/** A bar over a few colourful files, like at the bottom of a folder. */
+@Composable
+private fun BlurPreview() {
+    val colors = Pliko.colors
+    val backdrop = app.pliko.ui.theme.rememberBackdrop()
+    Box(Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(14.dp)).testTag("blur_preview")) {
+        Box(Modifier.fillMaxSize().backdropSource(backdrop).background(colors.background)) {
+            Row(Modifier.fillMaxSize().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                with(app.pliko.ui.theme.CategoryColors) { listOf(photos, audio, apk, videos, root) }.forEach { c ->
+                    Column(Modifier.weight(1f)) {
+                        Box(Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(10.dp)).background(c))
+                        Spacer(Modifier.height(8.dp))
+                        Box(Modifier.fillMaxWidth(0.8f).height(8.dp).clip(CircleShape).background(colors.text))
+                    }
+                }
+            }
+        }
+        Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(62.dp)
+                .glass(0.dp, app.pliko.ui.theme.GlassKind.BAR, backdrop, line = Alignment.Top),
+        )
+    }
 }
 
 /** Style chips, a live preview that replays on every change, and the speed slider. */

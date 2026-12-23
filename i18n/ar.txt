@@ -676,6 +676,9 @@ season_none|بدون
 season_test_unlocked|تم تفعيل قائمة تجربة السمات ليوم واحد
 seasonal_themes|سمات المناسبات
 seasonal_themes_desc|ثلج في ديسمبر ويقطين في الهالوين وبيض في عيد الفصح على الشاشة الرئيسية
+blur_effect|التمويه
+blur_effect_desc|تموّه الأشرطة والقوائم والنوافذ ما خلفها
+blur_strength|شدة التمويه
 players_section|التشغيل
 players_images|الصور
 players_video|الفيديوهات
@@ -730,7 +733,6 @@ old_tv_app_uninstall|إلغاء التثبيت
 old_tv_app_later|ليس الآن
 glass_test_title|تأثير الزجاج (تجربة)
 glass_off|إيقاف
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|الخلفية تحت الزجاج (تجربة)
 glass_wallpaper_on|ملوّنة

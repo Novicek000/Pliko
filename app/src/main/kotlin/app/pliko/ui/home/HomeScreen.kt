@@ -71,8 +71,8 @@ fun HomeScreen() {
                 .collectAsState(initial = app.pliko.data.Settings())
             // The switch in Settings turns them off; a season picked in the test menu still shows.
             val season = if (settings.seasonalThemes || SeasonState.forcedActive) SeasonState.season else app.pliko.core.season.Season.NONE
-            // Glass cards blur what falls behind them.
-            val behind = if (season == app.pliko.core.season.Season.NONE) null else rememberBackdrop()
+            // Liquid glass cards blur what falls behind them.
+            val behind = if (season == app.pliko.core.season.Season.NONE || LocalGlass.current != GlassMode.LIQUID) null else rememberBackdrop()
             if (behind == null) SeasonalBackground(season)
             else Box(Modifier.fillMaxSize().backdropSource(behind).screenBackground()) { SeasonalBackground(season, onFrame = { behind.invalidate() }) }
             androidx.compose.runtime.CompositionLocalProvider(LocalCardBackdrop provides behind) {

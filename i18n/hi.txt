@@ -652,6 +652,9 @@ season_none|कोई नहीं
 season_test_unlocked|थीम टेस्ट मेनू 1 दिन के लिए चालू
 seasonal_themes|मौसमी थीम
 seasonal_themes_desc|होम स्क्रीन पर दिसंबर में बर्फ़, हैलोवीन पर कद्दू और ईस्टर पर अंडे
+blur_effect|धुंधलापन
+blur_effect_desc|बार, मेन्यू और विंडो अपने पीछे की चीज़ों को धुंधला करते हैं
+blur_strength|धुंधलेपन की तीव्रता
 players_section|प्लेबैक
 players_images|फ़ोटो
 players_video|वीडियो
@@ -706,7 +709,6 @@ old_tv_app_uninstall|अनइंस्टॉल करें
 old_tv_app_later|अभी नहीं
 glass_test_title|ग्लास प्रभाव (परीक्षण)
 glass_off|बंद
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|ग्लास के नीचे की पृष्ठभूमि (परीक्षण)
 glass_wallpaper_on|रंगीन

@@ -190,9 +190,9 @@ class AppTest {
         // The second pane starts at Pliko's home screen.
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
         screenshot("07a-split-picker")
-        rule.onAllNodesWithText("Pamięć urządzenia").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.lowest("Pamięć urządzenia").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
-        rule.onAllNodesWithText("AAA_PlikoTest").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.lowest("AAA_PlikoTest").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size >= 2 }
         screenshot("07-split-view")
         text("notatki.md").performTouchInput { longClick() }
@@ -209,14 +209,14 @@ class AppTest {
         openTestFolder()
         openMenuItem("Podziel widok")
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
-        rule.onAllNodesWithText("Pamięć urządzenia").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.lowest("Pamięć urządzenia").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
-        rule.onAllNodesWithText("AAA_PlikoTest").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.lowest("AAA_PlikoTest").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("notatki.md").fetchSemanticsNodes().size >= 2 }
         // Select in the top pane, then open a folder in the bottom pane.
         text("notatki.md").performTouchInput { longClick() }
         waitText("1 wybrane")
-        rule.onAllNodesWithText("Folder").let { it[it.fetchSemanticsNodes().size - 1].performClick() }
+        rule.lowest("Folder").performClick()
         waitText("w_srodku.txt")
         // Back in the top pane the selection is still there: another tap adds to it instead of opening the file.
         text("plik1.txt").performClick()

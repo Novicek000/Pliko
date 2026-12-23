@@ -63,7 +63,7 @@
     <string name="selected_count">%1$d wybrane</string>
     <string name="select_items">Wybierz elementy</string>
     <string name="select_all">Zaznacz wszystko</string>
-    <string name="act_share">Udostępnij</string>
+    <string name="act_share">Wyślij</string>
     <string name="act_tag">Znacznik</string>
     <string name="act_move">Przenieś</string>
     <string name="act_copy">Kopiuj</string>
@@ -679,6 +679,9 @@
     <string name="season_test_unlocked">Menu testowe motywów włączone na 1 dzień</string>
     <string name="seasonal_themes">Motywy okazjonalne</string>
     <string name="seasonal_themes_desc">Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc na ekranie głównym</string>
+    <string name="blur_effect">Rozmycie (blur)</string>
+    <string name="blur_effect_desc">Paski, menu i okna rozmywają to, co jest pod nimi</string>
+    <string name="blur_strength">Intensywność rozmycia</string>
     <string name="players_section">Odtwarzanie</string>
     <string name="players_images">Zdjęcia</string>
     <string name="players_video">Filmy</string>
@@ -733,7 +736,6 @@
     <string name="old_tv_app_later">Nie teraz</string>
     <string name="glass_test_title">Efekt szkła (test)</string>
     <string name="glass_off">Wyłączony</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Tło pod szkłem (test)</string>
     <string name="glass_wallpaper_on">Kolorowe</string>

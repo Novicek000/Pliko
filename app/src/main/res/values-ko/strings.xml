@@ -661,6 +661,9 @@
     <string name="season_test_unlocked">테마 테스트 메뉴가 1일 동안 켜졌습니다</string>
     <string name="seasonal_themes">계절 테마</string>
     <string name="seasonal_themes_desc">홈 화면에 12월에는 눈, 핼러윈에는 호박, 부활절에는 달걀</string>
+    <string name="blur_effect">흐림 효과</string>
+    <string name="blur_effect_desc">막대, 메뉴, 대화상자 뒤의 내용을 흐리게 표시합니다</string>
+    <string name="blur_strength">흐림 강도</string>
     <string name="players_section">재생</string>
     <string name="players_images">사진</string>
     <string name="players_video">동영상</string>
@@ -715,7 +718,6 @@
     <string name="old_tv_app_later">나중에</string>
     <string name="glass_test_title">유리 효과 (테스트)</string>
     <string name="glass_off">끔</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">유리 아래 배경 (테스트)</string>
     <string name="glass_wallpaper_on">컬러</string>

@@ -664,6 +664,9 @@ season_none|Без теми
 season_test_unlocked|Тестове меню тем увімкнено на 1 день
 seasonal_themes|Святкові теми
 seasonal_themes_desc|Сніг у грудні, гарбузи на Гелловін і писанки на Великдень на головному екрані
+blur_effect|Розмиття
+blur_effect_desc|Панелі, меню та вікна розмивають те, що під ними
+blur_strength|Сила розмиття
 players_section|Відтворення
 players_images|Фото
 players_video|Відео
@@ -718,7 +721,6 @@ old_tv_app_uninstall|Видалити
 old_tv_app_later|Не зараз
 glass_test_title|Ефект скла (тест)
 glass_off|Вимкнено
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Тло під склом (тест)
 glass_wallpaper_on|Кольорове

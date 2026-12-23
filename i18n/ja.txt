@@ -646,6 +646,9 @@ season_none|なし
 season_test_unlocked|テーマのテストメニューを 1 日有効にしました
 seasonal_themes|季節のテーマ
 seasonal_themes_desc|ホーム画面に 12 月は雪、ハロウィンはカボチャ、イースターはイースターエッグ
+blur_effect|ぼかし
+blur_effect_desc|バー、メニュー、ダイアログの背後をぼかします
+blur_strength|ぼかしの強さ
 players_section|再生
 players_images|写真
 players_video|動画
@@ -700,7 +703,6 @@ old_tv_app_uninstall|アンインストール
 old_tv_app_later|後で
 glass_test_title|ガラス効果（テスト）
 glass_off|オフ
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|ガラスの下の背景（テスト）
 glass_wallpaper_on|カラフル

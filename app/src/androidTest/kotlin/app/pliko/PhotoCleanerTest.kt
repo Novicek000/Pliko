@@ -131,10 +131,10 @@ class PhotoCleanerTest {
         waitText("Przenieś do kosza (1", substring = true)
         screenshot("56-photo-review")
         rule.onAllNodesWithText("Przenieś do kosza", substring = true).onFirst().performClick()
-        rule.waitUntil(15_000) { !photos[2].exists() }
+        // The file is gone a moment before the trash lists it: wait for the entry.
+        rule.waitUntil(15_000) { TestPrep.container.trash.items.value.any { it.name == "swipe_2.png" } }
         assertTrue(photos[0].exists())
         assertTrue(photos[1].exists())
         assertFalse(photos[2].exists())
-        assertTrue(TestPrep.container.trash.items.value.any { it.name == "swipe_2.png" })
     }
 }

@@ -82,12 +82,17 @@ data class Settings(
     val builtInAudio: Boolean = true,
     /** TV interface (remote control): null = automatic (on when Android says this is a TV), true/false = chosen in Settings. */
     val tvInterface: Boolean? = null,
+    /** Blur under bars, menus and dialogs: null = automatic (on, except on a TV), true/false = chosen in Settings. */
+    val blur: Boolean? = null,
+    /** Percent, 10..100 in steps of 10. */
+    val blurStrength: Int = DEFAULT_BLUR_STRENGTH,
 ) {
     val gridView: Boolean get() = viewMode.isGrid
     fun viewSize(mode: ViewMode = viewMode): Int = viewSizes[mode] ?: ViewMode.DEFAULT_SIZE
 
     companion object {
         const val DEFAULT_ACCENT: Int = 0xFF1A6EF5.toInt()
+        const val DEFAULT_BLUR_STRENGTH = 50
     }
 }
 
@@ -136,6 +141,8 @@ class AppSettings(private val context: Context) {
         val animStyle = stringPreferencesKey("animation_style")
         val animSpeed = androidx.datastore.preferences.core.floatPreferencesKey("animation_speed")
         val tvInterface = booleanPreferencesKey("tv_interface")
+        val blur = booleanPreferencesKey("blur")
+        val blurStrength = intPreferencesKey("blur_strength")
     }
 
     val flow: Flow<Settings> = context.dataStore.data.map { p ->
@@ -154,6 +161,8 @@ class AppSettings(private val context: Context) {
             autoCheckUpdates = p[Keys.autoUpdates] ?: true,
             updateIntervalHours = p[Keys.updateInterval] ?: UpdateChecker.DEFAULT_INTERVAL_HOURS,
             tvInterface = p[Keys.tvInterface],
+            blur = p[Keys.blur],
+            blurStrength = (p[Keys.blurStrength] ?: Settings.DEFAULT_BLUR_STRENGTH).coerceIn(10, 100),
             useShizuku = p[Keys.useShizuku] ?: false,
             rootEnabled = p[Keys.root] ?: false,
             trashEnabled = p[Keys.trash] ?: true,
@@ -211,6 +220,9 @@ class AppSettings(private val context: Context) {
     suspend fun setUpdateIntervalHours(v: Int) = context.dataStore.edit { it[Keys.updateInterval] = v }
     /** null = automatic again. */
     suspend fun setTvInterface(v: Boolean?) = context.dataStore.edit { if (v == null) it.remove(Keys.tvInterface) else it[Keys.tvInterface] = v }
+    /** null = automatic again. */
+    suspend fun setBlur(v: Boolean?) = context.dataStore.edit { if (v == null) it.remove(Keys.blur) else it[Keys.blur] = v }
+    suspend fun setBlurStrength(v: Int) = context.dataStore.edit { it[Keys.blurStrength] = v.coerceIn(10, 100) }
     suspend fun setUseShizuku(v: Boolean) = context.dataStore.edit { it[Keys.useShizuku] = v }
     suspend fun setRootEnabled(v: Boolean) = context.dataStore.edit { it[Keys.root] = v }
     suspend fun setTrashEnabled(v: Boolean) = context.dataStore.edit { it[Keys.trash] = v }

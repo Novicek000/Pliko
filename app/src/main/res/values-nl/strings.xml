@@ -667,6 +667,9 @@
     <string name="season_test_unlocked">Testmenu voor thema\'s 1 dag ingeschakeld</string>
     <string name="seasonal_themes">Seizoensthema\'s</string>
     <string name="seasonal_themes_desc">Sneeuw in december, pompoenen met Halloween en paaseieren met Pasen op het startscherm</string>
+    <string name="blur_effect">Vervaging</string>
+    <string name="blur_effect_desc">Balken, menu\'s en vensters vervagen wat erachter ligt</string>
+    <string name="blur_strength">Sterkte van de vervaging</string>
     <string name="players_section">Afspelen</string>
     <string name="players_images">Foto’s</string>
     <string name="players_video">Video’s</string>
@@ -721,7 +724,6 @@
     <string name="old_tv_app_later">Niet nu</string>
     <string name="glass_test_title">Glaseffect (test)</string>
     <string name="glass_off">Uit</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Achtergrond onder het glas (test)</string>
     <string name="glass_wallpaper_on">Gekleurd</string>

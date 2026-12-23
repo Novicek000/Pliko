@@ -661,6 +661,9 @@
     <string name="season_test_unlocked">テーマのテストメニューを 1 日有効にしました</string>
     <string name="seasonal_themes">季節のテーマ</string>
     <string name="seasonal_themes_desc">ホーム画面に 12 月は雪、ハロウィンはカボチャ、イースターはイースターエッグ</string>
+    <string name="blur_effect">ぼかし</string>
+    <string name="blur_effect_desc">バー、メニュー、ダイアログの背後をぼかします</string>
+    <string name="blur_strength">ぼかしの強さ</string>
     <string name="players_section">再生</string>
     <string name="players_images">写真</string>
     <string name="players_video">動画</string>
@@ -715,7 +718,6 @@
     <string name="old_tv_app_later">後で</string>
     <string name="glass_test_title">ガラス効果（テスト）</string>
     <string name="glass_off">オフ</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">ガラスの下の背景（テスト）</string>
     <string name="glass_wallpaper_on">カラフル</string>

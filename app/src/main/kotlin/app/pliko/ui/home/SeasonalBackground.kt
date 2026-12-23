@@ -68,7 +68,7 @@ object SeasonState {
         refresh(context)
     }
 
-    /** Blur / liquid glass from the test menu (one at a time); ends with the menu. */
+    /** Liquid glass from the test menu; ends with the menu. */
     fun setGlass(context: Context, value: GlassMode) {
         GlassState.save(prefs(context), value)
         refresh(context)

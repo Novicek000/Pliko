@@ -60,7 +60,7 @@ view_switch_to|Przełącz na: %s
 selected_count|%1$d wybrane
 select_items|Wybierz elementy
 select_all|Zaznacz wszystko
-act_share|Udostępnij
+act_share|Wyślij
 act_tag|Znacznik
 act_move|Przenieś
 act_copy|Kopiuj
@@ -664,6 +664,9 @@ season_none|Bez motywu
 season_test_unlocked|Menu testowe motywów włączone na 1 dzień
 seasonal_themes|Motywy okazjonalne
 seasonal_themes_desc|Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc na ekranie głównym
+blur_effect|Rozmycie (blur)
+blur_effect_desc|Paski, menu i okna rozmywają to, co jest pod nimi
+blur_strength|Intensywność rozmycia
 players_section|Odtwarzanie
 players_images|Zdjęcia
 players_video|Filmy
@@ -718,7 +721,6 @@ old_tv_app_uninstall|Odinstaluj
 old_tv_app_later|Nie teraz
 glass_test_title|Efekt szkła (test)
 glass_off|Wyłączony
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Tło pod szkłem (test)
 glass_wallpaper_on|Kolorowe

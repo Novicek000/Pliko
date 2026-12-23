@@ -661,6 +661,9 @@
     <string name="season_test_unlocked">Menu uji tema aktif selama 1 hari</string>
     <string name="seasonal_themes">Tema musiman</string>
     <string name="seasonal_themes_desc">Salju di bulan Desember, labu saat Halloween, dan telur Paskah di layar utama</string>
+    <string name="blur_effect">Buram</string>
+    <string name="blur_effect_desc">Bilah, menu, dan dialog memburamkan apa yang ada di belakangnya</string>
+    <string name="blur_strength">Kekuatan buram</string>
     <string name="players_section">Pemutaran</string>
     <string name="players_images">Foto</string>
     <string name="players_video">Video</string>
@@ -715,7 +718,6 @@
     <string name="old_tv_app_later">Nanti saja</string>
     <string name="glass_test_title">Efek kaca (uji)</string>
     <string name="glass_off">Mati</string>
-    <string name="glass_blur">Blur</string>
     <string name="glass_liquid">Liquid Glass</string>
     <string name="glass_wallpaper_title">Latar di bawah kaca (uji)</string>
     <string name="glass_wallpaper_on">Berwarna</string>

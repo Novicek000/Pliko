@@ -101,16 +101,25 @@ object CategoryColors {
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun PlikoTheme(accent: Color, mode: ThemeMode, tvChoice: Boolean? = null, content: @Composable () -> Unit) {
+fun PlikoTheme(
+    accent: Color,
+    mode: ThemeMode,
+    tvChoice: Boolean? = null,
+    blur: Boolean? = null,
+    blurStrength: Int = app.pliko.data.Settings.DEFAULT_BLUR_STRENGTH,
+    content: @Composable () -> Unit,
+) {
     val dark = when (mode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    val glass = GlassState.mode
+    val glass = glassMode(androidx.compose.ui.platform.LocalContext.current, blur)
     val solid = if (dark) darkPliko(accent) else lightPliko(accent)
     val colors = when {
         glass == GlassMode.OFF -> solid
+        // Cards stay as they are; only the small grey texts get stronger, because on the bars they lie on a blurred picture.
+        glass == GlassMode.BLUR -> solid.copy(textSecondary = if (dark) Color(0xFFA6A6AD) else Color(0xFF66666D))
         dark -> solid.copy(card = Color(0xFF3A3A40).copy(alpha = 0.50f), search = Color(0x4D8A8A94), selection = accent.copy(alpha = 0.22f), textSecondary = Color(0xFFA6A6AD))
         else -> solid.copy(card = Color.White.copy(alpha = if (GlassState.wallpaper) 0.60f else 0.88f), search = Color(0x26787880), textSecondary = Color(0xFF56565D))
     }
@@ -141,7 +150,7 @@ fun PlikoTheme(accent: Color, mode: ThemeMode, tvChoice: Boolean? = null, conten
         bodySmall = base.bodySmall.copy(fontSize = 13.sp),
     )
     val tv = app.pliko.ui.tv.Tv.isTv(androidx.compose.ui.platform.LocalContext.current, tvChoice)
-    CompositionLocalProvider(LocalPlikoColors provides colors, LocalGlass provides glass, app.pliko.ui.tv.LocalTv provides tv) {
+    CompositionLocalProvider(LocalPlikoColors provides colors, LocalGlass provides glass, LocalBlurStrength provides blurStrength, app.pliko.ui.tv.LocalTv provides tv) {
         MaterialTheme(colorScheme = scheme, typography = typography) {
             // Focus (remote, keyboard) must be easy to see: an accent ring on plain clickables and a stronger
             // focus layer on Material buttons. Touch never focuses these, so phones look the same.

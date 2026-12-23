@@ -652,6 +652,9 @@ season_none|Yok
 season_test_unlocked|Tema test menüsü 1 günlüğüne açıldı
 seasonal_themes|Mevsimsel temalar
 seasonal_themes_desc|Ana ekranda aralıkta kar, Cadılar Bayramı'nda balkabakları ve Paskalya'da yumurtalar
+blur_effect|Bulanıklık
+blur_effect_desc|Çubuklar, menüler ve pencereler arkalarındakini bulanıklaştırır
+blur_strength|Bulanıklık düzeyi
 players_section|Oynatma
 players_images|Fotoğraflar
 players_video|Videolar
@@ -706,7 +709,6 @@ old_tv_app_uninstall|Kaldır
 old_tv_app_later|Şimdi değil
 glass_test_title|Cam efekti (test)
 glass_off|Kapalı
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Camın altındaki arka plan (test)
 glass_wallpaper_on|Renkli

@@ -149,7 +149,7 @@ private fun GlassTopBar(backdrop: Backdrop?, status: Dp, modifier: Modifier, con
             )
         }
     } else {
-        Column(modifier.fillMaxWidth().blockTouches().glass(0.dp, GlassKind.BAR, backdrop).statusBarsPadding(), content = content)
+        Column(modifier.fillMaxWidth().blockTouches().glass(0.dp, GlassKind.BAR, backdrop, line = Alignment.Bottom).statusBarsPadding(), content = content)
     }
 }
 
@@ -162,7 +162,7 @@ fun GlassBottomBar(backdrop: Backdrop?, modifier: Modifier = Modifier, content: 
                 .blockTouches().glass(30.dp, GlassKind.BAR, backdrop),
         ) { content() }
     } else {
-        Box(modifier.fillMaxWidth().blockTouches().glass(0.dp, GlassKind.BAR, backdrop)) { content() }
+        Box(modifier.fillMaxWidth().blockTouches().glass(0.dp, GlassKind.BAR, backdrop, line = Alignment.Top)) { content() }
     }
 }
 

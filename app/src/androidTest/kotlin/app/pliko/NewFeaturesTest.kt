@@ -268,6 +268,7 @@ class NewFeaturesTest {
         home()
         waitText("Pamięć urządzenia")
         rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Web Access"))
+        rule.liftAboveTabBar("Web Access")
         text("Web Access").performClick()
         waitText("Własne hasło")
         text("Własne hasło").performClick()

@@ -658,6 +658,9 @@ season_none|Ninguno
 season_test_unlocked|Menú de prueba de temas activado durante 1 día
 seasonal_themes|Temas de temporada
 seasonal_themes_desc|Nieve en diciembre, calabazas en Halloween y huevos de Pascua en la pantalla de inicio
+blur_effect|Desenfoque
+blur_effect_desc|Las barras, los menús y los diálogos desenfocan lo que hay detrás
+blur_strength|Intensidad del desenfoque
 players_section|Reproducción
 players_images|Fotos
 players_video|Vídeos
@@ -712,7 +715,6 @@ old_tv_app_uninstall|Desinstalar
 old_tv_app_later|Ahora no
 glass_test_title|Efecto cristal (prueba)
 glass_off|Desactivado
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Fondo bajo el cristal (prueba)
 glass_wallpaper_on|De color

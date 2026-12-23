@@ -168,6 +168,7 @@ class V2Test {
         waitText("Pamięć urządzenia")
         rule.onAllNodes(androidx.compose.ui.test.hasScrollToNodeAction()).onFirst()
             .performScrollToNode(androidx.compose.ui.test.hasText("Telefon jako dysk sieciowy"))
+        rule.liftAboveTabBar("Telefon jako dysk sieciowy")
         rule.onAllNodesWithText("Telefon jako dysk sieciowy").onFirst().performClick()
         waitTag("drive_password")
         rule.onNodeWithTag("drive_password").performScrollTo()

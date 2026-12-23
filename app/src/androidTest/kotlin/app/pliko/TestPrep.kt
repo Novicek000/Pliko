@@ -1,5 +1,13 @@
 package app.pliko
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
 
@@ -28,4 +36,26 @@ object TestPrep {
         val dir = java.io.File("/sdcard/Download/pliko-ci").apply { mkdirs() }
         java.io.FileOutputStream(java.io.File(dir, "$name.png")).use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
     }
+}
+
+/**
+ * With blur on, the home list scrolls under the tab bar, so "scrolled to" can still mean "behind the bar", where a
+ * tap goes to the bar. Scrolls on like a person would, until [text] is above it.
+ */
+fun ComposeTestRule.liftAboveTabBar(text: String) {
+    waitForIdle()
+    val list = onAllNodesWithTag("home_list").onFirst()
+    val bar = with(density) { 140.dp.toPx() }
+    val hidden = onAllNodesWithText(text).onFirst().fetchSemanticsNode().boundsInRoot.bottom -
+        (list.fetchSemanticsNode().boundsInRoot.bottom - bar)
+    if (hidden <= 0f) return
+    list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, hidden) }
+    waitForIdle()
+}
+
+/** The copy of [text] furthest down the screen (split view shows the same names twice, and the bar's title again). */
+fun ComposeTestRule.lowest(text: String): SemanticsNodeInteraction {
+    val all = onAllNodesWithText(text)
+    val tops = all.fetchSemanticsNodes().map { it.boundsInRoot.top }
+    return all[tops.indices.maxBy { tops[it] }]
 }

@@ -652,6 +652,9 @@ season_none|None
 season_test_unlocked|Theme test menu enabled for 1 day
 seasonal_themes|Seasonal themes
 seasonal_themes_desc|Snow in December, pumpkins at Halloween and Easter eggs at Easter on the home screen
+blur_effect|Blur
+blur_effect_desc|Bars, menus and dialogs blur what is behind them
+blur_strength|Blur strength
 players_section|Playback
 players_images|Photos
 players_video|Videos
@@ -706,7 +709,6 @@ old_tv_app_uninstall|Uninstall
 old_tv_app_later|Not now
 glass_test_title|Glass effect (test)
 glass_off|Off
-glass_blur|Blur
 glass_liquid|Liquid Glass
 glass_wallpaper_title|Background under the glass (test)
 glass_wallpaper_on|Colourful
