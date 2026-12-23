@@ -103,7 +103,10 @@ class V264Test {
     }
 
     private fun openConvert(file: String) {
-        rule.runOnUiThread { MainActivity.debugNavigator?.popToHome(); MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
+        // Home first: the same folder pushed at once would keep the file selected before.
+        rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
+        rule.waitUntil(10_000) { exists("home_list") && !exists("files_list") }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name)) }
         waitText(file)
         rule.onNodeWithText(file).performTouchInput { longClick() }
         waitText(s(R.string.act_more))

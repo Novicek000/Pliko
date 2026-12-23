@@ -5,13 +5,16 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -29,13 +32,16 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pliko.ui.theme.LocalMotion
@@ -99,48 +105,48 @@ fun ValueSlider(
 
 /**
  * Single choice as pills of equal width that always fill the whole row, so nothing hangs at one side. As many per
- * row as fit without cutting a label (large system fonts, long languages); a shorter last row is stretched too.
+ * row as fit; labels get a little smaller first if that keeps one more in the row. A shorter last row is stretched.
  */
 @Composable
 fun <T> EqualPills(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+    if (options.isEmpty()) return
     val colors = Pliko.colors
-    Layout(
-        content = {
-            options.forEach { (value, label) ->
-                val sel = value == selected
-                val bg by animateColorAsState(if (sel) colors.accent else colors.search, label = "pill")
-                val fg by animateColorAsState(if (sel) colors.onAccent else colors.text, label = "pill-text")
-                Box(
-                    Modifier.clip(CircleShape).background(bg).clickable { onSelect(value) }
-                        .semantics { this.selected = sel }
-                        .heightIn(min = 40.dp).padding(horizontal = 12.dp, vertical = 9.dp),
-                    contentAlignment = Alignment.Center,
-                ) { Text(label, color = fg, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) }
-            }
-        },
-        modifier = modifier.fillMaxWidth(),
-    ) { pills, constraints ->
-        if (pills.isEmpty()) return@Layout layout(constraints.minWidth, 0) {}
-        val gap = 8.dp.roundToPx()
-        val width = constraints.maxWidth
-        val widest = pills.maxOf { it.maxIntrinsicWidth(Constraints.Infinity) }
-        val fit = ((width + gap) / (widest + gap)).coerceIn(1, pills.size)
-        val rows = (pills.size + fit - 1) / fit
-        val columns = (pills.size + rows - 1) / rows
-        val height = pills.maxOf { it.minIntrinsicHeight(width) }
-        val placed = pills.chunked(columns).map { row ->
-            val w = ((width - gap * (row.size - 1)) / row.size).coerceAtLeast(0)
-            row.map { it.measure(Constraints.fixed(w, height)) }
-        }
-        layout(width, rows * height + gap * (rows - 1)) {
-            placed.forEachIndexed { r, row ->
-                val w = row.first().width
-                // The last pill ends exactly at the edge, whatever the rounding.
-                row.forEachIndexed { c, p -> p.placeRelative(if (c > 0 && c == row.lastIndex) width - p.width else c * (w + gap), r * (height + gap)) }
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.merge(TextStyle(fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = 0.sp))
+    val density = LocalDensity.current
+    val labels = options.map { it.second }
+    val widest = remember(labels, style, density) { with(density) { labels.maxOf { measurer.measure(it, style, softWrap = false).size.width }.toDp() } }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        /** Room for the text in a pill with [n] in a row. */
+        fun room(n: Int): Dp = (maxWidth - PILL_GAP * (n - 1)) / n - PILL_PADDING * 2
+        val fit = (options.size downTo 1).firstOrNull { room(it) >= widest * PILL_MIN_SCALE } ?: 1
+        val rows = (options.size + fit - 1) / fit
+        val columns = (options.size + rows - 1) / rows
+        // Slightly less than exactly fitting, against rounding.
+        val scale = (room(columns) / widest * 0.98f).coerceIn(PILL_MIN_SCALE * 0.95f, 1f)
+        Column(verticalArrangement = Arrangement.spacedBy(PILL_GAP)) {
+            options.chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(PILL_GAP)) {
+                    row.forEach { (value, label) ->
+                        val sel = value == selected
+                        val bg by animateColorAsState(if (sel) colors.accent else colors.search, label = "pill")
+                        val fg by animateColorAsState(if (sel) colors.onAccent else colors.text, label = "pill-text")
+                        Box(
+                            Modifier.weight(1f).clip(CircleShape).background(bg).clickable { onSelect(value) }
+                                .semantics { this.selected = sel }
+                                .heightIn(min = 40.dp).padding(horizontal = PILL_PADDING, vertical = 9.dp),
+                            contentAlignment = Alignment.Center,
+                        ) { Text(label, color = fg, style = style, fontSize = style.fontSize * scale, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) }
+                    }
+                }
             }
         }
     }
 }
+
+private val PILL_GAP = 8.dp
+private val PILL_PADDING = 10.dp
+private const val PILL_MIN_SCALE = 0.8f
 
 /** Room a dialog keeps below its card for the tallest set of options: see [SwitchingOptions]. */
 class DialogRoom {
