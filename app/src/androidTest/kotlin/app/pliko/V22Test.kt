@@ -46,7 +46,16 @@ class V22Test {
 
         waitText("Pamięć urządzenia")
         rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Trash) }
-        waitText("Duzy")
+        try {
+            waitText("Duzy")
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Failed once in CI without a trace: show what was on the screen and what the trash knew.
+            TestPrep.screenshot("83-fail-trash")
+            throw AssertionError(
+                "screens ${MainActivity.debugNavigator?.stack?.toList()}, shown ${trash.items.value.map { it.name }}, " +
+                    "listed ${trash.refresh().map { it.name + " " + File(it.trashPath).exists() }}", e,
+            )
+        }
         rule.onNodeWithText("Opróżnij").performClick()
         rule.onNodeWithText("Usuń").performClick()
         // The list is empty right away, no "Usunięto" message.
