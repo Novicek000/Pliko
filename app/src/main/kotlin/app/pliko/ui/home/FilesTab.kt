@@ -110,6 +110,8 @@ fun FilesTab(
     /** Set when the home screen is shown inside a split-view pane: storage places open in that pane. */
     picker: ((app.pliko.ui.Location) -> Unit)? = null,
     modifier: Modifier = Modifier,
+    /** Room taken by glass bars the list scrolls under (split view). */
+    insets: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues(),
 ) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
@@ -141,7 +143,7 @@ fun FilesTab(
         else navigator.push(b)
     }
 
-    LazyColumn(modifier.fillMaxWidth().testTag("home_list")) {
+    LazyColumn(modifier.fillMaxWidth().testTag("home_list"), contentPadding = insets) {
         if (picker == null) item { HomeTopActions() } else item { Spacer(Modifier.height(12.dp)) }
         item { HomeLogoTitle() }
         item {

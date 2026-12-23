@@ -85,6 +85,8 @@ import app.pliko.core.fs.SortField
 import app.pliko.core.fs.SortOrder
 import app.pliko.ui.components.EmptyState
 import app.pliko.ui.components.FileIcon
+import app.pliko.ui.theme.GlassMode
+import app.pliko.ui.theme.LocalGlass
 import app.pliko.ui.theme.LocalMotion
 import app.pliko.ui.theme.Motion
 import app.pliko.ui.theme.Pliko
@@ -104,7 +106,14 @@ fun PaneHeader(
     Column(
         Modifier
             .fillMaxWidth()
-            .background(if (showActiveMarker && active) colors.selection else Color.Transparent),
+            .background(
+                when {
+                    !showActiveMarker || !active -> Color.Transparent
+                    // The dark theme's selection colour is solid and would cover the blur of the glass header.
+                    LocalGlass.current != GlassMode.OFF -> colors.selection.copy(alpha = colors.selection.alpha.coerceAtMost(0.55f))
+                    else -> colors.selection
+                },
+            ),
     ) {
         // Breadcrumb
         Row(
@@ -276,16 +285,16 @@ fun PaneContent(
                     menuAt = at
                 })
             }
-        ).testTag("pane_content"),
+        ).listArea(pane, above, below).testTag("pane_content"),
     ) {
         when {
             pane.searchQuery != null && pane.searching && items.isEmpty() ->
-                CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
-            pane.loading && items.isEmpty() -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Pliko.colors.accent)
-            pane.error -> EmptyState(stringResource(R.string.access_denied), Modifier.align(Alignment.Center))
+                CircularProgressIndicator(Modifier.align(Alignment.Center).padding(insets), color = Pliko.colors.accent)
+            pane.loading && items.isEmpty() -> CircularProgressIndicator(Modifier.align(Alignment.Center).padding(insets), color = Pliko.colors.accent)
+            pane.error -> EmptyState(stringResource(R.string.access_denied), Modifier.align(Alignment.Center).padding(insets))
             items.isEmpty() -> EmptyState(
                 stringResource(if (pane.searchQuery != null && !pane.searchQuery.isNullOrBlank()) R.string.search_no_results else R.string.empty_folder),
-                Modifier.align(Alignment.Center),
+                Modifier.align(Alignment.Center).padding(insets),
             )
             mode.isGrid -> {
                 val gallery = mode == ViewMode.GALLERY

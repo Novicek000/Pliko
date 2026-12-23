@@ -43,6 +43,7 @@ import app.pliko.core.net.ServerType
 import app.pliko.ui.LocalNavigator
 import app.pliko.ui.Screen
 import app.pliko.ui.browser.PasswordField
+import app.pliko.ui.components.CARD_GAP
 import app.pliko.ui.components.CardGroup
 import app.pliko.ui.components.ChipChoice
 import app.pliko.ui.components.EmptyState
@@ -90,6 +91,7 @@ fun NetworkScreen() {
                 Icon(Icons.Default.Add, stringResource(R.string.add_server), tint = Pliko.colors.text)
             }
         },
+        topGap = CARD_GAP,
     ) {
         if (servers.isEmpty()) {
             EmptyState(stringResource(R.string.network_empty))

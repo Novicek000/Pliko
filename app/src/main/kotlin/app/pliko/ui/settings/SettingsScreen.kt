@@ -107,7 +107,7 @@ fun SettingsScreen() {
     // Kept outside the scaffold: switching the glass effect rebuilds it, and the list must not jump to the top.
     val scroll = rememberScrollState()
     GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings)) }) { insets ->
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(insets).padding(top = app.pliko.ui.components.CARD_GAP).focusFirstOnTv()) {
             CardGroup {
                 SwitchRow(stringResource(R.string.show_hidden), s.showHidden, divider = true) { v -> scope.launch { container.settings.setShowHidden(v) } }
                 SwitchRow(stringResource(R.string.show_safe_shortcut), s.showSafeShortcut) { v -> scope.launch { container.settings.setShowSafeShortcut(v) } }
@@ -202,23 +202,13 @@ fun SettingsScreen() {
                 Column(Modifier.padding(20.dp)) {
                     Text(stringResource(R.string.theme), color = Pliko.colors.text, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(10.dp))
-                    // Chips never break inside a word; one that does not fit moves to the next line.
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(ThemeMode.SYSTEM to R.string.theme_system, ThemeMode.LIGHT to R.string.theme_light, ThemeMode.DARK to R.string.theme_dark).forEach { (mode, label) ->
-                            val sel = s.themeMode == mode
-                            Text(
-                                stringResource(label),
-                                color = if (sel) Pliko.colors.onAccent else Pliko.colors.text,
-                                maxLines = 1,
-                                softWrap = false,
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(if (sel) Pliko.colors.accent else Pliko.colors.search)
-                                    .clickable { scope.launch { container.settings.setTheme(mode) } }
-                                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                            )
-                        }
-                    }
+                    app.pliko.ui.components.EqualPills(
+                        listOf(
+                            ThemeMode.SYSTEM to stringResource(R.string.theme_system), ThemeMode.LIGHT to stringResource(R.string.theme_light),
+                            ThemeMode.DARK to stringResource(R.string.theme_dark),
+                        ),
+                        s.themeMode, { mode -> scope.launch { container.settings.setTheme(mode) } },
+                    )
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -656,7 +646,6 @@ private fun BlurPreview() {
 }
 
 /** Style chips, a live preview that replays on every change, and the speed slider. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun AnimationSettings(s: app.pliko.data.Settings, onChange: (app.pliko.data.AnimationStyle?, Float?) -> Unit) {
     val colors = Pliko.colors
@@ -673,20 +662,10 @@ private fun AnimationSettings(s: app.pliko.data.Settings, onChange: (app.pliko.d
     Column(Modifier.padding(20.dp)) {
         Text(stringResource(R.string.anim_style), color = colors.text, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(10.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            app.pliko.data.AnimationStyle.entries.forEach { style ->
-                val sel = s.animationStyle == style
-                Text(
-                    stringResource(animationName(style)),
-                    color = if (sel) colors.onAccent else colors.text,
-                    maxLines = 1, softWrap = false,
-                    modifier = Modifier.clip(CircleShape)
-                        .background(if (sel) colors.accent else colors.search)
-                        .clickable { if (sel) replay++ else onChange(style, null) }
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                )
-            }
-        }
+        app.pliko.ui.components.EqualPills(
+            app.pliko.data.AnimationStyle.entries.map { it to stringResource(animationName(it)) },
+            s.animationStyle, { style -> if (style == s.animationStyle) replay++ else onChange(style, null) },
+        )
         Spacer(Modifier.height(8.dp))
         Text(stringResource(animationDesc(s.animationStyle)), color = colors.textSecondary, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(12.dp))
@@ -772,12 +751,6 @@ private fun PlayerChoiceRow(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    androidx.compose.animation.AnimatedVisibility(sel) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Check, null, tint = fg, modifier = Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                        }
-                    }
                     Text(
                         stringResource(label),
                         color = fg,

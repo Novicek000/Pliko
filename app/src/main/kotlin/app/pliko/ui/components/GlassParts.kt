@@ -79,9 +79,7 @@ fun PlikoMenu(
  * A screen with a top bar and maybe a bottom bar. Normally they are stacked; with an effect on, the content fills
  * the whole screen and scrolls under glass bars. [content] gets the room the bars take: put it inside the scrolling
  * part (contentPadding, or padding after verticalScroll).
- *
- * @param under false keeps the content between the bars even with an effect on (split view; always so on a TV,
- * where the remote could otherwise focus items hidden under a bar).
+ * On a TV the content always stays between the bars: the remote could otherwise focus items hidden under one.
  */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
@@ -89,7 +87,6 @@ fun GlassScaffold(
     top: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     bottom: (@Composable () -> Unit)? = null,
-    under: Boolean = true,
     topEstimate: Dp = 64.dp,
     content: @Composable (PaddingValues) -> Unit,
 ) {
@@ -110,7 +107,7 @@ fun GlassScaffold(
     var topHeight by remember { mutableStateOf(status + topEstimate) }
     var bottomHeight by remember { mutableStateOf(0.dp) }
     val insets = PaddingValues(top = topHeight, bottom = if (bottom != null) maxOf(bottomHeight, navigation) else navigation)
-    val slide = under && !app.pliko.ui.tv.LocalTv.current
+    val slide = !app.pliko.ui.tv.LocalTv.current
     Box(modifier.fillMaxSize().onConsumedWindowInsetsChanged { consumed = it }) {
         Box(
             Modifier.fillMaxSize().backdropSource(backdrop).screenBackground()
@@ -150,6 +147,39 @@ private fun GlassTopBar(backdrop: Backdrop?, status: Dp, modifier: Modifier, con
         }
     } else {
         Column(modifier.fillMaxWidth().blockTouches().glass(0.dp, GlassKind.BAR, backdrop, line = Alignment.Bottom).statusBarsPadding(), content = content)
+    }
+}
+
+/**
+ * A pane of the split view: its [header] is glass over the list too. [insets] is the room taken by the screen's bars
+ * over this pane; [content] gets it with the header's height added.
+ */
+@Composable
+fun GlassPane(insets: PaddingValues, header: @Composable ColumnScope.() -> Unit, modifier: Modifier = Modifier, content: @Composable (PaddingValues) -> Unit) {
+    if (LocalGlass.current == GlassMode.OFF || app.pliko.ui.tv.LocalTv.current) {
+        Column(modifier.fillMaxSize()) {
+            header()
+            Box(Modifier.weight(1f)) { content(PaddingValues()) }
+        }
+        return
+    }
+    val backdrop = rememberBackdrop()
+    val density = LocalDensity.current
+    var height by remember { mutableStateOf(82.dp) }
+    val top = insets.calculateTopPadding()
+    Box(modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().backdropSource(backdrop).screenBackground()) {
+            content(PaddingValues(top = top + height, bottom = insets.calculateBottomPadding()))
+        }
+        val bar = Modifier.padding(top = top).onSizeChanged { height = with(density) { it.height.toDp() } }
+        if (LocalGlass.current == GlassMode.LIQUID) {
+            Column(
+                bar.padding(horizontal = 10.dp, vertical = 4.dp).fillMaxWidth().blockTouches().glass(22.dp, GlassKind.BAR, backdrop),
+                content = header,
+            )
+        } else {
+            Column(bar.fillMaxWidth().blockTouches().glass(0.dp, GlassKind.BAR, backdrop, line = Alignment.Bottom), content = header)
+        }
     }
 }
 

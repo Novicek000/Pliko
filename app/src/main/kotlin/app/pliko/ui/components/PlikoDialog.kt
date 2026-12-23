@@ -2,6 +2,12 @@ package app.pliko.ui.components
 
 import app.pliko.ui.theme.glassOr
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,9 +65,12 @@ fun PlikoDialog(
     properties: DialogProperties = DialogProperties(),
     /** Buttons one under another (confirm first), for long labels or three choices. */
     stacked: Boolean = false,
+    /** For content with [SwitchingOptions]: keeps the card's top in place while its height changes. */
+    room: DialogRoom? = null,
 ) {
     val colors = Pliko.colors
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
+        SteadyTop(room, onDismissRequest) {
         Column(
             modifier.fillMaxWidth().glassOr(colors.card, 28.dp)
                 .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp),
@@ -98,7 +107,24 @@ fun PlikoDialog(
                 }
             }
         }
+        }
     }
+}
+
+/** The window stays as tall as the card can get, with the card at its top; a tap below the card closes the dialog. */
+@Composable
+private fun SteadyTop(room: DialogRoom?, onDismiss: () -> Unit, card: @Composable () -> Unit) {
+    if (room == null) return card()
+    val dismiss by rememberUpdatedState(onDismiss)
+    val cardHeight = remember { IntArray(1) }
+    Box(
+        Modifier.pointerInput(Unit) { detectTapGestures { if (it.y > cardHeight[0]) dismiss() } }
+            .layout { measurable, constraints ->
+                val p = measurable.measure(constraints)
+                cardHeight[0] = p.height
+                layout(p.width, (p.height + room.spare).coerceAtMost(maxOf(constraints.maxHeight, p.height))) { p.place(0, 0) }
+            },
+    ) { card() }
 }
 
 /** A pill button for [PlikoDialog]: grey, or accent when [primary] (red when [danger]). */

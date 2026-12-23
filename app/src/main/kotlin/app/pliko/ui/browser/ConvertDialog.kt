@@ -1,18 +1,16 @@
 package app.pliko.ui.browser
 
-import app.pliko.ui.tv.remoteSlider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,10 +28,14 @@ import app.pliko.convert.ConvertFormats
 import app.pliko.convert.ConvertKind
 import app.pliko.convert.ConvertOptions
 import app.pliko.convert.ConvertTarget
+import app.pliko.ui.components.DialogRoom
+import app.pliko.ui.components.EqualPills
+import app.pliko.ui.components.StepSlider
+import app.pliko.ui.components.SwitchingOptions
+import app.pliko.ui.components.ValueSlider
 import app.pliko.ui.theme.Pliko
 
 /** "Konwertuj": pick the target format and its quality. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ConvertDialog(
     names: List<String>,
@@ -52,9 +54,12 @@ fun ConvertDialog(
     var hevc by remember { mutableStateOf(false) }
     var gifSeconds by remember { mutableIntStateOf(10) }
     val colors = Pliko.colors
+    val optionSets = remember(targets, kind) { targets.map { optionsFor(kind, it) }.distinct() }
+    val room = remember { DialogRoom() }
 
     app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
+        room = room,
         title = { Text(stringResource(R.string.convert_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("convert_dialog")) {
@@ -64,58 +69,56 @@ fun ConvertDialog(
                     modifier = Modifier.padding(start = 4.dp, bottom = 10.dp),
                 )
                 targets.chunked(2).forEach { pair ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         pair.forEach { t ->
                             ChoiceTile(
                                 selected = target == t,
                                 title = t.label,
                                 subtitle = subtitle(kind, t),
                                 onClick = { target = t },
-                                modifier = Modifier.weight(1f).testTag("convert_${t.name}"),
+                                modifier = Modifier.weight(1f).fillMaxHeight().testTag("convert_${t.name}"),
                             )
                         }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-                if (target.hasQuality || (kind == ConvertKind.PDF && target == ConvertTarget.JPG)) {
-                    Label(stringResource(R.string.convert_quality) + ": $quality")
-                    Slider(
-                        value = quality.toFloat(), onValueChange = { quality = it.toInt() }, valueRange = 40f..100f,
-                        colors = SliderDefaults.colors(thumbColor = colors.accent, activeTrackColor = colors.accent),
-                        modifier = Modifier.remoteSlider(quality.toFloat(), 40f..100f, 11, { quality = it.toInt() }),
-                    )
-                }
-                if (target.hasBitrate) {
-                    Label(stringResource(R.string.convert_bitrate))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ConvertFormats.BITRATES.filter { target != ConvertTarget.OPUS || it <= 256 }.forEach { b ->
-                            Chip("$b kb/s", bitrate == b) { bitrate = b }
+                SwitchingOptions(optionSets, optionsFor(kind, target), room) { o ->
+                    Column {
+                        if (o.quality) {
+                            ValueSlider(
+                                stringResource(R.string.convert_quality), "$quality", quality.toFloat(), 40f..100f, 0,
+                                { quality = it.toInt() }, tag = "convert_quality", remoteSteps = 11,
+                            )
                         }
-                    }
-                }
-                if (target.hasHevc) {
-                    Label(stringResource(R.string.convert_codec))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Chip(stringResource(R.string.convert_h264), !hevc) { hevc = false }
-                        Chip(stringResource(R.string.convert_h265), hevc) { hevc = true }
-                    }
-                }
-                if (target == ConvertTarget.GIF) {
-                    Label(stringResource(R.string.convert_resolution))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ConvertFormats.GIF_HEIGHTS.forEach { h ->
-                            Chip("${h}p", (if (height == 0 || height !in ConvertFormats.GIF_HEIGHTS) 480 else height) == h) { height = h }
+                        if (o.bitrates.isNotEmpty()) {
+                            StepSlider(
+                                stringResource(R.string.convert_bitrate), o.bitrates, bitrate.coerceAtMost(o.bitrates.last()),
+                                { "$it kb/s" }, { bitrate = it }, tag = "convert_bitrate",
+                            )
                         }
-                    }
-                    Label(stringResource(R.string.convert_gif_length))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ConvertFormats.GIF_SECONDS.forEach { sec -> Chip("$sec s", gifSeconds == sec) { gifSeconds = sec } }
-                    }
-                } else if (target.isVideo) {
-                    Label(stringResource(R.string.convert_resolution))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ConvertFormats.VIDEO_HEIGHTS.forEach { h ->
-                            Chip(if (h == 0) stringResource(R.string.convert_original) else "${h}p", height == h) { height = h }
+                        if (o.hevc) {
+                            Label(stringResource(R.string.convert_codec))
+                            EqualPills(
+                                listOf(false to stringResource(R.string.convert_h264), true to stringResource(R.string.convert_h265)),
+                                hevc, { hevc = it },
+                            )
+                        }
+                        // Scales go from the smallest picture to the largest (the original size).
+                        if (o.gif) {
+                            StepSlider(
+                                stringResource(R.string.convert_resolution), ConvertFormats.GIF_HEIGHTS.sorted(),
+                                height.takeIf { it in ConvertFormats.GIF_HEIGHTS } ?: 480, { "${it}p" }, { height = it }, tag = "convert_gif_height",
+                            )
+                            StepSlider(
+                                stringResource(R.string.convert_gif_length), ConvertFormats.GIF_SECONDS, gifSeconds,
+                                { "$it s" }, { gifSeconds = it }, tag = "convert_gif_length",
+                            )
+                        }
+                        if (o.resolution) {
+                            StepSlider(
+                                stringResource(R.string.convert_resolution), ConvertFormats.VIDEO_HEIGHTS.sortedBy { if (it == 0) Int.MAX_VALUE else it },
+                                height, { if (it == 0) stringResource(R.string.convert_original) else "${it}p" }, { height = it }, tag = "convert_resolution",
+                            )
                         }
                     }
                 }
@@ -135,6 +138,17 @@ fun ConvertDialog(
     )
 }
 
+/** What can be set for a target; formats with the same settings share one set. */
+private data class OptionSet(val quality: Boolean, val bitrates: List<Int>, val hevc: Boolean, val gif: Boolean, val resolution: Boolean)
+
+private fun optionsFor(kind: ConvertKind, t: ConvertTarget) = OptionSet(
+    quality = t.hasQuality || (kind == ConvertKind.PDF && t == ConvertTarget.JPG),
+    bitrates = if (t.hasBitrate) ConvertFormats.BITRATES.filter { t != ConvertTarget.OPUS || it <= 256 } else emptyList(),
+    hevc = t.hasHevc,
+    gif = t == ConvertTarget.GIF,
+    resolution = t.isVideo && t != ConvertTarget.GIF,
+)
+
 @Composable
 private fun subtitle(kind: ConvertKind, t: ConvertTarget): String? = when {
     kind == ConvertKind.IMAGE && t == ConvertTarget.PDF -> stringResource(R.string.convert_pdf_one)
@@ -149,9 +163,5 @@ private fun subtitle(kind: ConvertKind, t: ConvertTarget): String? = when {
 
 @Composable
 private fun Label(text: String) {
-    Text(text, color = Pliko.colors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 2.dp))
+    Text(text, color = Pliko.colors.textSecondary, fontSize = 14.sp, modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 8.dp))
 }
-
-@Composable
-private fun Chip(text: String, selected: Boolean, onClick: () -> Unit) =
-    app.pliko.ui.components.TogglePill(text, selected, onClick, Modifier.padding(vertical = 3.dp))

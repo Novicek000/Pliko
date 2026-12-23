@@ -101,13 +101,15 @@ fun PermissionsDialog(
                 if (hasFolders) {
                     Spacer(Modifier.height(6.dp))
                     CheckRow(stringResource(R.string.perm_recursive), recursive, { recursive = it }, Modifier.testTag("perm_recursive"))
-                    if (recursive) {
-                        listOf(
-                            PermissionTarget.ALL to R.string.perm_target_all,
-                            PermissionTarget.FILES_ONLY to R.string.perm_target_files,
-                            PermissionTarget.FOLDERS_ONLY to R.string.perm_target_folders,
-                        ).forEach { (t, label) ->
-                            CheckRow(stringResource(label), target == t, { target = t }, Modifier.padding(start = 20.dp))
+                    androidx.compose.animation.AnimatedVisibility(recursive) {
+                        Column {
+                            listOf(
+                                PermissionTarget.ALL to R.string.perm_target_all,
+                                PermissionTarget.FILES_ONLY to R.string.perm_target_files,
+                                PermissionTarget.FOLDERS_ONLY to R.string.perm_target_folders,
+                            ).forEach { (t, label) ->
+                                CheckRow(stringResource(label), target == t, { target = t }, Modifier.padding(start = 20.dp))
+                            }
                         }
                     }
                 }

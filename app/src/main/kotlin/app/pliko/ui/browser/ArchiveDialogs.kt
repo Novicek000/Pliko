@@ -33,6 +33,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
@@ -111,6 +114,7 @@ fun CompressDialog(
     var format by remember { mutableStateOf(ArchiveFormat.ZIP) }
     var base by remember { mutableStateOf(defaultName) }
     var pw by remember { mutableStateOf("") }
+    val room = remember { app.pliko.ui.components.DialogRoom() }
     val fileName = "${base.trim()}.${format.extension}"
     val nameError = when {
         base.isBlank() -> R.string.name_empty
@@ -120,6 +124,7 @@ fun CompressDialog(
     }
     app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
+        room = room,
         title = { Text(stringResource(R.string.compress_title)) },
         text = {
             Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
@@ -139,21 +144,21 @@ fun CompressDialog(
                 )
                 // Formats as rounded tiles, two per row.
                 formats.chunked(2).forEach { pair ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
                         pair.forEach { f ->
                             ChoiceTile(
                                 selected = format == f,
                                 title = f.extension.uppercase(),
                                 subtitle = if (f.canEncrypt) stringResource(R.string.with_password_support) else null,
                                 onClick = { format = f },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
                             )
                         }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-                if (format.canEncrypt) {
-                    PasswordField(pw, { pw = it }, stringResource(R.string.password_optional), modifier = Modifier.padding(top = 10.dp))
+                app.pliko.ui.components.SwitchingOptions(listOf(true, false), format.canEncrypt, room) { encrypts ->
+                    if (encrypts) PasswordField(pw, { pw = it }, stringResource(R.string.password_optional), modifier = Modifier.padding(top = 10.dp))
                 }
                 Spacer(Modifier.height(8.dp))
                 OptionCheck(stringResource(R.string.compress_test), testAfter, Modifier.testTag("compress_test")) { testAfter = it }
@@ -178,25 +183,27 @@ private fun OptionCheck(text: String, checked: Boolean, modifier: Modifier = Mod
 
 enum class ExtractTarget { NEW_FOLDER, HERE, PICK }
 
-/** Rounded choice in the Pliko card style; the chosen one is tinted with the accent and ticked. */
+/**
+ * Rounded choice in the Pliko card style; the chosen one is tinted with the accent and ticked. The tick sits in the
+ * corner, outside the text: choosing a tile must not wrap its text differently or change its size.
+ */
 @Composable
 fun ChoiceTile(selected: Boolean, title: String, subtitle: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val accent = Pliko.colors.accent
     val bg by androidx.compose.animation.animateColorAsState(if (selected) accent.copy(alpha = 0.14f) else Pliko.colors.search, label = "tile")
     val border by androidx.compose.animation.animateColorAsState(if (selected) accent else androidx.compose.ui.graphics.Color.Transparent, label = "tile-border")
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
-    Row(
-        modifier.clip(shape).background(bg).border(1.5.dp, border, shape).clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
+    val tick by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0f, label = "tile-tick")
+    Box(modifier.clip(shape).background(bg).border(1.5.dp, border, shape).clickable(onClick = onClick), contentAlignment = Alignment.CenterStart) {
+        Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)) {
             Text(title, color = if (selected) accent else Pliko.colors.text, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
             if (subtitle != null) Text(subtitle, color = Pliko.colors.textSecondary, style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
         }
-        androidx.compose.animation.AnimatedVisibility(selected) {
-            Icon(Icons.Default.Check, null, tint = accent, modifier = Modifier.padding(start = 6.dp).size(18.dp))
-        }
+        Icon(
+            Icons.Default.Check, null, tint = Pliko.colors.onAccent,
+            modifier = Modifier.align(Alignment.TopEnd).padding(7.dp).graphicsLayer { alpha = tick; scaleX = tick; scaleY = tick }
+                .size(16.dp).background(accent, androidx.compose.foundation.shape.CircleShape).padding(2.dp),
+        )
     }
 }
 
