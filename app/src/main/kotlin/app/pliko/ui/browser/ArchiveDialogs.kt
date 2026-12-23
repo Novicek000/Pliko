@@ -29,7 +29,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
@@ -188,15 +196,22 @@ enum class ExtractTarget { NEW_FOLDER, HERE, PICK }
  * corner, outside the text: choosing a tile must not wrap its text differently or change its size.
  */
 @Composable
-fun ChoiceTile(selected: Boolean, title: String, subtitle: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ChoiceTile(
+    selected: Boolean,
+    title: String,
+    subtitle: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    titleSize: TextUnit = TILE_TITLE,
+) {
     val accent = Pliko.colors.accent
     val bg by androidx.compose.animation.animateColorAsState(if (selected) accent.copy(alpha = 0.14f) else Pliko.colors.search, label = "tile")
     val border by androidx.compose.animation.animateColorAsState(if (selected) accent else androidx.compose.ui.graphics.Color.Transparent, label = "tile-border")
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)
     val tick by androidx.compose.animation.core.animateFloatAsState(if (selected) 1f else 0f, label = "tile-tick")
     Box(modifier.clip(shape).background(bg).border(1.5.dp, border, shape).clickable(onClick = onClick), contentAlignment = Alignment.CenterStart) {
-        Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)) {
-            Text(title, color = if (selected) accent else Pliko.colors.text, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+        Column(Modifier.fillMaxWidth().padding(start = TILE_START, end = TILE_END, top = 12.dp, bottom = 12.dp)) {
+            Text(title, color = if (selected) accent else Pliko.colors.text, fontSize = titleSize, fontWeight = FontWeight.Medium)
             if (subtitle != null) Text(subtitle, color = Pliko.colors.textSecondary, style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
         }
         Icon(
@@ -205,6 +220,22 @@ fun ChoiceTile(selected: Boolean, title: String, subtitle: String?, onClick: () 
                 .size(16.dp).background(accent, androidx.compose.foundation.shape.CircleShape).padding(2.dp),
         )
     }
+}
+
+private val TILE_TITLE = 15.sp
+private val TILE_START = 14.dp
+private val TILE_END = 24.dp
+
+/** Title size for tiles of [width]: smaller with a large system font, so that "PowerPoint" isn't cut inside the word. */
+@Composable
+fun tileTitleSize(titles: List<String>, width: Dp): TextUnit {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.merge(TextStyle(fontSize = TILE_TITLE, fontWeight = FontWeight.Medium))
+    val density = LocalDensity.current
+    val widest = remember(titles, style, density) { titles.flatMap { it.split(' ') }.maxOf { measurer.measure(it, style, softWrap = false).size.width } }
+    val room = with(density) { (width - TILE_START - TILE_END).toPx() }
+    // A little less than an exact fit, against rounding.
+    return if (widest <= room) TILE_TITLE else TILE_TITLE * (room / widest * 0.97f).coerceAtLeast(0.65f)
 }
 
 @Composable

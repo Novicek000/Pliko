@@ -1,6 +1,7 @@
 package app.pliko.ui.browser
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -68,18 +69,24 @@ fun ConvertDialog(
                     color = colors.textSecondary, fontSize = 14.sp, maxLines = 1,
                     modifier = Modifier.padding(start = 4.dp, bottom = 10.dp),
                 )
-                targets.chunked(2).forEach { pair ->
-                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        pair.forEach { t ->
-                            ChoiceTile(
-                                selected = target == t,
-                                title = t.label,
-                                subtitle = subtitle(kind, t),
-                                onClick = { target = t },
-                                modifier = Modifier.weight(1f).fillMaxHeight().testTag("convert_${t.name}"),
-                            )
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val titleSize = tileTitleSize(targets.map { it.label }, (maxWidth - 6.dp) / 2)
+                    Column {
+                        targets.chunked(2).forEach { pair ->
+                            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                pair.forEach { t ->
+                                    ChoiceTile(
+                                        selected = target == t,
+                                        title = t.label,
+                                        titleSize = titleSize,
+                                        subtitle = subtitle(kind, t),
+                                        onClick = { target = t },
+                                        modifier = Modifier.weight(1f).fillMaxHeight().testTag("convert_${t.name}"),
+                                    )
+                                }
+                                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                            }
                         }
-                        if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
                 SwitchingOptions(optionSets, optionsFor(kind, target), room) { o ->
