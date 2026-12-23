@@ -1081,7 +1081,9 @@ private fun SplitLayout(sideBySide: Boolean, fraction: () -> Float, before: Dp, 
             return@Layout layout(w, h) { only.forEach { it.place(0, 0) } }
         }
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val bar = parts[1].measure(loose)
+        // An upright bar starts below the top bar: seen through it, it would be a grey smudge.
+        val barY = if (sideBySide) before.roundToPx().coerceAtMost(h) else 0
+        val bar = parts[1].measure(loose.copy(maxHeight = h - barY))
         val length = if (sideBySide) w else h
         val thick = if (sideBySide) bar.width else bar.height
         val start = if (sideBySide) 0 else before.roundToPx()
@@ -1094,7 +1096,7 @@ private fun SplitLayout(sideBySide: Boolean, fraction: () -> Float, before: Dp, 
         val b = parts[2].measure(fixed(second))
         layout(w, h) {
             a.placeRelative(0, 0)
-            if (sideBySide) { bar.placeRelative(first, 0); b.placeRelative(first + thick, 0) } else { bar.place(0, first); b.place(0, first + thick) }
+            if (sideBySide) { bar.placeRelative(first, barY); b.placeRelative(first + thick, 0) } else { bar.place(0, first); b.place(0, first + thick) }
         }
     }
 }

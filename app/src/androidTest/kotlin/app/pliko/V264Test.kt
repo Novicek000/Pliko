@@ -208,7 +208,7 @@ class V264Test {
         assertTrue("$divider vs $middle", abs(divider.center.y - middle) < with(rule.density) { 40.dp.toPx() })
 
         rule.onAllNodesWithTag("files_list").let { lists ->
-            repeat(2) { i -> lists[i].performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.8f - 330f, durationMillis = 400) } }
+            repeat(2) { i -> lists[i].performTouchInput { swipeUp(startY = this.height * 0.75f, endY = this.height * 0.75f - 330f, durationMillis = 400) } }
         }
         shot("v264-10-split-light")
         runBlocking { settings.setTheme(ThemeMode.DARK) }
