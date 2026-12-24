@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.pliko.data.ThemeMode
@@ -35,8 +37,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import kotlin.math.abs
 
-/** Pliko 2.6.5: "Convert to" for a film has a Video | Audio switch. */
+/** "Convert to" for a film: a Video | Audio switch (2.6.5), the card in the middle on both sides, no scrolling (2.6.6). */
 @RunWith(AndroidJUnit4::class)
 class V265Test {
     companion object {
@@ -108,6 +111,30 @@ class V265Test {
         rule.waitForIdle()
     }
 
+    private fun assertNothingToScroll(side: String) {
+        val range = rule.onNodeWithTag("convert_dialog").fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+        assertEquals("$side must fit without scrolling", 0f, range.maxValue(), 0f)
+    }
+
+    private fun card() = place(hasTestTag("convert_card"))
+
+    /** Taps a side of the switch and follows the card frame by frame: it must glide, not jump. */
+    private fun assertGlides(tag: String) {
+        rule.mainClock.autoAdvance = false
+        try {
+            val tops = mutableListOf(card().top)
+            rule.onNodeWithTag(tag).performClick()
+            repeat(60) { rule.mainClock.advanceTimeByFrame(); tops += card().top }
+            val way = abs(tops.last() - tops.first())
+            assertTrue("the card moves: $tops", way > 20f)
+            val steps = tops.zipWithNext { a, b -> abs(b - a) }
+            assertTrue("no jumps: $tops", steps.max() < way * 0.25f && steps.count { it > 0f } >= 5)
+        } finally {
+            rule.mainClock.autoAdvance = true
+        }
+        rule.waitForIdle()
+    }
+
     private fun checkSwitch(shots: String?) {
         val steady = listOf(hasText(s(R.string.convert_title)), hasTestTag("convert_group_video"), hasTestTag("convert_group_audio"))
         fun places() = steady.map { place(it) }
@@ -116,6 +143,10 @@ class V265Test {
         assertTrue(exists("convert_MKV") && exists("convert_GIF"))
         assertFalse(exists("convert_MP3") || exists("convert_bitrate"))
         val before = places()
+        val videoCard = card()
+        assertNothingToScroll("video")
+        // The name of the file is not repeated in the dialog.
+        assertFalse(rule.onAllNodes(hasText("film.mp4") and hasAnyAncestor(hasTestTag("convert_card"))).fetchSemanticsNodes().isNotEmpty())
         assertEquals("equal halves", before[1].width, before[2].width, 1.5f)
         shots?.let { shot("$it-1-video") }
         rule.onNodeWithTag("convert_WEBM").performScrollTo().performClick()
@@ -127,10 +158,17 @@ class V265Test {
         assertTrue(isOn("convert_group_audio"))
         assertFalse(exists("convert_MKV") || exists("convert_GIF") || exists("convert_resolution"))
         assertTrue(exists("convert_bitrate"))
-        assertEquals("after switching to audio", before, places())
+        // The shorter card is in the middle too, not at the top.
+        val audioCard = card()
+        assertTrue("$audioCard is shorter than $videoCard", audioCard.height < videoCard.height - 20f)
+        assertEquals("in the middle", videoCard.center.y, audioCard.center.y, with(rule.density) { 24.dp.toPx() })
+        assertNothingToScroll("audio")
+        val audioBefore = places()
         shots?.let { shot("$it-2-audio") }
         rule.onNodeWithTag("convert_WAV").performScrollTo().performClick()
         rule.waitUntil(5_000) { !exists("convert_bitrate") }
+        rule.waitForIdle()
+        assertEquals("another audio format moves nothing", audioBefore, places())
 
         // Each side remembers its format.
         toTop()
@@ -149,6 +187,8 @@ class V265Test {
     @Test
     fun filmHasVideoAndAudioGroups() {
         openConvert("film.mp4")
+        assertGlides("convert_group_audio")
+        assertGlides("convert_group_video")
         checkSwitch("v265")
         // A sound file has one group, so no switch.
         openConvert("utwor.mp3")

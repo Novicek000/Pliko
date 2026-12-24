@@ -65,7 +65,7 @@ fun PlikoDialog(
     properties: DialogProperties = DialogProperties(),
     /** Buttons one under another (confirm first), for long labels or three choices. */
     stacked: Boolean = false,
-    /** For content with [SwitchingOptions]: keeps the card's top in place while its height changes. */
+    /** For content with [SwitchingOptions]: keeps the card's top in place while its height changes, see [SwitchingOptions]. */
     room: DialogRoom? = null,
 ) {
     val colors = Pliko.colors
@@ -111,18 +111,24 @@ fun PlikoDialog(
     }
 }
 
-/** The window stays as tall as the card can get, with the card at its top; a tap below the card closes the dialog. */
+/**
+ * The window stays as tall as the card can get, so it never resizes on the way. The card is in its middle, or rather
+ * the tallest card with the same steady sets is, so its top stays put among them. A tap beside the card closes the dialog.
+ */
 @Composable
 private fun SteadyTop(room: DialogRoom?, onDismiss: () -> Unit, card: @Composable () -> Unit) {
     if (room == null) return card()
     val dismiss by rememberUpdatedState(onDismiss)
-    val cardHeight = remember { IntArray(1) }
+    val edges = remember { IntArray(2) }
     Box(
-        Modifier.pointerInput(Unit) { detectTapGestures { if (it.y > cardHeight[0]) dismiss() } }
+        Modifier.pointerInput(Unit) { detectTapGestures { if (it.y < edges[0] || it.y > edges[1]) dismiss() } }
             .layout { measurable, constraints ->
                 val p = measurable.measure(constraints)
-                cardHeight[0] = p.height
-                layout(p.width, (p.height + room.spare).coerceAtMost(maxOf(constraints.maxHeight, p.height))) { p.place(0, 0) }
+                val window = (p.height + room.spare).coerceAtMost(maxOf(constraints.maxHeight, p.height))
+                val top = ((window - p.height - room.steady) / 2).coerceAtLeast(0)
+                edges[0] = top
+                edges[1] = top + p.height
+                layout(p.width, window) { p.place(0, top) }
             },
     ) { card() }
 }
