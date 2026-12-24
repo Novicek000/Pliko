@@ -637,7 +637,8 @@
     <string name="convert_original">Originale</string>
     <string name="convert_pdf_one">(tutto in un file)</string>
     <string name="convert_pdf_pages">(ogni pagina separata)</string>
-    <string name="convert_audio_only">(solo audio)</string>
+    <string name="convert_group_video">Video</string>
+    <string name="convert_group_audio">Audio</string>
     <string name="done_convert_many">File creati: %1$d</string>
     <string name="convert_failed">Impossibile convertire: %1$s</string>
     <string name="act_permissions">Permessi</string>

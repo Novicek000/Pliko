@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,7 @@ import app.pliko.convert.ConvertOptions
 import app.pliko.convert.ConvertTarget
 import app.pliko.ui.components.DialogRoom
 import app.pliko.ui.components.EqualPills
+import app.pliko.ui.components.SegmentedSwitch
 import app.pliko.ui.components.StepSlider
 import app.pliko.ui.components.SwitchingOptions
 import app.pliko.ui.components.ValueSlider
@@ -48,7 +50,13 @@ fun ConvertDialog(
     val targets = remember(names, kind) {
         ConvertFormats.targets(kind).filter { t -> !names.all { ConvertFormats.sameFormat(it, t) } }
     }
-    var target by remember { mutableStateOf(targets.first()) }
+    // A film can become another film or only its sound: two groups behind a switch, each remembers its own format.
+    val groups = remember(targets, kind) {
+        if (kind == ConvertKind.VIDEO) targets.partition { it.isVideo }.toList().filter { it.isNotEmpty() } else listOf(targets)
+    }
+    var group by remember { mutableIntStateOf(0) }
+    val picked = remember(groups) { groups.map { it.first() }.toMutableStateList() }
+    val target = picked[group]
     var quality by remember { mutableIntStateOf(90) }
     var bitrate by remember { mutableIntStateOf(192) }
     var height by remember { mutableIntStateOf(0) }
@@ -69,25 +77,14 @@ fun ConvertDialog(
                     color = colors.textSecondary, fontSize = 14.sp, maxLines = 1,
                     modifier = Modifier.padding(start = 4.dp, bottom = 10.dp),
                 )
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val titleSize = tileTitleSize(targets.map { it.label }, (maxWidth - 6.dp) / 2)
-                    Column {
-                        targets.chunked(2).forEach { pair ->
-                            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                pair.forEach { t ->
-                                    ChoiceTile(
-                                        selected = target == t,
-                                        title = t.label,
-                                        titleSize = titleSize,
-                                        subtitle = subtitle(kind, t),
-                                        onClick = { target = t },
-                                        modifier = Modifier.weight(1f).fillMaxHeight().testTag("convert_${t.name}"),
-                                    )
-                                }
-                                if (pair.size == 1) Spacer(Modifier.weight(1f))
-                            }
-                        }
-                    }
+                if (groups.size > 1) {
+                    SegmentedSwitch(
+                        listOf(0 to stringResource(R.string.convert_group_video), 1 to stringResource(R.string.convert_group_audio)),
+                        group, { group = it }, Modifier.padding(bottom = 9.dp), tag = { if (it == 0) "convert_group_video" else "convert_group_audio" },
+                    )
+                }
+                SwitchingOptions(groups.indices.toList(), group, room) { g ->
+                    FormatTiles(kind, groups[g], picked[g]) { picked[g] = it }
                 }
                 SwitchingOptions(optionSets, optionsFor(kind, target), room) { o ->
                     Column {
@@ -145,6 +142,31 @@ fun ConvertDialog(
     )
 }
 
+/** The formats of one group, two in a row. */
+@Composable
+private fun FormatTiles(kind: ConvertKind, targets: List<ConvertTarget>, selected: ConvertTarget, onSelect: (ConvertTarget) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val titleSize = tileTitleSize(targets.map { it.label }, (maxWidth - 6.dp) / 2)
+        Column {
+            targets.chunked(2).forEach { pair ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    pair.forEach { t ->
+                        ChoiceTile(
+                            selected = selected == t,
+                            title = t.label,
+                            titleSize = titleSize,
+                            subtitle = subtitle(kind, t),
+                            onClick = { onSelect(t) },
+                            modifier = Modifier.weight(1f).fillMaxHeight().testTag("convert_${t.name}"),
+                        )
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
 /** What can be set for a target; formats with the same settings share one set. */
 private data class OptionSet(val quality: Boolean, val bitrates: List<Int>, val hevc: Boolean, val gif: Boolean, val resolution: Boolean)
 
@@ -164,7 +186,6 @@ private fun subtitle(kind: ConvertKind, t: ConvertTarget): String? = when {
     kind == ConvertKind.PDF -> stringResource(R.string.convert_pdf_pages)
     kind == ConvertKind.OFFICE -> stringResource(R.string.convert_office_pdf)
     kind == ConvertKind.VIDEO && t == ConvertTarget.GIF -> stringResource(R.string.convert_gif_sub)
-    kind == ConvertKind.VIDEO && t.isAudio -> stringResource(R.string.convert_audio_only)
     else -> null
 }
 

@@ -625,7 +625,8 @@
     <string name="convert_original">原始</string>
     <string name="convert_pdf_one">（全部合为一个文件）</string>
     <string name="convert_pdf_pages">（每页单独保存）</string>
-    <string name="convert_audio_only">（仅声音）</string>
+    <string name="convert_group_video">视频</string>
+    <string name="convert_group_audio">音频</string>
     <string name="done_convert_many">已创建文件：%1$d</string>
     <string name="convert_failed">无法转换：%1$s</string>
     <string name="act_permissions">权限</string>
