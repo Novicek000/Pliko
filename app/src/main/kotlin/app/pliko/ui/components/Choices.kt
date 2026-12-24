@@ -9,17 +9,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
@@ -40,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -148,19 +155,55 @@ private val PILL_GAP = 8.dp
 private val PILL_PADDING = 10.dp
 private const val PILL_MIN_SCALE = 0.8f
 
-/** Room a dialog keeps below its card for the tallest set of options: see [SwitchingOptions]. */
+/**
+ * One full-width switch between a few options (built-in player / other app, video / audio): the parts always stay
+ * side by side, even with big system fonts. [tag] names each part for the tests.
+ */
+@Composable
+fun <T> SegmentedSwitch(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, tag: (T) -> String = { "" }) {
+    val colors = Pliko.colors
+    Row(
+        modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(CircleShape).background(colors.search).padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEach { (value, label) ->
+            val sel = value == selected
+            val bg by animateColorAsState(if (sel) colors.accent else Color.Transparent, label = "seg_bg")
+            val fg by animateColorAsState(if (sel) colors.onAccent else colors.text, label = "seg_fg")
+            Box(
+                Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(bg)
+                    .clickable { if (!sel) onSelect(value) }
+                    .semantics { this.selected = sel }
+                    .padding(horizontal = 10.dp, vertical = 9.dp)
+                    .testTag(tag(value)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    label, color = fg, style = MaterialTheme.typography.labelLarge, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/** Room a dialog keeps below its card for the tallest sets of options; every [SwitchingOptions] in it adds its own. */
 class DialogRoom {
-    internal var spare by mutableIntStateOf(0)
+    private val parts = mutableListOf<MutableIntState>()
+    internal val spare get() = parts.sumOf { it.intValue }
+    internal fun part() = mutableIntStateOf(0).also { parts += it }
 }
 
 /**
  * Options that depend on a choice above them (the format in "Convert to"). The new set fades in while the height
  * glides to its size, and [room] tells the dialog how much taller it can still get: the dialog keeps its window that
- * tall from the start, so its top, the title and the choices never move when another one is picked.
+ * tall from the start, so its top, the title and the choices never move when another one is picked. A choice may sit
+ * in such a set itself (the formats behind the video / audio switch), with a second one below for its options.
  */
 @Composable
 fun <K> SwitchingOptions(all: List<K>, current: K, room: DialogRoom, content: @Composable (K) -> Unit) {
     val motion = LocalMotion.current
+    val spare = remember(room) { room.part() }
     var shown by remember { mutableStateOf(current) }
     var previous by remember { mutableStateOf<K?>(null) }
     val progress = remember { Animatable(1f) }
@@ -196,7 +239,7 @@ fun <K> SwitchingOptions(all: List<K>, current: K, room: DialogRoom, content: @C
         val from = heights[0].takeIf { it >= 0 } ?: target
         val height = from + ((target - from) * p).roundToInt()
         heights[1] = height
-        room.spare = ((measured.maxOfOrNull { it.height } ?: 0) - height).coerceAtLeast(0)
+        spare.intValue = ((measured.maxOfOrNull { it.height } ?: 0) - height).coerceAtLeast(0)
         layout(constraints.maxWidth, height) {
             if (p < 0.5f) measured.getOrNull(all.indexOf(previous))?.place(0, 0)
             measured.getOrNull(all.indexOf(shown))?.place(0, 0, zIndex = 1f)

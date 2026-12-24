@@ -640,7 +640,8 @@ convert_resolution|الدقة
 convert_original|الأصلية
 convert_pdf_one|(الكل في ملف واحد)
 convert_pdf_pages|(كل صفحة على حدة)
-convert_audio_only|(الصوت فقط)
+convert_group_video|فيديو
+convert_group_audio|الصوت
 done_convert_many|الملفات المُنشأة: %1$d
 convert_failed|تعذّر التحويل: %1$s
 act_permissions|الأذونات

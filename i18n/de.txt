@@ -616,7 +616,8 @@ convert_resolution|Auflösung
 convert_original|Original
 convert_pdf_one|(alle in einer Datei)
 convert_pdf_pages|(jede Seite einzeln)
-convert_audio_only|(nur Ton)
+convert_group_video|Video
+convert_group_audio|Audio
 done_convert_many|Erstellte Dateien: %1$d
 convert_failed|Konvertierung fehlgeschlagen: %1$s
 act_permissions|Berechtigungen

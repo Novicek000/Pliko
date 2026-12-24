@@ -610,7 +610,8 @@ convert_resolution|解像度
 convert_original|元のサイズ
 convert_pdf_one|（すべて1つのファイルに）
 convert_pdf_pages|（ページごとに保存）
-convert_audio_only|（音声のみ）
+convert_group_video|動画
+convert_group_audio|音声
 done_convert_many|作成したファイル: %1$d
 convert_failed|変換できませんでした: %1$s
 act_permissions|アクセス権

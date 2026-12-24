@@ -628,7 +628,8 @@ convert_resolution|Rozdzielczość
 convert_original|Oryginalna
 convert_pdf_one|(wszystkie w jednym pliku)
 convert_pdf_pages|(każda strona osobno)
-convert_audio_only|(tylko dźwięk)
+convert_group_video|Wideo
+convert_group_audio|Audio
 done_convert_many|Utworzono plików: %1$d
 convert_failed|Nie udało się przekonwertować: %1$s
 act_permissions|Uprawnienia

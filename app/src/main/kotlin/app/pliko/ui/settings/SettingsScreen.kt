@@ -12,8 +12,6 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -729,39 +727,10 @@ private fun PlayerChoiceRow(
             Text(title, color = colors.text, style = MaterialTheme.typography.bodyLarge)
         }
         Spacer(Modifier.height(10.dp))
-        // One full-width segmented switch: both halves always side by side, even with big system fonts
-        // (the old chips wrapped onto two lines and looked like two unrelated buttons).
-        Row(
-            Modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(CircleShape).background(colors.search).padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            listOf(true to R.string.players_builtin, false to R.string.players_external).forEach { (value, label) ->
-                val sel = builtIn == value
-                val bg by androidx.compose.animation.animateColorAsState(if (sel) colors.accent else Color.Transparent, label = "seg_bg")
-                val fg by androidx.compose.animation.animateColorAsState(if (sel) colors.onAccent else colors.text, label = "seg_fg")
-                Row(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .clip(CircleShape)
-                        .background(bg)
-                        .clickable { if (!sel) onChange(value) }
-                        .padding(horizontal = 10.dp, vertical = 9.dp)
-                        .testTag(tag + if (value) "_builtin" else "_external"),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(label),
-                        color = fg,
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    )
-                }
-            }
-        }
+        app.pliko.ui.components.SegmentedSwitch(
+            listOf(true to stringResource(R.string.players_builtin), false to stringResource(R.string.players_external)),
+            builtIn, onChange, tag = { tag + if (it) "_builtin" else "_external" },
+        )
     }
     if (divider) androidx.compose.material3.HorizontalDivider(Modifier.padding(start = 20.dp, end = 20.dp), color = colors.divider)
 }

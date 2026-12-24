@@ -610,7 +610,8 @@ convert_resolution|해상도
 convert_original|원본
 convert_pdf_one|(모두 한 파일로)
 convert_pdf_pages|(페이지별로 따로)
-convert_audio_only|(소리만)
+convert_group_video|동영상
+convert_group_audio|오디오
 done_convert_many|만든 파일: %1$d
 convert_failed|변환하지 못했습니다: %1$s
 act_permissions|권한

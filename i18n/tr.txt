@@ -616,7 +616,8 @@ convert_resolution|Çözünürlük
 convert_original|Orijinal
 convert_pdf_one|(hepsi tek dosyada)
 convert_pdf_pages|(her sayfa ayrı)
-convert_audio_only|(yalnızca ses)
+convert_group_video|Video
+convert_group_audio|Ses
 done_convert_many|Oluşturulan dosya: %1$d
 convert_failed|Dönüştürülemedi: %1$s
 act_permissions|İzinler
