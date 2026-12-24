@@ -8,6 +8,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -29,8 +30,10 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import app.pliko.PlikoApplication
 import app.pliko.core.season.Season
 import app.pliko.core.season.Seasons
 import app.pliko.ui.theme.Pliko
@@ -93,6 +96,14 @@ object SeasonState {
     }
 
     fun forced(context: Context): Season? = prefs(context).getString("forced", null)?.let { runCatching { Season.valueOf(it) }.getOrNull() }
+}
+
+/** The season to decorate for now: none when the switch in Settings is off, unless one was picked in the test menu. */
+@Composable
+fun activeSeason(): Season {
+    val context = LocalContext.current
+    val settings by (context.applicationContext as PlikoApplication).container.settings.flow.collectAsState(initial = null)
+    return if (settings?.seasonalThemes == true || SeasonState.forcedActive) SeasonState.season else Season.NONE
 }
 
 private class Particle(var x: Float, var y: Float, val size: Float, val speed: Float, val phase: Float, val spin: Float, val variant: Int)
