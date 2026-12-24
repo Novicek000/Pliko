@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pliko.core.fs.FileEntry
@@ -78,6 +79,8 @@ class FileDrag {
 
     internal val folders = mutableStateMapOf<Any, DropTarget>()
     internal val panes = mutableStateMapOf<Any, PaneTarget>()
+    /** The part of each pane's list that isn't under a glass bar: a folder hidden there must not take the files. */
+    internal val visible = mutableStateMapOf<PaneState, Rect>()
 
     var hover by mutableStateOf<DropTarget?>(null)
         private set
@@ -121,7 +124,7 @@ class FileDrag {
         pointer = to
         if ((to - startPos).getDistance() > 12f) moved = true
         val dragged = items.map { it.path }.toSet()
-        hover = folders.values.firstOrNull { it.bounds.contains(to) && it.entry.path !in dragged }
+        hover = folders.values.firstOrNull { it.bounds.contains(to) && visible[it.pane]?.contains(to) != false && it.entry.path !in dragged }
         hoverSpring = if (hover == null) springs.entries.firstOrNull { it.value.bounds.contains(to) }?.key else null
     }
 
@@ -200,6 +203,17 @@ fun Modifier.dropTarget(pane: PaneState, entry: FileEntry): Modifier = composed 
     val key = remember(pane, entry.path) { Any() }
     DisposableEffect(key) { onDispose { drag.folders.remove(key) } }
     this.onGloballyPositioned { drag.folders[key] = FileDrag.DropTarget(pane, entry, it.boundsInRoot(), handler) }
+}
+
+/** Tells the drag which part of a pane's list is really in sight: without [above] and [below], covered by bars. */
+fun Modifier.listArea(pane: PaneState, above: Dp, below: Dp): Modifier = composed {
+    val drag = LocalFileDrag.current ?: return@composed this
+    val density = LocalDensity.current
+    DisposableEffect(pane) { onDispose { drag.visible.remove(pane) } }
+    this.onGloballyPositioned {
+        val b = it.boundsInRoot()
+        drag.visible[pane] = with(density) { Rect(b.left, b.top + above.toPx(), b.right, b.bottom - below.toPx()) }
+    }
 }
 
 /** Registers a whole pane as a drop target (drops into its current folder). */

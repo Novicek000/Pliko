@@ -183,6 +183,12 @@ class AppTest {
         assertFalse(File(TEST_DIR, "zmieniony.txt").exists())
     }
 
+    /** The second pane slides in from the edge: its storage card must be there before the lowest one is tapped. */
+    private fun waitForLowerHome() = rule.waitUntil(10_000) {
+        val divider = rule.onNodeWithTag("split_divider").fetchSemanticsNode().boundsInRoot.bottom
+        rule.onAllNodesWithText("Pamięć urządzenia").fetchSemanticsNodes().any { it.boundsInRoot.top > divider && it.boundsInRoot.height > 0f }
+    }
+
     @Test
     fun splitViewCopyToOtherPane() {
         openTestFolder()
@@ -190,6 +196,7 @@ class AppTest {
         // The second pane starts at Pliko's home screen.
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
         screenshot("07a-split-picker")
+        waitForLowerHome()
         rule.lowest("Pamięć urządzenia").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
         rule.lowest("AAA_PlikoTest").performClick()
@@ -209,6 +216,7 @@ class AppTest {
         openTestFolder()
         openMenuItem("Podziel widok")
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().isNotEmpty() }
+        waitForLowerHome()
         rule.lowest("Pamięć urządzenia").performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithText("AAA_PlikoTest").fetchSemanticsNodes().size >= 2 }
         rule.lowest("AAA_PlikoTest").performClick()

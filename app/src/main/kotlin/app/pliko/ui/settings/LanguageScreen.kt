@@ -48,7 +48,7 @@ fun LanguageScreen() {
     }
 
     GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.language)) }) { insets ->
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).focusFirstOnTv()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(insets).padding(top = app.pliko.ui.components.CARD_GAP).focusFirstOnTv()) {
             CardGroup {
                 ListRow(
                     title = stringResource(R.string.language_system),

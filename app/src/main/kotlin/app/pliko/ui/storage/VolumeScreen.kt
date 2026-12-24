@@ -195,21 +195,7 @@ fun VolumeScreen(screen: Screen.Volume) {
                     add(FsChoice(null, null))
                     if (mode == AdminMode.ROOT) FileSystem.entries.forEach { fs -> tools[fs]?.let { add(FsChoice(fs, it)) } }
                 }
-                FlowRow(
-                    Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    options.forEach { o ->
-                        val selected = o == choice
-                        Text(
-                            o.fs?.label ?: stringResource(R.string.volume_fs_auto),
-                            color = if (selected) Pliko.colors.onAccent else Pliko.colors.text,
-                            maxLines = 1, softWrap = false,
-                            modifier = Modifier.clip(CircleShape).background(if (selected) Pliko.colors.accent else Pliko.colors.search)
-                                .clickable { choice = o }.padding(horizontal = 16.dp, vertical = 10.dp),
-                        )
-                    }
-                }
+                app.pliko.ui.components.ChipChoice(options.map { it to (it.fs?.label ?: stringResource(R.string.volume_fs_auto)) }, choice, { choice = it })
                 HelpText(stringResource(fsHint(choice.fs)))
                 if (choice.fs != null) {
                     FormField(label, { label = it.take(32) }, stringResource(R.string.volume_label))

@@ -20,6 +20,8 @@ class TrashRepository(context: Context) {
             .filter { path == it || path.startsWith("$it/") }
             .maxByOrNull { it.length }
 
+    /** One at a time: a slower thread (the clean-up at start) must not publish its older list over a newer one. */
+    @Synchronized
     fun refresh(): List<TrashItem> = trash.list().also { _items.value = it }
 
     /** Returns false when the file could not be moved to the trash. */

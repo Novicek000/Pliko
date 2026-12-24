@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.border
@@ -63,6 +64,9 @@ import app.pliko.ui.LocalNavigator
 import app.pliko.ui.browser.TopRow
 import app.pliko.ui.theme.Pliko
 
+/** Space between the top bar and a card right below it, the same as between two cards. */
+val CARD_GAP = 12.dp
+
 /** Standard sub-screen: back arrow + title, scrolling body. */
 @Composable
 fun SubScreen(
@@ -70,6 +74,8 @@ fun SubScreen(
     actions: @Composable () -> Unit = {},
     scroll: Boolean = true,
     onBack: (() -> Unit)? = null,
+    /** Room under the top bar's edge: [CARD_GAP] when the screen starts with a card, less when its first item has its own. */
+    topGap: Dp = 6.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalNavigator.current
@@ -78,7 +84,7 @@ fun SubScreen(
     ) { insets ->
         val body = Modifier.fillMaxSize().imePadding()
         Column(
-            (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding().padding(insets).focusFirstOnTv(),
+            (if (scroll) body.verticalScroll(rememberScrollState()) else body).navigationBarsPadding().padding(insets).padding(top = topGap).focusFirstOnTv(),
             content = content,
         )
     }
@@ -282,9 +288,14 @@ fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modi
     ) { Text(text) }
 }
 
-/** Row of selectable chips (single choice). */
+/** Single choice as pills across the whole width. */
 @Composable
-fun <T> ChipChoice(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+fun <T> ChipChoice(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) =
+    EqualPills(options, selected, onSelect, modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+
+/** One row of chips that scrolls sideways when they don't fit: tabs in a top bar. */
+@Composable
+fun <T> ChipTabs(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),

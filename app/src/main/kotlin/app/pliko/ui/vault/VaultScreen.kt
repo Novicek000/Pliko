@@ -81,7 +81,7 @@ import app.pliko.core.vault.VaultItem
 import app.pliko.ui.LocalNavigator
 import app.pliko.ui.browser.PasswordField
 import app.pliko.ui.browser.TopRow
-import app.pliko.ui.components.ChipChoice
+import app.pliko.ui.components.ChipTabs
 import app.pliko.ui.components.EmptyState
 import app.pliko.ui.components.FormField
 import app.pliko.ui.components.HelpText
@@ -383,7 +383,7 @@ private fun VaultContent() {
                 }
             }
         }
-        ChipChoice(VaultTab.entries.map { it to stringResource(it.label) }, tab, { tab = it })
+        ChipTabs(VaultTab.entries.map { it to stringResource(it.label) }, tab, { tab = it })
         progress?.let {
             app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).height(14.dp))
             Text(it, color = Pliko.colors.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 20.dp), maxLines = 1)

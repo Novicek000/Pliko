@@ -1,5 +1,6 @@
 package app.pliko.ui.browser
 
+import app.pliko.ui.components.GlassPane
 import app.pliko.ui.components.GlassScaffold
 import app.pliko.ui.components.barBackground
 import app.pliko.ui.theme.GlassMode
@@ -87,7 +88,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -399,7 +403,8 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
     androidx.compose.runtime.CompositionLocalProvider(LocalFileDrag provides fileDrag, LocalDropHandler provides dropHandler) {
     dragHost {
-        // With a glass effect on and one folder open, its list scrolls under the bars and the path row joins the top bar.
+        // With a glass effect on, lists scroll under the bars. One folder open: the path row joins the top bar;
+        // split view: every pane has its own path row, glass over its list (GlassPane).
         val glass = LocalGlass.current != GlassMode.OFF
         val headerInBar = glass && !split && !active.isPicker
         // Bars at the bottom: actions for the selection, or paste. A screen open inside the active pane shows its own.
@@ -407,7 +412,6 @@ fun BrowserScreen(screen: Screen.Browser) {
         val paneScreenShown = split && active.nav?.showing == true
         val showBottom = !paneScreenShown && activeSource != null && (active.selectionMode || (clip != null && !readOnly))
         GlassScaffold(
-        under = !split,
         topEstimate = if (headerInBar) 146.dp else 64.dp,
         top = {
         // ---------- Top bar ----------
@@ -663,11 +667,19 @@ fun BrowserScreen(screen: Screen.Browser) {
         // ---------- Panes ----------
         // Side by side when the screen is wider than tall (landscape, tablets), stacked otherwise;
         // rotating the device switches between the two.
+        val density = androidx.compose.ui.platform.LocalDensity.current
         val configuration = androidx.compose.ui.platform.LocalConfiguration.current
         val sideBySide = configuration.screenWidthDp > configuration.screenHeightDp
-        val paneBody: @Composable (Int, PaneState, Modifier) -> Unit = { index, pane, mod ->
+        // Room the screen's bars take over a pane: with panes on top of each other each bar covers only one of them.
+        val barTop = insets.calculateTopPadding()
+        val barBottom = insets.calculateBottomPadding()
+        val paneBody: @Composable (Int, PaneState) -> Unit = { index, pane ->
+            val paneInsets = PaddingValues(
+                top = if (sideBySide || index == 0) barTop else 0.dp,
+                bottom = if (sideBySide || index == panes.lastIndex) barBottom else 0.dp,
+            )
             Column(
-                mod.graphicsLayer {
+                Modifier.fillMaxSize().graphicsLayer {
                     // The pane about to close fades and shrinks a little as the bar nears its edge.
                     if (split) {
                         val closing = if (index == 1) ((splitFraction - 0.72f) / 0.18f) else ((0.28f - splitFraction) / 0.18f)
@@ -697,7 +709,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     app.pliko.ui.LocalScreenDepth provides depth,
                 ) {
                     Box(
-                        Modifier.weight(1f).fillMaxWidth()
+                        Modifier.weight(1f).fillMaxWidth().padding(paneInsets)
                             .consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.systemBars)
                             .testTag("pane_screen"),
                     ) {
@@ -712,23 +724,12 @@ fun BrowserScreen(screen: Screen.Browser) {
                             picker = { activeIndex = index; pickLocation(pane, it) },
                             // A tap on an empty spot activates the pane. Not a clickable: the remote must not focus the whole pane.
                             modifier = Modifier.pointerInput(index) { detectTapGestures { activeIndex = index } },
+                            insets = paneInsets,
                         )
                     }
                 }
             } else {
-                if (!headerInBar) PaneHeader(
-                    pane = pane,
-                    active = index == activeIndex,
-                    showActiveMarker = split,
-                    onSortChange = { scope.launch { container.settings.setSort(it) } },
-                    onActivate = { activeIndex = index },
-                    onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
-                )
-                val src = pane.source
-                if (!headerInBar && src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
-                    ShizukuHint { navFor(pane).push(Screen.Settings) }
-                }
-                PaneContent(
+                val list: @Composable (PaddingValues) -> Unit = { room -> PaneContent(
                     pane = pane,
                     mode = settings.viewMode,
                     sizeStep = settings.viewSize(),
@@ -740,10 +741,24 @@ fun BrowserScreen(screen: Screen.Browser) {
                         }
                     },
                     backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                     focusOnOpen = index == activeIndex,
-                    insets = insets,
-                )
+                    insets = room,
+                ) }
+                if (headerInBar) list(insets) else GlassPane(paneInsets, header = {
+                    PaneHeader(
+                        pane = pane,
+                        active = index == activeIndex,
+                        showActiveMarker = split,
+                        onSortChange = { scope.launch { container.settings.setSort(it) } },
+                        onActivate = { activeIndex = index },
+                        onChangeLocation = if (split) ({ activeIndex = index; pane.showPicker() }) else null,
+                    )
+                    val src = pane.source
+                    if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
+                        ShizukuHint { navFor(pane).push(Screen.Settings) }
+                    }
+                }, content = list)
             }
 
             }
@@ -758,25 +773,17 @@ fun BrowserScreen(screen: Screen.Browser) {
                 onDragEnd = { finishSplitDrag() },
             )
         }
-        fun weightOf(index: Int) = if (!split) 1f else if (index == 0) splitFraction else 1f - splitFraction
         val measure = Modifier.onGloballyPositioned { c ->
-            // Along the split axis: start and length of the pane area.
-            panesTop = if (sideBySide) c.positionInWindow().x else c.positionInWindow().y
-            panesHeight = if (sideBySide) c.size.width.toFloat() else c.size.height.toFloat()
+            // Along the split axis: start and length of the area the panes share (without the bars over it).
+            val before = if (sideBySide) 0f else with(density) { barTop.toPx() }
+            val after = if (sideBySide) 0f else with(density) { barBottom.toPx() }
+            panesTop = before + if (sideBySide) c.positionInWindow().x else c.positionInWindow().y
+            panesHeight = (if (sideBySide) c.size.width.toFloat() else c.size.height.toFloat()) - before - after
         }
-        if (sideBySide) {
-            Row(Modifier.fillMaxSize().then(measure)) {
-                panes.forEachIndexed { index, pane ->
-                    if (index > 0) divider()
-                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxHeight())
-                }
-            }
-        } else {
-            Column(Modifier.fillMaxSize().then(measure)) {
-                panes.forEachIndexed { index, pane ->
-                    if (index > 0) divider()
-                    paneBody(index, pane, Modifier.weight(weightOf(index)).fillMaxWidth())
-                }
+        SplitLayout(sideBySide, { splitFraction }, barTop, barBottom, Modifier.fillMaxSize().then(measure)) {
+            panes.forEachIndexed { index, pane ->
+                if (index > 0) divider()
+                paneBody(index, pane)
             }
         }
 
@@ -1059,6 +1066,40 @@ private fun ToVaultDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     )
 }
 
+
+/**
+ * One pane, or two with the bar between them. [fraction] divides the area between the screen's bars ([before] at the
+ * top, [after] at the bottom), so the middle looks like the middle; the outer panes then reach under those bars.
+ */
+@Composable
+private fun SplitLayout(sideBySide: Boolean, fraction: () -> Float, before: Dp, after: Dp, modifier: Modifier, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content, modifier) { parts, constraints ->
+        val w = constraints.maxWidth
+        val h = constraints.maxHeight
+        if (parts.size < 3) {
+            val only = parts.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, h)) }
+            return@Layout layout(w, h) { only.forEach { it.place(0, 0) } }
+        }
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        // An upright bar starts below the top bar: seen through it, it would be a grey smudge.
+        val barY = if (sideBySide) before.roundToPx().coerceAtMost(h) else 0
+        val bar = parts[1].measure(loose.copy(maxHeight = h - barY))
+        val length = if (sideBySide) w else h
+        val thick = if (sideBySide) bar.width else bar.height
+        val start = if (sideBySide) 0 else before.roundToPx()
+        val end = if (sideBySide) 0 else after.roundToPx()
+        val shared = (length - thick - start - end).coerceAtLeast(0)
+        val first = (start + (shared * fraction()).roundToInt()).coerceIn(0, (length - thick).coerceAtLeast(0))
+        val second = (length - thick - first).coerceAtLeast(0)
+        fun fixed(size: Int) = if (sideBySide) androidx.compose.ui.unit.Constraints.fixed(size, h) else androidx.compose.ui.unit.Constraints.fixed(w, size)
+        val a = parts[0].measure(fixed(first))
+        val b = parts[2].measure(fixed(second))
+        layout(w, h) {
+            a.placeRelative(0, 0)
+            if (sideBySide) { bar.placeRelative(first, barY); b.placeRelative(first + thick, 0) } else { bar.place(0, first); b.place(0, first + thick) }
+        }
+    }
+}
 
 /**
  * Bar between the split panes; drag it to resize them, or to the top/bottom edge to close split view.
