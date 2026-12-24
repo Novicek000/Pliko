@@ -2,6 +2,8 @@ package app.pliko.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,8 +36,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
@@ -49,10 +54,10 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pliko.ui.theme.LocalMotion
-import app.pliko.ui.theme.Motion
 import app.pliko.ui.theme.Pliko
 import app.pliko.ui.tv.remoteSlider
 import kotlin.math.roundToInt
@@ -162,16 +167,25 @@ private const val PILL_MIN_SCALE = 0.8f
 @Composable
 fun <T> SegmentedSwitch(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, tag: (T) -> String = { "" }) {
     val colors = Pliko.colors
+    // The highlight slides to the chosen part.
+    val at by animateFloatAsState(
+        options.indexOfFirst { it.first == selected }.coerceAtLeast(0).toFloat(), tween(LocalMotion.current.ms(300), easing = FastOutSlowInEasing), label = "seg_at",
+    )
+    val gap = 4.dp
     Row(
-        modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(CircleShape).background(colors.search).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier.fillMaxWidth().height(IntrinsicSize.Min).clip(CircleShape).background(colors.search).padding(gap).drawBehind {
+            val part = (size.width - gap.toPx() * (options.size - 1)) / options.size
+            val x = at * (part + gap.toPx())
+            val left = if (layoutDirection == LayoutDirection.Rtl) size.width - part - x else x
+            drawRoundRect(colors.accent, Offset(left, 0f), Size(part, size.height), CornerRadius(size.height / 2f))
+        },
+        horizontalArrangement = Arrangement.spacedBy(gap),
     ) {
         options.forEach { (value, label) ->
             val sel = value == selected
-            val bg by animateColorAsState(if (sel) colors.accent else Color.Transparent, label = "seg_bg")
             val fg by animateColorAsState(if (sel) colors.onAccent else colors.text, label = "seg_fg")
             Box(
-                Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(bg)
+                Modifier.weight(1f).fillMaxHeight().clip(CircleShape)
                     .clickable { if (!sel) onSelect(value) }
                     .semantics { this.selected = sel }
                     .padding(horizontal = 10.dp, vertical = 9.dp)
@@ -189,9 +203,13 @@ fun <T> SegmentedSwitch(options: List<Pair<T, String>>, selected: T, onSelect: (
 
 /** Room a dialog keeps below its card for the tallest sets of options; every [SwitchingOptions] in it adds its own. */
 class DialogRoom {
-    private val parts = mutableListOf<MutableIntState>()
-    internal val spare get() = parts.sumOf { it.intValue }
-    internal fun part() = mutableIntStateOf(0).also { parts += it }
+    internal class Part(val spare: MutableIntState = mutableIntStateOf(0), val steady: MutableIntState = mutableIntStateOf(0))
+    private val parts = mutableListOf<Part>()
+    /** Up to the tallest of all sets: how much taller than the card the window is. */
+    internal val spare get() = parts.sumOf { it.spare.intValue }
+    /** Up to the tallest of the sets the card holds its top for; the card is centred as if it were that tall. */
+    internal val steady get() = parts.sumOf { it.steady.intValue }
+    internal fun part() = Part().also { parts += it }
 }
 
 /**
@@ -199,23 +217,31 @@ class DialogRoom {
  * glides to its size, and [room] tells the dialog how much taller it can still get: the dialog keeps its window that
  * tall from the start, so its top, the title and the choices never move when another one is picked. A choice may sit
  * in such a set itself (the formats behind the video / audio switch), with a second one below for its options.
+ *
+ * [steady]: the sets among which the card's top stays put. When it changes together with [current] (the other side of
+ * the switch), the card glides to the middle of the screen for the new ones.
  */
 @Composable
-fun <K> SwitchingOptions(all: List<K>, current: K, room: DialogRoom, content: @Composable (K) -> Unit) {
+fun <K> SwitchingOptions(all: List<K>, current: K, room: DialogRoom, steady: List<K> = all, content: @Composable (K) -> Unit) {
     val motion = LocalMotion.current
-    val spare = remember(room) { room.part() }
+    val part = remember(room) { room.part() }
     var shown by remember { mutableStateOf(current) }
+    var shownSteady by remember { mutableStateOf(steady) }
     var previous by remember { mutableStateOf<K?>(null) }
     val progress = remember { Animatable(1f) }
-    // Heights in pixels: where the running change started, and what is on the screen now.
-    val heights = remember { IntArray(2) { -1 } }
-    LaunchedEffect(current) {
-        if (current == shown) return@LaunchedEffect
+    // In pixels: where the running change started, and what is on the screen now; first the height, then the steady one.
+    val heights = remember { IntArray(4) { -1 } }
+    LaunchedEffect(current, steady) {
+        if (current == shown && steady == shownSteady) return@LaunchedEffect
+        val glide = steady != shownSteady
         progress.snapTo(0f)
         heights[0] = heights[1]
+        heights[2] = heights[3]
         previous = shown
         shown = current
-        progress.animateTo(1f, tween(motion.ms(240), easing = Motion.Emphasized))
+        shownSteady = steady
+        // Motion.Emphasized goes almost half the way in the first frame, which looks like a jump here.
+        progress.animateTo(1f, tween(motion.ms(if (glide) 360 else 260), easing = FastOutSlowInEasing))
     }
     Layout(
         content = {
@@ -236,10 +262,14 @@ fun <K> SwitchingOptions(all: List<K>, current: K, room: DialogRoom, content: @C
         val p = progress.value
         val measured = sets.map { it.measure(constraints.copy(minHeight = 0)) }
         val target = measured.getOrNull(all.indexOf(shown))?.height ?: 0
-        val from = heights[0].takeIf { it >= 0 } ?: target
-        val height = from + ((target - from) * p).roundToInt()
-        heights[1] = height
-        spare.intValue = ((measured.maxOfOrNull { it.height } ?: 0) - height).coerceAtLeast(0)
+        fun moving(slot: Int, to: Int): Int {
+            val from = heights[slot].takeIf { it >= 0 } ?: to
+            return (from + ((to - from) * p).roundToInt()).also { heights[slot + 1] = it }
+        }
+        val height = moving(0, target)
+        val steadyHeight = moving(2, shownSteady.maxOfOrNull { measured.getOrNull(all.indexOf(it))?.height ?: 0 } ?: target)
+        part.spare.intValue = ((measured.maxOfOrNull { it.height } ?: 0) - height).coerceAtLeast(0)
+        part.steady.intValue = (steadyHeight - height).coerceAtLeast(0)
         layout(constraints.maxWidth, height) {
             if (p < 0.5f) measured.getOrNull(all.indexOf(previous))?.place(0, 0)
             measured.getOrNull(all.indexOf(shown))?.place(0, 0, zIndex = 1f)

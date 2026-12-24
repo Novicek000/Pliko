@@ -213,9 +213,12 @@ class V23Test {
         screenshot("51-home-pumpkins")
         rule.runOnUiThread { SeasonState.force(context, Season.EGGS) }
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("season_eggs").fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(rule.onAllNodesWithTag("santa_hat", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         screenshot("52-home-eggs")
         rule.runOnUiThread { SeasonState.force(context, Season.SNOW) }
         rule.waitUntil(5_000) { rule.onAllNodesWithTag("season_snow").fetchSemanticsNodes().isNotEmpty() }
+        // The logo wears a Santa hat with the snow, and only then.
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("santa_hat", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         screenshot("53-home-snow")
         // Back to normal: the menu lasts only a day.
         context.getSharedPreferences("season", android.content.Context.MODE_PRIVATE).edit().clear().commit()

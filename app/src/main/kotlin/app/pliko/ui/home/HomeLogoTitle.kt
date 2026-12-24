@@ -12,6 +12,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,10 +37,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pliko.R
+import app.pliko.core.season.Season
 import app.pliko.ui.LocalNavigator
 import app.pliko.ui.Screen
 import app.pliko.ui.intro.AnimatedLogo
+import app.pliko.ui.intro.SantaHat
 import app.pliko.ui.theme.Pliko
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private const val TAPS_FOR_GAME = 20
@@ -54,6 +58,8 @@ fun HomeLogoTitle() {
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val build = remember { Animatable(if (navigator.homeLogoPlayed) 1f else 0f) }
+    // In December the logo wears a Santa hat, dropped onto it once the logo is built.
+    val hat = remember { Animatable(if (navigator.homeLogoPlayed) 1f else 0f) }
     val hop = remember { Animatable(0f) }
     val spin = remember { Animatable(0f) }
     val squash = remember { Animatable(1f) }
@@ -64,6 +70,11 @@ fun HomeLogoTitle() {
     LaunchedEffect(Unit) {
         if (!navigator.homeLogoPlayed) {
             navigator.homeLogoPlayed = true
+            // On its own, as a tap cuts the build animation short.
+            launch {
+                delay(1000)
+                hat.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow))
+            }
             build.animateTo(1f, tween(1100, delayMillis = 150, easing = LinearEasing))
         }
     }
@@ -105,19 +116,19 @@ fun HomeLogoTitle() {
         Modifier.padding(start = 20.dp, top = 12.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            AnimatedLogo(
-                build.value,
-                Modifier.size(52.dp)
-                    .graphicsLayer {
-                        translationY = hop.value.dp.toPx()
-                        rotationZ = spin.value
-                        scaleX = 2f - squash.value; scaleY = squash.value
-                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
-                    }
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { tap() }
-                    .testTag("home_logo"),
-            )
+        Box(
+            Modifier.size(52.dp)
+                .graphicsLayer {
+                    translationY = hop.value.dp.toPx()
+                    rotationZ = spin.value
+                    scaleX = 2f - squash.value; scaleY = squash.value
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
+                }
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { tap() }
+                .testTag("home_logo"),
+        ) {
+            AnimatedLogo(build.value, Modifier.fillMaxSize())
+            if (activeSeason() == Season.SNOW) SantaHat(hat.value, Modifier.fillMaxSize().testTag("santa_hat"))
         }
         Spacer(Modifier.width(12.dp))
         val t = ((build.value - 0.3f) / 0.5f).coerceIn(0f, 1f)

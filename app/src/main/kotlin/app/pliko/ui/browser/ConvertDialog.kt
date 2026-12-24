@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -64,29 +63,33 @@ fun ConvertDialog(
     var gifSeconds by remember { mutableIntStateOf(10) }
     val colors = Pliko.colors
     val optionSets = remember(targets, kind) { targets.map { optionsFor(kind, it) }.distinct() }
+    val groupOptions = remember(groups, kind) { groups.map { g -> g.map { optionsFor(kind, it) }.distinct() } }
     val room = remember { DialogRoom() }
 
     app.pliko.ui.components.PlikoDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.testTag("convert_card"),
         room = room,
         title = { Text(stringResource(R.string.convert_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("convert_dialog")) {
-                Text(
-                    if (names.size == 1) names.first() else stringResource(R.string.selected_count, names.size),
-                    color = colors.textSecondary, fontSize = 14.sp, maxLines = 1,
-                    modifier = Modifier.padding(start = 4.dp, bottom = 10.dp),
-                )
+                // The name of a single file would only repeat what was just tapped.
+                if (names.size > 1) {
+                    Text(
+                        stringResource(R.string.selected_count, names.size), color = colors.textSecondary, fontSize = 14.sp, maxLines = 1,
+                        modifier = Modifier.padding(start = 4.dp, bottom = 10.dp),
+                    )
+                }
                 if (groups.size > 1) {
                     SegmentedSwitch(
                         listOf(0 to stringResource(R.string.convert_group_video), 1 to stringResource(R.string.convert_group_audio)),
                         group, { group = it }, Modifier.padding(bottom = 9.dp), tag = { if (it == 0) "convert_group_video" else "convert_group_audio" },
                     )
                 }
-                SwitchingOptions(groups.indices.toList(), group, room) { g ->
+                SwitchingOptions(groups.indices.toList(), group, room, steady = listOf(group)) { g ->
                     FormatTiles(kind, groups[g], picked[g]) { picked[g] = it }
                 }
-                SwitchingOptions(optionSets, optionsFor(kind, target), room) { o ->
+                SwitchingOptions(optionSets, optionsFor(kind, target), room, steady = groupOptions[group]) { o ->
                     Column {
                         if (o.quality) {
                             ValueSlider(
@@ -142,15 +145,16 @@ fun ConvertDialog(
     )
 }
 
-/** The formats of one group, two in a row. */
+/** The formats of one group: three in a row for films, which have the most (all must fit without scrolling), else two. A shorter last row is stretched. */
 @Composable
 private fun FormatTiles(kind: ConvertKind, targets: List<ConvertTarget>, selected: ConvertTarget, onSelect: (ConvertTarget) -> Unit) {
+    val columns = if (kind == ConvertKind.VIDEO) 3 else 2
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val titleSize = tileTitleSize(targets.map { it.label }, (maxWidth - 6.dp) / 2)
+        val titleSize = tileTitleSize(targets.map { it.label }, (maxWidth - 6.dp * (columns - 1)) / columns)
         Column {
-            targets.chunked(2).forEach { pair ->
+            targets.chunked(columns).forEach { row ->
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    pair.forEach { t ->
+                    row.forEach { t ->
                         ChoiceTile(
                             selected = selected == t,
                             title = t.label,
@@ -160,7 +164,6 @@ private fun FormatTiles(kind: ConvertKind, targets: List<ConvertTarget>, selecte
                             modifier = Modifier.weight(1f).fillMaxHeight().testTag("convert_${t.name}"),
                         )
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }

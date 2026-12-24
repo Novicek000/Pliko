@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -63,6 +64,39 @@ fun AnimatedLogo(progress: Float, modifier: Modifier = Modifier, tile: Boolean =
                     if (r > 0f) drawCircle(Color.White, 3.5f * r, n)
                 }
             }
+        }
+    }
+}
+
+private const val HAT = "M-26,-2C-25,-24 -13,-41 6,-41C25,-41 38,-29 42,-11L34,-9C32,-17 28,-22 23,-24C26,-17 26,-10 26,-2Z"
+private const val HAT_FOLD = "M23,-24C16,-28 9,-29 3,-28"
+
+/**
+ * Santa hat for the logo tile, tilted on its top edge; give it the logo's own size (it reaches above it).
+ * [progress] 0 → 1 drops it onto the tile.
+ */
+@Composable
+fun SantaHat(progress: Float, modifier: Modifier = Modifier) {
+    val hat = remember { PathParser().parsePathString(HAT).toPath() }
+    val fold = remember { PathParser().parsePathString(HAT_FOLD).toPath() }
+    Canvas(modifier) {
+        if (progress <= 0f) return@Canvas
+        val unit = size.minDimension / 108f
+        val alpha = (progress * 2f).coerceIn(0f, 1f)
+        val edge = Color(0xFFC9D6E6)
+        withTransform({
+            scale(unit, unit, pivot = Offset.Zero)
+            translate(38f, 8f - 40f * (1f - progress))
+            rotate(-14f, pivot = Offset.Zero)
+        }) {
+            drawPath(hat, Color(0xFFD92D2D), alpha = alpha)
+            drawPath(fold, Color(0xFFA81E1E), alpha = alpha, style = Stroke(2.5f, cap = StrokeCap.Round))
+            // The fur is white like the tile, so it gets a thin outline.
+            val fur = CornerRadius(8f, 8f)
+            drawRoundRect(Color.White, Offset(-32f, -8f), Size(64f, 16f), fur, alpha = alpha)
+            drawRoundRect(edge, Offset(-32f, -8f), Size(64f, 16f), fur, alpha = alpha, style = Stroke(1.5f))
+            drawCircle(Color.White, 8.5f, Offset(39f, -7f), alpha = alpha)
+            drawCircle(edge, 8.5f, Offset(39f, -7f), alpha = alpha, style = Stroke(1.5f))
         }
     }
 }

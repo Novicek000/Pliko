@@ -8,6 +8,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -17,8 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.PaintingStyle
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -26,12 +30,17 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import app.pliko.PlikoApplication
 import app.pliko.core.season.Season
 import app.pliko.core.season.Seasons
 import app.pliko.ui.theme.Pliko
 import java.time.LocalDate
 import kotlin.math.PI
+import kotlin.math.ceil
+import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -89,6 +98,14 @@ object SeasonState {
     fun forced(context: Context): Season? = prefs(context).getString("forced", null)?.let { runCatching { Season.valueOf(it) }.getOrNull() }
 }
 
+/** The season to decorate for now: none when the switch in Settings is off, unless one was picked in the test menu. */
+@Composable
+fun activeSeason(): Season {
+    val context = LocalContext.current
+    val settings by (context.applicationContext as PlikoApplication).container.settings.flow.collectAsState(initial = null)
+    return if (settings?.seasonalThemes == true || SeasonState.forcedActive) SeasonState.season else Season.NONE
+}
+
 private class Particle(var x: Float, var y: Float, val size: Float, val speed: Float, val phase: Float, val spin: Float, val variant: Int)
 
 /** Falling snow / pumpkins / Easter eggs behind the home screen content. */
@@ -97,7 +114,7 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier, onFrame: (
     if (season == Season.NONE) return
     val dark = Pliko.colors.isDark
     val count = when (season) {
-        Season.SNOW -> 60
+        Season.SNOW -> 45
         else -> 14
     }
     val particles = remember(season) {
@@ -105,13 +122,19 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier, onFrame: (
         List(count) {
             Particle(
                 x = r.nextFloat(), y = r.nextFloat(),
-                size = if (season == Season.SNOW) 2.5f + r.nextFloat() * 4f else 24f + r.nextFloat() * 16f,
+                size = if (season == Season.SNOW) 8f + r.nextFloat() * 10f else 24f + r.nextFloat() * 16f,
                 speed = if (season == Season.SNOW) 0.025f + r.nextFloat() * 0.04f else 0.012f + r.nextFloat() * 0.014f,
                 phase = r.nextFloat() * 2 * PI.toFloat(),
                 spin = (r.nextFloat() - 0.5f) * 40f,
                 variant = r.nextInt(4),
             )
         }
+    }
+    val density = LocalDensity.current.density
+    // Each flake is drawn once into its own small picture; a frame only moves and turns the pictures.
+    val flakes = remember(particles, density, dark) {
+        if (season != Season.SNOW) emptyList()
+        else particles.map { snowflake(it.size * density, if (it.size < 11f) 0 else it.variant, if (dark) Color.White else Color(0xFF7F9CC4)) }
     }
     var time by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(season) {
@@ -132,20 +155,62 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier, onFrame: (
     }
     Canvas(modifier.fillMaxSize().testTag("season_${season.name.lowercase()}")) {
         val t = time
-        for (p in particles) {
+        for ((i, p) in particles.withIndex()) {
             val sway = sin(t * 0.9f + p.phase) * (if (season == Season.SNOW) 14f else 22f)
             val c = Offset(p.x * size.width + sway, p.y * size.height)
             when (season) {
-                Season.SNOW -> drawCircle(
-                    if (dark) Color.White.copy(alpha = 0.55f) else Color(0xFF9FB6D3).copy(alpha = 0.6f),
-                    radius = p.size * density / 2f, center = c,
-                )
+                Season.SNOW -> rotate(p.spin * (1f + t * 0.6f), c) {
+                    val flake = flakes[i]
+                    drawImage(flake, Offset(c.x - flake.width / 2f, c.y - flake.height / 2f), alpha = if (dark) 0.6f else 0.7f)
+                }
                 Season.PUMPKINS -> rotate(sin(t * 0.7f + p.phase) * 14f + p.spin, c) { pumpkin(c, p.size * density, p.variant, alpha = if (dark) 0.55f else 0.5f) }
                 Season.EGGS -> rotate(sin(t * 0.6f + p.phase) * 18f + p.spin, c) { egg(c, p.size * density, p.variant, alpha = if (dark) 0.5f else 0.45f) }
                 Season.NONE -> {}
             }
         }
     }
+}
+
+/** Six-armed snowflake, [s] pixels across. Small ones get the plainest shape, as fine branches would blur together. */
+private fun snowflake(s: Float, variant: Int, color: Color): ImageBitmap {
+    val side = ceil(s).toInt() + 2
+    val image = ImageBitmap(side, side)
+    val mid = side / 2f
+    val r = s / 2f
+    val paint = Paint().apply {
+        this.color = color
+        isAntiAlias = true
+        style = PaintingStyle.Stroke
+        strokeCap = StrokeCap.Round
+        strokeWidth = s * 0.065f
+    }
+    val tip = r - paint.strokeWidth
+    val canvas = Canvas(image)
+    // A point on the arm at [angle] degrees, [along] it and [off] to its side.
+    fun at(angle: Float, along: Float, off: Float = 0f): Offset {
+        val a = angle * PI.toFloat() / 180f
+        return Offset(mid + cos(a) * along - sin(a) * off, mid + sin(a) * along + cos(a) * off)
+    }
+    for (arm in 0 until 6) {
+        val angle = arm * 60f - 90f
+        // A pair of branches leaving the arm at [from], each [length] long, 60 degrees off it.
+        fun branches(from: Float, length: Float) {
+            for (k in listOf(-1f, 1f)) {
+                canvas.drawLine(at(angle, tip * from), at(angle, tip * (from + length * 0.5f), k * tip * length * 0.87f), paint)
+            }
+        }
+        canvas.drawLine(Offset(mid, mid), at(angle, tip), paint)
+        when (variant) {
+            0 -> branches(0.55f, 0.36f)
+            1 -> { branches(0.38f, 0.22f); branches(0.66f, 0.3f) }
+            2 -> {
+                canvas.drawLine(at(angle, tip * 0.36f), at(angle + 60f, tip * 0.36f), paint)
+                branches(0.62f, 0.32f)
+            }
+            else -> { branches(0.48f, 0.34f); branches(0.76f, 0.18f) }
+        }
+    }
+    return image
 }
 
 /**
