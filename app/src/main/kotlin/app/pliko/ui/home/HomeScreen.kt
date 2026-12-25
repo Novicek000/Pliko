@@ -1,5 +1,8 @@
 package app.pliko.ui.home
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.draw.drawBehind
@@ -63,41 +66,56 @@ fun HomeScreen() {
     val tab = navigator.homeTab
     val context = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.LaunchedEffect(Unit) { SeasonState.refresh(context) }
-    val tabs: @Composable () -> Unit = {
-        Box(Modifier.fillMaxSize()) {
-            // Snow in December, pumpkins at Halloween, eggs at Easter: behind the content.
-            val season = activeSeason()
-            // Liquid glass cards blur what falls behind them.
-            val behind = if (season == app.pliko.core.season.Season.NONE || LocalGlass.current != GlassMode.LIQUID) null else rememberBackdrop()
-            if (behind == null) SeasonalBackground(season)
-            else Box(Modifier.fillMaxSize().backdropSource(behind).screenBackground()) { SeasonalBackground(season, onFrame = { behind.invalidate() }) }
-            androidx.compose.runtime.CompositionLocalProvider(LocalCardBackdrop provides behind) {
-                when (tab) {
-                    0 -> FilesTab()
-                    1 -> RecentTab()
-                    else -> TagsTab()
-                }
+    // Snow in December, pumpkins at Halloween, eggs at Easter: behind the content.
+    val season = activeSeason()
+    // Liquid glass cards blur what falls behind them.
+    val behind = if (season == app.pliko.core.season.Season.NONE || LocalGlass.current != GlassMode.LIQUID) null else rememberBackdrop()
+    val decoration: @Composable () -> Unit = {
+        if (behind == null) SeasonalBackground(season)
+        else Box(Modifier.fillMaxSize().backdropSource(behind).screenBackground()) { SeasonalBackground(season, onFrame = { behind.invalidate() }) }
+    }
+    val content: @Composable () -> Unit = {
+        androidx.compose.runtime.CompositionLocalProvider(LocalCardBackdrop provides behind) {
+            when (tab) {
+                0 -> FilesTab()
+                1 -> RecentTab()
+                else -> TagsTab()
             }
         }
     }
     if (app.pliko.ui.components.Adaptive.landscape() || app.pliko.ui.components.Adaptive.wide()) {
         // Landscape and tablets: tabs in a side rail, content centred at a readable width.
-        androidx.compose.foundation.layout.Row(Modifier.fillMaxSize().screenBackground()) {
-            androidx.compose.material3.NavigationRail(
-                containerColor = if (LocalGlass.current == GlassMode.OFF) Pliko.colors.background else Color.Transparent,
-                modifier = Modifier.statusBarsPadding().navigationBarsPadding().testTag("home_rail"),
-            ) {
-                Spacer(Modifier.weight(1f))
-                RailItem(tab == 0, Icons.Filled.Folder, Icons.Outlined.Folder, stringResource(R.string.tab_files)) { navigator.homeTab = 0 }
-                RailItem(tab == 1, Icons.Filled.Schedule, Icons.Outlined.Schedule, stringResource(R.string.tab_recent)) { navigator.homeTab = 1 }
-                RailItem(tab == 2, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, stringResource(R.string.tab_tags)) { navigator.homeTab = 2 }
-                Spacer(Modifier.weight(1f))
-            }
-            Box(Modifier.weight(1f).fillMaxHeight().statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
-                Box(Modifier.widthIn(max = 840.dp).fillMaxWidth().fillMaxHeight()) { tabs() }
+        // With glass bars on, the content runs under the system navigation bar (a tall taskbar on tablets), so the lists
+        // need that much more room at their end. Without them the bar is already left out by the activity.
+        val bottomInset = if (LocalGlass.current == GlassMode.OFF) 0.dp else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        // The decoration fills the whole screen, also beside the content and behind the rail.
+        Box(Modifier.fillMaxSize().screenBackground()) {
+            decoration()
+            androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
+                androidx.compose.material3.NavigationRail(
+                    containerColor = Color.Transparent,
+                    modifier = Modifier.statusBarsPadding().navigationBarsPadding().testTag("home_rail"),
+                ) {
+                    Spacer(Modifier.weight(1f))
+                    RailItem(tab == 0, Icons.Filled.Folder, Icons.Outlined.Folder, stringResource(R.string.tab_files)) { navigator.homeTab = 0 }
+                    RailItem(tab == 1, Icons.Filled.Schedule, Icons.Outlined.Schedule, stringResource(R.string.tab_recent)) { navigator.homeTab = 1 }
+                    RailItem(tab == 2, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder, stringResource(R.string.tab_tags)) { navigator.homeTab = 2 }
+                    Spacer(Modifier.weight(1f))
+                }
+                Box(Modifier.weight(1f).fillMaxHeight().statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
+                    Box(Modifier.widthIn(max = 840.dp).fillMaxWidth().fillMaxHeight()) {
+                        androidx.compose.runtime.CompositionLocalProvider(LocalHomeBarInset provides bottomInset) { content() }
+                    }
+                }
             }
         }
         return
+    }
+    val tabs: @Composable () -> Unit = {
+        Box(Modifier.fillMaxSize()) {
+            decoration()
+            content()
+        }
     }
     val glass = LocalGlass.current
     if (glass != GlassMode.OFF) {
@@ -114,7 +132,7 @@ fun HomeScreen() {
     }
 }
 
-/** Room the glass bottom bar takes over the tabs' content. */
+/** Room the glass bottom bar, or the system navigation bar beside the rail, takes over the tabs' content. */
 val LocalHomeBarInset = androidx.compose.runtime.compositionLocalOf { 0.dp }
 
 private data class HomeTab(val selectedIcon: ImageVector, val icon: ImageVector, val label: Int)
