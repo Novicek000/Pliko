@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -41,6 +42,7 @@ import java.time.LocalDate
 import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -113,11 +115,10 @@ private class Particle(var x: Float, var y: Float, val size: Float, val speed: F
 fun SeasonalBackground(season: Season, modifier: Modifier = Modifier, onFrame: () -> Unit = {}) {
     if (season == Season.NONE) return
     val dark = Pliko.colors.isDark
-    val count = when (season) {
-        Season.SNOW -> 45
-        else -> 14
-    }
-    val particles = remember(season) {
+    // More of them on a wide screen, so that they fall as densely as on a phone.
+    val spread = (LocalConfiguration.current.screenWidthDp / 840f).coerceIn(1f, 2f)
+    val count = ((if (season == Season.SNOW) 45 else 14) * spread).roundToInt()
+    val particles = remember(season, count) {
         val r = Random(season.ordinal * 31 + 7)
         List(count) {
             Particle(
@@ -137,7 +138,7 @@ fun SeasonalBackground(season: Season, modifier: Modifier = Modifier, onFrame: (
         else particles.map { snowflake(it.size * density, if (it.size < 11f) 0 else it.variant, if (dark) Color.White else Color(0xFF7F9CC4)) }
     }
     var time by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(season) {
+    LaunchedEffect(particles) {
         var last = 0L
         while (true) {
             // Infinite-animation frames do not keep Compose tests from going idle.
