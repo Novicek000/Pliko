@@ -488,6 +488,7 @@ volume_eject_system|メディアを選び「取り出し」をタップしてく
 volume_ejecting|取り出し中…
 volume_ejected|メディアを取り出しました。取り外せます。
 volume_not_found|メディアが見つかりません
+volume_in_use|Pliko がこのメディアのファイルを使用中です。処理が終わってから、もう一度お試しください。
 volume_failed|失敗しました：%1$s
 volume_format_title|フォーマット
 volume_format_none|Root も Shizuku もない場合、Android はアプリにメディアのフォーマットを許可しません。スマホのストレージ設定で行えます：カードか USB ドライブを選び、⋮ → フォーマット。システムが FAT32（32 GB まで）か exFAT を選びます。Shizuku があれば Pliko から直接フォーマットでき、Root があればファイルシステムも選べます。

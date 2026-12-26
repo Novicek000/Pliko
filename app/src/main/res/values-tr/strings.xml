@@ -497,6 +497,7 @@
     <string name="volume_ejecting">Çıkarılıyor…</string>
     <string name="volume_ejected">Birim çıkarıldı. Artık çıkarabilirsiniz.</string>
     <string name="volume_not_found">Birim bulunamadı</string>
+    <string name="volume_in_use">Pliko şu anda bu ortamdaki dosyaları kullanıyor. İşlemin bitmesini bekleyip yeniden deneyin.</string>
     <string name="volume_failed">Başarısız: %1$s</string>
     <string name="volume_format_title">Biçimlendirme</string>
     <string name="volume_format_none">Root veya Shizuku olmadan Android, uygulamaların birimleri biçimlendirmesine izin vermez. Bunu telefonun depolama ayarlarından yapabilirsiniz: kartı veya USB sürücüyü seçin, ardından ⋮ → Biçimlendir. Sistem FAT32 (32 GB\'ye kadar) ya da exFAT seçer. Shizuku ile doğrudan Pliko\'dan biçimlendirirsiniz, root ile dosya sistemini de seçebilirsiniz.</string>

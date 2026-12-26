@@ -488,6 +488,7 @@ volume_eject_system|Pilih media lalu ketuk "Keluarkan"
 volume_ejecting|Mengeluarkan…
 volume_ejected|Media dikeluarkan. Anda dapat melepasnya.
 volume_not_found|Media tidak ditemukan
+volume_in_use|Pliko sedang memakai file di media ini. Tunggu hingga operasi selesai, lalu coba lagi.
 volume_failed|Gagal: %1$s
 volume_format_title|Pemformatan
 volume_format_none|Tanpa root atau Shizuku, Android tidak mengizinkan aplikasi memformat media. Anda dapat melakukannya di setelan penyimpanan ponsel: pilih kartu atau drive USB, lalu ⋮ → Format. Sistem memilih FAT32 (hingga 32 GB) atau exFAT. Dengan Shizuku Anda dapat memformat langsung dari Pliko, dan dengan root Anda juga dapat memilih sistem file.

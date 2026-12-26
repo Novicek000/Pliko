@@ -505,6 +505,7 @@
     <string name="volume_ejecting">جارٍ الإخراج…</string>
     <string name="volume_ejected">تم إخراج الوسيط. يمكنك إزالته الآن.</string>
     <string name="volume_not_found">لم يُعثر على الوسيط</string>
+    <string name="volume_in_use">يستخدم Pliko الآن ملفات على وسيط التخزين هذا. انتظر حتى تنتهي العملية ثم حاول مرة أخرى.</string>
     <string name="volume_failed">فشلت العملية: %1$s</string>
     <string name="volume_format_title">التهيئة</string>
     <string name="volume_format_none">بدون روت أو Shizuku لا يسمح Android للتطبيقات بتهيئة الوسائط. يمكنك ذلك من إعدادات تخزين الهاتف: اختر البطاقة أو محرك USB ثم ⋮ ← تهيئة. يختار النظام FAT32 (حتى 32 غيغابايت) أو exFAT. مع Shizuku تهيّئ مباشرة من Pliko، ومع الروت يمكنك أيضًا اختيار نظام الملفات.</string>

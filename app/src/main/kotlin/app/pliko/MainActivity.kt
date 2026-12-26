@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.union
@@ -255,8 +257,7 @@ private fun App(
         leftAt[0] = 0L
         val now = android.os.SystemClock.elapsedRealtime()
         if (app.pliko.core.session.IdleReset.shouldReset(left, app.pliko.transfer.Transfers.lastEndedAt, now, app.pliko.transfer.Transfers.busy, MainActivity.idleResetMs)) {
-            navigator.popToHome()
-            navigator.homeTab = 0
+            navigator.goHome()
         }
     }
     val motion = app.pliko.ui.theme.Motion(settings.animationStyle, settings.animationSpeed, settings.animationsEnabled)
@@ -342,6 +343,16 @@ private fun App(
     }
     update?.let { UpdateDialog(it) { update = null } }
     CrashReportDialog()
+    // "Wysuwanie…" / "Formatowanie…": over the home screen, where ejecting and formatting lead.
+    val volumeJob by container.volumeJobs.busy.collectAsState()
+    volumeJob?.let { text ->
+        app.pliko.ui.components.PlikoDialog(
+            onDismissRequest = {},
+            confirmButton = {},
+            title = { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(text)) },
+            text = { app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().height(14.dp)) },
+        )
+    }
 }
 
 /** The content of one [screen]; also used inside a split-view pane (see [app.pliko.ui.PaneNavigator]). */

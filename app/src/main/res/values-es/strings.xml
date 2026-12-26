@@ -499,6 +499,7 @@
     <string name="volume_ejecting">Expulsando…</string>
     <string name="volume_ejected">Medio expulsado. Ya puedes retirarlo.</string>
     <string name="volume_not_found">No se encontró el medio</string>
+    <string name="volume_in_use">Pliko está usando archivos de este medio. Espera a que termine la operación e inténtalo de nuevo.</string>
     <string name="volume_failed">Error: %1$s</string>
     <string name="volume_format_title">Formateo</string>
     <string name="volume_format_none">Sin root ni Shizuku, Android no permite que las aplicaciones formateen medios. Puedes hacerlo en los ajustes de almacenamiento del teléfono: elige la tarjeta o la unidad USB y luego ⋮ → Formatear. El sistema elige FAT32 (hasta 32 GB) o exFAT. Con Shizuku formateas directamente desde Pliko y con root también puedes elegir el sistema de archivos.</string>

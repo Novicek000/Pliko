@@ -45,7 +45,7 @@ class StorageRepository(private val context: Context) {
      * Storage volumes with a file path. [includeUnmounted] adds unreadable cards/drives and USB drives
      * that are hidden from apps (path "/" in their own "usb:" source, or a placeholder asking for access).
      */
-    fun volumes(includeUnmounted: Boolean = false): List<StorageVolumeInfo> {
+    fun volumes(includeUnmounted: Boolean = false, measure: Boolean = true): List<StorageVolumeInfo> {
         val sm = context.getSystemService(StorageManager::class.java)
         val result = mutableListOf<StorageVolumeInfo>()
         val volumes = sm?.storageVolumes.orEmpty()
@@ -53,6 +53,10 @@ class StorageRepository(private val context: Context) {
         val idle = mutableListOf<StorageVolumeInfo>()
         for (v in volumes) {
             if (v.uuid != null && v.uuid in UsbDrives.debugHiddenUuids) continue
+            if (v.uuid != null && v.uuid in UsbDrives.ejecting) {
+                idle += StorageVolumeInfo(v.getDescription(context) ?: "", "", 0, 0, false, v.isRemovable, v.state, v.uuid)
+                continue
+            }
             if (v.state != Environment.MEDIA_MOUNTED && v.state != Environment.MEDIA_MOUNTED_READ_ONLY) {
                 // A plugged-in card or USB drive Android can't read (e.g. NTFS): show it so it can be formatted.
                 if (includeUnmounted && v.isRemovable) {
@@ -86,7 +90,7 @@ class StorageRepository(private val context: Context) {
             val stat = StatFs(dir.absolutePath)
             result.add(0, StorageVolumeInfo("", dir.absolutePath, stat.totalBytes, stat.availableBytes, true, false))
         }
-        if (includeUnmounted) result += hiddenUsbDrives(result + idle)
+        if (includeUnmounted) result += hiddenUsbDrives(result + idle, measure)
         return result.sortedByDescending { it.isPrimary }
     }
 
@@ -98,18 +102,21 @@ class StorageRepository(private val context: Context) {
      * granted are listed as normal volumes, and a plugged-in drive without access gets a
      * placeholder that asks for it.
      */
-    private fun hiddenUsbDrives(visible: List<StorageVolumeInfo>): List<StorageVolumeInfo> {
+    private fun hiddenUsbDrives(visible: List<StorageVolumeInfo>, measure: Boolean): List<StorageVolumeInfo> {
         val out = mutableListOf<StorageVolumeInfo>()
         var ejected = 0
         val known = visible.mapNotNull { it.uuid?.lowercase() }.toSet()
         for ((uuid, tree) in UsbDrives.grantedTrees(context)) {
             if (uuid.lowercase() in known) continue
+            // Being ejected right now: not even a look (see VolumeJobs).
+            if (uuid in UsbDrives.ejecting) { ejected++; continue }
             val src = SafFileSource(context, uuid, tree)
             if (!src.available()) {
                 if (uuid in UsbDrives.ejected) ejected++
                 continue
             }
-            val space = src.space(probe = !usbSpace.containsKey(uuid))?.also { usbSpace[uuid] = it } ?: usbSpace[uuid]
+            UsbDrives.ejected -= uuid // mounted again without being pulled out
+            val space = usbSpace[uuid]?.takeIf { !measure } ?: src.space(probe = !usbSpace.containsKey(uuid))?.also { usbSpace[uuid] = it } ?: usbSpace[uuid]
             out += StorageVolumeInfo(
                 label = src.rootName()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.usb_drive),
                 path = "/",

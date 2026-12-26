@@ -499,6 +499,7 @@
     <string name="volume_ejecting">Éjection…</string>
     <string name="volume_ejected">Support éjecté. Vous pouvez le retirer.</string>
     <string name="volume_not_found">Support introuvable</string>
+    <string name="volume_in_use">Pliko utilise des fichiers de ce support. Attendez la fin de l’opération et réessayez.</string>
     <string name="volume_failed">Échec : %1$s</string>
     <string name="volume_format_title">Formatage</string>
     <string name="volume_format_none">Sans root ni Shizuku, Android ne permet pas aux applications de formater les supports. Vous pouvez le faire dans les paramètres de stockage du téléphone : choisissez la carte ou la clé USB, puis ⋮ → Formater. Le système choisit FAT32 (jusqu\'à 32 Go) ou exFAT. Avec Shizuku, vous formatez directement depuis Pliko, et avec root vous pouvez aussi choisir le système de fichiers.</string>

@@ -494,6 +494,7 @@ volume_eject_system|Vyberte médium a klepněte na „Vysunout“
 volume_ejecting|Vysouvání…
 volume_ejected|Médium vysunuto. Můžete ho vyjmout.
 volume_not_found|Médium nenalezeno
+volume_in_use|Pliko právě používá soubory na tomto médiu. Počkejte na dokončení operace a zkuste to znovu.
 volume_failed|Nezdařilo se: %1$s
 volume_format_title|Formátování
 volume_format_none|Bez rootu a Shizuku Android aplikacím formátovat média nedovolí. Uděláte to v nastavení úložiště telefonu: vyberte kartu nebo disk USB a pak ⋮ → Formátovat. Systém sám zvolí FAT32 (do 32 GB) nebo exFAT. Se Shizuku formátujete přímo z Pliko a s rootem můžete zvolit i souborový systém.

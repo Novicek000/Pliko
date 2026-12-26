@@ -490,6 +490,7 @@ volume_eject_system|Kies het medium en tik op "Uitwerpen"
 volume_ejecting|Uitwerpen…
 volume_ejected|Medium uitgeworpen. Je kunt het verwijderen.
 volume_not_found|Medium niet gevonden
+volume_in_use|Pliko gebruikt nu bestanden op dit medium. Wacht tot de bewerking klaar is en probeer het opnieuw.
 volume_failed|Mislukt: %1$s
 volume_format_title|Formatteren
 volume_format_none|Zonder root of Shizuku laat Android apps geen opslagmedia formatteren. Je kunt dit doen in de opslaginstellingen van je telefoon: kies de kaart of USB-schijf en daarna ⋮ → Formatteren. Het systeem kiest FAT32 (tot 32 GB) of exFAT. Met Shizuku formatteer je direct vanuit Pliko en met root kun je ook het bestandssysteem kiezen.

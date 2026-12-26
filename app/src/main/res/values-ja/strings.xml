@@ -495,6 +495,7 @@
     <string name="volume_ejecting">取り出し中…</string>
     <string name="volume_ejected">メディアを取り出しました。取り外せます。</string>
     <string name="volume_not_found">メディアが見つかりません</string>
+    <string name="volume_in_use">Pliko がこのメディアのファイルを使用中です。処理が終わってから、もう一度お試しください。</string>
     <string name="volume_failed">失敗しました：%1$s</string>
     <string name="volume_format_title">フォーマット</string>
     <string name="volume_format_none">Root も Shizuku もない場合、Android はアプリにメディアのフォーマットを許可しません。スマホのストレージ設定で行えます：カードか USB ドライブを選び、⋮ → フォーマット。システムが FAT32（32 GB まで）か exFAT を選びます。Shizuku があれば Pliko から直接フォーマットでき、Root があればファイルシステムも選べます。</string>
