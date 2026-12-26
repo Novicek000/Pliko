@@ -10,9 +10,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import app.pliko.core.storage.VolumeTools
 import app.pliko.storage.SafFileSource
 import app.pliko.storage.UsbDrives
@@ -29,7 +27,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
 import java.io.File
-import java.util.regex.Pattern
 
 /**
  * Pliko 2.3.4: USB drives that Android hides from apps (Pixel, Android 17). The emulator's SD card
@@ -112,23 +109,7 @@ class V234Test {
         TestPrep.screenshot("234-usb-access")
 
         rule.onAllNodesWithTag("usb_access_card").onFirst().performClick()
-        val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-        val useSel = By.res(Pattern.compile(".*:id/action_menu_select")).enabled(true)
-        val allowSel = By.res("android:id/button1")
-        // The picker redraws while it loads: look the buttons up again on each try (no stale objects).
-        val end = SystemClock.uptimeMillis() + 40_000
-        var pickerShot = false
-        while (SystemClock.uptimeMillis() < end && !device.hasObject(allowSel)) {
-            if (device.hasObject(useSel) && !pickerShot) { TestPrep.screenshot("234-picker"); pickerShot = true }
-            runCatching { device.findObject(useSel)?.click() }
-            device.wait(Until.hasObject(allowSel), 2_000)
-        }
-        assertTrue("'Allow' after 'Use this folder' in the system picker", device.hasObject(allowSel))
-        val end2 = SystemClock.uptimeMillis() + 15_000
-        while (SystemClock.uptimeMillis() < end2 && device.hasObject(allowSel)) {
-            runCatching { device.findObject(allowSel)?.click() }
-            device.wait(Until.gone(allowSel), 2_000)
-        }
+        HiddenDrive.allowInPicker()
 
         waitFor(what = "usb volume") { usbVolume() != null }
         val v = usbVolume()!!

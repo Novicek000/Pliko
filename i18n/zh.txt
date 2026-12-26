@@ -488,6 +488,7 @@ volume_eject_system|选择存储设备并点按“弹出”
 volume_ejecting|正在弹出…
 volume_ejected|存储设备已弹出，可以移除了。
 volume_not_found|未找到存储设备
+volume_in_use|Pliko 正在使用此存储设备上的文件。请等待操作完成后重试。
 volume_failed|失败：%1$s
 volume_format_title|格式化
 volume_format_none|没有 Root 或 Shizuku 时，Android 不允许应用格式化存储设备。你可以在手机的存储设置中操作：选择存储卡或 U 盘，然后 ⋮ → 格式化。系统会自动选择 FAT32（32 GB 以下）或 exFAT。使用 Shizuku 可以直接在 Pliko 中格式化，使用 Root 还能选择文件系统。

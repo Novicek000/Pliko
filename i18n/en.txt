@@ -490,6 +490,7 @@ volume_eject_system|Choose the media and tap "Eject"
 volume_ejecting|Ejecting…
 volume_ejected|Media ejected. You can remove it.
 volume_not_found|Media not found
+volume_in_use|Pliko is using files on this media right now. Wait for the operation to finish and try again.
 volume_failed|Failed: %1$s
 volume_format_title|Formatting
 volume_format_none|Without root or Shizuku, Android does not let apps format storage. You can do it in your phone's storage settings: choose the card or USB drive, then ⋮ → Format. The system picks FAT32 (up to 32 GB) or exFAT. With Shizuku you can format right from Pliko, and with root you can also choose the file system.

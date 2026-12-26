@@ -497,6 +497,7 @@
     <string name="volume_ejecting">निकाला जा रहा है…</string>
     <string name="volume_ejected">स्टोरेज निकाला गया। अब आप इसे हटा सकते हैं।</string>
     <string name="volume_not_found">स्टोरेज नहीं मिला</string>
+    <string name="volume_in_use">Pliko अभी इस मीडिया की फ़ाइलों का उपयोग कर रहा है। कार्य पूरा होने की प्रतीक्षा करें और फिर से कोशिश करें।</string>
     <string name="volume_failed">नहीं हो सका: %1$s</string>
     <string name="volume_format_title">फ़ॉर्मैट करना</string>
     <string name="volume_format_none">रूट या Shizuku के बिना Android ऐप को स्टोरेज फ़ॉर्मैट नहीं करने देता। आप यह फ़ोन की स्टोरेज सेटिंग में कर सकते हैं: कार्ड या USB ड्राइव चुनें, फिर ⋮ → फ़ॉर्मैट। सिस्टम FAT32 (32 GB तक) या exFAT चुनता है। Shizuku से आप सीधे Pliko से फ़ॉर्मैट करते हैं, और रूट से फ़ाइल सिस्टम भी चुन सकते हैं।</string>

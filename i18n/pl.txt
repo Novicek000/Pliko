@@ -494,6 +494,7 @@ volume_eject_system|Wybierz nośnik i dotknij „Wysuń”
 volume_ejecting|Wysuwanie…
 volume_ejected|Nośnik wysunięty. Możesz go wyjąć.
 volume_not_found|Nie znaleziono nośnika
+volume_in_use|Pliko używa teraz plików na tym nośniku. Poczekaj na koniec operacji i spróbuj ponownie.
 volume_failed|Nie udało się: %1$s
 volume_format_title|Formatowanie
 volume_format_none|Bez roota i Shizuku Android nie pozwala aplikacjom formatować nośników. Zrobisz to w ustawieniach pamięci telefonu: wybierz kartę lub dysk USB, potem ⋮ → Formatuj. System sam wybierze FAT32 (do 32 GB) albo exFAT. Z Shizuku formatujesz prosto z Pliko, a z rootem możesz też wybrać system plików.

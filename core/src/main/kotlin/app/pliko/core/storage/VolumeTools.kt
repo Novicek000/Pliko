@@ -87,5 +87,22 @@ object VolumeTools {
         "sm unmount ${volume.id} >/dev/null 2>&1; sm format ${volume.id} || exit 1; " +
             "for i in 1 2 3 4 5 6; do sm mount ${volume.id} >/dev/null 2>&1 && break; sleep 2; done"
 
+    /**
+     * Runs [script] and, should Android end the app (process [pid]) meanwhile or up to 3 s later, starts
+     * [component] again. The watcher runs apart from the shell, so it outlives both the app and the script.
+     */
+    fun keepAppOpen(script: String, pid: Int, component: String): String = listOf(
+        "(",
+        "trap '' HUP INT TERM",
+        "after=6; all=240",
+        "while [ \$after -gt 0 ] && [ \$all -gt 0 ]; do",
+        "  sleep 0.5; all=\$((all-1))",
+        "  [ -d /proc/\$\$ ] || after=\$((after-1))",
+        "  if [ ! -d /proc/$pid ]; then sleep 1; am start -n $component; break; fi",
+        "done",
+        ") </dev/null >/dev/null 2>&1 &",
+        script,
+    ).joinToString("\n")
+
     fun unmountScript(volume: PublicVolume): String = "sm unmount ${volume.id}"
 }

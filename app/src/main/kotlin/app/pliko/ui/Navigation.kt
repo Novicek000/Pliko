@@ -91,6 +91,12 @@ open class Navigator {
         while (stack.size > 1) pop()
     }
 
+    /** The main home screen with its first tab, also from inside a split-view pane. */
+    open fun goHome() {
+        popToHome()
+        homeTab = 0
+    }
+
     /** When set, the next screen change is a soft cross-fade instead of the chosen animation style (used once). */
     var crossFadeNext by mutableStateOf(false)
 
@@ -168,6 +174,8 @@ class PaneNavigator(private val main: Navigator, private val onLocation: (Screen
     }
 
     override fun openLocation(b: Screen.Browser) = push(b)
+
+    override fun goHome() = main.goHome()
 
     /** Back to the pane's own content. */
     fun closeAll() {

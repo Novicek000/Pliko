@@ -501,6 +501,7 @@
     <string name="volume_ejecting">Вилучення…</string>
     <string name="volume_ejected">Носій вилучено. Його можна від\'єднати.</string>
     <string name="volume_not_found">Носій не знайдено</string>
+    <string name="volume_in_use">Pliko зараз використовує файли на цьому носії. Зачекайте завершення операції та спробуйте ще раз.</string>
     <string name="volume_failed">Не вдалося: %1$s</string>
     <string name="volume_format_title">Форматування</string>
     <string name="volume_format_none">Без root і Shizuku Android не дозволяє застосункам форматувати носії. Це можна зробити в налаштуваннях пам\'яті телефона: виберіть карту або USB-диск, потім ⋮ → Форматувати. Система сама вибере FAT32 (до 32 ГБ) або exFAT. Із Shizuku форматування доступне прямо в Pliko, а з root можна вибрати й файлову систему.</string>

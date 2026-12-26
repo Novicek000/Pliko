@@ -43,6 +43,26 @@ object UsbDrives {
     /** Hidden drives (uuid) ejected in Pliko and still plugged in; cleared when a drive is pulled out. */
     val ejected: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
+    /** Volumes (uuid) being ejected or formatted right now: nothing in Pliko may touch them (see [VolumeJobs]). */
+    val ejecting: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    private val calls = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicInteger>()
+
+    /** Runs a call to the documents provider for drive [uuid]; refused while the drive is being ejected. */
+    fun <T> call(uuid: String, block: () -> T): T {
+        val running = calls.getOrPut(uuid) { java.util.concurrent.atomic.AtomicInteger() }
+        running.incrementAndGet()
+        try {
+            if (uuid in ejecting) throw FileSourceException("The drive is being ejected")
+            return block()
+        } finally {
+            running.decrementAndGet()
+        }
+    }
+
+    /** True while the documents provider is being asked about drive [uuid]. */
+    fun callsRunning(uuid: String): Boolean = (calls[uuid]?.get() ?: 0) > 0
+
     /** Number of plugged-in USB mass storage devices (pendrives, card readers, disks). */
     fun massStorageCount(context: Context): Int = debugPlugged ?: runCatching {
         val usb = context.getSystemService(UsbManager::class.java) ?: return 0
@@ -92,6 +112,9 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
     private val resolver: ContentResolver get() = context.contentResolver
     private val baseDoc: String = DocumentsContract.getTreeDocumentId(tree)
 
+    /** Every use of the system's documents provider goes through here. */
+    private fun <T> io(block: () -> T): T = UsbDrives.call(uuid, block)
+
     private fun docId(path: String): String {
         val rel = PathUtils.normalize(path).removePrefix("/")
         if (rel.isEmpty()) return baseDoc
@@ -119,15 +142,17 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
 
     /** Label of the drive as the system shows it (e.g. "SanDisk USB drive"). */
     fun rootName(): String? = runCatching {
-        resolver.query(uri("/"), columns, null, null, null)?.use { if (it.moveToFirst()) it.getString(1) else null }
+        io { resolver.query(uri("/"), columns, null, null, null)?.use { if (it.moveToFirst()) it.getString(1) else null } }
     }.getOrNull()
 
     /** True while the drive is plugged in and readable. */
     fun available(): Boolean = runCatching {
-        resolver.query(uri("/"), columns, null, null, null)?.use { it.moveToFirst() } == true
+        io { resolver.query(uri("/"), columns, null, null, null)?.use { it.moveToFirst() } == true }
     }.getOrDefault(false)
 
-    override fun list(path: String): List<FileEntry> {
+    override fun list(path: String): List<FileEntry> = io { read(path) }
+
+    private fun read(path: String): List<FileEntry> {
         val p = PathUtils.normalize(path)
         val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId(p))
         val cursor = try {
@@ -147,15 +172,15 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
 
     override fun stat(path: String): FileEntry? = runCatching {
         val p = PathUtils.normalize(path)
-        resolver.query(uri(p), columns, null, null, null)?.use { c -> if (c.moveToFirst()) entry(c, p) else null }
+        io { resolver.query(uri(p), columns, null, null, null)?.use { c -> if (c.moveToFirst()) entry(c, p) else null } }
     }.getOrNull()
 
     override fun openInput(path: String): InputStream =
-        resolver.openInputStream(uri(path)) ?: throw FileNotFoundException(path)
+        io { resolver.openInputStream(uri(path)) } ?: throw FileNotFoundException(path)
 
     override fun openInput(path: String, offset: Long): InputStream {
         if (offset <= 0) return openInput(path)
-        val pfd = resolver.openFileDescriptor(uri(path), "r") ?: throw FileNotFoundException(path)
+        val pfd = io { resolver.openFileDescriptor(uri(path), "r") } ?: throw FileNotFoundException(path)
         val input = ParcelFileDescriptor.AutoCloseInputStream(pfd)
         runCatching { input.channel.position(offset) }.onFailure { app.pliko.core.fs.StreamUtils.skipFully(input, offset) }
         return input
@@ -164,14 +189,14 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
     override fun openOutput(path: String): OutputStream {
         val p = PathUtils.normalize(path)
         if (stat(p) == null) createFile(p)
-        return resolver.openOutputStream(uri(p), "wt") ?: throw FileNotFoundException(p)
+        return io { resolver.openOutputStream(uri(p), "wt") } ?: throw FileNotFoundException(p)
     }
 
     private fun create(path: String, mime: String): FileEntry {
         val p = PathUtils.normalize(path)
         val parent = PathUtils.parent(p) ?: throw FileSourceException("Cannot create /")
         val name = PathUtils.name(p)
-        val created = DocumentsContract.createDocument(resolver, uri(parent), mime, name)
+        val created = io { DocumentsContract.createDocument(resolver, uri(parent), mime, name) }
             ?: throw FileSourceException("Cannot create $name")
         val doc = DocumentsContract.getDocumentId(created)
         // The provider may pick another name ("a (1).txt") when the name is taken.
@@ -189,12 +214,12 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
     }
 
     override fun delete(path: String) {
-        if (!DocumentsContract.deleteDocument(resolver, uri(path))) throw FileSourceException("Cannot delete $path")
+        if (!io { DocumentsContract.deleteDocument(resolver, uri(path)) }) throw FileSourceException("Cannot delete $path")
     }
 
     override fun rename(path: String, newName: String): FileEntry {
         val p = PathUtils.normalize(path)
-        DocumentsContract.renameDocument(resolver, uri(p), newName) ?: throw FileSourceException("Cannot rename $p")
+        io { DocumentsContract.renameDocument(resolver, uri(p), newName) } ?: throw FileSourceException("Cannot rename $p")
         val target = PathUtils.join(PathUtils.parent(p) ?: "/", newName)
         return stat(target) ?: throw FileSourceException("Cannot rename $p")
     }
@@ -203,9 +228,9 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
         val f = PathUtils.normalize(from)
         val parent = PathUtils.parent(f) ?: return false
         if (stat(PathUtils.join(toDirectory, newName)) != null) return false
-        val moved = DocumentsContract.moveDocument(resolver, uri(f), uri(parent), uri(toDirectory)) ?: return false
+        val moved = io { DocumentsContract.moveDocument(resolver, uri(f), uri(parent), uri(toDirectory)) } ?: return false
         val oldName = PathUtils.name(f)
-        if (oldName != newName) DocumentsContract.renameDocument(resolver, moved, newName) ?: return false
+        if (oldName != newName) io { DocumentsContract.renameDocument(resolver, moved, newName) } ?: return false
         true
     }.getOrDefault(false)
 
@@ -224,9 +249,11 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
                     if (++looked > 200) return null
                     if (e.isDirectory) { next += e.path; continue }
                     val r = runCatching {
-                        resolver.openFileDescriptor(uri(e.path), "r")?.use { pfd ->
-                            val st = Os.fstatvfs(pfd.fileDescriptor)
-                            st.f_blocks * st.f_frsize to st.f_bavail * st.f_frsize
+                        io {
+                            resolver.openFileDescriptor(uri(e.path), "r")?.use { pfd ->
+                                val st = Os.fstatvfs(pfd.fileDescriptor)
+                                st.f_blocks * st.f_frsize to st.f_bavail * st.f_frsize
+                            }
                         }
                     }.getOrNull()
                     if (r != null && r.first > 0) return r
@@ -240,9 +267,11 @@ class SafFileSource(private val context: Context, val uuid: String, private val 
             val probe = "/.pliko-space"
             createFile(probe)
             try {
-                resolver.openFileDescriptor(uri(probe), "r")?.use { pfd ->
-                    val st = Os.fstatvfs(pfd.fileDescriptor)
-                    st.f_blocks * st.f_frsize to st.f_bavail * st.f_frsize
+                io {
+                    resolver.openFileDescriptor(uri(probe), "r")?.use { pfd ->
+                        val st = Os.fstatvfs(pfd.fileDescriptor)
+                        st.f_blocks * st.f_frsize to st.f_bavail * st.f_frsize
+                    }
                 }
             } finally {
                 runCatching { delete(probe) }

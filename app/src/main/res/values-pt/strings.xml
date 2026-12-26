@@ -499,6 +499,7 @@
     <string name="volume_ejecting">Ejetando…</string>
     <string name="volume_ejected">Mídia ejetada. Você já pode removê-la.</string>
     <string name="volume_not_found">Mídia não encontrada</string>
+    <string name="volume_in_use">O Pliko está usando arquivos desta mídia. Aguarde o fim da operação e tente novamente.</string>
     <string name="volume_failed">Falhou: %1$s</string>
     <string name="volume_format_title">Formatação</string>
     <string name="volume_format_none">Sem root ou Shizuku, o Android não deixa apps formatarem mídias. Você pode fazer isso nas configurações de armazenamento do celular: escolha o cartão ou a unidade USB e depois ⋮ → Formatar. O sistema escolhe FAT32 (até 32 GB) ou exFAT. Com o Shizuku você formata direto pelo Pliko, e com root também pode escolher o sistema de arquivos.</string>

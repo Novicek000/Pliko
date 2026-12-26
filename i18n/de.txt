@@ -490,6 +490,7 @@ volume_eject_system|Wähle das Medium und tippe auf „Auswerfen“
 volume_ejecting|Wird ausgeworfen…
 volume_ejected|Medium ausgeworfen. Du kannst es entfernen.
 volume_not_found|Medium nicht gefunden
+volume_in_use|Pliko verwendet gerade Dateien auf diesem Datenträger. Warte, bis der Vorgang beendet ist, und versuche es erneut.
 volume_failed|Fehlgeschlagen: %1$s
 volume_format_title|Formatieren
 volume_format_none|Ohne Root oder Shizuku erlaubt Android Apps nicht, Speichermedien zu formatieren. Das geht in den Speichereinstellungen des Handys: Karte oder USB-Laufwerk wählen, dann ⋮ → Formatieren. Das System wählt FAT32 (bis 32 GB) oder exFAT. Mit Shizuku formatierst du direkt in Pliko, mit Root kannst du auch das Dateisystem wählen.

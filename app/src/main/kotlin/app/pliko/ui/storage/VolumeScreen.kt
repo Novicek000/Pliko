@@ -38,7 +38,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,7 +66,6 @@ import app.pliko.ui.theme.Pliko
 import app.pliko.util.Format
 import app.pliko.util.MainToast
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** null in the chooser = let the system pick (FAT32 up to 32 GB, exFAT above). */
@@ -79,7 +77,6 @@ fun VolumeScreen(screen: Screen.Volume) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val navigator = LocalNavigator.current
-    val scope = rememberCoroutineScope()
     val volumes by container.storageMonitor.volumes.collectAsState()
     val volume = volumes.firstOrNull { it.key == screen.key }
 
@@ -88,7 +85,7 @@ fun VolumeScreen(screen: Screen.Volume) {
     var choice by remember { mutableStateOf(FsChoice(null, null)) }
     var label by remember { mutableStateOf(screen.label.take(11)) }
     var confirm by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf<String?>(null) }
+    val busy by container.volumeJobs.busy.collectAsState()
 
     LaunchedEffect(Unit) {
         val m = withContext(Dispatchers.IO) { runCatching { container.volumeAdmin.mode() }.getOrDefault(AdminMode.NONE) }
@@ -103,20 +100,11 @@ fun VolumeScreen(screen: Screen.Volume) {
         }
     }
 
-    fun run(message: Int, done: Int, action: (AdminMode) -> Result<Unit>) {
+    /** Ends on the home screen: nothing of the drive may stay open here while it is unmounted. */
+    fun run(message: Int, done: Int, ejects: Boolean, action: (AdminMode) -> Result<Unit>) {
         val m = mode ?: return
-        busy = context.getString(message)
-        scope.launch {
-            val r = withContext(Dispatchers.IO) { action(m) }
-            busy = null
-            container.storageMonitor.refresh(delayMs = 1500)
-            if (r.isSuccess) {
-                MainToast.makeText(context, done, Toast.LENGTH_LONG).show()
-                navigator.pop()
-            } else {
-                MainToast.makeText(context, context.getString(R.string.volume_failed, r.exceptionOrNull()?.message ?: ""), Toast.LENGTH_LONG).show()
-            }
-        }
+        val v = volume ?: return
+        container.volumeJobs.run(v, navigator, message, done, ejects) { action(m) }
     }
 
     SubScreen(screen.label) {
@@ -166,10 +154,11 @@ fun VolumeScreen(screen: Screen.Volume) {
                         {
                             if (mode == AdminMode.NONE) {
                                 MainToast.makeText(context, R.string.volume_eject_system, Toast.LENGTH_LONG).show()
+                                // Folders and archives of the drive must not stay open while the system ejects it.
+                                navigator.goHome()
                                 openSystemStorage()
                             } else {
-                                run(R.string.volume_ejecting, R.string.volume_ejected) { m ->
-                                    volume.uuid?.let { app.pliko.storage.UsbDrives.ejected += it }
+                                run(R.string.volume_ejecting, R.string.volume_ejected, ejects = true) { m ->
                                     runCatching { container.volumeAdmin.find(m, volume.uuid) ?: error(context.getString(R.string.volume_not_found)) }
                                         .mapCatching { container.volumeAdmin.eject(m, it).getOrThrow() }
                                 }
@@ -207,15 +196,6 @@ fun VolumeScreen(screen: Screen.Volume) {
         Spacer(Modifier.height(24.dp))
     }
 
-    busy?.let { text ->
-        app.pliko.ui.components.PlikoDialog(
-            onDismissRequest = {},
-            confirmButton = {},
-            title = { Text(text) },
-            text = { app.pliko.ui.update.PlikoProgress(null, Modifier.fillMaxWidth().height(14.dp)) },
-        )
-    }
-
     if (confirm) {
         app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirm = false },
@@ -225,7 +205,7 @@ fun VolumeScreen(screen: Screen.Volume) {
             confirmButton = {
                 app.pliko.ui.components.DialogButton(primary = true, danger = true, onClick = {
                     confirm = false
-                    run(R.string.volume_formatting, R.string.volume_formatted) { m ->
+                    run(R.string.volume_formatting, R.string.volume_formatted, ejects = false) { m ->
                         runCatching { container.volumeAdmin.find(m, volume?.uuid) ?: error(context.getString(R.string.volume_not_found)) }
                             .mapCatching { container.volumeAdmin.format(m, it, choice.fs, choice.tool, label).getOrThrow() }
                     }
