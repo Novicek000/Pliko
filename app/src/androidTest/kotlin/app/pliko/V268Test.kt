@@ -86,6 +86,7 @@ class V268Test {
         waitText("Do folderu")
         rule.onAllNodesWithText("Wypakuj").onLast().performClick()
         val megabytes = Regex("Wypakowano \\d+(,\\d)? MB z 1,25 GB")
+        rule.waitUntil(30_000) { (Transfers.state.value?.bytes?.done ?: 0L) > 0L }
         rule.waitUntil(30_000) { textOf("extracted_bytes")?.matches(megabytes) == true }
         TestPrep.screenshot("268-02-postep")
         rule.onAllNodesWithText("W tle").onLast().performClick()

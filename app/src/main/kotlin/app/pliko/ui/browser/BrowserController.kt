@@ -411,6 +411,11 @@ class BrowserController(
                 try {
                     val result = withArchivePassword(archive) { withContext(Dispatchers.IO) {
                         if (target.stat(targetDir) == null) target.createDirectory(targetDir)
+                        var shownAt = 0L
+                        var latest: app.pliko.core.fs.Progress? = null
+                        fun show(p: app.pliko.core.fs.Progress) {
+                            operation = OperationUi(R.string.extracting, p.fraction, p.currentName, bytes = ByteCount(p.doneBytes, p.totalBytes))
+                        }
                         app.pliko.core.archive.ArchiveTools.extract(
                             archive.reader, selection, target, targetDir,
                             onConflict = { name ->
@@ -424,9 +429,12 @@ class BrowserController(
                                 }
                             },
                             onProgress = { p ->
-                                operation = OperationUi(R.string.extracting, p.fraction, p.currentName, bytes = ByteCount(p.doneBytes, p.totalBytes))
+                                // Every 128 KB would redraw the counter in every frame: unreadable, and it slows the unpacking.
+                                val now = android.os.SystemClock.elapsedRealtime()
+                                if (now - shownAt >= 100) { shownAt = now; show(p) }
+                                latest = p
                             },
-                        )
+                        ).also { latest?.let(::show) }
                     } } ?: return@launch
                     if (result.failed.isEmpty()) toast(R.string.done_extract) else toast(R.string.op_failed, result.failed.joinToString { it.first })
                 } catch (e: app.pliko.core.fs.PasswordRequiredException) {
