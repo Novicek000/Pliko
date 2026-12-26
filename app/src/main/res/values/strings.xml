@@ -199,6 +199,8 @@
     <string name="extract_here">Here (current folder)</string>
     <string name="extract_pick">Choose folder…</string>
     <string name="extracting">Extracting</string>
+    <string name="extracted_of">Extracted %1$s of %2$s</string>
+    <string name="extracted_so_far">Extracted %1$s</string>
     <string name="compressing">Compressing</string>
     <string name="downloading">Downloading</string>
     <string name="done_extract">Extracted</string>

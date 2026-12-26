@@ -195,6 +195,8 @@ extract_to_folder|"%1$s" 폴더에
 extract_here|여기(현재 폴더)
 extract_pick|폴더 선택…
 extracting|압축 푸는 중
+extracted_of|%2$s 중 %1$s 압축 해제됨
+extracted_so_far|%1$s 압축 해제됨
 compressing|압축 중
 downloading|다운로드 중
 done_extract|압축을 풀었습니다

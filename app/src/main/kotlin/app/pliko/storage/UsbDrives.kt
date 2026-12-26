@@ -40,6 +40,9 @@ object UsbDrives {
     /** Tests: pretend this many USB drives are plugged in. */
     @Volatile var debugPlugged: Int? = null
 
+    /** Hidden drives (uuid) ejected in Pliko and still plugged in; cleared when a drive is pulled out. */
+    val ejected: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
     /** Number of plugged-in USB mass storage devices (pendrives, card readers, disks). */
     fun massStorageCount(context: Context): Int = debugPlugged ?: runCatching {
         val usb = context.getSystemService(UsbManager::class.java) ?: return 0

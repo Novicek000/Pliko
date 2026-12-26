@@ -198,6 +198,8 @@
     <string name="extract_here">此处（当前文件夹）</string>
     <string name="extract_pick">选择文件夹…</string>
     <string name="extracting">正在解压</string>
+    <string name="extracted_of">已解压 %1$s，共 %2$s</string>
+    <string name="extracted_so_far">已解压 %1$s</string>
     <string name="compressing">正在压缩</string>
     <string name="downloading">正在下载</string>
     <string name="done_extract">已解压</string>

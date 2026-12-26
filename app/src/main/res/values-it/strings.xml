@@ -198,6 +198,8 @@
     <string name="extract_here">Qui (cartella corrente)</string>
     <string name="extract_pick">Scegli cartella…</string>
     <string name="extracting">Estrazione</string>
+    <string name="extracted_of">Estratti %1$s di %2$s</string>
+    <string name="extracted_so_far">Estratti %1$s</string>
     <string name="compressing">Compressione</string>
     <string name="downloading">Download</string>
     <string name="done_extract">Estratto</string>

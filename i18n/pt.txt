@@ -195,6 +195,8 @@ extract_to_folder|Para a pasta "%1$s"
 extract_here|Aqui (pasta atual)
 extract_pick|Escolher pasta…
 extracting|Extraindo
+extracted_of|Extraídos %1$s de %2$s
+extracted_so_far|Extraídos %1$s
 compressing|Compactando
 downloading|Baixando
 done_extract|Extraído

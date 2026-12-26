@@ -198,6 +198,8 @@
     <string name="extract_here">Hier (huidige map)</string>
     <string name="extract_pick">Map kiezen…</string>
     <string name="extracting">Uitpakken</string>
+    <string name="extracted_of">%1$s van %2$s uitgepakt</string>
+    <string name="extracted_so_far">%1$s uitgepakt</string>
     <string name="compressing">Comprimeren</string>
     <string name="downloading">Downloaden</string>
     <string name="done_extract">Uitgepakt</string>

@@ -23,6 +23,9 @@ import java.io.FileInputStream
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
+import java.io.RandomAccessFile
+import org.tukaani.xz.SeekableFileInputStream
+import org.tukaani.xz.SeekableXZInputStream
 
 internal class ZipReader(file: File, private val password: String?) : ArchiveReader {
     override val format = ArchiveFormat.ZIP
@@ -301,22 +304,54 @@ internal class StreamingReader(private val file: File, override val format: Arch
 internal class SingleFileReader(private val file: File, name: String, override val format: ArchiveFormat) : ArchiveReader {
     private val inner = name.substringBeforeLast('.').ifEmpty { "data" }
 
-    override val items = listOf(ArchiveItem("/$inner", false, gzipSize(), file.lastModified()))
+    override val items = listOf(ArchiveItem("/$inner", false, unpackedSize(), file.lastModified()))
 
-    /** gzip stores the uncompressed size (mod 2^32) in its last 4 bytes. */
-    private fun gzipSize(): Long {
-        if (format != ArchiveFormat.GZ || file.length() < 18) return 0L
-        return runCatching {
-            java.io.RandomAccessFile(file, "r").use { raf ->
-                raf.seek(raf.length() - 4)
-                val b = ByteArray(4)
-                raf.readFully(b)
-                (b[0].toLong() and 0xFF) or ((b[1].toLong() and 0xFF) shl 8) or ((b[2].toLong() and 0xFF) shl 16) or ((b[3].toLong() and 0xFF) shl 24)
-            }
-        }.getOrDefault(0L)
+    @Volatile private var packedRead = -1L
+
+    override val readFraction: Float?
+        get() = packedRead.takeIf { it >= 0 && file.length() > 0 }?.let { (it.toFloat() / file.length()).coerceIn(0f, 1f) }
+
+    /** The size written in the file itself, without unpacking anything; -1 when it is not there. */
+    private fun unpackedSize(): Long = runCatching {
+        when (format) {
+            // The index at the end of the file lists the size of every block.
+            ArchiveFormat.XZ -> SeekableXZInputStream(SeekableFileInputStream(file)).use { it.length() }
+            ArchiveFormat.LZMA -> lzmaSize()
+            ArchiveFormat.GZ -> gzipSize()
+            else -> -1L
+        }
+    }.getOrDefault(-1L)
+
+    /** Little-endian number of [count] bytes at [offset]. */
+    private fun number(offset: Long, count: Int): Long = RandomAccessFile(file, "r").use { raf ->
+        val b = ByteArray(count)
+        raf.seek(offset)
+        raf.readFully(b)
+        b.foldRight(0L) { byte, acc -> (acc shl 8) or (byte.toLong() and 0xFF) }
     }
 
-    override fun open(item: ArchiveItem): InputStream = StreamingReader.decompress(BufferedInputStream(FileInputStream(file), 64 * 1024), format)
+    /** Bytes 5..12 of the header; all ones (= -1) when the packer did not know the size. */
+    private fun lzmaSize(): Long = number(5, 8).coerceAtLeast(-1L)
+
+    /**
+     * gzip keeps only the size modulo 4 GB, and only of the last part of a joined file. Packing never makes data
+     * noticeably bigger, so a size well below the packed one is certainly wrong.
+     */
+    private fun gzipSize(): Long {
+        val size = number(file.length() - 4, 4)
+        val overhead = 1024 + file.length() / 1000
+        return if (size + overhead < file.length()) -1L else size
+    }
+
+    override fun open(item: ArchiveItem): InputStream {
+        packedRead = 0L
+        val counted = object : FilterInputStream(FileInputStream(file)) {
+            override fun read(): Int = super.read().also { if (it >= 0) packedRead++ }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) packedRead += it }
+            override fun skip(n: Long): Long = super.skip(n).also { packedRead += it }
+        }
+        return StreamingReader.decompress(BufferedInputStream(counted, 64 * 1024), format)
+    }
 
     override fun close() {}
 }

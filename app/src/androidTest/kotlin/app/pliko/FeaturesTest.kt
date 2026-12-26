@@ -289,6 +289,8 @@ class FeaturesTest {
         waitText("Dodaj serwer")
         lastText("Dodaj serwer").performClick()
         waitText("Wykryte w sieci")
+        // Servers found during the search push the form down under the finger: fill it in once the search is over.
+        waitText("Szukaj ponownie", 60_000)
         waitText("Adres serwera")
         text("WebDAV").performClick()
         field(0).performTextReplacement("127.0.0.1")

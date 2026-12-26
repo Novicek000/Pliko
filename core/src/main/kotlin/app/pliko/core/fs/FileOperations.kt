@@ -9,9 +9,12 @@ enum class ConflictChoice { REPLACE, KEEP_BOTH, SKIP }
 data class Progress(
     val currentName: String,
     val doneBytes: Long,
+    /** 0 when unknown. */
     val totalBytes: Long,
     val doneItems: Int,
     val totalItems: Int,
+    /** How far the operation is (0..1), or null when unknown. */
+    val fraction: Float? = if (totalBytes > 0) (doneBytes.toFloat() / totalBytes).coerceAtMost(1f) else null,
 )
 
 data class OperationResult(
@@ -115,7 +118,7 @@ class FileOperations(
     }
 
     private fun measure(source: FileSource, entry: FileEntry): Long =
-        if (!entry.isDirectory) entry.size
+        if (!entry.isDirectory) entry.size.coerceAtLeast(0)
         else runCatching { source.list(entry.path).sumOf { measure(source, it) } }.getOrDefault(0L)
 
     private suspend fun copyRecursive(

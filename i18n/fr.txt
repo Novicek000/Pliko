@@ -195,6 +195,8 @@ extract_to_folder|Dans le dossier « %1$s »
 extract_here|Ici (dossier actuel)
 extract_pick|Choisir un dossier…
 extracting|Extraction
+extracted_of|%1$s extraits sur %2$s
+extracted_so_far|%1$s extraits
 compressing|Compression
 downloading|Téléchargement
 done_extract|Extrait

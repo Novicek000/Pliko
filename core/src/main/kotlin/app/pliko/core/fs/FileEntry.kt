@@ -9,6 +9,7 @@ data class FileEntry(
     val name: String,
     val path: String,
     val isDirectory: Boolean,
+    /** Size in bytes, or -1 when unknown (a file packed as bz2 does not say how big it is). */
     val size: Long,
     val lastModified: Long,
     /** Number of children for directories, or -1 when unknown. */

@@ -58,7 +58,10 @@ class StorageMonitor(private val context: Context, private val repo: StorageRepo
                 addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
             }
             ContextCompat.registerReceiver(context, object : BroadcastReceiver() {
-                override fun onReceive(c: Context, intent: Intent) = refreshSoon()
+                override fun onReceive(c: Context, intent: Intent) {
+                    if (intent.action == UsbManager.ACTION_USB_DEVICE_DETACHED) app.pliko.storage.UsbDrives.ejected.clear()
+                    refreshSoon()
+                }
             }, usb, ContextCompat.RECEIVER_EXPORTED)
         }
         if (Build.VERSION.SDK_INT >= 30) {

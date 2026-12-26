@@ -3,6 +3,7 @@ package app.pliko.transfer
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import app.pliko.ui.browser.ByteCount
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -21,6 +22,8 @@ data class TransferState(
     val remainingMs: Long? = null,
     /** elapsedRealtime when the operation began. */
     val startedAt: Long = android.os.SystemClock.elapsedRealtime(),
+    /** Bytes unpacked so far (extracting only). */
+    val bytes: ByteCount? = null,
 )
 
 /**
@@ -60,7 +63,7 @@ object Transfers {
 
     /** Reports progress. Starts the notification service for a new operation. */
     @Synchronized
-    fun update(context: Context, title: String, currentName: String, fraction: Float?, titleRes: Int = 0, onCancel: () -> Unit) {
+    fun update(context: Context, title: String, currentName: String, fraction: Float?, titleRes: Int = 0, bytes: ByteCount? = null, onCancel: () -> Unit) {
         val current = _state.value
         cancelAction = onCancel
         if (current == null || current.finished) {
@@ -68,14 +71,14 @@ object Transfers {
             _background.value = false
             _hidden.value = false
             eta.reset()
-            _state.value = TransferState(nextId++, title, currentName, fraction, titleRes = titleRes, remainingMs = eta.update(fraction))
+            _state.value = TransferState(nextId++, title, currentName, fraction, titleRes = titleRes, remainingMs = eta.update(fraction), bytes = bytes)
             if (enabled(context)) {
                 runCatching { ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java)) }
             }
         } else {
             // A new phase (compressing, then testing, then deleting) has its own speed.
             if (titleRes != current.titleRes || title != current.title) eta.reset()
-            _state.value = current.copy(title = title, currentName = currentName, fraction = fraction, titleRes = titleRes, remainingMs = eta.update(fraction))
+            _state.value = current.copy(title = title, currentName = currentName, fraction = fraction, titleRes = titleRes, remainingMs = eta.update(fraction), bytes = bytes)
         }
     }
 

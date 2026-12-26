@@ -198,6 +198,8 @@
     <string name="extract_here">Buraya (geçerli klasör)</string>
     <string name="extract_pick">Klasör seç…</string>
     <string name="extracting">Çıkarılıyor</string>
+    <string name="extracted_of">%1$s / %2$s çıkarıldı</string>
+    <string name="extracted_so_far">%1$s çıkarıldı</string>
     <string name="compressing">Sıkıştırılıyor</string>
     <string name="downloading">İndiriliyor</string>
     <string name="done_extract">Çıkarıldı</string>

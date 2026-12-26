@@ -198,6 +198,8 @@
     <string name="extract_here">Aqui (pasta atual)</string>
     <string name="extract_pick">Escolher pasta…</string>
     <string name="extracting">Extraindo</string>
+    <string name="extracted_of">Extraídos %1$s de %2$s</string>
+    <string name="extracted_so_far">Extraídos %1$s</string>
     <string name="compressing">Compactando</string>
     <string name="downloading">Baixando</string>
     <string name="done_extract">Extraído</string>

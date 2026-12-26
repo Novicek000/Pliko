@@ -49,12 +49,18 @@ class StorageRepository(private val context: Context) {
         val sm = context.getSystemService(StorageManager::class.java)
         val result = mutableListOf<StorageVolumeInfo>()
         val volumes = sm?.storageVolumes.orEmpty()
+        // Safely ejected but not pulled out yet (or just being mounted): nothing to read and nothing wrong with them.
+        val idle = mutableListOf<StorageVolumeInfo>()
         for (v in volumes) {
             if (v.uuid != null && v.uuid in UsbDrives.debugHiddenUuids) continue
             if (v.state != Environment.MEDIA_MOUNTED && v.state != Environment.MEDIA_MOUNTED_READ_ONLY) {
                 // A plugged-in card or USB drive Android can't read (e.g. NTFS): show it so it can be formatted.
-                if (includeUnmounted && v.isRemovable && v.state in listOf(Environment.MEDIA_UNMOUNTABLE, Environment.MEDIA_UNMOUNTED, Environment.MEDIA_CHECKING, Environment.MEDIA_NOFS)) {
-                    result += StorageVolumeInfo(v.getDescription(context) ?: "", "", 0, 0, false, true, v.state, v.uuid)
+                if (includeUnmounted && v.isRemovable) {
+                    val info = StorageVolumeInfo(v.getDescription(context) ?: "", "", 0, 0, false, true, v.state, v.uuid)
+                    when (v.state) {
+                        Environment.MEDIA_UNMOUNTABLE, Environment.MEDIA_NOFS -> result += info
+                        Environment.MEDIA_UNMOUNTED, Environment.MEDIA_CHECKING, "ejecting" -> idle += info
+                    }
                 }
                 continue
             }
@@ -80,7 +86,7 @@ class StorageRepository(private val context: Context) {
             val stat = StatFs(dir.absolutePath)
             result.add(0, StorageVolumeInfo("", dir.absolutePath, stat.totalBytes, stat.availableBytes, true, false))
         }
-        if (includeUnmounted) result += hiddenUsbDrives(result)
+        if (includeUnmounted) result += hiddenUsbDrives(result + idle)
         return result.sortedByDescending { it.isPrimary }
     }
 
@@ -94,11 +100,15 @@ class StorageRepository(private val context: Context) {
      */
     private fun hiddenUsbDrives(visible: List<StorageVolumeInfo>): List<StorageVolumeInfo> {
         val out = mutableListOf<StorageVolumeInfo>()
+        var ejected = 0
         val known = visible.mapNotNull { it.uuid?.lowercase() }.toSet()
         for ((uuid, tree) in UsbDrives.grantedTrees(context)) {
             if (uuid.lowercase() in known) continue
             val src = SafFileSource(context, uuid, tree)
-            if (!src.available()) continue
+            if (!src.available()) {
+                if (uuid in UsbDrives.ejected) ejected++
+                continue
+            }
             val space = src.space(probe = !usbSpace.containsKey(uuid))?.also { usbSpace[uuid] = it } ?: usbSpace[uuid]
             out += StorageVolumeInfo(
                 label = src.rootName()?.takeIf { it.isNotBlank() } ?: context.getString(R.string.usb_drive),
@@ -112,8 +122,8 @@ class StorageRepository(private val context: Context) {
             )
         }
         val plugged = UsbDrives.massStorageCount(context)
-        // Visible removable volumes that aren't SD cards are USB drives the system already shows us.
-        val reachable = out.size + visible.count { it.isRemovable && !it.label.contains("SD", ignoreCase = true) }
+        // An ejected drive waiting to be pulled out needs no access either. Visible removable volumes that aren't SD cards are USB drives the system already shows us.
+        val reachable = out.size + ejected + visible.count { it.isRemovable && !it.label.contains("SD", ignoreCase = true) }
         if (plugged > reachable) {
             out += StorageVolumeInfo(
                 label = context.getString(R.string.usb_drive), path = "", totalBytes = 0, freeBytes = 0,

@@ -198,6 +198,8 @@
     <string name="extract_here">Di sini (folder saat ini)</string>
     <string name="extract_pick">Pilih folder…</string>
     <string name="extracting">Mengekstrak</string>
+    <string name="extracted_of">%1$s dari %2$s diekstrak</string>
+    <string name="extracted_so_far">%1$s diekstrak</string>
     <string name="compressing">Mengompres</string>
     <string name="downloading">Mengunduh</string>
     <string name="done_extract">Diekstrak</string>

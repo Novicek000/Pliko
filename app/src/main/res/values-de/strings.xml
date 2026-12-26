@@ -198,6 +198,8 @@
     <string name="extract_here">Hier (aktueller Ordner)</string>
     <string name="extract_pick">Ordner wählen…</string>
     <string name="extracting">Entpacken</string>
+    <string name="extracted_of">%1$s von %2$s entpackt</string>
+    <string name="extracted_so_far">%1$s entpackt</string>
     <string name="compressing">Komprimieren</string>
     <string name="downloading">Herunterladen</string>
     <string name="done_extract">Entpackt</string>

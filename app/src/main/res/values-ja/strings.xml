@@ -198,6 +198,8 @@
     <string name="extract_here">ここ（現在のフォルダ）</string>
     <string name="extract_pick">フォルダを選択…</string>
     <string name="extracting">展開中</string>
+    <string name="extracted_of">%2$s 中 %1$s を展開しました</string>
+    <string name="extracted_so_far">%1$s を展開しました</string>
     <string name="compressing">圧縮中</string>
     <string name="downloading">ダウンロード中</string>
     <string name="done_extract">展開しました</string>

@@ -111,6 +111,76 @@ class ArchiveTest {
         }
     }
 
+    /** Packs [data] with [packer], unpacks it with [ArchiveTools.extract] and returns the listed size and the progress. */
+    private fun unpackSingle(name: String, data: ByteArray, packer: (java.io.OutputStream) -> java.io.OutputStream): Pair<Long, List<app.pliko.core.fs.Progress>> {
+        val f = File(tmp.root, name)
+        packer(f.outputStream()).use { it.write(data) }
+        return unpackSingle(f, data)
+    }
+
+    private fun unpackSingle(f: File, data: ByteArray): Pair<Long, List<app.pliko.core.fs.Progress>> {
+        val out = tmp.newFolder()
+        val seen = mutableListOf<app.pliko.core.fs.Progress>()
+        val size = Archives.open(f).use { r ->
+            val result = runBlocking { ArchiveTools.extract(r, null, local, out.path, { ConflictChoice.REPLACE }) { seen += it } }
+            assertEquals(emptyList<Any>(), result.failed)
+            r.items.single().size
+        }
+        assertArrayEquals(data, out.listFiles()!!.single().readBytes())
+        assertEquals(data.size.toLong(), seen.last().doneBytes)
+        val fractions = seen.map { it.fraction!! }
+        assertEquals(fractions.sorted(), fractions)
+        assertEquals(1f, fractions.last(), 0.001f)
+        return size to seen
+    }
+
+    @Test fun xzKnowsTheUnpackedSize() {
+        val (size, seen) = unpackSingle("system.img.xz", big) { org.tukaani.xz.XZOutputStream(it, org.tukaani.xz.LZMA2Options(1)) }
+        assertEquals(big.size.toLong(), size)
+        assertTrue(seen.all { it.totalBytes == size })
+    }
+
+    /** "xz -T" and joined files have many blocks or streams. */
+    @Test fun xzOfSeveralStreams() {
+        val f = File(tmp.root, "joined.img.xz")
+        f.outputStream().use { out ->
+            repeat(3) {
+                val part = java.io.ByteArrayOutputStream()
+                org.tukaani.xz.XZOutputStream(part, org.tukaani.xz.LZMA2Options(1)).use { it.write(big) }
+                out.write(part.toByteArray())
+            }
+        }
+        assertEquals(3L * big.size, unpackSingle(f, big + big + big).first)
+    }
+
+    @Test fun lzmaSizeFromTheHeader() {
+        val opts = org.tukaani.xz.LZMA2Options(1)
+        assertEquals(big.size.toLong(), unpackSingle("a.img.lzma", big) { org.tukaani.xz.LZMAOutputStream(it, opts, big.size.toLong()) }.first)
+        assertEquals(-1L, unpackSingle("b.img.lzma", big) { org.tukaani.xz.LZMAOutputStream(it, opts, -1L) }.first)
+    }
+
+    @Test fun bz2SizeIsUnknownButProgressMoves() {
+        val (size, seen) = unpackSingle("dane.bin.bz2", big) { org.apache.commons.compress.compressors.bzip2.BZip2CompressorOutputStream(it) }
+        assertEquals(-1L, size)
+        assertTrue(seen.all { it.totalBytes == 0L })
+    }
+
+    /** Joined gzip files keep only the size of the last part, like files over 4 GB keep only the remainder. */
+    @Test fun gzipWithAWrongSize() {
+        val noise = ByteArray(400_000).also { java.util.Random(1).nextBytes(it) }
+        val f = File(tmp.root, "joined.bin.gz")
+        f.outputStream().use { out ->
+            for (part in listOf(noise, byteArrayOf(1, 2, 3))) {
+                val b = java.io.ByteArrayOutputStream()
+                GZIPOutputStream(b).use { it.write(part) }
+                out.write(b.toByteArray())
+            }
+        }
+        val (size, seen) = unpackSingle(f, noise + byteArrayOf(1, 2, 3))
+        assertEquals(-1L, size)
+        assertTrue(seen.all { it.totalBytes == 0L })
+    }
+
     @Test fun tarballNamedGz() {
         val root = sampleTree()
         val out = File(tmp.root, "backup.tar.gz")
