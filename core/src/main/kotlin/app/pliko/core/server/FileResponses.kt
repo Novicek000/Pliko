@@ -20,6 +20,13 @@ object FileResponses {
         if (download) common["Content-Disposition"] = contentDisposition(entry.name)
         if (request.header("if-none-match") == etag) return HttpResponse(304, common)
 
+        if (size < 0) {
+            // Unknown size (a file inside a bz2...): sent in chunks, without ranges.
+            common.remove("Accept-Ranges")
+            val body = if (request.method == "HEAD") null else source.openInput(entry.path)
+            return HttpResponse(200, common, body, if (body == null) 0 else -1)
+        }
+
         val range = request.header("range")?.let { parseRange(it, size) }
         if (range == RANGE_INVALID) {
             return HttpResponse(416, linkedMapOf("Content-Range" to "bytes */$size"))

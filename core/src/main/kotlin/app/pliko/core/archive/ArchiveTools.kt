@@ -50,7 +50,7 @@ object ArchiveTools {
             else -> roots.firstOrNull { PathUtils.isSameOrDescendant(it, path) }?.let { PathUtils.parent(it) ?: "/" }
         }
         val items = reader.items.filter { rootOf(it.path) != null }
-        val totalBytes = items.sumOf { it.size.coerceAtLeast(0) }
+        val totalBytes = if (items.any { it.size < 0 }) 0L else items.sumOf { it.size }
         val totalItems = items.size
         var doneBytes = 0L
         var done = 0
@@ -90,6 +90,12 @@ object ArchiveTools {
         val ready = HashSet<String>()
         fun dirReady(dir: String) { if (ready.add(dir)) ensureDirs(target, dir) }
 
+        fun progress(name: String) = when {
+            // The size is unknown, or proved wrong on the way (gzip counts only up to 4 GB): go by the packed file.
+            totalBytes == 0L || doneBytes > totalBytes -> Progress(name, doneBytes, 0L, done, totalItems, reader.readFraction)
+            else -> Progress(name, doneBytes, totalBytes, done, totalItems)
+        }
+
         reader.forEach({ it.path in wanted }) { item, input ->
             ctx.ensureActive()
             val dest = plan[item.path]
@@ -107,13 +113,13 @@ object ArchiveTools {
                         copy(input!!, out) { n ->
                             ctx.ensureActive()
                             doneBytes += n
-                            onProgress(Progress(item.name, doneBytes, totalBytes, done, totalItems))
+                            onProgress(progress(item.name))
                         }
                     }
                     if (item.lastModified > 0) runCatching { target.setLastModified(dest, item.lastModified) }
                 }
                 done++
-                onProgress(Progress(item.name, doneBytes, totalBytes, done, totalItems))
+                onProgress(progress(item.name))
             } catch (e: PasswordRequiredException) {
                 runCatching { target.delete(dest) }
                 throw e

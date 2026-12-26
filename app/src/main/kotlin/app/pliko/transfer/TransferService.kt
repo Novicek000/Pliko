@@ -93,7 +93,7 @@ class TransferService : Service() {
     private fun progress(s: TransferState, actions: Boolean = true) = NotificationCompat.Builder(this, CHANNEL)
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(s.title)
-        .setContentText(s.currentName)
+        .setContentText(s.bytes?.let { app.pliko.util.Format.extracted(this, it.done, it.total) } ?: s.currentName)
         .setSubText(
             listOfNotNull(
                 s.fraction?.let { "${(it * 100).toInt().coerceIn(0, 100)}%" },

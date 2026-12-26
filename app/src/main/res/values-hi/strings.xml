@@ -198,6 +198,8 @@
     <string name="extract_here">यहीं (मौजूदा फ़ोल्डर)</string>
     <string name="extract_pick">फ़ोल्डर चुनें…</string>
     <string name="extracting">निकाला जा रहा है</string>
+    <string name="extracted_of">%2$s में से %1$s निकाला गया</string>
+    <string name="extracted_so_far">%1$s निकाला गया</string>
     <string name="compressing">कंप्रेस हो रहा है</string>
     <string name="downloading">डाउनलोड हो रहा है</string>
     <string name="done_extract">निकाला गया</string>

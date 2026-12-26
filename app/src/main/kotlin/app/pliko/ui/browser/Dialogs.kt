@@ -245,8 +245,18 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
             }
             Spacer(Modifier.height(18.dp))
             app.pliko.ui.update.PlikoProgress(op.fraction, Modifier.fillMaxWidth().height(14.dp))
-            RemainingText(op.remainingMs, Modifier.padding(top = 8.dp))
-            Spacer(Modifier.height(if (op.remainingMs != null) 10.dp else 18.dp))
+            if (op.title == R.string.extracting) {
+                // Both lines keep their place from the start, so the card does not grow while unpacking.
+                ExtractedText(op.bytes, Modifier.padding(top = 8.dp))
+                Box(Modifier.padding(top = 2.dp)) {
+                    Text(" ", fontSize = 13.sp)
+                    RemainingText(op.remainingMs)
+                }
+                Spacer(Modifier.height(10.dp))
+            } else {
+                RemainingText(op.remainingMs, Modifier.padding(top = 8.dp))
+                Spacer(Modifier.height(if (op.remainingMs != null) 10.dp else 18.dp))
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 androidx.compose.material3.Button(
                     onClick = onCancel,
@@ -263,6 +273,17 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
             }
         }
     }
+}
+
+/** "Wypakowano 8,52 GB z 11,99 GB"; an empty line until the first bytes are out. */
+@Composable
+fun ExtractedText(bytes: ByteCount?, modifier: Modifier = Modifier) {
+    Text(
+        bytes?.let { app.pliko.util.Format.extracted(LocalContext.current, it.done, it.total) } ?: " ",
+        color = Pliko.colors.text, fontSize = 14.sp,
+        style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+        modifier = modifier.testTag("extracted_bytes"),
+    )
 }
 
 /** "Zostało 2 min 10 s" under a progress bar; nothing until the time is known. */
@@ -301,7 +322,7 @@ fun DetailsDialog(entry: FileEntry, onDismiss: () -> Unit) {
                 if (entry.isDirectory) {
                     if (entry.childCount >= 0) Detail(stringResource(R.string.details_items), Format.items(context, entry.childCount))
                 } else {
-                    Detail(stringResource(R.string.details_size), "${Format.size(entry.size)} (${"%,d".format(entry.size)} B)")
+                    Detail(stringResource(R.string.details_size), if (entry.size < 0) Format.size(entry.size) else "${Format.size(entry.size)} (${"%,d".format(entry.size)} B)")
                 }
                 Detail(stringResource(R.string.details_date), Format.dateTime(entry.lastModified))
             }
@@ -417,6 +438,12 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                 Column(Modifier.weight(1f)) {
                     Text(st.title, color = colors.text, fontSize = 15.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
                     Text(st.currentName, color = colors.textSecondary, fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    st.bytes?.let {
+                        Text(
+                            app.pliko.util.Format.extracted(LocalContext.current, it.done, it.total), color = colors.textSecondary, fontSize = 13.sp,
+                            style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"), modifier = Modifier.testTag("background_bytes"),
+                        )
+                    }
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     st.fraction?.let { Text("${(it * 100).toInt().coerceIn(0, 100)}%", color = colors.accent, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold) }
@@ -487,7 +514,7 @@ fun TransferDialogHost() {
     val s = state ?: return
     if (s.finished || background || hidden || asking) return
     OperationDialog(
-        OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName, s.remainingMs),
+        OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName, s.remainingMs, s.bytes),
         onCancel = { app.pliko.transfer.Transfers.cancel() },
     )
 }

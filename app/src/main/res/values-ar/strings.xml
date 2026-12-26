@@ -198,6 +198,8 @@
     <string name="extract_here">هنا (المجلد الحالي)</string>
     <string name="extract_pick">اختيار مجلد…</string>
     <string name="extracting">جارٍ الاستخراج</string>
+    <string name="extracted_of">تم استخراج %1$s من %2$s</string>
+    <string name="extracted_so_far">تم استخراج %1$s</string>
     <string name="compressing">جارٍ الضغط</string>
     <string name="downloading">جارٍ التنزيل</string>
     <string name="done_extract">تم الاستخراج</string>

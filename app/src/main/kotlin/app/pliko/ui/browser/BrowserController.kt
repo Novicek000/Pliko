@@ -24,7 +24,10 @@ import kotlinx.coroutines.withContext
 
 data class Clipboard(val source: FileSource, val items: List<FileEntry>, val move: Boolean)
 
-data class OperationUi(@StringRes val title: Int, val fraction: Float?, val currentName: String, val remainingMs: Long? = null)
+/** Bytes done so far and in total (0 = total unknown). */
+data class ByteCount(val done: Long, val total: Long)
+
+data class OperationUi(@StringRes val title: Int, val fraction: Float?, val currentName: String, val remainingMs: Long? = null, val bytes: ByteCount? = null)
 
 /**
  * "Already exists" question. [suggested] is a free name offered for "Zmień nazwę" (null when the
@@ -60,7 +63,7 @@ class BrowserController(
         private set(value) {
             operationState = value
             // Mirror progress into the notification (TransferService).
-            if (value != null) app.pliko.transfer.Transfers.update(context.applicationContext, context.getString(value.title), value.currentName, value.fraction, value.title) { cancel() }
+            if (value != null) app.pliko.transfer.Transfers.update(context.applicationContext, context.getString(value.title), value.currentName, value.fraction, value.title, value.bytes) { cancel() }
             else app.pliko.transfer.Transfers.finish()
         }
     private var conflictState by mutableStateOf<ConflictRequest?>(null)
@@ -302,7 +305,7 @@ class BrowserController(
                                     if (n < 0) break
                                     out.write(buf, 0, n)
                                     done += n
-                                    operation = OperationUi(R.string.downloading, (done.toFloat() / total).coerceAtMost(1f), entry.name)
+                                    operation = OperationUi(R.string.downloading, if (entry.size < 0) null else (done.toFloat() / total).coerceAtMost(1f), entry.name)
                                 }
                             }
                         }
@@ -421,7 +424,7 @@ class BrowserController(
                                 }
                             },
                             onProgress = { p ->
-                                operation = OperationUi(R.string.extracting, if (p.totalBytes > 0) p.doneBytes.toFloat() / p.totalBytes else null, p.currentName)
+                                operation = OperationUi(R.string.extracting, p.fraction, p.currentName, bytes = ByteCount(p.doneBytes, p.totalBytes))
                             },
                         )
                     } } ?: return@launch
@@ -613,7 +616,7 @@ class BrowserController(
             operation = OperationUi(R.string.moving_to_vault, 0f, files.firstOrNull()?.name ?: "")
             var failed = 0
             try {
-                val total = files.sumOf { it.size }.coerceAtLeast(1)
+                val total = files.sumOf { it.size.coerceAtLeast(0) }.coerceAtLeast(1)
                 var done = 0L
                 withContext(Dispatchers.IO) {
                     for (f in files) {

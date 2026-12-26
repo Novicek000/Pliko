@@ -195,6 +195,8 @@ extract_to_folder|フォルダ「%1$s」へ
 extract_here|ここ（現在のフォルダ）
 extract_pick|フォルダを選択…
 extracting|展開中
+extracted_of|%2$s 中 %1$s を展開しました
+extracted_so_far|%1$s を展開しました
 compressing|圧縮中
 downloading|ダウンロード中
 done_extract|展開しました

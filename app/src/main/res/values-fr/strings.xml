@@ -198,6 +198,8 @@
     <string name="extract_here">Ici (dossier actuel)</string>
     <string name="extract_pick">Choisir un dossier…</string>
     <string name="extracting">Extraction</string>
+    <string name="extracted_of">%1$s extraits sur %2$s</string>
+    <string name="extracted_so_far">%1$s extraits</string>
     <string name="compressing">Compression</string>
     <string name="downloading">Téléchargement</string>
     <string name="done_extract">Extrait</string>

@@ -169,6 +169,7 @@ fun VolumeScreen(screen: Screen.Volume) {
                                 openSystemStorage()
                             } else {
                                 run(R.string.volume_ejecting, R.string.volume_ejected) { m ->
+                                    volume.uuid?.let { app.pliko.storage.UsbDrives.ejected += it }
                                     runCatching { container.volumeAdmin.find(m, volume.uuid) ?: error(context.getString(R.string.volume_not_found)) }
                                         .mapCatching { container.volumeAdmin.eject(m, it).getOrThrow() }
                                 }

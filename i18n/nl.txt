@@ -195,6 +195,8 @@ extract_to_folder|Naar map "%1$s"
 extract_here|Hier (huidige map)
 extract_pick|Map kiezen…
 extracting|Uitpakken
+extracted_of|%1$s van %2$s uitgepakt
+extracted_so_far|%1$s uitgepakt
 compressing|Comprimeren
 downloading|Downloaden
 done_extract|Uitgepakt

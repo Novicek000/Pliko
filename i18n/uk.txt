@@ -195,6 +195,8 @@ extract_to_folder|У папку «%1$s»
 extract_here|Сюди (поточна папка)
 extract_pick|Вибрати папку…
 extracting|Розпакування
+extracted_of|Розпаковано %1$s з %2$s
+extracted_so_far|Розпаковано %1$s
 compressing|Стиснення
 downloading|Завантаження
 done_extract|Розпаковано

@@ -28,6 +28,7 @@ enum class ArchiveFormat(val extension: String, val canCreate: Boolean = false, 
 data class ArchiveItem(
     val path: String,
     val isDirectory: Boolean,
+    /** Unpacked size in bytes, or -1 when the format does not store it (bz2, some gz). */
     val size: Long,
     val lastModified: Long,
     val encrypted: Boolean = false,
@@ -45,6 +46,9 @@ interface ArchiveReader : Closeable {
 
     /** Opens one entry. Throws [PasswordRequiredException] for a missing / wrong password. */
     fun open(item: ArchiveItem): InputStream
+
+    /** How much of the packed file has been read so far (0..1); null when the reader does not track it. */
+    val readFraction: Float? get() = null
 
     /**
      * Visits the entries accepted by [filter] in archive order with their data. Streaming formats
