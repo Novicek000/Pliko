@@ -98,7 +98,7 @@ class V268Test {
         assertEquals("Wypakowano", end.result)
         assertEquals(total, end.bytes?.done)
         assertEquals(total, end.bytes?.total)
-        val out = DIR.walkTopDown().first { it.name == "system.img" }
+        val out = DIR.walkTopDown().first { it.isFile && it.name == "system.img" }
         assertTrue("${out.length()} of $total", out.length() == total)
     }
 }
