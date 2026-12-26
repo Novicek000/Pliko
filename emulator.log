@@ -1,0 +1,977 @@
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== SD card for StorageTest
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented UI tests
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.AppTest:
+INSTRUMENTATION_STATUS: test=homeShowsStorageCategoriesAndTabs
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=homeShowsStorageCategoriesAndTabs
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=splitViewKeepsSelectionAndClosesByDragging
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=splitViewKeepsSelectionAndClosesByDragging
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=splitViewCopyToOtherPane
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=splitViewCopyToOtherPane
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=settingsAccentAndTheme
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=settingsAccentAndTheme
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=landscapeSplitIsSideBySide
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.AppTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=landscapeSplitIsSideBySide
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.FeaturesTest:
+INSTRUMENTATION_STATUS: test=systemFilesBrowse
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=systemFilesBrowse
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=vaultMoveInAndOut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=vaultMoveInAndOut
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=archiveCompressOpenExtract
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=archiveCompressOpenExtract
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=compressToIso
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.FeaturesTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=compressToIso
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.LanguageTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.LanguageTest:
+INSTRUMENTATION_STATUS: test=everyLanguageHasItsTexts
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.LanguageTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyLanguageHasItsTexts
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.NewFeaturesTest:
+INSTRUMENTATION_STATUS: test=animationSettingsAndHiddenFiles
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=animationSettingsAndHiddenFiles
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=markdownPreview
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=markdownPreview
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=textEditorKeepsEncodingAndSearches
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=textEditorKeepsEncodingAndSearches
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=transferNotification
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.NewFeaturesTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=transferNotification
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.StartupScreensTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.StartupScreensTest:
+INSTRUMENTATION_STATUS: test=whatsNewAfterUpdate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.StartupScreensTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=whatsNewAfterUpdate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.StorageTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.StorageTest:
+INSTRUMENTATION_STATUS: test=a_cardAppearsOnHomeAndIsBrowsable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.StorageTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=a_cardAppearsOnHomeAndIsBrowsable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.StorageTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=a_ejectedCardIsNotShownAsDamaged
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.StorageTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=a_ejectedCardIsNotShownAsDamaged
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.StorageTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b_formatAsRootWithChosenFileSystem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.StorageTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=b_formatAsRootWithChosenFileSystem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.UpdateScheduleTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.UpdateScheduleTest:
+INSTRUMENTATION_STATUS: test=everyIntervalFromTheSlider
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.UpdateScheduleTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyIntervalFromTheSlider
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.UpdateScreenTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.UpdateScreenTest:
+INSTRUMENTATION_STATUS: test=showsNotesAndCloses
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.UpdateScreenTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=showsNotesAndCloses
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V212Test
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V212Test:
+INSTRUMENTATION_STATUS: test=batterySettingsAreOnByDefaultAndCanBeTurnedOff
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V212Test
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=batterySettingsAreOnByDefaultAndCanBeTurnedOff
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V212Test
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=longIdleBreakOpensHome
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V212Test
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=longIdleBreakOpensHome
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V21Test
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V21Test:
+INSTRUMENTATION_STATUS: test=backgroundButtonKeepsTheAppUsable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V21Test
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=backgroundButtonKeepsTheAppUsable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V221Test
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V221Test:
+INSTRUMENTATION_STATUS: test=updateIntervalSlider
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V221Test
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=updateIntervalSlider
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V222Test
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V222Test:
+INSTRUMENTATION_STATUS: test=audioConvertsToEveryFormat
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V222Test
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=audioConvertsToEveryFormat
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V222Test
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=textAndPdf
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V222Test
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=textAndPdf
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V222Test
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=videoToMp4AndSound
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V222Test
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoToMp4AndSound
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V233Test
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V233Test:
+INSTRUMENTATION_STATUS: test=sevenZInBackgroundSurvivesBack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V233Test
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=sevenZInBackgroundSurvivesBack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V234Test
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V234Test:
+INSTRUMENTATION_STATUS: test=a_hiddenDriveAsksForAccessThenAppearsLikeInternalStorage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V234Test
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=a_hiddenDriveAsksForAccessThenAppearsLikeInternalStorage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V235Test
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V235Test:
+INSTRUMENTATION_STATUS: test=panelChangesLayoutAndSize_withScreenshots
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V235Test
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=panelChangesLayoutAndSize_withScreenshots
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V235Test
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=smallestGridKeepsCountOnOneLine
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V235Test
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=smallestGridKeepsCountOnOneLine
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V23Test
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V23Test:
+INSTRUMENTATION_STATUS: test=videoToEveryFormat
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V23Test
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoToEveryFormat
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V23Test
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=seasonalHomeAndTestMenu
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V23Test
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=seasonalHomeAndTestMenu
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V23Test
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=videoFromFormatsAndroidCannotRead
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V23Test
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoFromFormatsAndroidCannotRead
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V241Test
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V241Test:
+INSTRUMENTATION_STATUS: test=doubleTapSeeksWithAnimation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V241Test
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=doubleTapSeeksWithAnimation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V241Test
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=swipesChangeVolumeAndBrightness
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V241Test
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=swipesChangeVolumeAndBrightness
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V24Test
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V24Test:
+INSTRUMENTATION_STATUS: test=settingsChooseExternalApp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V24Test
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=settingsChooseExternalApp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V24Test
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=tgaShownThroughFfmpeg
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V24Test
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=tgaShownThroughFfmpeg
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V253Test
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V253Test:
+INSTRUMENTATION_STATUS: test=heldFilesStayUnderFingerOnOtherScreens
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V253Test
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=heldFilesStayUnderFingerOnOtherScreens
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V255Test
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V255Test:
+INSTRUMENTATION_STATUS: test=builtInTracks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V255Test
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=builtInTracks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V255Test
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=ffmpegStreamList
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V255Test
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=ffmpegStreamList
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V263Test
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V263Test:
+INSTRUMENTATION_STATUS: test=blurSettings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V263Test
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=blurSettings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V264Test
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V264Test:
+INSTRUMENTATION_STATUS: test=splitViewListsRunUnderTheBars
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V264Test
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=splitViewListsRunUnderTheBars
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V265Test
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V265Test:
+INSTRUMENTATION_STATUS: test=switchStaysInPlaceWithLargeFont
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V265Test
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=switchStaysInPlaceWithLargeFont
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V268Test
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V268Test:
+INSTRUMENTATION_STATUS: test=xzShowsItsSizeAndTheUnpackedBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V268Test
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.junit4.android.ComposeNotIdleException: Idling resource timed out: possibly due to compose being busy.
+IdlingResourceRegistry has the following idling resources registered:
+- [busy] androidx.compose.ui.test.ComposeIdlingResource@30af274 
+All registered idling resources: Compose-Espresso link
+	at androidx.compose.ui.test.EspressoLink_androidKt.rethrowWithMoreInfo(EspressoLink.android.kt:133)
+	at androidx.compose.ui.test.EspressoLink_androidKt.runEspressoOnIdle(EspressoLink.android.kt:106)
+	at androidx.compose.ui.test.EspressoLink.runUntilIdle(EspressoLink.android.kt:82)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.waitForIdle(ComposeUiTest.android.kt:383)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$waitForIdle(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidTestOwner.getRoots(ComposeUiTest.android.kt:603)
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:81)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:389)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at app.pliko.V268Test.xzShowsItsSizeAndTheUnpackedBytes(V268Test.kt:91)
+	... 56 trimmed
+Caused by: androidx.test.espresso.IdlingResourceTimeoutException: Wait for [Compose-Espresso link] to become idle timed out
+	at androidx.test.espresso.IdlingPolicy.handleTimeout(IdlingPolicy.java:4)
+	at androidx.test.espresso.base.UiControllerImpl$5.resourcesHaveTimedOut(UiControllerImpl.java:1)
+	at androidx.test.espresso.base.IdlingResourceRegistry$Dispatcher.handleTimeout(IdlingResourceRegistry.java:4)
+	at androidx.test.espresso.base.IdlingResourceRegistry$Dispatcher.handleMessage(IdlingResourceRegistry.java:6)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:14)
+	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:8)
+	at androidx.test.espresso.base.UiControllerImpl.loopMainThreadUntilIdle(UiControllerImpl.java:16)
+	at androidx.test.espresso.Espresso$1.run(Espresso.java:1)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+INSTRUMENTATION_STATUS: stream=
+Error in xzShowsItsSizeAndTheUnpackedBytes(app.pliko.V268Test):
+androidx.compose.ui.test.junit4.android.ComposeNotIdleException: Idling resource timed out: possibly due to compose being busy.
+IdlingResourceRegistry has the following idling resources registered:
+- [busy] androidx.compose.ui.test.ComposeIdlingResource@30af274 
+All registered idling resources: Compose-Espresso link
+	at androidx.compose.ui.test.EspressoLink_androidKt.rethrowWithMoreInfo(EspressoLink.android.kt:133)
+	at androidx.compose.ui.test.EspressoLink_androidKt.runEspressoOnIdle(EspressoLink.android.kt:106)
+	at androidx.compose.ui.test.EspressoLink.runUntilIdle(EspressoLink.android.kt:82)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.waitForIdle(ComposeUiTest.android.kt:383)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$waitForIdle(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidTestOwner.getRoots(ComposeUiTest.android.kt:603)
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:81)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:389)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at app.pliko.V268Test.xzShowsItsSizeAndTheUnpackedBytes(V268Test.kt:91)
+	... 56 trimmed
+Caused by: androidx.test.espresso.IdlingResourceTimeoutException: Wait for [Compose-Espresso link] to become idle timed out
+	at androidx.test.espresso.IdlingPolicy.handleTimeout(IdlingPolicy.java:4)
+	at androidx.test.espresso.base.UiControllerImpl$5.resourcesHaveTimedOut(UiControllerImpl.java:1)
+	at androidx.test.espresso.base.IdlingResourceRegistry$Dispatcher.handleTimeout(IdlingResourceRegistry.java:4)
+	at androidx.test.espresso.base.IdlingResourceRegistry$Dispatcher.handleMessage(IdlingResourceRegistry.java:6)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:14)
+	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:8)
+	at androidx.test.espresso.base.UiControllerImpl.loopMainThreadUntilIdle(UiControllerImpl.java:16)
+	at androidx.test.espresso.Espresso$1.run(Espresso.java:1)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+INSTRUMENTATION_STATUS: test=xzShowsItsSizeAndTheUnpackedBytes
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.pliko.V26Test
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V26Test:
+INSTRUMENTATION_STATUS: test=updateTakesTheCommonApk
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V26Test
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=updateTakesTheCommonApk
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+app.pliko.V2Test:
+INSTRUMENTATION_STATUS: test=compressShowsNewProgress
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=compressShowsNewProgress
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=backGoesUpAndHomeIconGoesHome
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=backGoesUpAndHomeIconGoesHome
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=newSettingsAndNetworkDrivePassword
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=newSettingsAndNetworkDrivePassword
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=selectedFilesCanBeDraggedIntoAFolder
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.V2Test
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=50
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=selectedFilesCanBeDraggedIntoAFolder
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 793.964
+There was 1 failure:
+1) xzShowsItsSizeAndTheUnpackedBytes(app.pliko.V268Test)
+androidx.compose.ui.test.junit4.android.ComposeNotIdleException: Idling resource timed out: possibly due to compose being busy.
+IdlingResourceRegistry has the following idling resources registered:
+- [busy] androidx.compose.ui.test.ComposeIdlingResource@30af274 
+All registered idling resources: Compose-Espresso link
+	at androidx.compose.ui.test.EspressoLink_androidKt.rethrowWithMoreInfo(EspressoLink.android.kt:133)
+	at androidx.compose.ui.test.EspressoLink_androidKt.runEspressoOnIdle(EspressoLink.android.kt:106)
+	at androidx.compose.ui.test.EspressoLink.runUntilIdle(EspressoLink.android.kt:82)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.waitForIdle(ComposeUiTest.android.kt:383)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$waitForIdle(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidTestOwner.getRoots(ComposeUiTest.android.kt:603)
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:81)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNodes$ui_test_release(SemanticsNodeInteraction.kt:64)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:157)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:389)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at app.pliko.V268Test.xzShowsItsSizeAndTheUnpackedBytes(V268Test.kt:91)
+	... 56 trimmed
+Caused by: androidx.test.espresso.IdlingResourceTimeoutException: Wait for [Compose-Espresso link] to become idle timed out
+	at androidx.test.espresso.IdlingPolicy.handleTimeout(IdlingPolicy.java:4)
+	at androidx.test.espresso.base.UiControllerImpl$5.resourcesHaveTimedOut(UiControllerImpl.java:1)
+	at androidx.test.espresso.base.IdlingResourceRegistry$Dispatcher.handleTimeout(IdlingResourceRegistry.java:4)
+	at androidx.test.espresso.base.IdlingResourceRegistry$Dispatcher.handleMessage(IdlingResourceRegistry.java:6)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:14)
+	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:8)
+	at androidx.test.espresso.base.UiControllerImpl.loopMainThreadUntilIdle(UiControllerImpl.java:16)
+	at androidx.test.espresso.Espresso$1.run(Espresso.java:1)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
+FAILURES!!!
+Tests run: 50,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1
+INSTRUMENTATION FAILED
+== Pull screenshots
+01-home-files.png
+02-home-recent.png
+03-home-tags.png
+07-split-view.png
+07a-split-picker.png
+08-split-after-copy.png
+08b-split-selection-kept.png
+08c-split-closed.png
+09a-landscape-home.png
+09b-landscape-folder.png
+09c-landscape-split.png
+09d-portrait-split.png
+11-settings.png
+12-settings-dark.png
+13-home-dark.png
+21-vault-setup.png
+22-vault-content.png
+23-compress-dialog.png
+234-usb-access.png
+234-usb-browser.png
+234-usb-drive.png
+235-01-panel-list.png
+235-02-list.png
+235-03-compact.png
+235-04-panel-grid.png
+235-05-grid-small.png
+235-06-gallery.png
+235-07-gallery-large.png
+236-grid-smallest.png
+24-02-tga.png
+24-07-settings.png
+24-archive-browse.png
+241-01-dwuklik-prawo.png
+241-02-dwuklik-lewo.png
+241-03-glosnosc.png
+241-04-jasnosc.png
+253-01-home-with-files.png
+253-02-settings-with-files.png
+253-03-over-other-folder.png
+255-01-napisy.png
+255-02-napis.png
+255-03-audio.png
+268-01-rozmiar.png
+268-02-postep.png
+268-ejected.png
+38-system.png
+39-iso-browse.png
+41-editor-search.png
+42-markdown-preview.png
+50-season-test-menu.png
+50-whats-new-dark.png
+51-home-pumpkins.png
+52-home-eggs.png
+52-home-sd-card.png
+53-home-snow.png
+53-sd-card-browse.png
+54-volume-screen.png
+60-animation-settings.png
+61-hidden-files.png
+82-back-one-folder.png
+83-drag-files.png
+85-settings-trash-days.png
+86-settings-access.png
+87-network-drive-form.png
+88-compress-dialog.png
+90-drop-choice.png
+92-background-operation.png
+94-operation-back.png
+95-battery-settings.png
+update_screen.png
+v263-1-settings-50.png
+v263-2-settings-10.png
+v263-2-settings-100.png
+v263-3-settings-off.png
+v264-10-split-light.png
+v264-11-split-dark.png
+v264-12-split-selection.png
+v264-9-split-home.png
+v265-large-1-video.png
+v265-large-2-audio.png
+== Monkey stress test
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+:Sending Touch (ACTION_DOWN): 0:(711.0,1554.0)
+:Sending Touch (ACTION_UP): 0:(713.1367,1554.1143)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,4.0)
+:Sending Touch (ACTION_DOWN): 0:(198.0,1677.0)
+:Sending Touch (ACTION_UP): 0:(197.70605,1667.1172)
+:Sending Touch (ACTION_DOWN): 0:(110.0,1798.0)
+:Sending Touch (ACTION_UP): 0:(113.61426,1793.0703)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
+Events injected: 3000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=8 rotations=0
+## Network stats: elapsed time=126081ms (0ms mobile, 0ms wifi, 126081ms not connected)
+// Monkey finished
+== Release build (minified) smoke test
+Performing Streamed Install
+Success
+Events injected: 1500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0
+## Network stats: elapsed time=103064ms (0ms mobile, 0ms wifi, 103064ms not connected)
+// Monkey finished
+== Done, status 1
