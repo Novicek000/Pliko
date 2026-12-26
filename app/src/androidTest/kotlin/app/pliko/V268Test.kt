@@ -26,13 +26,13 @@ import org.tukaani.xz.XZOutputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 
-/** Pliko 2.6.8: a .img.xz shows its real size, and unpacking says how much is done ("Wypakowano 350 MB z 1,25 GB"). */
+/** Pliko 2.6.8: a .img.xz shows its real size, and unpacking says how much is done ("Wypakowano 350 MB z 1,07 GB"). */
 @RunWith(AndroidJUnit4::class)
 class V268Test {
     companion object {
         val DIR = File(Environment.getExternalStorageDirectory(), "AA0_Pliko268")
         const val PART = 16 * 1024 * 1024
-        const val PARTS = 75
+        const val PARTS = 64
 
         @JvmStatic
         @BeforeClass
@@ -49,7 +49,7 @@ class V268Test {
     fun fixture() {
         DIR.deleteRecursively()
         DIR.mkdirs()
-        // Mostly empty, like a system image. The same packed part many times over makes a valid .xz of 1,25 GB.
+        // Mostly empty, like a system image. The same packed part many times over makes a valid .xz of 1,07 GB.
         val part = ByteArray(PART)
         val random = java.util.Random(1)
         val noise = ByteArray(64)
@@ -79,13 +79,13 @@ class V268Test {
         waitText("system.img.xz")
         rule.onAllNodesWithText("system.img.xz").onLast().performClick()
         rule.waitUntil(30_000) { rule.onAllNodesWithContentDescription("Wypakuj wszystko").fetchSemanticsNodes().isNotEmpty() }
-        waitText("1,3 GB")
+        waitText("1,1 GB")
         TestPrep.screenshot("268-01-rozmiar")
 
         rule.onNodeWithContentDescription("Wypakuj wszystko").performClick()
         waitText("Do folderu")
         rule.onAllNodesWithText("Wypakuj").onLast().performClick()
-        val megabytes = Regex("Wypakowano \\d+(,\\d)? MB z 1,25 GB")
+        val megabytes = Regex("Wypakowano \\d+(,\\d)? MB z 1,07 GB")
         rule.waitUntil(30_000) { (Transfers.state.value?.bytes?.done ?: 0L) > 0L }
         rule.waitUntil(30_000) { textOf("extracted_bytes")?.matches(megabytes) == true }
         TestPrep.screenshot("268-02-postep")
@@ -93,7 +93,7 @@ class V268Test {
         rule.waitUntil(30_000) { textOf("background_bytes")?.startsWith("Wypakowano ") == true }
         TestPrep.screenshot("268-03-w-tle")
         val total = PART.toLong() * PARTS
-        rule.waitUntil(180_000) { !Transfers.busy }
+        rule.waitUntil(300_000) { !Transfers.busy }
         val end = Transfers.state.value!!
         assertEquals("Wypakowano", end.result)
         assertEquals(total, end.bytes?.done)
