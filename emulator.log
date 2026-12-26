@@ -1,0 +1,16 @@
+emulator
+Physical size: 1920x1080
+Physical density: 320
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== TV launcher entry
+LEANBACK_LAUNCHER: ok
+== All files access screen on this TV
+No activities found
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented tests: remote
