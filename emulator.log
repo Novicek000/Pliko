@@ -1,0 +1,1299 @@
+emulator
+Physical size: 1920x1080
+Physical density: 320
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== TV launcher entry
+LEANBACK_LAUNCHER: ok
+== All files access screen on this TV
+No activities found
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented tests: remote
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.pliko.TvRemoteTest:
+INSTRUMENTATION_STATUS: test=splitViewWithRemote
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=splitViewWithRemote
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=videoTracksWithRemote
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=videoTracksWithRemote
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1,069.699
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+== Focus trace (PlikoTv)
+--------- beginning of main
+12-26 18:08:40.649  3084  3182 I PlikoTv : Wstecz --DOWN--> home_logo
+12-26 18:08:41.248  3084  3182 I PlikoTv : Wstecz --UP--> Wstecz
+12-26 18:08:41.865  3084  3182 I PlikoTv : Wstecz --RIGHT--> browser_home | Ekran główny
+12-26 18:08:42.499  3084  3182 I PlikoTv : Wstecz --LEFT--> Wstecz
+12-26 18:08:43.149  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:08:43.848  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:08:44.565  3084  3182 I PlikoTv : home_logo --RIGHT--> home_logo
+12-26 18:08:45.265  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:08:45.932  3084  3182 I PlikoTv : browser_home | Ekran główny --DOWN--> home_logo
+12-26 18:08:46.515  3084  3182 I PlikoTv : browser_home | Ekran główny --UP--> browser_home | Ekran główny
+12-26 18:08:47.165  3084  3182 I PlikoTv : browser_home | Ekran główny --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:08:47.850  3084  3182 I PlikoTv : browser_home | Ekran główny --LEFT--> Wstecz
+12-26 18:08:48.682  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:08:49.332  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:08:50.548  3084  3182 I PlikoTv : Szukaj --RIGHT--> Szukaj
+12-26 18:08:51.215  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:08:51.881  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:08:52.481  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:08:53.082  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:08:53.682  3084  3182 I PlikoTv : home_logo --LEFT--> home_logo
+12-26 18:08:54.298  3084  3182 I PlikoTv : view_mode_button | Przełącz na: Kompakt --DOWN--> home_logo
+12-26 18:08:54.848  3084  3182 I PlikoTv : view_mode_button | Przełącz na: Kompakt --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:08:55.548  3084  3182 I PlikoTv : view_mode_button | Przełącz na: Kompakt --RIGHT--> Więcej
+12-26 18:08:56.165  3084  3182 I PlikoTv : view_mode_button | Przełącz na: Kompakt --LEFT--> browser_home | Ekran główny
+12-26 18:08:56.920  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:08:57.598  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:08:58.365  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Pamięć urządzenia
+12-26 18:08:58.965  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:08:59.665  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:09:00.298  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:09:00.915  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:09:01.548  3084  3182 I PlikoTv : Szukaj --LEFT--> Szukaj
+12-26 18:09:02.164  3084  3182 I PlikoTv : Więcej --DOWN--> home_logo
+12-26 18:09:02.748  3084  3182 I PlikoTv : Więcej --UP--> Więcej
+12-26 18:09:03.265  3084  3182 I PlikoTv : Więcej --RIGHT--> Więcej
+12-26 18:09:03.832  3084  3182 I PlikoTv : Więcej --LEFT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:09:04.582  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:09:05.316  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:09:05.965  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:09:06.582  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:09:07.298  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:09:07.898  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:09:08.498  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:09:09.131  3084  3182 I PlikoTv : Szukaj --LEFT--> Pamięć urządzenia
+12-26 18:09:09.848  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:09:10.515  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:09:11.182  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:09:11.798  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Pamięć urządzenia
+12-26 18:09:12.498  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:09:13.148  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:09:13.798  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:09:14.398  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:09:15.101  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:09:15.765  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:09:16.415  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:09:17.048  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:09:17.748  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:09:18.415  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:09:19.048  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Pamięć urządzenia
+12-26 18:09:19.665  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:09:20.332  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:09:20.998  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:09:21.632  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:09:22.248  3084  3182 I PlikoTv : SDCARD --LEFT--> SDCARD
+12-26 18:09:34.717  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:09:35.348  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:09:35.998  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pamięć urządzenia
+12-26 18:09:36.598  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:09:38.615  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:09:39.265  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:09:39.882  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:09:40.482  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:09:41.182  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:09:41.831  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:09:42.465  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:09:43.031  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:09:43.681  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:09:44.332  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:09:44.948  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:09:45.531  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:09:46.282  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:09:46.915  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:09:47.532  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:09:48.165  3084  3182 I PlikoTv : Szukaj --LEFT--> SDCARD
+12-26 18:09:48.865  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:09:49.515  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:09:50.184  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Pamięć urządzenia
+12-26 18:09:50.782  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:09:51.515  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:09:52.148  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:09:52.782  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:09:53.365  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:09:53.998  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:09:54.648  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:09:55.282  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:09:55.888  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:09:56.531  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:09:57.186  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:09:57.798  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Więcej
+12-26 18:09:58.415  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:09:59.098  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:09:59.748  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:10:00.382  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:10:00.982  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:10:01.648  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:10:02.232  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:10:02.832  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:10:03.465  3084  3182 I PlikoTv : home_logo --LEFT--> SDCARD
+12-26 18:10:04.548  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:10:05.182  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:10:05.865  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:10:06.481  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:10:07.217  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:10:07.848  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:10:08.448  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:10:09.032  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:10:09.748  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:10:10.398  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:10:10.998  3084  3182 I PlikoTv : Archiwa --RIGHT--> Zdjęcia
+12-26 18:10:11.582  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:10:12.265  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:10:12.898  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:10:13.515  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:10:14.098  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:10:14.782  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:10:15.432  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:10:16.065  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:10:16.665  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:10:17.665  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:10:18.248  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:10:18.865  3084  3182 I PlikoTv : home_logo --RIGHT--> SDCARD
+12-26 18:10:19.465  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:10:20.131  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:10:20.731  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:10:21.348  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pamięć urządzenia
+12-26 18:10:21.948  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:10:23.998  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:10:24.615  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:10:25.232  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:10:25.831  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:10:26.515  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:10:27.153  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:10:27.782  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:10:28.382  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:10:29.032  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:10:29.665  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:10:30.298  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:10:30.898  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:10:31.582  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:10:32.181  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:10:32.748  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:10:33.382  3084  3182 I PlikoTv : Szukaj --LEFT--> SDCARD
+12-26 18:10:34.082  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:10:34.732  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:10:35.398  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:10:35.965  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:10:36.632  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:10:37.248  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:10:37.882  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:10:38.481  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:10:39.165  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:10:39.798  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:10:40.398  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:10:41.031  3084  3182 I PlikoTv : Szukaj --LEFT--> SDCARD
+12-26 18:10:42.398  3084  3182 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+12-26 18:10:43.048  3084  3182 I PlikoTv : Prywatny sejf --UP--> Pobrane
+12-26 18:10:43.698  3084  3182 I PlikoTv : Prywatny sejf --RIGHT--> Pamięć urządzenia
+12-26 18:10:44.265  3084  3182 I PlikoTv : Prywatny sejf --LEFT--> Wstecz
+12-26 18:10:44.965  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:10:45.615  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:10:46.198  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:10:46.798  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:10:47.482  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:10:48.115  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:10:48.748  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:10:49.348  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:10:50.031  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:10:50.665  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:10:51.265  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:10:51.865  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:10:52.565  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:10:53.215  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:10:53.848  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:10:54.465  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:10:55.181  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:10:55.798  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:10:56.431  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:10:57.015  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:11:08.881  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:11:09.514  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:11:10.148  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:11:10.748  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Prywatny sejf
+12-26 18:11:11.432  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:11:12.048  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:11:12.665  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Więcej
+12-26 18:11:13.265  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:11:25.465  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:11:26.065  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:11:26.664  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:11:27.281  3084  3182 I PlikoTv : Szukaj --LEFT--> Pobrane
+12-26 18:11:27.948  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:11:28.532  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:11:29.098  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:11:29.698  3084  3182 I PlikoTv : home_logo --LEFT--> Archiwa
+12-26 18:11:30.382  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:11:30.998  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:11:31.598  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:11:32.198  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Archiwa
+12-26 18:11:32.881  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:11:33.515  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:11:34.148  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:11:34.731  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:11:35.415  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:11:36.015  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:11:36.631  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:11:37.232  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:11:37.931  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:11:38.565  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:11:39.181  3084  3182 I PlikoTv : Archiwa --RIGHT--> Zdjęcia
+12-26 18:11:39.798  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:11:40.465  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:11:41.098  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:11:41.715  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:11:42.315  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:11:42.998  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:11:43.615  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:11:44.231  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:11:44.831  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:11:45.765  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:11:46.381  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:11:46.998  3084  3182 I PlikoTv : home_logo --RIGHT--> SDCARD
+12-26 18:11:47.581  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:11:48.232  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:11:48.798  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:11:49.431  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pamięć urządzenia
+12-26 18:11:50.015  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:11:50.698  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:11:51.298  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:11:51.915  3084  3182 I PlikoTv : Audio --RIGHT--> Więcej
+12-26 18:11:52.498  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:11:53.131  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:11:53.748  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:11:54.365  3084  3182 I PlikoTv : home_logo --RIGHT--> SDCARD
+12-26 18:11:54.948  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:11:57.565  3084  3182 I PlikoTv : Ostatnio usunięte --DOWN--> Sieć
+12-26 18:11:58.198  3084  3182 I PlikoTv : Ostatnio usunięte --UP--> Prywatny sejf
+12-26 18:11:58.798  3084  3182 I PlikoTv : Ostatnio usunięte --RIGHT--> SDCARD
+12-26 18:11:59.381  3084  3182 I PlikoTv : Ostatnio usunięte --LEFT--> Wstecz
+12-26 18:12:00.065  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:12:00.682  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:12:01.337  3084  3182 I PlikoTv : Pobrane --RIGHT--> SDCARD
+12-26 18:12:01.965  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:12:02.665  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:12:03.298  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:12:03.915  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:12:04.531  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:12:05.215  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:12:05.848  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:12:06.465  3084  3182 I PlikoTv : Archiwa --RIGHT--> Zdjęcia
+12-26 18:12:07.031  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:12:07.698  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:12:08.315  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:12:08.915  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:12:09.515  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:12:10.181  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:12:10.798  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:12:11.415  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:12:11.998  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:12:13.965  3084  3182 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+12-26 18:12:14.582  3084  3182 I PlikoTv : Prywatny sejf --UP--> Pobrane
+12-26 18:12:15.198  3084  3182 I PlikoTv : Prywatny sejf --RIGHT--> Zdjęcia
+12-26 18:12:15.798  3084  3182 I PlikoTv : Prywatny sejf --LEFT--> Wstecz
+12-26 18:12:16.465  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:12:17.098  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:12:17.682  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:12:18.265  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:12:18.932  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:12:19.565  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:12:20.165  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:12:20.731  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:12:21.381  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:12:22.015  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:12:22.631  3084  3182 I PlikoTv : Audio --RIGHT--> Zdjęcia
+12-26 18:12:23.198  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:12:23.848  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:12:24.448  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:12:25.048  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:12:25.631  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:12:26.315  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:12:26.948  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:12:27.548  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:12:28.148  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:12:29.165  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:12:29.731  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:12:30.348  3084  3182 I PlikoTv : Szukaj --RIGHT--> SDCARD
+12-26 18:12:30.981  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:12:31.648  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:12:32.264  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:12:32.865  3084  3182 I PlikoTv : Audio --RIGHT--> Więcej
+12-26 18:12:33.431  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:12:34.115  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:12:34.715  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:12:35.332  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:12:35.931  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:12:36.615  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:12:37.232  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:12:37.831  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:12:38.398  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:12:39.048  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:12:39.631  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:12:40.265  3084  3182 I PlikoTv : home_logo --RIGHT--> SDCARD
+12-26 18:12:40.865  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:12:43.198  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:12:43.831  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:12:44.431  3084  3182 I PlikoTv : Pobrane --RIGHT--> SDCARD
+12-26 18:12:45.031  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:12:57.081  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:12:57.648  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:12:58.281  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pamięć urządzenia
+12-26 18:12:58.848  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:12:59.465  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:13:00.098  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:13:00.715  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:13:01.331  3084  3182 I PlikoTv : SDCARD --LEFT--> Pamięć urządzenia
+12-26 18:13:01.998  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:13:02.582  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:13:03.215  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pamięć urządzenia
+12-26 18:13:03.815  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:13:04.515  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:13:05.148  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:13:05.781  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:13:06.381  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:13:06.981  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:13:07.581  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:13:08.198  3084  3182 I PlikoTv : Audio --RIGHT--> Więcej
+12-26 18:13:08.798  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:13:09.398  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:13:10.031  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:13:10.631  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:13:11.248  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Pamięć urządzenia
+12-26 18:13:11.915  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:13:12.515  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:13:13.131  3084  3182 I PlikoTv : Audio --RIGHT--> Zdjęcia
+12-26 18:13:13.715  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:13:14.365  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:13:14.982  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:13:15.598  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:13:16.215  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:13:17.232  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:13:17.865  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:13:18.481  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:13:19.082  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:13:19.781  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:13:20.415  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:13:21.031  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Zdjęcia
+12-26 18:13:21.632  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:13:33.565  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:13:34.131  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:13:34.748  3084  3182 I PlikoTv : Szukaj --RIGHT--> SDCARD
+12-26 18:13:35.331  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:13:35.981  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:13:36.581  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:13:37.198  3084  3182 I PlikoTv : home_logo --RIGHT--> Pamięć urządzenia
+12-26 18:13:37.798  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:13:38.469  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:13:39.098  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:13:39.715  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Pamięć urządzenia
+12-26 18:13:40.315  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:13:40.931  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:13:41.548  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:13:42.148  3084  3182 I PlikoTv : Archiwa --RIGHT--> Więcej
+12-26 18:13:42.715  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:13:43.331  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:13:43.931  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:13:44.515  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:13:45.081  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:13:46.348  3084  3182 I PlikoTv : Sieć --DOWN--> Chmura
+12-26 18:13:46.948  3084  3182 I PlikoTv : Sieć --UP--> Ostatnio usunięte
+12-26 18:13:47.548  3084  3182 I PlikoTv : Sieć --RIGHT--> Więcej
+12-26 18:13:48.116  3084  3182 I PlikoTv : Sieć --LEFT--> Pamięć urządzenia
+12-26 18:13:48.781  3084  3182 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+12-26 18:13:49.398  3084  3182 I PlikoTv : Prywatny sejf --UP--> Pobrane
+12-26 18:13:49.998  3084  3182 I PlikoTv : Prywatny sejf --RIGHT--> Więcej
+12-26 18:13:50.614  3084  3182 I PlikoTv : Prywatny sejf --LEFT--> Pamięć urządzenia
+12-26 18:13:51.281  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:13:51.915  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:13:52.514  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:13:53.081  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:13:53.764  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:13:54.381  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:13:55.015  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:13:55.614  3084  3182 I PlikoTv : Pobrane --LEFT--> Pamięć urządzenia
+12-26 18:13:56.281  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:13:56.864  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:13:57.481  3084  3182 I PlikoTv : Audio --RIGHT--> Pobrane
+12-26 18:13:58.065  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:13:58.715  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:13:59.332  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:13:59.915  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:14:00.482  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:14:01.132  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:14:01.765  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:14:02.348  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:14:02.914  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:14:14.548  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:14:15.198  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:14:15.815  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:14:16.415  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:14:17.081  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:14:17.715  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:14:18.331  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Prywatny sejf
+12-26 18:14:18.931  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:14:19.598  3084  3182 I PlikoTv : Ostatnio usunięte --DOWN--> Sieć
+12-26 18:14:20.231  3084  3182 I PlikoTv : Ostatnio usunięte --UP--> Prywatny sejf
+12-26 18:14:20.798  3084  3182 I PlikoTv : Ostatnio usunięte --RIGHT--> Więcej
+12-26 18:14:21.398  3084  3182 I PlikoTv : Ostatnio usunięte --LEFT--> SDCARD
+12-26 18:14:22.064  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:14:22.698  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:14:23.315  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:14:23.898  3084  3182 I PlikoTv : Pobrane --LEFT--> SDCARD
+12-26 18:14:24.598  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:14:25.181  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:14:25.765  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:14:26.348  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:14:27.031  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:14:27.631  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:14:28.215  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pobrane
+12-26 18:14:28.798  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:14:29.464  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:14:30.098  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:14:30.698  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:14:31.298  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:14:31.965  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:14:32.598  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:14:33.198  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:14:33.781  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:14:34.448  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:14:35.081  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:14:35.698  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:14:36.265  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:14:36.964  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:14:37.598  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:14:38.198  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Prywatny sejf
+12-26 18:14:38.832  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:14:50.915  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:14:51.498  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:14:52.098  3084  3182 I PlikoTv : home_logo --RIGHT--> Pobrane
+12-26 18:14:52.681  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:14:53.365  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:14:53.948  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:14:54.531  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:14:55.098  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:14:55.781  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:14:56.381  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:14:56.981  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:14:57.548  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:14:58.214  3084  3182 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+12-26 18:14:58.848  3084  3182 I PlikoTv : Prywatny sejf --UP--> Pobrane
+12-26 18:14:59.448  3084  3182 I PlikoTv : Prywatny sejf --RIGHT--> Więcej
+12-26 18:15:00.081  3084  3182 I PlikoTv : Prywatny sejf --LEFT--> Pamięć urządzenia
+12-26 18:15:00.781  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:15:01.415  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:15:02.015  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:15:02.598  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:15:03.248  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:15:03.881  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:15:04.465  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Dokumenty
+12-26 18:15:05.065  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:15:05.715  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:15:06.298  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:15:06.898  3084  3182 I PlikoTv : home_logo --RIGHT--> Zdjęcia
+12-26 18:15:07.498  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:15:08.165  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:15:08.781  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:15:09.398  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:15:09.998  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:15:10.648  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:15:11.281  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:15:11.898  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:15:12.498  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:15:13.165  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:15:13.815  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:15:14.398  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Zdjęcia
+12-26 18:15:14.981  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:15:15.664  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:15:16.282  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:15:16.915  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:15:17.515  3084  3182 I PlikoTv : Pobrane --LEFT--> SDCARD
+12-26 18:15:18.264  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:15:18.898  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:15:19.498  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:15:20.098  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:15:20.781  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:15:21.415  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:15:22.015  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:15:22.614  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:15:23.331  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:15:23.965  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:15:24.565  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pobrane
+12-26 18:15:25.165  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:15:25.865  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:15:26.498  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:15:27.115  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:15:27.748  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:15:28.415  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:15:29.031  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:15:29.615  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:15:30.198  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:15:30.865  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:15:31.481  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:15:32.048  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:15:32.631  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:15:44.681  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:15:45.281  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:15:45.898  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:15:46.498  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:15:48.131  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:15:48.748  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:15:49.381  3084  3182 I PlikoTv : Audio --RIGHT--> Pobrane
+12-26 18:15:49.965  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:16:01.698  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:16:02.331  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:16:02.948  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:16:03.548  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:16:04.232  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:16:04.848  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:16:05.465  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Ostatnio usunięte
+12-26 18:16:06.048  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:16:06.698  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:16:07.264  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:16:07.898  3084  3182 I PlikoTv : home_logo --RIGHT--> Pobrane
+12-26 18:16:08.481  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:16:09.131  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:16:09.731  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:16:10.315  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:16:10.917  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:16:11.598  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:16:12.181  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:16:12.798  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:16:13.365  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:16:14.048  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:16:14.665  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:16:15.281  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:16:15.881  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:16:16.898  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:16:17.464  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:16:18.081  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:16:18.681  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:16:19.331  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:16:19.948  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:16:20.581  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:16:21.214  3084  3182 I PlikoTv : Pobrane --LEFT--> Pamięć urządzenia
+12-26 18:16:21.864  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:16:22.481  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:16:23.115  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:16:23.698  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:16:26.314  3084  3182 I PlikoTv : Chmura --DOWN--> System
+12-26 18:16:26.935  3084  3182 I PlikoTv : Chmura --UP--> Sieć
+12-26 18:16:27.531  3084  3182 I PlikoTv : Chmura --RIGHT--> Pobrane
+12-26 18:16:28.131  3084  3182 I PlikoTv : Chmura --LEFT--> Wstecz
+12-26 18:16:28.731  3084  3182 I PlikoTv : Ostatnio usunięte --DOWN--> Sieć
+12-26 18:16:29.348  3084  3182 I PlikoTv : Ostatnio usunięte --UP--> Prywatny sejf
+12-26 18:16:29.931  3084  3182 I PlikoTv : Ostatnio usunięte --RIGHT--> Więcej
+12-26 18:16:30.548  3084  3182 I PlikoTv : Ostatnio usunięte --LEFT--> Chmura
+12-26 18:16:31.164  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:16:31.765  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:16:32.365  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:16:32.965  3084  3182 I PlikoTv : Pobrane --LEFT--> Chmura
+12-26 18:16:43.664  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:16:44.281  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:16:44.881  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:16:45.448  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:16:46.148  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:16:46.748  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:16:47.365  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pobrane
+12-26 18:16:47.965  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:16:48.631  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:16:49.248  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:16:49.815  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:16:50.381  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:16:50.981  3084  3182 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+12-26 18:16:51.581  3084  3182 I PlikoTv : Prywatny sejf --UP--> Pobrane
+12-26 18:16:52.164  3084  3182 I PlikoTv : Prywatny sejf --RIGHT--> Więcej
+12-26 18:16:52.765  3084  3182 I PlikoTv : Prywatny sejf --LEFT--> Archiwa
+12-26 18:16:53.415  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:16:54.031  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:16:54.598  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:16:55.181  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:16:55.848  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:16:56.448  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:16:57.015  3084  3182 I PlikoTv : Archiwa --RIGHT--> Prywatny sejf
+12-26 18:16:57.581  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:16:58.231  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:16:58.864  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:16:59.465  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:17:00.031  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:17:00.698  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:17:01.315  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:17:01.881  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:17:02.481  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:17:03.198  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:17:03.831  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:17:04.398  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:17:04.964  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:17:05.615  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:17:06.214  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:17:06.831  3084  3182 I PlikoTv : Audio --RIGHT--> Prywatny sejf
+12-26 18:17:07.398  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:17:08.031  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:17:08.648  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:17:09.248  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:17:09.815  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:17:10.498  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:17:11.148  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:17:11.781  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:17:12.348  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:17:13.315  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:17:13.914  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:17:14.531  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:17:15.114  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:17:16.648  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:17:17.281  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:17:17.898  3084  3182 I PlikoTv : Audio --RIGHT--> Pobrane
+12-26 18:17:18.481  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:17:30.081  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:17:30.681  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:17:31.298  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:17:31.881  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:17:32.531  3084  3182 I PlikoTv : Sieć --DOWN--> Chmura
+12-26 18:17:33.131  3084  3182 I PlikoTv : Sieć --UP--> Ostatnio usunięte
+12-26 18:17:33.698  3084  3182 I PlikoTv : Sieć --RIGHT--> Więcej
+12-26 18:17:34.298  3084  3182 I PlikoTv : Sieć --LEFT--> Pamięć urządzenia
+12-26 18:17:35.298  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:17:35.931  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:17:36.498  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:17:37.065  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:17:37.731  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:17:38.367  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:17:38.931  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:17:39.498  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:17:40.164  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:17:40.802  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:17:41.381  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:17:41.964  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:17:42.648  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:17:43.248  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:17:43.881  3084  3182 I PlikoTv : Pobrane --RIGHT--> Sieć
+12-26 18:17:44.464  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:17:45.398  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:17:45.998  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:17:46.615  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:17:47.214  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:17:58.765  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:17:59.415  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:18:00.031  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Chmura
+12-26 18:18:00.631  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:18:01.314  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:18:01.964  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:18:02.581  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Chmura
+12-26 18:18:03.181  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:18:03.798  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:18:04.431  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:18:05.031  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:18:05.614  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:18:06.584  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:18:07.164  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:18:07.764  3084  3182 I PlikoTv : Szukaj --RIGHT--> Sieć
+12-26 18:18:08.364  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:18:09.965  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:18:10.581  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:18:11.164  3084  3182 I PlikoTv : Audio --RIGHT--> Sieć
+12-26 18:18:11.748  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:18:23.431  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:18:24.048  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:18:24.665  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Chmura
+12-26 18:18:25.264  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:18:25.914  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:18:26.482  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:18:27.081  3084  3182 I PlikoTv : Szukaj --RIGHT--> Sieć
+12-26 18:18:27.665  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:18:28.331  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:18:28.948  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:18:29.598  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Chmura
+12-26 18:18:30.198  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:18:30.865  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:18:31.448  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:18:32.048  3084  3182 I PlikoTv : home_logo --RIGHT--> Sieć
+12-26 18:18:32.648  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:18:34.264  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:18:34.881  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:18:35.464  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:18:36.031  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:18:36.715  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:18:37.299  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:18:37.915  3084  3182 I PlikoTv : Archiwa --RIGHT--> Sieć
+12-26 18:18:38.498  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:18:39.164  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:18:39.781  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:18:40.365  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:18:40.948  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:18:41.615  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:18:42.231  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:18:42.831  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:18:43.398  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:18:44.365  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:18:44.948  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:18:45.581  3084  3182 I PlikoTv : Szukaj --RIGHT--> Ostatnio usunięte
+12-26 18:18:46.165  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:18:47.715  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:18:48.331  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:18:48.948  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:18:49.515  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:19:01.615  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:19:02.198  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:19:02.848  3084  3182 I PlikoTv : Szukaj --RIGHT--> Prywatny sejf
+12-26 18:19:03.448  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:19:04.131  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:19:04.698  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:19:05.281  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pobrane
+12-26 18:19:05.864  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:19:07.465  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:19:08.081  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:19:08.698  3084  3182 I PlikoTv : Audio --RIGHT--> Pobrane
+12-26 18:19:09.281  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:19:20.881  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:19:21.515  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:19:22.131  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:19:22.748  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:19:23.448  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:19:24.064  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:19:24.631  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:19:25.231  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:19:25.914  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:19:26.515  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:19:27.098  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:19:27.681  3084  3182 I PlikoTv : Pobrane --LEFT--> Pamięć urządzenia
+12-26 18:19:28.331  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:19:28.931  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:19:29.565  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:19:30.165  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:19:30.848  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:19:31.464  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:19:32.031  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:19:32.598  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:19:33.265  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:19:33.848  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:19:34.448  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:19:35.015  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:19:46.665  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:19:47.281  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:19:47.898  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:19:48.515  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:19:49.165  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:19:49.781  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:19:50.381  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Prywatny sejf
+12-26 18:19:50.981  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:19:51.631  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:19:52.231  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:19:52.831  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:19:53.448  3084  3182 I PlikoTv : Pobrane --LEFT--> SDCARD
+12-26 18:19:54.115  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:19:54.748  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:19:55.348  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:19:55.931  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:19:56.614  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:19:57.248  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:19:57.865  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Prywatny sejf
+12-26 18:19:58.482  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:19:59.115  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:19:59.731  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:20:00.315  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:20:00.898  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:20:01.581  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:20:02.182  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:20:02.784  3084  3182 I PlikoTv : Pobrane --RIGHT--> Więcej
+12-26 18:20:03.365  3084  3182 I PlikoTv : Pobrane --LEFT--> SDCARD
+12-26 18:20:04.014  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:20:04.648  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:20:05.265  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Prywatny sejf
+12-26 18:20:05.848  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:20:06.514  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:20:07.081  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:20:07.681  3084  3182 I PlikoTv : home_logo --RIGHT--> Pobrane
+12-26 18:20:08.281  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:20:08.948  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:20:09.564  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:20:10.164  3084  3182 I PlikoTv : Archiwa --RIGHT--> Więcej
+12-26 18:20:10.748  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:20:11.448  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:20:12.064  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:20:12.664  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:20:13.248  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:20:13.914  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:20:14.531  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:20:15.114  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:20:15.681  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:20:16.364  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:20:16.964  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:20:17.548  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:20:18.131  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:20:19.114  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:20:19.698  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:20:20.298  3084  3182 I PlikoTv : Szukaj --RIGHT--> Zdjęcia
+12-26 18:20:20.881  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:20:21.548  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:20:22.131  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:20:22.731  3084  3182 I PlikoTv : Szukaj --RIGHT--> SDCARD
+12-26 18:20:23.314  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:20:23.981  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:20:24.598  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:20:25.198  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> SDCARD
+12-26 18:20:25.764  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:20:26.398  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:20:26.998  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:20:27.600  3084  3182 I PlikoTv : home_logo --RIGHT--> Pamięć urządzenia
+12-26 18:20:28.164  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:20:28.815  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:20:29.414  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:20:30.031  3084  3182 I PlikoTv : Szukaj --RIGHT--> Szukaj
+12-26 18:20:30.631  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:20:32.164  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:20:32.764  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:20:33.348  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:20:33.931  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:20:34.598  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:20:35.181  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:20:35.765  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:20:36.364  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:20:37.031  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:20:37.664  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:20:38.264  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Pamięć urządzenia
+12-26 18:20:38.898  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:20:39.514  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:20:40.115  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:20:40.698  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:20:41.298  3084  3182 I PlikoTv : home_logo --LEFT--> Pamięć urządzenia
+12-26 18:20:42.298  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:20:42.915  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:20:43.499  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:20:44.081  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:20:44.748  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:20:45.348  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:20:45.948  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:20:46.531  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:20:47.198  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:20:47.815  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:20:48.431  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:20:49.048  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:20:50.731  3084  3182 I PlikoTv : System --DOWN--> Web Access
+12-26 18:20:51.348  3084  3182 I PlikoTv : System --UP--> Chmura
+12-26 18:20:51.948  3084  3182 I PlikoTv : System --RIGHT--> Pamięć urządzenia
+12-26 18:20:52.531  3084  3182 I PlikoTv : System --LEFT--> Wstecz
+12-26 18:20:53.198  3084  3182 I PlikoTv : Sieć --DOWN--> Chmura
+12-26 18:20:53.798  3084  3182 I PlikoTv : Sieć --UP--> Ostatnio usunięte
+12-26 18:20:54.434  3084  3182 I PlikoTv : Sieć --RIGHT--> Pamięć urządzenia
+12-26 18:20:54.998  3084  3182 I PlikoTv : Sieć --LEFT--> Wstecz
+12-26 18:20:55.648  3084  3182 I PlikoTv : Sieć --DOWN--> Chmura
+12-26 18:20:56.264  3084  3182 I PlikoTv : Sieć --UP--> Ostatnio usunięte
+12-26 18:20:56.831  3084  3182 I PlikoTv : Sieć --RIGHT--> Pamięć urządzenia
+12-26 18:20:57.431  3084  3182 I PlikoTv : Sieć --LEFT--> Wstecz
+12-26 18:20:58.081  3084  3182 I PlikoTv : Chmura --DOWN--> System
+12-26 18:20:58.715  3084  3182 I PlikoTv : Chmura --UP--> Sieć
+12-26 18:20:59.281  3084  3182 I PlikoTv : Chmura --RIGHT--> Pamięć urządzenia
+12-26 18:20:59.881  3084  3182 I PlikoTv : Chmura --LEFT--> Wstecz
+12-26 18:21:10.165  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:21:10.748  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:21:11.331  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:21:11.914  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:21:12.564  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:21:13.198  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:21:13.781  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:21:14.348  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:21:15.015  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:21:15.648  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:21:16.248  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:21:16.848  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:21:17.515  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:21:18.148  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:21:18.764  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:21:19.331  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:21:19.981  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:21:20.598  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:21:21.198  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:21:21.798  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:21:22.481  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:21:23.081  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:21:23.698  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:21:24.298  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:21:24.965  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:21:25.581  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:21:26.181  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pamięć urządzenia
+12-26 18:21:26.748  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:21:27.414  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:21:28.031  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:21:28.664  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:21:29.231  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:21:29.898  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:21:30.514  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:21:31.081  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:21:31.664  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:21:32.364  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:21:32.981  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:21:33.586  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:21:34.165  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:21:35.798  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:21:36.398  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:21:37.031  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:21:37.614  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:21:38.281  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:21:38.915  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:21:39.531  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:21:40.148  3084  3182 I PlikoTv : SDCARD --LEFT--> Prywatny sejf
+12-26 18:21:40.848  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:21:41.465  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:21:42.081  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:21:42.698  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Ostatnio usunięte
+12-26 18:21:43.365  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:21:43.998  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:21:44.581  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Więcej
+12-26 18:21:45.181  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:21:57.181  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:21:57.748  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:21:58.314  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:21:58.931  3084  3182 I PlikoTv : home_logo --LEFT--> Pobrane
+12-26 18:21:59.631  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:22:00.248  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:22:00.881  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pamięć urządzenia
+12-26 18:22:01.448  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:22:02.131  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:22:02.731  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:22:03.348  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:22:03.914  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:22:04.581  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:22:05.198  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:22:05.815  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:22:06.431  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:22:07.084  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:22:07.665  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:22:08.264  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:22:08.864  3084  3182 I PlikoTv : Szukaj --LEFT--> Pamięć urządzenia
+12-26 18:22:11.114  3084  3182 I PlikoTv : Chmura --DOWN--> System
+12-26 18:22:11.731  3084  3182 I PlikoTv : Chmura --UP--> Sieć
+12-26 18:22:12.331  3084  3182 I PlikoTv : Chmura --RIGHT--> Pamięć urządzenia
+12-26 18:22:12.931  3084  3182 I PlikoTv : Chmura --LEFT--> Wstecz
+12-26 18:22:13.581  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:22:14.198  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:22:14.781  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:22:15.364  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> System
+12-26 18:22:24.964  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:22:25.581  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:22:26.198  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:22:26.798  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:22:27.464  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:22:28.082  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:22:28.681  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:22:29.265  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:22:29.948  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:22:30.565  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:22:31.148  3084  3182 I PlikoTv : Archiwa --RIGHT--> Zdjęcia
+12-26 18:22:31.715  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:22:32.381  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:22:32.998  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:22:33.598  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:22:34.181  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:22:34.865  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:22:35.498  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:22:36.098  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:22:36.698  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:22:38.614  3084  3182 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+12-26 18:22:39.231  3084  3182 I PlikoTv : Prywatny sejf --UP--> Pobrane
+12-26 18:22:39.798  3084  3182 I PlikoTv : Prywatny sejf --RIGHT--> Zdjęcia
+12-26 18:22:40.365  3084  3182 I PlikoTv : Prywatny sejf --LEFT--> Wstecz
+12-26 18:22:41.048  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:22:41.664  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:22:42.231  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:22:42.815  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:22:43.781  3084  3182 I PlikoTv : Sieć --DOWN--> Chmura
+12-26 18:22:44.382  3084  3182 I PlikoTv : Sieć --UP--> Ostatnio usunięte
+12-26 18:22:44.981  3084  3182 I PlikoTv : Sieć --RIGHT--> Zdjęcia
+12-26 18:22:45.615  3084  3182 I PlikoTv : Sieć --LEFT--> Wstecz
+12-26 18:22:46.298  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:22:46.931  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:22:47.548  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:22:48.131  3084  3182 I PlikoTv : SDCARD --LEFT--> Chmura
+12-26 18:22:48.815  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:22:49.415  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:22:50.031  3084  3182 I PlikoTv : Audio --RIGHT--> Więcej
+12-26 18:22:50.598  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:22:51.214  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:22:51.814  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:22:52.398  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:22:52.981  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Chmura
+12-26 18:22:53.681  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:22:54.298  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:22:54.881  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:22:55.481  3084  3182 I PlikoTv : SDCARD --LEFT--> System
+12-26 18:23:07.081  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:23:07.681  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:23:08.281  3084  3182 I PlikoTv : Szukaj --RIGHT--> Pamięć urządzenia
+12-26 18:23:08.881  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:23:09.581  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:23:10.215  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:23:10.798  3084  3182 I PlikoTv : Audio --RIGHT--> Więcej
+12-26 18:23:11.381  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:23:12.031  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:23:12.648  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:23:13.231  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:23:13.831  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:23:14.498  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:23:15.098  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:23:15.698  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:23:16.265  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:23:27.831  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:23:28.415  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:23:28.998  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Zdjęcia
+12-26 18:23:29.598  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:23:30.265  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:23:30.898  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:23:31.498  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Zdjęcia
+12-26 18:23:32.081  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:23:43.914  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:23:44.481  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:23:45.081  3084  3182 I PlikoTv : home_logo --RIGHT--> SDCARD
+12-26 18:23:45.648  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:23:46.348  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:23:46.948  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:23:47.515  3084  3182 I PlikoTv : Archiwa --RIGHT--> Więcej
+12-26 18:23:48.098  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:23:48.798  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:23:49.398  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:23:49.981  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:23:50.548  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:23:51.215  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:23:51.831  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:23:52.415  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:23:52.981  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:23:53.948  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:23:54.515  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:23:55.115  3084  3182 I PlikoTv : Szukaj --RIGHT--> SDCARD
+12-26 18:23:55.681  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:23:56.349  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:23:56.965  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:23:57.565  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> SDCARD
+12-26 18:23:58.165  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+12-26 18:23:58.798  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:23:59.398  3084  3182 I PlikoTv : home_logo --UP--> Wstecz
+12-26 18:24:00.015  3084  3182 I PlikoTv : home_logo --RIGHT--> Pamięć urządzenia
+12-26 18:24:00.631  3084  3182 I PlikoTv : home_logo --LEFT--> Wstecz
+12-26 18:24:01.298  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:24:01.898  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:24:02.498  3084  3182 I PlikoTv : Szukaj --RIGHT--> Szukaj
+12-26 18:24:03.081  3084  3182 I PlikoTv : Szukaj --LEFT--> Wstecz
+12-26 18:24:04.981  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:24:05.615  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:24:06.198  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:24:06.781  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:24:07.448  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:24:08.048  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:24:08.664  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:24:09.231  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:24:09.864  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:24:10.464  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:24:11.048  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:24:11.648  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:24:12.331  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:24:12.915  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:24:13.548  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:24:14.131  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:24:14.798  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:24:15.414  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:24:16.014  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:24:16.598  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:24:28.148  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:24:28.764  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:24:29.365  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:24:29.998  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Prywatny sejf
+12-26 18:24:30.648  3084  3182 I PlikoTv : Zarządzaj nośnikiem --DOWN--> Audio
+12-26 18:24:31.248  3084  3182 I PlikoTv : Zarządzaj nośnikiem --UP--> Pamięć urządzenia
+12-26 18:24:31.831  3084  3182 I PlikoTv : Zarządzaj nośnikiem --RIGHT--> Więcej
+12-26 18:24:32.414  3084  3182 I PlikoTv : Zarządzaj nośnikiem --LEFT--> SDCARD
+12-26 18:24:44.314  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:24:44.898  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:24:45.481  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:24:46.081  3084  3182 I PlikoTv : home_logo --LEFT--> Pobrane
+12-26 18:24:46.764  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:24:47.381  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:24:47.966  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:24:48.531  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:24:49.198  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:24:49.815  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:24:50.398  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:24:50.981  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:24:51.648  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:24:52.265  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:24:52.864  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:24:53.448  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:24:54.098  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:24:54.698  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:24:55.298  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:24:55.900  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:24:56.565  3084  3182 I PlikoTv : home_logo --DOWN--> Szukaj
+12-26 18:24:57.148  3084  3182 I PlikoTv : home_logo --UP--> view_mode_button | Przełącz na: Kompakt
+12-26 18:24:57.731  3084  3182 I PlikoTv : home_logo --RIGHT--> view_mode_button | Przełącz na: Kompakt
+12-26 18:24:58.331  3084  3182 I PlikoTv : home_logo --LEFT--> SDCARD
+12-26 18:24:58.998  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:24:59.614  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:25:00.248  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pamięć urządzenia
+12-26 18:25:00.831  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:25:01.498  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:25:02.114  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:25:02.714  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:25:03.314  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:25:03.998  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:25:04.631  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:25:05.248  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:25:05.831  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:25:06.531  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:25:07.164  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:25:07.764  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:25:08.348  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:25:08.981  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:25:09.564  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:25:10.148  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:25:10.748  3084  3182 I PlikoTv : Szukaj --LEFT--> Pamięć urządzenia
+12-26 18:25:11.415  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:25:12.014  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:25:12.598  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:25:13.181  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:25:13.848  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:25:14.464  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:25:15.098  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pamięć urządzenia
+12-26 18:25:15.665  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:25:16.331  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:25:16.931  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:25:17.498  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:25:18.064  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:25:18.731  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:25:19.348  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:25:19.931  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:25:20.498  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:25:21.148  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:25:21.764  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:25:22.331  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:25:22.948  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Archiwa
+12-26 18:25:23.598  3084  3182 I PlikoTv : Dokumenty --DOWN--> Pobrane
+12-26 18:25:24.214  3084  3182 I PlikoTv : Dokumenty --UP--> Zdjęcia
+12-26 18:25:24.781  3084  3182 I PlikoTv : Dokumenty --RIGHT--> APK
+12-26 18:25:25.348  3084  3182 I PlikoTv : Dokumenty --LEFT--> Wstecz
+12-26 18:25:25.981  3084  3182 I PlikoTv : Filmy --DOWN--> APK
+12-26 18:25:26.598  3084  3182 I PlikoTv : Filmy --UP--> SDCARD
+12-26 18:25:27.198  3084  3182 I PlikoTv : Filmy --RIGHT--> Audio
+12-26 18:25:27.781  3084  3182 I PlikoTv : Filmy --LEFT--> Zdjęcia
+12-26 18:25:28.448  3084  3182 I PlikoTv : Pobrane --DOWN--> Prywatny sejf
+12-26 18:25:29.048  3084  3182 I PlikoTv : Pobrane --UP--> APK
+12-26 18:25:29.631  3084  3182 I PlikoTv : Pobrane --RIGHT--> Pamięć urządzenia
+12-26 18:25:30.231  3084  3182 I PlikoTv : Pobrane --LEFT--> Wstecz
+12-26 18:25:30.914  3084  3182 I PlikoTv : Archiwa --DOWN--> Pobrane
+12-26 18:25:31.531  3084  3182 I PlikoTv : Archiwa --UP--> Audio
+12-26 18:25:32.131  3084  3182 I PlikoTv : Archiwa --RIGHT--> Pamięć urządzenia
+12-26 18:25:32.698  3084  3182 I PlikoTv : Archiwa --LEFT--> APK
+12-26 18:25:33.331  3084  3182 I PlikoTv : APK --DOWN--> Pobrane
+12-26 18:25:33.948  3084  3182 I PlikoTv : APK --UP--> Filmy
+12-26 18:25:34.514  3084  3182 I PlikoTv : APK --RIGHT--> Archiwa
+12-26 18:25:35.098  3084  3182 I PlikoTv : APK --LEFT--> Dokumenty
+12-26 18:25:35.749  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:25:36.398  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:25:36.981  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:25:37.564  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:25:38.231  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:25:38.831  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:25:39.431  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:25:39.998  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:25:40.648  3084  3182 I PlikoTv : Zdjęcia --DOWN--> Dokumenty
+12-26 18:25:41.248  3084  3182 I PlikoTv : Zdjęcia --UP--> SDCARD
+12-26 18:25:41.864  3084  3182 I PlikoTv : Zdjęcia --RIGHT--> Filmy
+12-26 18:25:42.431  3084  3182 I PlikoTv : Zdjęcia --LEFT--> Wstecz
+12-26 18:25:43.098  3084  3182 I PlikoTv : SDCARD --DOWN--> Filmy
+12-26 18:25:43.715  3084  3182 I PlikoTv : SDCARD --UP--> Pamięć urządzenia
+12-26 18:25:44.314  3084  3182 I PlikoTv : SDCARD --RIGHT--> Zarządzaj nośnikiem
+12-26 18:25:44.898  3084  3182 I PlikoTv : SDCARD --LEFT--> Wstecz
+12-26 18:25:45.564  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:25:46.148  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:25:46.715  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:25:47.314  3084  3182 I PlikoTv : Szukaj --LEFT--> Pamięć urządzenia
+12-26 18:25:47.981  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:25:48.581  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:25:49.198  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:25:49.798  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:25:50.448  3084  3182 I PlikoTv : Pamięć urządzenia --DOWN--> SDCARD
+12-26 18:25:51.048  3084  3182 I PlikoTv : Pamięć urządzenia --UP--> Szukaj
+12-26 18:25:51.631  3084  3182 I PlikoTv : Pamięć urządzenia --RIGHT--> Więcej
+12-26 18:25:52.198  3084  3182 I PlikoTv : Pamięć urządzenia --LEFT--> Audio
+12-26 18:25:52.864  3084  3182 I PlikoTv : Szukaj --DOWN--> Pamięć urządzenia
+12-26 18:25:53.464  3084  3182 I PlikoTv : Szukaj --UP--> home_logo
+12-26 18:25:54.064  3084  3182 I PlikoTv : Szukaj --RIGHT--> Więcej
+12-26 18:25:54.681  3084  3182 I PlikoTv : Szukaj --LEFT--> SDCARD
+12-26 18:25:55.348  3084  3182 I PlikoTv : Audio --DOWN--> Archiwa
+12-26 18:25:55.931  3084  3182 I PlikoTv : Audio --UP--> SDCARD
+12-26 18:25:56.548  3084  3182 I PlikoTv : Audio --RIGHT--> Pamięć urządzenia
+12-26 18:25:57.131  3084  3182 I PlikoTv : Audio --LEFT--> Filmy
+12-26 18:25:57.198  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Filmy target null key KEYCODE_DPAD_DOWN
+12-26 18:25:57.515  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at APK target null key KEYCODE_DPAD_DOWN
+12-26 18:25:57.848  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Pobrane target null key KEYCODE_DPAD_DOWN
+12-26 18:25:58.165  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Prywatny sejf target null key KEYCODE_DPAD_DOWN
+12-26 18:25:58.481  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Ostatnio usunięte target null key KEYCODE_DPAD_DOWN
+12-26 18:25:58.798  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Sieć target Rect.fromLTRB(32.0, 1064.0, 906.0, 1080.0) key KEYCODE_DPAD_DOWN
+12-26 18:25:59.115  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Chmura target Rect.fromLTRB(32.0, 926.0, 906.0, 1064.0) key KEYCODE_DPAD_DOWN
+12-26 18:25:59.431  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at System target Rect.fromLTRB(32.0, 788.0, 906.0, 926.0) key KEYCODE_DPAD_DOWN
+12-26 18:25:59.731  3084  3182 I PlikoTv : focusOn(Analiza pamięci): at Web Access target Rect.fromLTRB(32.0, 650.0, 906.0, 788.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:00.015  3084  3182 I PlikoTv : retry "Analiza pamięci": reached
+12-26 18:26:00.081  3084  3182 I PlikoTv : focusOn(Synchronizacja folderów): at Analiza pamięci target Rect.fromLTRB(32.0, 726.0, 906.0, 896.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:00.365  3084  3182 I PlikoTv : retry "Synchronizacja folderów": reached
+12-26 18:26:00.431  3084  3182 I PlikoTv : focusOn(Telefon jako dysk sieciowy): at Synchronizacja folderów target Rect.fromLTRB(32.0, 896.0, 906.0, 1032.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:00.731  3084  3182 I PlikoTv : retry "Telefon jako dysk sieciowy": reached
+12-26 18:26:04.498  3084  3182 I PlikoTv : focusOn(sciezki.mkv): at Filmy target null key KEYCODE_DPAD_DOWN
+12-26 18:26:04.848  3084  3182 I PlikoTv : focusOn(sciezki.mkv): at melodia.wav target null key KEYCODE_DPAD_DOWN
+12-26 18:26:05.181  3084  3182 I PlikoTv : focusOn(sciezki.mkv): at notatka.txt target null key KEYCODE_DPAD_DOWN
+12-26 18:26:05.682  3084  3182 I PlikoTv : focusOn(sciezki.mkv): at obraz_1.jpg target Rect.fromLTRB(0.0, 969.0, 1920.0, 1080.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:06.215  3084  3182 I PlikoTv : focusOn(sciezki.mkv): at obraz_2.jpg target Rect.fromLTRB(0.0, 823.0, 1920.0, 969.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:06.498  3084  3182 I PlikoTv : focusOn(sciezki.mkv): at obraz_3.jpg target Rect.fromLTRB(0.0, 756.0, 1920.0, 902.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:08.235  3084  3182 I PlikoTv : focusOn(subtitles button): at video_player target Rect.fromLTRB(1632.0, 16.0, 1712.0, 96.0) key KEYCODE_DPAD_RIGHT
+12-26 18:26:08.748  3084  3182 I PlikoTv : focusOn(subtitles button): at video_player target Rect.fromLTRB(1632.0, 16.0, 1712.0, 96.0) key KEYCODE_DPAD_RIGHT
+12-26 18:26:09.071  3084  3182 I PlikoTv : focusOn(subtitles button): at video_play | Odtwórz target Rect.fromLTRB(1632.0, 16.0, 1712.0, 96.0) key KEYCODE_DPAD_UP
+12-26 18:26:09.439  3084  3084 D PlikoTv : remoteKeys Key code: 98784247808
+12-26 18:26:10.815  3084  3182 I PlikoTv : focusOn(polish subtitles): at video_subtitles | Napisy target Rect.fromLTRB(1240.0, 208.0, 1920.0, 352.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:10.842  3084  3084 D PlikoTv : remoteKeys Key code: 85899345920
+12-26 18:26:11.131  3084  3182 I PlikoTv : focusOn(polish subtitles): at track_option | Wyłączone target Rect.fromLTRB(1240.0, 208.0, 1920.0, 352.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:11.973  3084  3182 I PlikoTv : focusOn(audio button): at video_subtitles | Napisy target Rect.fromLTRB(1728.0, 16.0, 1808.0, 96.0) key KEYCODE_DPAD_RIGHT
+12-26 18:26:12.091  3084  3084 D PlikoTv : remoteKeys Key code: 94489280512
+12-26 18:26:12.424  3084  3084 D PlikoTv : remoteKeys Key code: 98784247808
+12-26 18:26:12.848  3084  3182 I PlikoTv : focusOn(english audio): at video_audio | Ścieżka dźwiękowa target Rect.fromLTRB(1240.0, 256.0, 1920.0, 400.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:12.940  3084  3084 D PlikoTv : remoteKeys Key code: 85899345920
+12-26 18:26:13.271  3084  3182 I PlikoTv : focusOn(english audio): at track_option | Polski target Rect.fromLTRB(1240.0, 256.0, 1920.0, 400.0) key KEYCODE_DPAD_DOWN
+12-26 18:26:14.614  3084  3182 I PlikoTv : focusOn(subtitles button): at video_audio | Ścieżka dźwiękowa target Rect.fromLTRB(1632.0, 16.0, 1712.0, 96.0) key KEYCODE_DPAD_LEFT
+12-26 18:26:14.827  3084  3084 D PlikoTv : remoteKeys Key code: 90194313216
+12-26 18:26:15.139  3084  3084 D PlikoTv : remoteKeys Key code: 98784247808
+12-26 18:26:15.510  3084  3084 D PlikoTv : remoteKeys Key code: 17179869184
+12-26 18:26:15.868  3084  3084 D PlikoTv : remoteKeys Key code: 17179869184
+== Phone suite skipped (TV_SKIP_SUITE)
+== Pull screenshots
+tv-60-split.png
+tv-83-video-subtitles.png
+tv-84-video-audio.png
+== Done, status 0
