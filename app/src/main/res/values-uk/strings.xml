@@ -198,6 +198,8 @@
     <string name="extract_here">Сюди (поточна папка)</string>
     <string name="extract_pick">Вибрати папку…</string>
     <string name="extracting">Розпакування</string>
+    <string name="extracted_of">Розпаковано %1$s з %2$s</string>
+    <string name="extracted_so_far">Розпаковано %1$s</string>
     <string name="compressing">Стиснення</string>
     <string name="downloading">Завантаження</string>
     <string name="done_extract">Розпаковано</string>

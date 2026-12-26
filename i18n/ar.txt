@@ -195,6 +195,8 @@ extract_to_folder|إلى المجلد «%1$s»
 extract_here|هنا (المجلد الحالي)
 extract_pick|اختيار مجلد…
 extracting|جارٍ الاستخراج
+extracted_of|تم استخراج %1$s من %2$s
+extracted_so_far|تم استخراج %1$s
 compressing|جارٍ الضغط
 downloading|جارٍ التنزيل
 done_extract|تم الاستخراج

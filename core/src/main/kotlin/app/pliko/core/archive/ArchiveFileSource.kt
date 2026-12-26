@@ -41,7 +41,7 @@ class ArchiveFileSource(
         for (item in initialReader.items) {
             if (item.path == "/") continue
             items[item.path] = item
-            all[item.path] = FileEntry(item.name, item.path, item.isDirectory, item.size.coerceAtLeast(0), item.lastModified)
+            all[item.path] = FileEntry(item.name, item.path, item.isDirectory, item.size, item.lastModified)
             // Implicit parent folders.
             var parent = PathUtils.parent(item.path)
             while (parent != null && parent != "/" && !all.containsKey(parent)) {

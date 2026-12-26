@@ -47,7 +47,15 @@ object Format {
         if (locale.language == "pl") (if (withYear) "d MMMM yyyy" else "d MMMM")
         else android.text.format.DateFormat.getBestDateTimePattern(locale, if (withYear) "yyyyMMMMd" else "MMMMd")
 
-    fun size(bytes: Long): String = SizeFormat.format(bytes, locale)
+    /** "28,4 MB"; "–" for an unknown (negative) size. */
+    fun size(bytes: Long): String = if (bytes < 0) "–" else SizeFormat.format(bytes, locale)
+
+    /** "Wypakowano 350 MB z 11,99 GB", without the second part when [total] is unknown (0). */
+    fun extracted(context: Context, done: Long, total: Long): String {
+        val d = SizeFormat.counter(done, locale)
+        return if (total > 0) context.getString(R.string.extracted_of, d, SizeFormat.counter(total, locale))
+        else context.getString(R.string.extracted_so_far, d)
+    }
 
     /** "5 grudnia" for this year, "3 czerwca 2025" otherwise – like the original app. */
     fun date(millis: Long, locale: Locale = this.locale): String {
@@ -78,7 +86,7 @@ object Format {
     fun subtitle(context: Context, e: FileEntry): String {
         val first = if (e.isDirectory) {
             if (e.childCount >= 0) items(context, e.childCount) else ""
-        } else size(e.size)
+        } else if (e.size < 0) "" else size(e.size)
         val second = date(e.lastModified)
         return if (first.isEmpty()) second else "$first  |  $second"
     }

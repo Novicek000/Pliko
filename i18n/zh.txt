@@ -195,6 +195,8 @@ extract_to_folder|到文件夹“%1$s”
 extract_here|此处（当前文件夹）
 extract_pick|选择文件夹…
 extracting|正在解压
+extracted_of|已解压 %1$s，共 %2$s
+extracted_so_far|已解压 %1$s
 compressing|正在压缩
 downloading|正在下载
 done_extract|已解压

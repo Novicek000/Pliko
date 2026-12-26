@@ -195,6 +195,8 @@ extract_to_folder|"%1$s" klasörüne
 extract_here|Buraya (geçerli klasör)
 extract_pick|Klasör seç…
 extracting|Çıkarılıyor
+extracted_of|%1$s / %2$s çıkarıldı
+extracted_so_far|%1$s çıkarıldı
 compressing|Sıkıştırılıyor
 downloading|İndiriliyor
 done_extract|Çıkarıldı

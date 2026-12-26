@@ -195,6 +195,8 @@ extract_to_folder|फ़ोल्डर "%1$s" में
 extract_here|यहीं (मौजूदा फ़ोल्डर)
 extract_pick|फ़ोल्डर चुनें…
 extracting|निकाला जा रहा है
+extracted_of|%2$s में से %1$s निकाला गया
+extracted_so_far|%1$s निकाला गया
 compressing|कंप्रेस हो रहा है
 downloading|डाउनलोड हो रहा है
 done_extract|निकाला गया

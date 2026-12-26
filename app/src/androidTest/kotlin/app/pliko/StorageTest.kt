@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -15,6 +16,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import app.pliko.core.storage.FileSystem
 import app.pliko.core.storage.PublicVolume
 import app.pliko.core.storage.VolumeTools
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.BeforeClass
@@ -109,6 +111,26 @@ class StorageTest {
         waitText("Wysuń bezpiecznie")
         waitText("Otwórz ustawienia pamięci") // no root or Shizuku for the app on the emulator
         screenshot("54-volume-screen")
+    }
+
+    /** 2.6.8: a card ejected but still in the phone is not a damaged one that needs formatting. */
+    @Test
+    fun a_ejectedCardIsNotShownAsDamaged() {
+        val volume = mountedCard()
+        waitText("Pamięć urządzenia")
+        rule.waitUntil(60_000) { container.storageMonitor.volumes.value.any { it.isRemovable && it.mounted } }
+        try {
+            TestPrep.shell(VolumeTools.unmountScript(volume))
+            assertTrue("not unmounted", waitVolume(30_000) { it.id == volume.id && !it.mounted } != null)
+            rule.waitUntil(30_000) { container.storageMonitor.volumes.value.none { it.isRemovable } }
+            SystemClock.sleep(2_000) // any late broadcasts
+            screenshot("268-ejected")
+            assertEquals(emptyList<Any>(), container.storageMonitor.volumes.value.filter { it.isRemovable })
+            rule.onAllNodesWithText("Nie można odczytać", substring = true).assertCountEquals(0)
+        } finally {
+            mountedCard()
+        }
+        rule.waitUntil(60_000) { container.storageMonitor.volumes.value.any { it.isRemovable && it.mounted } }
     }
 
     /** Runs a script like Pliko does (root or shell) and returns (exit code, output). */
