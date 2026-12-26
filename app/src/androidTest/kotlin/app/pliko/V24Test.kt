@@ -323,7 +323,7 @@ class V24Test {
 
     @Test
     fun settingsChooseExternalApp() {
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Settings) }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.PLAYERS)) }
         rule.waitUntil(10_000) { exists("player_choice_video") }
         rule.onNodeWithTag("player_choice_video", useUnmergedTree = true).performScrollTo()
         SystemClock.sleep(500)

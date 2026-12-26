@@ -43,7 +43,7 @@ class V221Test {
         rule.onNodeWithContentDescription("Więcej").performClick()
         waitText("Ustawienia")
         rule.onAllNodesWithText("Ustawienia").onFirst().performClick()
-        waitText("Kolor akcentu")
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.UPDATES)
         rule.onNodeWithTag("update_interval").performScrollTo()
         // Default: weekly (position 4 of 12 h, 1 d, 2 d, 5 d, 1 week, 2 weeks).
         rule.onNodeWithTag("update_interval_value").assertTextEquals("Co tydzień")
@@ -55,6 +55,6 @@ class V221Test {
         rule.onNodeWithTag("update_interval_value").assertTextEquals("Co 2 tygodnie")
         rule.onNodeWithTag("update_interval").performSemanticsAction(SemanticsActions.SetProgress) { it(4f) }
         rule.waitUntil(5_000) { settings.current.updateIntervalHours == UpdateChecker.DEFAULT_INTERVAL_HOURS }
-        rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()
+        rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
     }
 }

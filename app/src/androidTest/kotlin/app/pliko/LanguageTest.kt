@@ -72,7 +72,7 @@ class LanguageTest {
     @Test
     fun pickerChangesLanguageAndSystemFollowsPhone() {
         waitText("Pamięć urządzenia")
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Settings) }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.APPEARANCE)) }
         rule.onNodeWithTag("settings_language").performScrollTo().performClick()
         rule.onNodeWithTag("language_de").performScrollTo().performClick()
         waitText("Sprache")

@@ -51,7 +51,14 @@ sealed interface UpdateResult {
     data object UpToDate : UpdateResult
     /** [release] is the newest one; [notes] holds every release newer than the installed version, newest first. */
     data class Available(val release: GithubRelease, val notes: List<GithubRelease> = listOf(release)) : UpdateResult
-    data class Error(val message: String) : UpdateResult
+    /** [limited]: GitHub refused because too many requests came from this network (or with this token). */
+    data class Error(val message: String, val limited: Boolean = false) : UpdateResult
+}
+
+@Serializable
+private data class RateLimits(val rate: Rate) {
+    @Serializable
+    data class Rate(val limit: Int, val remaining: Int)
 }
 
 /** Checks GitHub Releases of the Pliko repository and downloads the APK. */
@@ -59,6 +66,10 @@ class UpdateChecker(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true }
     val currentVersion: String = BuildConfig.VERSION_NAME
     private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
+
+    val token = GithubToken(prefs)
+    /** Tests point this at a small server of their own. */
+    internal var apiUrl = "https://api.github.com"
 
     /** Automatic checks run at most once per [intervalHours] (set in Settings, weekly by default); a manual check is always allowed. */
     fun autoCheckDue(now: Long = System.currentTimeMillis(), intervalHours: Int = DEFAULT_INTERVAL_HOURS): Boolean {
@@ -79,33 +90,81 @@ class UpdateChecker(private val context: Context) {
         const val DEFAULT_INTERVAL_HOURS = 168
     }
 
+    private class Reply(val code: Int, val body: String)
+
+    private fun get(path: String, token: String?): Reply {
+        val conn = (URL(apiUrl + path).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 10_000
+            readTimeout = 15_000
+            setRequestProperty("Accept", "application/vnd.github+json")
+            setRequestProperty("User-Agent", "Pliko-Android")
+            if (token != null) setRequestProperty("Authorization", "Bearer $token")
+        }
+        try {
+            val code = conn.responseCode
+            return Reply(code, if (code == 200) conn.inputStream.bufferedReader().use { it.readText() } else "")
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     suspend fun check(): UpdateResult = withContext(Dispatchers.IO) {
         try {
-            val url = URL("https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases?per_page=20")
-            val conn = (url.openConnection() as HttpURLConnection).apply {
-                connectTimeout = 10_000
-                readTimeout = 15_000
-                setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "Pliko-Android")
+            val path = "/repos/${BuildConfig.GITHUB_REPO}/releases?per_page=20"
+            val own = token.value()
+            var reply = get(path, own)
+            if (own != null) {
+                // GitHub refuses a dead token even for public data, so the check goes on without it.
+                token.markRejected(reply.code == 401)
+                if (reply.code == 401) reply = get(path, null)
             }
-            try {
-                when (conn.responseCode) {
-                    200 -> {
-                        val all = json.decodeFromString<List<GithubRelease>>(conn.inputStream.bufferedReader().use { it.readText() })
-                        val newer = all
-                            .filter { !it.draft && !it.prerelease && Versions.isNewer(it.tag, currentVersion) }
-                            .sortedWith { a, b -> Versions.compare(b.tag.removePrefix("v"), a.tag.removePrefix("v")) }
-                        val latest = newer.firstOrNull { it.apk != null } ?: newer.firstOrNull()
-                        if (latest == null) UpdateResult.UpToDate else UpdateResult.Available(latest, newer)
-                    }
-                    404 -> UpdateResult.UpToDate
-                    else -> UpdateResult.Error("HTTP ${conn.responseCode}")
+            when (reply.code) {
+                200 -> {
+                    val all = json.decodeFromString<List<GithubRelease>>(reply.body)
+                    val newer = all
+                        .filter { !it.draft && !it.prerelease && Versions.isNewer(it.tag, currentVersion) }
+                        .sortedWith { a, b -> Versions.compare(b.tag.removePrefix("v"), a.tag.removePrefix("v")) }
+                    val latest = newer.firstOrNull { it.apk != null } ?: newer.firstOrNull()
+                    if (latest == null) UpdateResult.UpToDate else UpdateResult.Available(latest, newer)
                 }
-            } finally {
-                conn.disconnect()
+                404 -> UpdateResult.UpToDate
+                else -> UpdateResult.Error("HTTP ${reply.code}", limited = reply.code == 403 || reply.code == 429)
             }
         } catch (e: Exception) {
             UpdateResult.Error(e.message ?: e.javaClass.simpleName)
+        }
+    }
+
+    /** Asks GitHub whether [value] works. This request doesn't count towards the limit. */
+    suspend fun checkToken(value: String): TokenCheck = withContext(Dispatchers.IO) {
+        if (!GithubToken.plausible(value)) return@withContext TokenCheck.Invalid
+        try {
+            val reply = get("/rate_limit", value)
+            when (reply.code) {
+                200 -> json.decodeFromString<RateLimits>(reply.body).rate.let { TokenCheck.Works(it.remaining, it.limit) }
+                401 -> TokenCheck.Invalid
+                else -> TokenCheck.Failed("HTTP ${reply.code}")
+            }
+        } catch (e: Exception) {
+            TokenCheck.Failed(e.message ?: e.javaClass.simpleName)
+        }
+    }
+
+    /** Checks the saved token and remembers when GitHub no longer accepts it. */
+    suspend fun checkSavedToken(): TokenCheck {
+        val saved = withContext(Dispatchers.IO) { token.value() } ?: return TokenCheck.Invalid
+        return checkToken(saved).also { if (it !is TokenCheck.Failed) token.markRejected(it == TokenCheck.Invalid) }
+    }
+
+    /** Saves [value] only if GitHub accepts it. */
+    suspend fun saveToken(value: String): TokenCheck {
+        val result = checkToken(value)
+        if (result !is TokenCheck.Works) return result
+        return try {
+            withContext(Dispatchers.IO) { token.save(value) }
+            result
+        } catch (e: java.security.GeneralSecurityException) {
+            TokenCheck.Failed(e.message ?: e.javaClass.simpleName)
         }
     }
 

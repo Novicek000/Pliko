@@ -35,6 +35,8 @@ sealed interface Screen {
     data class CategoryList(val category: Category) : Screen
     data class TagFiles(val tagId: String) : Screen
     data object Settings : Screen
+    /** One section of Settings; [target] is the title of the option to point at (a string resource id). */
+    data class SettingsPage(val section: app.pliko.ui.settings.SettingsSection, val target: Int? = null) : Screen
     data object Language : Screen
     data object Network : Screen
     data class ServerEdit(val id: String?) : Screen

@@ -149,7 +149,7 @@ class V2Test {
         rule.onNodeWithContentDescription("Więcej").performClick()
         waitText("Ustawienia")
         rule.onAllNodesWithText("Ustawienia").onFirst().performClick()
-        waitText("Kolor akcentu")
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.FILES)
         rule.onNodeWithTag("trash_days").performScrollTo()
         // A slider over 1, 2, 7, 15, 30, 60, 90 days: position 2 = 7 days.
         rule.onNodeWithTag("trash_days").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(2f) }
@@ -161,9 +161,11 @@ class V2Test {
         rule.waitUntil(5_000) { container.settings.current.trashDays == 30 }
         // Trash and vault live on the home screen only.
         assertTrue(rule.onAllNodesWithText("Prywatny sejf").fetchSemanticsNodes().isEmpty())
+        rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.ACCESS)
         rule.onNodeWithTag("shizuku_switch").performScrollTo()
         screenshot("86-settings-access")
-        rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()
+        rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
         // Network drive: own password field in the card style.
         waitText("Pamięć urządzenia")
         rule.onAllNodes(androidx.compose.ui.test.hasScrollToNodeAction()).onFirst()

@@ -282,6 +282,7 @@ class NewFeaturesTest {
         rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
         waitText("Ustawienia")
         text("Ustawienia").performClick()
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.ABOUT)
         waitText("Co nowego")
         text("Co nowego").performScrollTo()
         text("Co nowego").performClick()
@@ -289,7 +290,7 @@ class NewFeaturesTest {
         waitText("Wersja ${BuildConfig.VERSION_NAME.substringBefore('-')}")
         screenshot("45-whats-new")
         text("Zaczynamy").performClick()
-        waitText("Animacja przy uruchamianiu")
+        waitText("Otwórz na GitHubie")
     }
 
     @Test
@@ -304,6 +305,7 @@ class NewFeaturesTest {
         rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
         waitText("Ustawienia")
         text("Ustawienia").performClick()
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.FILES)
         waitText("Wyczyść pamięć podręczną")
         text("Wyczyść pamięć podręczną").performScrollTo()
         screenshot("51-cache-settings")
@@ -323,6 +325,7 @@ class NewFeaturesTest {
         rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
         waitText("Ustawienia")
         text("Ustawienia").performClick()
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.ANIMATIONS)
         waitText("Styl animacji")
         text("Styl animacji").performScrollTo()
         waitText("Cała strona przesuwa się", substring = true)
@@ -338,7 +341,7 @@ class NewFeaturesTest {
             container.settings.setShowHidden(true)
         }
         // Back home and into the test folder with hidden files shown (greyed out).
-        rule.onAllNodesWithContentDescription("Wstecz").onFirst().performClick()
+        rule.runOnUiThread { MainActivity.debugNavigator?.popToHome() }
         openTestFolder()
         waitText(".ukryty_folder")
         waitText(".ukryty.txt")

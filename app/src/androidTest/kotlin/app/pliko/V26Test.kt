@@ -58,7 +58,7 @@ class V26Test {
         // The phone emulator is not a TV.
         assertFalse(Tv.detected(InstrumentationRegistry.getInstrumentation().targetContext))
         rule.waitUntil(20_000) { rule.onAllNodesWithText(s(R.string.device_storage)).fetchSemanticsNodes().isNotEmpty() }
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.APPEARANCE)) }
         rule.waitUntil(10_000) { rule.onAllNodesWithText(s(R.string.tv_interface)).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithTag("settings_tv", useUnmergedTree = true).performScrollTo()
         rule.waitUntil(5_000) { rule.onAllNodesWithText(s(R.string.tv_interface_auto_off)).fetchSemanticsNodes().isNotEmpty() }

@@ -366,6 +366,7 @@ fun ScreenContent(screen: Screen) {
         is Screen.CategoryList -> CategoryScreen(screen)
         is Screen.TagFiles -> TagFilesScreen(screen)
         Screen.Settings -> app.pliko.ui.components.ReadableWidth { SettingsScreen() }
+        is Screen.SettingsPage -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.settings.SettingsSectionScreen(screen.section, screen.target) }
         Screen.Language -> app.pliko.ui.components.ReadableWidth { app.pliko.ui.settings.LanguageScreen() }
         Screen.Network -> app.pliko.ui.components.ReadableWidth { NetworkScreen() }
         is Screen.ServerEdit -> app.pliko.ui.components.ReadableWidth { ServerEditScreen(screen) }

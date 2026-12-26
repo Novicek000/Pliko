@@ -729,3 +729,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Pozadí pod sklem (test)
 glass_wallpaper_on|Barevné
 glass_wallpaper_off|Vypnuto
+settings_search|Hledat v nastavení
+settings_search_empty|Žádná možnost neodpovídá „%1$s“
+clear|Vymazat
+paste|Vložit
+settings_appearance_desc|Motiv, barva, jazyk, rozostření
+settings_animations_desc|Styl, rychlost, animace při spuštění
+settings_files_desc|Skryté soubory, koš, mezipaměť
+settings_players_desc|Fotky, videa a hudba
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, síťový disk, synchronizace
+settings_updates_desc|Kontrola, token GitHubu
+settings_about_desc|Verze %1$s, co je nového
+github_token|Token GitHubu
+github_token_desc|Předchází chybě 403, když je z vaší sítě příliš mnoho požadavků na GitHub
+github_token_on|Přidán. Pliko má vlastní limit požadavků
+github_token_dead|Platnost tokenu vypršela nebo byl na GitHubu smazán. Vložte nový
+github_token_help|GitHub omezuje počet požadavků z jedné sítě a někdy odmítne kontrolu aktualizací (chyba 403). S vlastním tokenem má Pliko samostatný, mnohem vyšší limit.
+github_token_limited|GitHub odmítl kontrolu aktualizací (chyba 403), protože z vaší sítě přišlo příliš mnoho požadavků. Přidejte vlastní token nebo to zkuste později.
+github_token_field|Token
+github_token_create|Vytvořit token na GitHubu
+github_token_guide|Nápověda: jak vytvořit token
+github_token_invalid|GitHub tento token nepřijal. Zkontrolujte, zda je zkopírovaný celý
+github_token_works|Token funguje
+github_token_left|Zbývá %1$d z %2$d požadavků v této hodině
+github_token_saved|Token uložen
+github_token_no_connection|Nepodařilo se připojit ke GitHubu. Zkuste to znovu
+github_token_no_permissions|Token nepotřebuje žádná oprávnění.
+github_token_safe|Je uložen zašifrovaně v tomto zařízení a odesílá se pouze na GitHub.

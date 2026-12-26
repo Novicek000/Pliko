@@ -140,7 +140,7 @@ theme|Motyw
 theme_system|Systemowy
 theme_light|Jasny
 theme_dark|Ciemny
-advanced_access|Dostęp zaawansowany
+advanced_access|Dostęp do systemu
 shizuku|Shizuku
 shizuku_desc|Dostęp do całego folderu Android (data, obb, media) z edycją
 root_access|Root
@@ -156,7 +156,7 @@ update_every_5d|Co 5 dni
 update_every_week|Co tydzień
 update_every_2w|Co 2 tygodnie
 version|Wersja
-about|Pliko – informacje
+about|O aplikacji
 about_text|Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie. Wygląd i działanie wzorowane na menedżerze plików „Moje pliki” z telefonów OnePlus. Pliko to niezależny projekt, niezwiązany z OnePlus ani OPPO.
 open_github|Otwórz na GitHubie
 update_checking|Sprawdzanie…
@@ -213,7 +213,7 @@ stop|Zatrzymaj
 options|Opcje
 address|Adres
 tools|Narzędzia
-files_section|Pliki
+files_section|Pliki i kosz
 network_section|Sieć i serwery
 load_failed|Nie udało się wczytać
 no_subfolders|Brak podfolderów
@@ -581,7 +581,7 @@ trash_days_title|Usuwaj z kosza na stałe po
 drop_title|Przenieść czy skopiować?
 drop_message|%1$s do folderu „%2$s”
 web_idle_stopped|Web Access wyłączony po 2 godzinach bez użycia
-battery_section|Oszczędzanie baterii
+battery_section|Bateria i serwery
 server_power_saving|Oszczędny Web Access i dysk sieciowy
 server_power_saving_desc|Pełna moc Wi-Fi tylko podczas przesyłania plików, w przerwach zwykły tryb
 web_auto_off|Wyłączaj Web Access po 2 godzinach
@@ -671,7 +671,7 @@ seasonal_themes_desc|Śnieg w grudniu, dynie na Halloween i pisanki na Wielkanoc
 blur_effect|Rozmycie (blur)
 blur_effect_desc|Paski, menu i okna rozmywają to, co jest pod nimi
 blur_strength|Intensywność rozmycia
-players_section|Odtwarzanie
+players_section|Odtwarzacze
 players_images|Zdjęcia
 players_video|Filmy
 players_audio|Muzyka
@@ -729,3 +729,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Tło pod szkłem (test)
 glass_wallpaper_on|Kolorowe
 glass_wallpaper_off|Wyłączone
+settings_search|Szukaj w ustawieniach
+settings_search_empty|Brak opcji pasujących do „%1$s”
+clear|Wyczyść
+paste|Wklej
+settings_appearance_desc|Motyw, kolor, język, rozmycie
+settings_animations_desc|Styl, szybkość, animacja przy uruchamianiu
+settings_files_desc|Ukryte pliki, kosz, pamięć podręczna
+settings_players_desc|Zdjęcia, wideo i muzyka
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, dysk sieciowy, synchronizacja
+settings_updates_desc|Sprawdzanie, token GitHuba
+settings_about_desc|Wersja %1$s, co nowego
+github_token|Token GitHuba
+github_token_desc|Omija błąd 403, gdy z Twojej sieci jest za dużo zapytań do GitHuba
+github_token_on|Dodany. Pliko ma własny limit zapytań
+github_token_dead|Token wygasł albo został usunięty na GitHubie. Wklej nowy
+github_token_help|GitHub ogranicza liczbę zapytań z jednej sieci i czasem odrzuca sprawdzanie aktualizacji (błąd 403). Z własnym tokenem Pliko ma osobny, dużo większy limit.
+github_token_limited|GitHub odrzucił sprawdzanie aktualizacji (błąd 403), bo z Twojej sieci było za dużo zapytań. Dodaj własny token albo spróbuj ponownie później.
+github_token_field|Token
+github_token_create|Utwórz token na GitHubie
+github_token_guide|Pomoc: jak utworzyć token
+github_token_invalid|GitHub nie przyjął tego tokena. Sprawdź, czy jest skopiowany w całości
+github_token_works|Token działa
+github_token_left|Zostało %1$d z %2$d zapytań w tej godzinie
+github_token_saved|Token zapisany
+github_token_no_connection|Nie udało się połączyć z GitHubem. Spróbuj ponownie
+github_token_no_permissions|Token nie potrzebuje żadnych uprawnień.
+github_token_safe|Jest zapisany w zaszyfrowanej postaci na tym urządzeniu i wysyłany tylko do GitHuba.

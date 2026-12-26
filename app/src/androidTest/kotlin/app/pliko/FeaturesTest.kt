@@ -403,10 +403,12 @@ class FeaturesTest {
         rule.onNodeWithContentDescription("Więcej").performClick()
         waitText("Ustawienia")
         text("Ustawienia").performClick()
-        waitText("Kolor akcentu")
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.ACCESS)
         text("Shizuku nie jest zainstalowane", substring = true).performScrollTo()
         screenshot("36-settings-advanced")
         assertTrue(rule.onAllNodesWithText("Klucze aplikacji chmury").fetchSemanticsNodes().isEmpty())
+        rule.onNodeWithContentDescription("Wstecz").performClick()
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.APPEARANCE)
         text("Ciemny").performScrollTo()
         screenshot("37-settings-theme")
     }

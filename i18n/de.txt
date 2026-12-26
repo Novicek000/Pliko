@@ -717,3 +717,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Hintergrund unter dem Glas (Test)
 glass_wallpaper_on|Farbig
 glass_wallpaper_off|Aus
+settings_search|Einstellungen durchsuchen
+settings_search_empty|Keine Option passt zu „%1$s“
+clear|Löschen
+paste|Einfügen
+settings_appearance_desc|Design, Farbe, Sprache, Unschärfe
+settings_animations_desc|Stil, Tempo, Startanimation
+settings_files_desc|Versteckte Dateien, Papierkorb, Cache
+settings_players_desc|Fotos, Videos und Musik
+settings_access_desc|Shizuku, Root
+settings_battery_desc|Web Access, Netzlaufwerk, Synchronisierung
+settings_updates_desc|Suche, GitHub-Token
+settings_about_desc|Version %1$s, Neuigkeiten
+github_token|GitHub-Token
+github_token_desc|Vermeidet Fehler 403, wenn aus deinem Netzwerk zu viele Anfragen an GitHub kommen
+github_token_on|Hinzugefügt. Pliko hat ein eigenes Anfragelimit
+github_token_dead|Der Token ist abgelaufen oder wurde auf GitHub gelöscht. Füge einen neuen ein
+github_token_help|GitHub begrenzt die Anfragen aus einem Netzwerk und lehnt die Suche nach Updates manchmal ab (Fehler 403). Mit einem eigenen Token bekommt Pliko ein eigenes, viel höheres Limit.
+github_token_limited|GitHub hat die Suche nach Updates abgelehnt (Fehler 403), weil aus deinem Netzwerk zu viele Anfragen kamen. Füge einen eigenen Token hinzu oder versuche es später erneut.
+github_token_field|Token
+github_token_create|Token auf GitHub erstellen
+github_token_guide|Hilfe: So erstellst du einen Token
+github_token_invalid|GitHub hat diesen Token nicht akzeptiert. Prüfe, ob er vollständig kopiert ist
+github_token_works|Der Token funktioniert
+github_token_left|Noch %1$d von %2$d Anfragen in dieser Stunde
+github_token_saved|Token gespeichert
+github_token_no_connection|Keine Verbindung zu GitHub. Versuche es erneut
+github_token_no_permissions|Der Token braucht keine Berechtigungen.
+github_token_safe|Er wird verschlüsselt auf diesem Gerät gespeichert und nur an GitHub gesendet.

@@ -6,6 +6,8 @@ import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
@@ -50,6 +52,15 @@ fun ComposeTestRule.liftAboveTabBar(text: String) {
         (list.fetchSemanticsNode().boundsInRoot.bottom - bar)
     if (hidden <= 0f) return
     list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, hidden) }
+    waitForIdle()
+}
+
+/** From the list of settings into one of its sections. */
+fun ComposeTestRule.openSettingsSection(section: app.pliko.ui.settings.SettingsSection) {
+    val tag = "settings_section_${section.name}"
+    waitUntil(15_000) { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    onAllNodesWithTag(tag).onFirst().performScrollTo().performClick()
+    waitUntil(15_000) { onAllNodesWithTag("settings_page_${section.name}").fetchSemanticsNodes().isNotEmpty() }
     waitForIdle()
 }
 

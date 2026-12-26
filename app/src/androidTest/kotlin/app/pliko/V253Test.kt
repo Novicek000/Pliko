@@ -191,7 +191,7 @@ class V253Test {
     @Test
     fun playerChoiceIsOneSwitch() {
         val before = runBlocking { TestPrep.container.settings.flow.first().builtInVideo }
-        push(app.pliko.ui.Screen.Settings)
+        push(app.pliko.ui.Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.PLAYERS))
         waitFor("settings") { exists("player_choice_video") }
         rule.onNodeWithTag("player_choice_audio").performScrollTo()
         // Both halves side by side on one line.
