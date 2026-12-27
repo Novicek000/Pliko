@@ -73,6 +73,8 @@ adb shell cmd locale set-app-locales $PKG --user 0 --locales pl-PL 2>&1 | tee -a
 run_tests remote -e class app.pliko.TvRemoteTest -e numShards "${TV_PARTS:-1}" -e shardIndex "${TV_PART:-0}" || status=1
 adb logcat -d -s PlikoTv:D > focus-trace.log || true
 log "== Focus trace (PlikoTv)"; cat focus-trace.log >> emulator.log
+# The job's own log shows the end of the walk, so a failure can be read without downloading the artifact.
+if [ $status != 0 ]; then grep -E "NOT reached|focusOn\(" focus-trace.log | cut -c1-300 | tail -120; fi
 adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 # The phone suite (touch) on the TV: every feature must also work on a TV screen. The phone tests expect a
 # tall portrait screen (files further down a list are not composed on a 540 dp TV), so they run at density

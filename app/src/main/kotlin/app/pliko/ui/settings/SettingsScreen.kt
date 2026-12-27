@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -51,6 +52,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +60,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -90,6 +93,7 @@ import app.pliko.ui.tv.focusFirstOnTv
 import app.pliko.ui.tv.forRemote
 import app.pliko.ui.tv.okOpensKeyboard
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.Normalizer
 
 /** One option the search can find: its title is also its id ([Modifier.option]). */
@@ -178,7 +182,7 @@ fun SettingsScreen() {
     BackHandler(enabled = state.query.isNotEmpty()) { state.query = "" }
     // Kept outside the scaffold: switching the glass effect rebuilds it, and the list must not jump to the top.
     val scroll = rememberScrollState()
-    GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings)) }) { insets ->
+    GlassScaffold(top = { Box(Modifier.scrollsUpOnTv(scroll)) { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(R.string.settings)) } }) { insets ->
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(scroll).navigationBarsPadding().padding(insets).padding(top = CARD_GAP)) {
             SettingsSearch(state.query) { state.query = it }
             Spacer(Modifier.height(CARD_GAP))
@@ -323,6 +327,17 @@ internal fun Modifier.option(@StringRes id: Int): Modifier {
         }
 }
 
+/**
+ * On a TV the list goes back to its top when the remote reaches the top bar. Otherwise Down has nowhere to go from
+ * the back button: the first item is scrolled away above it.
+ */
+@Composable
+private fun Modifier.scrollsUpOnTv(scroll: ScrollState): Modifier {
+    if (!app.pliko.ui.tv.LocalTv.current) return this
+    val scope = rememberCoroutineScope()
+    return onFocusChanged { if (it.hasFocus) scope.launch { scroll.scrollTo(0) } }
+}
+
 /** One section of Settings; [target] is the option found by the search. */
 @Composable
 fun SettingsSectionScreen(section: SettingsSection, target: Int?) {
@@ -332,7 +347,7 @@ fun SettingsSectionScreen(section: SettingsSection, target: Int?) {
     val s by container.settings.flow.collectAsState(initial = container.settings.current)
     val found = rememberRetained("target") { SettingsTarget(target ?: 0) }.takeIf { target != null }
     val scroll = rememberScrollState()
-    GlassScaffold(top = { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(section.title)) }) { insets ->
+    GlassScaffold(top = { Box(Modifier.scrollsUpOnTv(scroll)) { TopRow(Icons.AutoMirrored.Filled.ArrowBack, { navigator.pop() }, stringResource(section.title)) } }) { insets ->
         CompositionLocalProvider(LocalSettingsTarget provides found) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(insets).padding(top = CARD_GAP)
