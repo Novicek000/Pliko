@@ -104,6 +104,7 @@ class V27Test {
     private fun wait(cond: () -> Boolean) = rule.waitUntil(15_000) { cond() }
 
     private fun open(screen: Screen) {
+        wait { hasText("Pamięć urządzenia") }
         rule.runOnUiThread { MainActivity.debugNavigator!!.push(screen) }
         rule.waitForIdle()
     }
@@ -136,6 +137,7 @@ class V27Test {
     @Test
     fun refusedCheckOffersATokenAndTriesAgain() {
         open(Screen.SettingsPage(SettingsSection.UPDATES))
+        wait { shown("github_token_row") }
         TestPrep.screenshot("27-10-updates")
         rule.onNodeWithTag("check_updates").performClick()
         wait { hasText("GitHub odrzucił", part = true) }
@@ -174,6 +176,7 @@ class V27Test {
     @Test
     fun sectionsAndSearch() {
         open(Screen.Settings)
+        wait { shown("settings_section_ABOUT") }
         SettingsSection.entries.forEach { assertTrue(it.name, shown("settings_section_${it.name}")) }
         TestPrep.screenshot("27-01-settings")
 
@@ -204,12 +207,13 @@ class V27Test {
     /** Every option of the index leads to a row that exists in its section. */
     @Test
     fun everyIndexedOptionHasItsRow() {
+        wait { hasText("Pamięć urządzenia") }
         SettingsSection.entries.forEach { section ->
             rule.runOnUiThread { MainActivity.debugNavigator!!.push(Screen.SettingsPage(section)) }
             wait { shown("settings_page_${section.name}") }
             section.options.forEach { o ->
                 val title = rule.activity.getString(o.row)
-                assertTrue("$section: $title", hasText(title))
+                assertTrue("$section: $title", runCatching { wait { hasText(title) } }.isSuccess)
             }
             TestPrep.screenshot("27-2${section.ordinal}-${section.name.lowercase()}")
             rule.runOnUiThread { MainActivity.debugNavigator!!.popToHome() }
