@@ -86,6 +86,6 @@ class LanguageTest {
         TestPrep.screenshot("82-language-system")
         assertTrue(AppLanguage.current(ctx).isEmpty())
         rule.runOnUiThread { MainActivity.debugNavigator?.pop() }
-        waitText("Settings")
+        waitText("Appearance")
     }
 }
