@@ -126,6 +126,8 @@ fun PhotoCleanerScreen(videos: Boolean = false) {
 
     LaunchedEffect(Unit) {
         if (state.photos == null) state.photos = container.media.files(if (videos) Category.VIDEOS else Category.PHOTOS)
+            // This screen moves things to the trash, which USB drives do not have.
+            .filterNot { container.storageMonitor.isOnUsb(it.path) }
     }
     val photos = state.photos
     val toDelete = state.decisions.filter { it.second }.map { it.first }

@@ -28,6 +28,8 @@ class WebAccessHandler(
     private val onEvent: (String) -> Unit = {},
     /** Moves a path to the phone's trash ("Ostatnio usunięte"); null or false = delete for good. */
     private val trash: ((String) -> Boolean)? = null,
+    /** False for storage without a trash (USB drives): the page then warns that deleting is final. */
+    private val hasTrash: (String) -> Boolean = { true },
 ) : HttpHandler {
     private val sessions = ConcurrentHashMap<String, Long>()
     private val random = SecureRandom()
@@ -64,7 +66,7 @@ class WebAccessHandler(
                     HttpResponse.json("{}").header("Set-Cookie", "pliko=; Path=/; Max-Age=0")
                 }
                 p == "/api/roots" -> HttpResponse.json(buildJsonArray {
-                    roots.forEach { (label, path) -> add(buildJsonObject { put("name", label); put("path", path) }) }
+                    roots.forEach { (label, path) -> add(buildJsonObject { put("name", label); put("path", path); put("trash", trash != null && hasTrash(path)) }) }
                 }.toString())
                 p == "/api/list" -> list(request)
                 p == "/api/file" -> file(request)

@@ -228,9 +228,6 @@ class V252Test {
         rule.onRoot().performTouchInput { up() }
         waitFor("drop-choice") { exists("drop_choice") }
         TestPrep.screenshot("252-07-drop-from-zip")
-        // Moving out of an archive isn't possible: only "Kopiuj" works.
-        rule.onNodeWithTag("drop_move").performClick()
-        assertTrue(exists("drop_choice"))
         rule.onNodeWithTag("drop_copy").performClick()
         waitFor("copied") { File(B, "w_srodku.txt").exists() }
         assertEquals("Pliko 2.5.2", File(B, "w_srodku.txt").readText())

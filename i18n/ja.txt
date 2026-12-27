@@ -86,7 +86,7 @@ name_too_long|名前が長すぎます
 name_exists|同じ名前の項目がすでにあります
 delete_title_one|「%1$s」を削除しますか？
 delete_title_many|%1$d 件の項目を削除しますか？
-delete_message|この操作は元に戻せません。
+delete_message|項目は完全に削除されます。この操作は元に戻せません。
 conflict_title|「%1$s」はすでに存在します
 conflict_replace|置き換える
 conflict_keep_both|両方残す
@@ -739,3 +739,5 @@ github_token_saved|トークンを保存しました
 github_token_no_connection|GitHub に接続できませんでした。もう一度お試しください
 github_token_no_permissions|トークンに権限は必要ありません。
 github_token_safe|このデバイスに暗号化して保存され、GitHub にのみ送信されます。
+saving_archive|アーカイブを保存中
+archive_add_files|ファイルを追加

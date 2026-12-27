@@ -86,7 +86,7 @@ name_too_long|Název je příliš dlouhý
 name_exists|Položka s tímto názvem už existuje
 delete_title_one|Smazat „%1$s“?
 delete_title_many|Smazat položky (%1$d)?
-delete_message|Tuto akci nelze vrátit.
+delete_message|Položky budou trvale smazány. Tuto akci nelze vrátit.
 conflict_title|„%1$s“ už existuje
 conflict_replace|Nahradit
 conflict_keep_both|Ponechat obě
@@ -757,3 +757,5 @@ github_token_saved|Token uložen
 github_token_no_connection|Nepodařilo se připojit ke GitHubu. Zkuste to znovu
 github_token_no_permissions|Token nepotřebuje žádná oprávnění.
 github_token_safe|Je uložen zašifrovaně v tomto zařízení a odesílá se pouze na GitHub.
+saving_archive|Ukládání archivu
+archive_add_files|Přidat soubory

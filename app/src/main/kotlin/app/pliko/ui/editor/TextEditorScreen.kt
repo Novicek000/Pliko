@@ -182,13 +182,20 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
         val text = state.value.text
         scope.launch {
             val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    val bytes = TextFiles.encode(text, loaded.decoded)
-                    source.openOutput(screen.path).use { it.write(bytes) }
+                // Saving into an archive writes the whole archive again, also when this screen is left meanwhile.
+                container.sources.holdArchive(source.id)
+                try {
+                    runCatching {
+                        val bytes = TextFiles.encode(text, loaded.decoded)
+                        source.openOutput(screen.path).use { it.write(bytes) }
+                    }
+                } finally {
+                    container.sources.releaseArchive(source.id)
                 }
             }
             saving = false
             if (result.isSuccess) {
+                if (source is app.pliko.core.archive.ArchiveFileSource) app.pliko.ui.browser.FileChanges.bump()
                 state.saved = text
                 MainToast.makeText(context, R.string.editor_saved, Toast.LENGTH_SHORT).show()
                 then()

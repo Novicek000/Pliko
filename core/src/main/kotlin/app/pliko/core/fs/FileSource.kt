@@ -34,6 +34,12 @@ interface FileSource {
      */
     fun moveWithin(from: String, toDirectory: String, newName: String): Boolean = false
 
+    /**
+     * Remembers a file to be read (with [open]) later, when all changes are written at once. Returns false when
+     * the source writes files right away: the caller then copies the data into [openOutput].
+     */
+    fun addLater(path: String, entry: FileEntry, open: () -> InputStream): Boolean = false
+
     /** True when the source can only be browsed (archives, plain "System" view). */
     val readOnly: Boolean get() = false
 

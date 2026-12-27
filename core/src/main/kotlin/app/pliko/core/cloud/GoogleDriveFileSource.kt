@@ -180,11 +180,16 @@ class GoogleDriveFileSource(
 
     override fun delete(path: String) {
         val n = node(path) ?: return
-        // Move to Drive's own trash instead of destroying the file.
-        call { t ->
-            Request.Builder().url("$API/files/${n.id}").header("Authorization", "Bearer $t")
-                .patch("{\"trashed\":true}".toRequestBody(JSON)).build()
-        }.checkOk("Google Drive delete")
+        // For good, like in the other clouds, and not to Drive's own trash, where it would still take up space.
+        val gone = call { t -> Request.Builder().url("$API/files/${n.id}").header("Authorization", "Bearer $t").delete().build() }
+        if (gone.code == 403) {
+            // A file shared by someone else, which only its owner may destroy.
+            gone.close()
+            call { t ->
+                Request.Builder().url("$API/files/${n.id}").header("Authorization", "Bearer $t")
+                    .patch("{\"trashed\":true}".toRequestBody(JSON)).build()
+            }.checkOk("Google Drive delete")
+        } else if (gone.code == 404) gone.close() else gone.checkOk("Google Drive delete")
         val p = PathUtils.normalize(path)
         cache.keys.removeIf { PathUtils.isSameOrDescendant(p, it) }
     }

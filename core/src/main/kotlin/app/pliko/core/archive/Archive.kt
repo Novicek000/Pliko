@@ -6,14 +6,15 @@ import java.io.Closeable
 import java.io.File
 import java.io.InputStream
 
-enum class ArchiveFormat(val extension: String, val canCreate: Boolean = false, val canEncrypt: Boolean = false) {
-    ZIP("zip", canCreate = true, canEncrypt = true),
-    SEVEN_Z("7z", canCreate = true, canEncrypt = true),
+/** [canEdit]: files inside can be added, changed, renamed and deleted (see [ArchiveEdit]). */
+enum class ArchiveFormat(val extension: String, val canCreate: Boolean = false, val canEncrypt: Boolean = false, val canEdit: Boolean = false) {
+    ZIP("zip", canCreate = true, canEncrypt = true, canEdit = true),
+    SEVEN_Z("7z", canCreate = true, canEncrypt = true, canEdit = true),
     RAR("rar"),
-    TAR("tar", canCreate = true),
-    TAR_GZ("tar.gz", canCreate = true),
-    TAR_BZ2("tar.bz2"),
-    TAR_XZ("tar.xz", canCreate = true),
+    TAR("tar", canCreate = true, canEdit = true),
+    TAR_GZ("tar.gz", canCreate = true, canEdit = true),
+    TAR_BZ2("tar.bz2", canEdit = true),
+    TAR_XZ("tar.xz", canCreate = true, canEdit = true),
     GZ("gz"),
     BZ2("bz2"),
     XZ("xz"),

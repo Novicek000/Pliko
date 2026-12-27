@@ -89,7 +89,7 @@
     <string name="name_exists">Bu adda bir öğe zaten var</string>
     <string name="delete_title_one">\"%1$s\" silinsin mi?</string>
     <string name="delete_title_many">%1$d öğe silinsin mi?</string>
-    <string name="delete_message">Bu işlem geri alınamaz.</string>
+    <string name="delete_message">Öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
     <string name="conflict_title">\"%1$s\" zaten var</string>
     <string name="conflict_replace">Değiştir</string>
     <string name="conflict_keep_both">İkisini de tut</string>
@@ -760,4 +760,6 @@
     <string name="github_token_no_connection">GitHub\'a bağlanılamadı. Yeniden deneyin</string>
     <string name="github_token_no_permissions">Belirtecin hiçbir izne ihtiyacı yoktur.</string>
     <string name="github_token_safe">Bu cihazda şifrelenmiş olarak saklanır ve yalnızca GitHub\'a gönderilir.</string>
+    <string name="saving_archive">Arşiv kaydediliyor</string>
+    <string name="archive_add_files">Dosya ekle</string>
 </resources>

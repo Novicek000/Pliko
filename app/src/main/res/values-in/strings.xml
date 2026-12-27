@@ -89,7 +89,7 @@
     <string name="name_exists">Item dengan nama ini sudah ada</string>
     <string name="delete_title_one">Hapus \"%1$s\"?</string>
     <string name="delete_title_many">Hapus %1$d item?</string>
-    <string name="delete_message">Tindakan ini tidak dapat diurungkan.</string>
+    <string name="delete_message">Item akan dihapus secara permanen. Tindakan ini tidak dapat diurungkan.</string>
     <string name="conflict_title">\"%1$s\" sudah ada</string>
     <string name="conflict_replace">Ganti</string>
     <string name="conflict_keep_both">Simpan keduanya</string>
@@ -754,4 +754,6 @@
     <string name="github_token_no_connection">Tidak dapat terhubung ke GitHub. Coba lagi</string>
     <string name="github_token_no_permissions">Token tidak memerlukan izin apa pun.</string>
     <string name="github_token_safe">Token disimpan terenkripsi di perangkat ini dan hanya dikirim ke GitHub.</string>
+    <string name="saving_archive">Menyimpan arsip</string>
+    <string name="archive_add_files">Tambah file</string>
 </resources>

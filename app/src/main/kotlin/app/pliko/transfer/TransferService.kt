@@ -58,16 +58,12 @@ class TransferService : Service() {
     private suspend fun watch() {
         val nm = getSystemService(NotificationManager::class.java)
         while (true) {
-            val s = Transfers.state.value
-            if (s == null) break
-            if (s.finished) {
-                // Short operations in the open app only get their toast.
-                if (android.os.SystemClock.elapsedRealtime() - s.startedAt >= 2_000 || !app.pliko.util.AppVisibility.visible) done(s)
-                // Another operation may have started meanwhile.
-                val next = Transfers.state.value
-                if (next != null && !next.finished && next.id != s.id) continue
-                break
+            // Short operations in the open app only get their toast.
+            Transfers.takeEnded().forEach { e ->
+                if (android.os.SystemClock.elapsedRealtime() - e.startedAt >= 2_000 || !app.pliko.util.AppVisibility.visible) done(e)
             }
+            val s = Transfers.state.value
+            if (s == null || s.finished) break
             if (android.os.SystemClock.elapsedRealtime() - s.startedAt >= 700 || !app.pliko.util.AppVisibility.visible) {
                 runCatching { nm.notify(NOTIFICATION_PROGRESS, progress(s)) }
             }

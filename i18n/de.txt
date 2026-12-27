@@ -86,7 +86,7 @@ name_too_long|Der Name ist zu lang
 name_exists|Ein Element mit diesem Namen existiert bereits
 delete_title_one|„%1$s“ löschen?
 delete_title_many|%1$d Elemente löschen?
-delete_message|Dies kann nicht rückgängig gemacht werden.
+delete_message|Die Elemente werden endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.
 conflict_title|„%1$s“ existiert bereits
 conflict_replace|Ersetzen
 conflict_keep_both|Beide behalten
@@ -745,3 +745,5 @@ github_token_saved|Token gespeichert
 github_token_no_connection|Keine Verbindung zu GitHub. Versuche es erneut
 github_token_no_permissions|Der Token braucht keine Berechtigungen.
 github_token_safe|Er wird verschlüsselt auf diesem Gerät gespeichert und nur an GitHub gesendet.
+saving_archive|Archiv wird gespeichert
+archive_add_files|Dateien hinzufügen

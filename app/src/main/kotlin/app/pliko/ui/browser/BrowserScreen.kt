@@ -44,6 +44,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
@@ -98,6 +99,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import app.pliko.PlikoApplication
 import androidx.compose.material.icons.filled.Home
 import app.pliko.R
+import app.pliko.core.archive.ArchiveFileSource
 import app.pliko.core.archive.Archives
 import app.pliko.core.fs.FileEntry
 import app.pliko.core.fs.FileSource
@@ -334,8 +336,8 @@ fun BrowserScreen(screen: Screen.Browser) {
                 pane.navigateTo(entry.path)
             }
             opensAsArchive(entry.name) -> openArchive(src, entry, pane)
-            app.pliko.core.text.TextFiles.isText(entry.name) -> navFor(pane).push(Screen.TextEditor(src.id, entry.path, entry.name))
-            else -> controller.openFile(src, entry, siblings = if (pane.searchQuery != null) pane.searchResults else pane.entries)
+            app.pliko.core.text.TextFiles.isText(entry.name) -> controller.whenReadable(src, entry) { navFor(pane).push(Screen.TextEditor(src.id, entry.path, entry.name)) }
+            else -> controller.whenReadable(src, entry) { controller.openFile(src, entry, siblings = if (pane.searchQuery != null) pane.searchResults else pane.entries) }
         }
     }
 
@@ -396,6 +398,19 @@ fun BrowserScreen(screen: Screen.Browser) {
         if (target.readOnly) return
         controller.clipboard = null
         controller.transfer(clip.items, clip.source, target, pane.path, clip.move) { refreshAll() }
+    }
+    // "Dodaj pliki" in an archive: the system's file picker, whose files are copied into the folder it was opened from.
+    var addTo by remember { mutableStateOf<Pair<FileSource, String>?>(null) }
+    val filePicker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        val (target, dir) = addTo ?: return@rememberLauncherForActivityResult
+        addTo = null
+        if (uris.isNotEmpty()) controller.addPicked(uris, target, dir) { refreshAll() }
+    }
+    fun pickFiles(pane: PaneState) {
+        addTo = (pane.source ?: return) to pane.path
+        runCatching { filePicker.launch(arrayOf("*/*")) }.onFailure {
+            app.pliko.util.MainToast.makeText(context, R.string.no_app_to_open, android.widget.Toast.LENGTH_SHORT).show()
+        }
     }
     val dragHost: @Composable (@Composable () -> Unit) -> Unit = { body ->
         // Normally the app-wide host in MainActivity follows the finger; a screen shown on its own (tests) hosts its own.
@@ -478,6 +493,9 @@ fun BrowserScreen(screen: Screen.Browser) {
                         if (!active.isPicker) {
                             DropdownMenuItem(text = { Text(stringResource(R.string.menu_edit)) }, onClick = { menu = false; active.forcedSelectionMode = true })
                             if (!readOnly) {
+                                if (activeSource is ArchiveFileSource) {
+                                    DropdownMenuItem(text = { Text(stringResource(R.string.archive_add_files)) }, modifier = Modifier.testTag("menu_add_files"), onClick = { menu = false; pickFiles(active) })
+                                }
                                 DropdownMenuItem(text = { Text(stringResource(R.string.menu_new_folder)) }, onClick = { menu = false; dialog = BrowserDialog.NewFolder })
                             }
                         }
@@ -527,11 +545,22 @@ fun BrowserScreen(screen: Screen.Browser) {
                 var more by remember { mutableStateOf(false) }
                 app.pliko.ui.tv.OnMenuKey(enabled = selected.isNotEmpty()) { more = true }
                 val isArchive = screen.archive != null && activeSource.id == screen.sourceId
+                @Composable
+                fun androidx.compose.foundation.layout.RowScope.MoveAndDelete(selected: List<FileEntry>) {
+                    BottomAction(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
+                        controller.clipboard = Clipboard(activeSource, selected, move = true)
+                        active.clearSelection()
+                    }
+                    BottomAction(Icons.Default.Delete, stringResource(R.string.act_delete), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
+                        dialog = BrowserDialog.Delete(selected)
+                    }
+                }
                 BottomActions {
                     if (isArchive) {
                         BottomAction(Icons.Default.Unarchive, stringResource(R.string.extract), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
                             startExtract(selected, null)
                         }
+                        if (!readOnly) MoveAndDelete(selected)
                     } else {
                         BottomAction(Icons.Default.Share, stringResource(R.string.act_share), Modifier.weight(1f), enabled = selected.any { !it.isDirectory }) {
                             if (activeSource.id == "local") FileIntents.share(context, selected)
@@ -542,15 +571,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                                 dialog = BrowserDialog.PickTag(selected)
                             }
                         }
-                        if (!readOnly) {
-                            BottomAction(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
-                                controller.clipboard = Clipboard(activeSource, selected, move = true)
-                                active.clearSelection()
-                            }
-                            BottomAction(Icons.Default.Delete, stringResource(R.string.act_delete), Modifier.weight(1f), enabled = selected.isNotEmpty()) {
-                                dialog = BrowserDialog.Delete(selected)
-                            }
-                        }
+                        if (!readOnly) MoveAndDelete(selected)
                     }
                     Box(Modifier.weight(1f)) {
                         BottomAction(Icons.Default.MoreVert, stringResource(R.string.act_more), Modifier.fillMaxWidth(), enabled = selected.isNotEmpty()) { more = true }
@@ -740,7 +761,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                             activeIndex = index
                         }
                     },
-                    backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }) },
+                    backgroundMenu = { dismiss -> PaneBackgroundMenu(pane, dismiss, onPaste = { pasteInto(pane) }, onNewFolder = { activeIndex = index; dialog = BrowserDialog.NewFolder }, onAddFiles = { activeIndex = index; pickFiles(pane) }) },
                     modifier = Modifier.fillMaxSize(),
                     focusOnOpen = index == activeIndex,
                     insets = room,
@@ -792,9 +813,7 @@ fun BrowserScreen(screen: Screen.Browser) {
     }
 
     // ---------- Dialogs ----------
-    // The progress dialog itself is shown app-wide (TransferDialogHost), so it can come back on any screen.
-    controller.conflict?.let { ConflictDialog(it) }
-    controller.passwordRequest?.let { req -> ArchivePasswordDialog(req) { controller.answerPassword(it) } }
+    // The progress dialog and the questions of an operation are shown app-wide (TransferDialogHost).
     val src = activeSource
     if (src != null) when (val d = dialog) {
         null -> Unit
@@ -1146,7 +1165,7 @@ private fun SplitDivider(vertical: Boolean, nearEdge: Boolean, onDrag: (Float) -
 
 /** Menu of a long press on an empty spot of a folder: paste what was copied, new folder, select all. */
 @Composable
-private fun PaneBackgroundMenu(pane: PaneState, dismiss: () -> Unit, onPaste: () -> Unit, onNewFolder: () -> Unit) {
+private fun PaneBackgroundMenu(pane: PaneState, dismiss: () -> Unit, onPaste: () -> Unit, onNewFolder: () -> Unit, onAddFiles: () -> Unit) {
     val clip = FileClipboard.current
     val writable = pane.source?.readOnly == false
     if (clip != null && writable) {
@@ -1155,6 +1174,13 @@ private fun PaneBackgroundMenu(pane: PaneState, dismiss: () -> Unit, onPaste: ()
             leadingIcon = { Icon(if (clip.move) Icons.AutoMirrored.Filled.DriveFileMove else Icons.Default.ContentPaste, null, tint = Pliko.colors.accent) },
             modifier = Modifier.testTag("pane_menu_paste"),
             onClick = { dismiss(); onPaste() },
+        )
+    }
+    if (writable && pane.source is ArchiveFileSource) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.archive_add_files)) },
+            leadingIcon = { Icon(Icons.AutoMirrored.Filled.NoteAdd, null, tint = Pliko.colors.text) },
+            onClick = { dismiss(); onAddFiles() },
         )
     }
     if (writable) {

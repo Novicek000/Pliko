@@ -86,7 +86,7 @@ name_too_long|الاسم طويل جدًا
 name_exists|يوجد عنصر بهذا الاسم بالفعل
 delete_title_one|حذف «%1$s»؟
 delete_title_many|حذف %1$d من العناصر؟
-delete_message|لا يمكن التراجع عن هذا الإجراء.
+delete_message|سيتم حذف العناصر نهائيًا. لا يمكن التراجع عن هذا الإجراء.
 conflict_title|«%1$s» موجود بالفعل
 conflict_replace|استبدال
 conflict_keep_both|الاحتفاظ بالاثنين
@@ -769,3 +769,5 @@ github_token_saved|تم حفظ الرمز
 github_token_no_connection|تعذر الاتصال بـ GitHub. حاول مرة أخرى
 github_token_no_permissions|لا يحتاج الرمز إلى أي أذونات.
 github_token_safe|يُحفظ مشفّرًا على هذا الجهاز ولا يُرسل إلا إلى GitHub.
+saving_archive|جارٍ حفظ الأرشيف
+archive_add_files|إضافة ملفات

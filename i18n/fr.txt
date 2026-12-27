@@ -86,7 +86,7 @@ name_too_long|Le nom est trop long
 name_exists|Un élément portant ce nom existe déjà
 delete_title_one|Supprimer « %1$s » ?
 delete_title_many|Supprimer %1$d éléments ?
-delete_message|Cette action est irréversible.
+delete_message|Les éléments seront supprimés définitivement. Cette action est irréversible.
 conflict_title|« %1$s » existe déjà
 conflict_replace|Remplacer
 conflict_keep_both|Garder les deux
@@ -751,3 +751,5 @@ github_token_saved|Jeton enregistré
 github_token_no_connection|Impossible de se connecter à GitHub. Réessayez
 github_token_no_permissions|Le jeton n'a besoin d'aucune autorisation.
 github_token_safe|Il est enregistré chiffré sur cet appareil et envoyé uniquement à GitHub.
+saving_archive|Enregistrement de l'archive
+archive_add_files|Ajouter des fichiers

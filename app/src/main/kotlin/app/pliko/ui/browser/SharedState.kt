@@ -33,3 +33,38 @@ object FileChanges {
 
     fun bump() { version++ }
 }
+
+/**
+ * Questions asked by file operations, one at a time. They are shown over every screen (TransferDialogHost):
+ * an operation in the background may ask after the user has left the folder it was started in.
+ */
+object OperationQuestions {
+    var conflict by mutableStateOf<ConflictRequest?>(null)
+        private set
+    var password by mutableStateOf<PasswordRequest?>(null)
+        private set
+    private val turn = kotlinx.coroutines.sync.Mutex()
+
+    /** [key] is the operation asking: its progress dialog steps aside meanwhile. */
+    suspend fun ask(request: ConflictRequest, key: Any): ConflictReply = asking(key) {
+        conflict = request
+        try { request.answer.await() } finally { conflict = null }
+    }
+
+    /** The password, or null when the user gave up. */
+    suspend fun ask(request: PasswordRequest, key: Any): String? = asking(key) {
+        password = request
+        try { request.answer.await() } finally { password = null }
+    }
+
+    private suspend fun <T> asking(key: Any, block: suspend () -> T): T {
+        turn.lock()
+        app.pliko.transfer.Transfers.setAsking(true, key)
+        try {
+            return block()
+        } finally {
+            app.pliko.transfer.Transfers.setAsking(false, key)
+            turn.unlock()
+        }
+    }
+}

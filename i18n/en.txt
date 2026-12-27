@@ -86,7 +86,7 @@ name_too_long|Name is too long
 name_exists|An item with this name already exists
 delete_title_one|Delete "%1$s"?
 delete_title_many|Delete %1$d items?
-delete_message|This cannot be undone.
+delete_message|The items will be deleted permanently. This cannot be undone.
 conflict_title|"%1$s" already exists
 conflict_replace|Replace
 conflict_keep_both|Keep both
@@ -745,3 +745,5 @@ github_token_saved|Token saved
 github_token_no_connection|Could not connect to GitHub. Try again
 github_token_no_permissions|The token doesn't need any permissions.
 github_token_safe|It is stored encrypted on this device and sent only to GitHub.
+saving_archive|Saving the archive
+archive_add_files|Add files

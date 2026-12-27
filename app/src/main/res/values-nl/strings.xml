@@ -89,7 +89,7 @@
     <string name="name_exists">Er bestaat al een item met deze naam</string>
     <string name="delete_title_one">\"%1$s\" verwijderen?</string>
     <string name="delete_title_many">%1$d items verwijderen?</string>
-    <string name="delete_message">Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_message">De items worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="conflict_title">\"%1$s\" bestaat al</string>
     <string name="conflict_replace">Vervangen</string>
     <string name="conflict_keep_both">Beide behouden</string>
@@ -760,4 +760,6 @@
     <string name="github_token_no_connection">Kan geen verbinding maken met GitHub. Probeer het opnieuw</string>
     <string name="github_token_no_permissions">De token heeft geen rechten nodig.</string>
     <string name="github_token_safe">Hij wordt versleuteld op dit apparaat bewaard en alleen naar GitHub gestuurd.</string>
+    <string name="saving_archive">Archief opslaan</string>
+    <string name="archive_add_files">Bestanden toevoegen</string>
 </resources>

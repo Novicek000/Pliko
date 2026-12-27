@@ -86,7 +86,7 @@ name_too_long|नाम बहुत लंबा है
 name_exists|इस नाम का आइटम पहले से मौजूद है
 delete_title_one|"%1$s" मिटाएं?
 delete_title_many|%1$d आइटम मिटाएं?
-delete_message|इसे पहले जैसा नहीं किया जा सकता।
+delete_message|आइटम हमेशा के लिए हटा दिए जाएंगे। इसे पहले जैसा नहीं किया जा सकता।
 conflict_title|"%1$s" पहले से मौजूद है
 conflict_replace|बदलें
 conflict_keep_both|दोनों रखें
@@ -745,3 +745,5 @@ github_token_saved|टोकन सेव हो गया
 github_token_no_connection|GitHub से कनेक्ट नहीं हो सका। फिर कोशिश करें
 github_token_no_permissions|टोकन को किसी अनुमति की ज़रूरत नहीं है।
 github_token_safe|यह इस डिवाइस पर एन्क्रिप्ट करके रखा जाता है और सिर्फ़ GitHub को भेजा जाता है।
+saving_archive|आर्काइव सहेजा जा रहा है
+archive_add_files|फ़ाइलें जोड़ें

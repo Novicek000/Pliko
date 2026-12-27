@@ -271,7 +271,7 @@ fun StorageAnalysisScreen() {
     }
 
     if (confirmDelete) {
-        val toTrash = container.settings.current.trashEnabled
+        val toTrash = container.settings.current.trashEnabled && state.dupSelected.none { container.storageMonitor.isOnUsb(it) }
         app.pliko.ui.components.PlikoDialog(
             onDismissRequest = { confirmDelete = false },
             text = { Text(if (toTrash) stringResource(R.string.delete_message_trash, app.pliko.util.Format.afterDays(androidx.compose.ui.platform.LocalContext.current, (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.pliko.PlikoApplication).container.settings.current.trashDays)) else stringResource(R.string.delete_message)) },

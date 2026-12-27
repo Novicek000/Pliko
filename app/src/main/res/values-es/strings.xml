@@ -89,7 +89,7 @@
     <string name="name_exists">Ya existe un elemento con este nombre</string>
     <string name="delete_title_one">¿Eliminar «%1$s»?</string>
     <string name="delete_title_many">¿Eliminar %1$d elementos?</string>
-    <string name="delete_message">Esta acción no se puede deshacer.</string>
+    <string name="delete_message">Los elementos se eliminarán definitivamente. Esta acción no se puede deshacer.</string>
     <string name="conflict_title">«%1$s» ya existe</string>
     <string name="conflict_replace">Reemplazar</string>
     <string name="conflict_keep_both">Conservar ambos</string>
@@ -766,4 +766,6 @@
     <string name="github_token_no_connection">No se pudo conectar con GitHub. Inténtalo de nuevo</string>
     <string name="github_token_no_permissions">El token no necesita ningún permiso.</string>
     <string name="github_token_safe">Se guarda cifrado en este dispositivo y solo se envía a GitHub.</string>
+    <string name="saving_archive">Guardando el archivo comprimido</string>
+    <string name="archive_add_files">Añadir archivos</string>
 </resources>

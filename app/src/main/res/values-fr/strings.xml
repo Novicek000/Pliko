@@ -89,7 +89,7 @@
     <string name="name_exists">Un élément portant ce nom existe déjà</string>
     <string name="delete_title_one">Supprimer « %1$s » ?</string>
     <string name="delete_title_many">Supprimer %1$d éléments ?</string>
-    <string name="delete_message">Cette action est irréversible.</string>
+    <string name="delete_message">Les éléments seront supprimés définitivement. Cette action est irréversible.</string>
     <string name="conflict_title">« %1$s » existe déjà</string>
     <string name="conflict_replace">Remplacer</string>
     <string name="conflict_keep_both">Garder les deux</string>
@@ -766,4 +766,6 @@
     <string name="github_token_no_connection">Impossible de se connecter à GitHub. Réessayez</string>
     <string name="github_token_no_permissions">Le jeton n\'a besoin d\'aucune autorisation.</string>
     <string name="github_token_safe">Il est enregistré chiffré sur cet appareil et envoyé uniquement à GitHub.</string>
+    <string name="saving_archive">Enregistrement de l\'archive</string>
+    <string name="archive_add_files">Ajouter des fichiers</string>
 </resources>

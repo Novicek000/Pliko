@@ -211,6 +211,19 @@ object ArchiveTools {
         if (found.sorted() != expected) throw ArchiveTestException("sizes differ")
     }
 
+    /** How Pliko packs one entry [path] (relative, without a slash at the end) of a zip. */
+    internal fun zipParameters(path: String, isDirectory: Boolean, lastModified: Long, encrypt: Boolean) = ZipParameters().apply {
+        fileNameInZip = if (isDirectory) "$path/" else path
+        compressionMethod = CompressionMethod.DEFLATE
+        compressionLevel = CompressionLevel.NORMAL
+        lastModifiedFileTime = if (lastModified > 0) lastModified else System.currentTimeMillis()
+        if (encrypt && !isDirectory) {
+            isEncryptFiles = true
+            encryptionMethod = EncryptionMethod.AES
+            aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
+        }
+    }
+
     /** Creates an archive file [output] from [items] of [source]. */
     suspend fun create(
         format: ArchiveFormat,
@@ -235,17 +248,7 @@ object ArchiveTools {
             when (format) {
                 ArchiveFormat.ZIP -> ZipOutputStream(BufferedOutputStream(FileOutputStream(output), 256 * 1024), pw?.toCharArray()).use { zip ->
                     for ((e, rel) in all) {
-                        val params = ZipParameters().apply {
-                            fileNameInZip = if (e.isDirectory) "$rel/" else rel
-                            compressionMethod = CompressionMethod.DEFLATE
-                            compressionLevel = CompressionLevel.NORMAL
-                            lastModifiedFileTime = if (e.lastModified > 0) e.lastModified else System.currentTimeMillis()
-                            if (pw != null && !e.isDirectory) {
-                                isEncryptFiles = true
-                                encryptionMethod = EncryptionMethod.AES
-                                aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
-                            }
-                        }
+                        val params = zipParameters(rel, e.isDirectory, e.lastModified, pw != null)
                         zip.putNextEntry(params)
                         if (!e.isDirectory) source.openInput(e.path).use { copy(it, zip) { n -> progress(e.name, n) } }
                         zip.closeEntry()

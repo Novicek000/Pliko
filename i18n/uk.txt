@@ -86,7 +86,7 @@ name_too_long|Назва задовга
 name_exists|Елемент із такою назвою вже існує
 delete_title_one|Видалити «%1$s»?
 delete_title_many|Видалити елементи (%1$d)?
-delete_message|Цю дію не можна скасувати.
+delete_message|Елементи буде видалено назавжди. Цю дію не можна скасувати.
 conflict_title|«%1$s» вже існує
 conflict_replace|Замінити
 conflict_keep_both|Залишити обидва
@@ -757,3 +757,5 @@ github_token_saved|Токен збережено
 github_token_no_connection|Не вдалося з'єднатися з GitHub. Спробуйте ще раз
 github_token_no_permissions|Токену не потрібні жодні дозволи.
 github_token_safe|Він зберігається на цьому пристрої в зашифрованому вигляді й надсилається лише до GitHub.
+saving_archive|Збереження архіву
+archive_add_files|Додати файли
