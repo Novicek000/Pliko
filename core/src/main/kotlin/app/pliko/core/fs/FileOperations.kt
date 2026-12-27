@@ -21,6 +21,8 @@ data class OperationResult(
     val succeeded: Int,
     val skipped: Int,
     val failed: List<Pair<String, String>>,
+    /** The items that were copied or moved (not the skipped and failed ones). */
+    val done: List<FileEntry> = emptyList(),
 )
 
 /**
@@ -56,6 +58,7 @@ class FileOperations(
         var succeeded = 0
         var skipped = 0
         val failed = mutableListOf<Pair<String, String>>()
+        val finished = mutableListOf<FileEntry>()
 
         items.forEachIndexed { index, item ->
             coroutineContext.ensureActive()
@@ -91,6 +94,7 @@ class FileOperations(
                     if (deleteSource) from.delete(item.path)
                 }
                 succeeded++
+                finished += item
                 onProgress(Progress(item.name, doneBytes, totalBytes, index + 1, totalItems))
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -98,7 +102,7 @@ class FileOperations(
                 failed += item.name to (e.message ?: e.javaClass.simpleName)
             }
         }
-        return OperationResult(succeeded, skipped, failed)
+        return OperationResult(succeeded, skipped, failed, finished)
     }
 
     suspend fun delete(source: FileSource, items: List<FileEntry>, onItem: (index: Int, entry: FileEntry) -> Unit = { _, _ -> }): OperationResult {
@@ -134,7 +138,7 @@ class FileOperations(
             for (child in from.list(entry.path)) {
                 copyRecursive(from, child, to, PathUtils.join(targetPath, child.name), onBytes)
             }
-        } else {
+        } else if (!to.addLater(targetPath, entry) { from.openInput(entry.path) }) {
             val buffer = ByteArray(bufferSize)
             from.openInput(entry.path).use { input ->
                 to.openOutput(targetPath).use { output ->

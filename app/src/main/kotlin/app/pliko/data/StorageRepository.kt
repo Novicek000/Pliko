@@ -25,10 +25,12 @@ data class StorageVolumeInfo(
     val sourceId: String = "local",
     /** A USB drive is plugged in but hidden from apps: the user has to pick it once in the system picker. */
     val needsAccess: Boolean = false,
+    /** Android says it is connected through USB (see [UsbDrives.isUsbVolume]). */
+    val usb: Boolean = false,
 ) {
     val mounted: Boolean get() = !needsAccess && (state == Environment.MEDIA_MOUNTED || state == Environment.MEDIA_MOUNTED_READ_ONLY)
-    /** A USB drive (OTG) rather than a memory card, guessed from the system's description. */
-    val isUsb: Boolean get() = isRemovable && (needsAccess || sourceId.startsWith(UsbDrives.PREFIX) || label.contains("USB", ignoreCase = true))
+    /** A USB drive (OTG) rather than a memory card. */
+    val isUsb: Boolean get() = isRemovable && (usb || needsAccess || sourceId.startsWith(UsbDrives.PREFIX) || label.contains("USB", ignoreCase = true))
     val key: String get() = if (needsAccess) NEEDS_ACCESS_KEY else uuid ?: path.ifEmpty { label }
 
     companion object {
@@ -83,6 +85,7 @@ class StorageRepository(private val context: Context) {
                 isRemovable = v.isRemovable,
                 state = v.state,
                 uuid = v.uuid,
+                usb = v.isRemovable && UsbDrives.isUsbVolume(context, v.uuid),
             )
         }
         if (result.none { it.isPrimary }) {

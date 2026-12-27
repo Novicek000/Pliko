@@ -89,7 +89,7 @@
     <string name="name_exists">Položka s tímto názvem už existuje</string>
     <string name="delete_title_one">Smazat „%1$s“?</string>
     <string name="delete_title_many">Smazat položky (%1$d)?</string>
-    <string name="delete_message">Tuto akci nelze vrátit.</string>
+    <string name="delete_message">Položky budou trvale smazány. Tuto akci nelze vrátit.</string>
     <string name="conflict_title">„%1$s“ už existuje</string>
     <string name="conflict_replace">Nahradit</string>
     <string name="conflict_keep_both">Ponechat obě</string>
@@ -772,4 +772,6 @@
     <string name="github_token_no_connection">Nepodařilo se připojit ke GitHubu. Zkuste to znovu</string>
     <string name="github_token_no_permissions">Token nepotřebuje žádná oprávnění.</string>
     <string name="github_token_safe">Je uložen zašifrovaně v tomto zařízení a odesílá se pouze na GitHub.</string>
+    <string name="saving_archive">Ukládání archivu</string>
+    <string name="archive_add_files">Přidat soubory</string>
 </resources>

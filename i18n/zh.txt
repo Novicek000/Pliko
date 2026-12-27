@@ -86,7 +86,7 @@ name_too_long|名称过长
 name_exists|已存在同名项目
 delete_title_one|删除“%1$s”？
 delete_title_many|删除 %1$d 个项目？
-delete_message|此操作无法撤消。
+delete_message|这些项目将被永久删除。此操作无法撤消。
 conflict_title|“%1$s”已存在
 conflict_replace|替换
 conflict_keep_both|保留两者
@@ -739,3 +739,5 @@ github_token_saved|令牌已保存
 github_token_no_connection|无法连接到 GitHub。请重试
 github_token_no_permissions|令牌不需要任何权限。
 github_token_safe|它以加密形式保存在此设备上，并且只会发送给 GitHub。
+saving_archive|正在保存压缩包
+archive_add_files|添加文件

@@ -89,7 +89,7 @@
     <string name="name_exists">Element o tej nazwie już istnieje</string>
     <string name="delete_title_one">Usunąć „%1$s”?</string>
     <string name="delete_title_many">Usunąć %1$d elementy?</string>
-    <string name="delete_message">Tej operacji nie można cofnąć.</string>
+    <string name="delete_message">Elementy zostaną usunięte na stałe. Tej operacji nie można cofnąć.</string>
     <string name="conflict_title">„%1$s” już istnieje</string>
     <string name="conflict_replace">Zastąp</string>
     <string name="conflict_keep_both">Zachowaj oba</string>
@@ -772,4 +772,6 @@
     <string name="github_token_no_connection">Nie udało się połączyć z GitHubem. Spróbuj ponownie</string>
     <string name="github_token_no_permissions">Token nie potrzebuje żadnych uprawnień.</string>
     <string name="github_token_safe">Jest zapisany w zaszyfrowanej postaci na tym urządzeniu i wysyłany tylko do GitHuba.</string>
+    <string name="saving_archive">Zapisywanie archiwum</string>
+    <string name="archive_add_files">Dodaj pliki</string>
 </resources>

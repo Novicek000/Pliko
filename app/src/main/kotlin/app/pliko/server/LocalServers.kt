@@ -128,6 +128,7 @@ class LocalServers(private val context: Context, private val container: AppConta
                     trash = if (container.settings.current.trashEnabled) {
                         { path -> !container.localSource.isRestricted(path) && container.trash.moveToTrash(path) }
                     } else null,
+                    hasTrash = { path -> container.trash.accepts(path) },
                 )
             // Every request (browsing, download, upload, edit) counts as use; see [watchIdleWeb].
             val server = HttpServer(container.settings.current.webPort, null, ServerPower.track(app.pliko.core.server.HttpHandler { req ->

@@ -40,6 +40,31 @@ object UsbDrives {
     /** Tests: pretend this many USB drives are plugged in. */
     @Volatile var debugPlugged: Int? = null
 
+    /** Tests: volumes treated as USB drives, by uuid. */
+    @Volatile var debugUsbUuids: Set<String> = emptySet()
+
+    /**
+     * True when the volume [uuid] is a USB drive and not a memory card. The name shown to the user does not tell:
+     * a drive labelled "KINGSTON" is called just that. Asks Android's own list of disks, then the mounted devices
+     * (USB drives are SCSI disks, major number 8; cards are not).
+     */
+    fun isUsbVolume(context: Context, uuid: String?): Boolean {
+        if (uuid == null) return false
+        if (uuid in debugUsbUuids) return true
+        return diskIsUsb(context, uuid) ?: runCatching {
+            java.io.File("/proc/self/mountinfo").useLines { lines -> lines.any { it.contains("/$uuid ") && it.contains("/public:8,") } }
+        }.getOrDefault(false)
+    }
+
+    @android.annotation.SuppressLint("DiscouragedPrivateApi", "PrivateApi")
+    private fun diskIsUsb(context: Context, uuid: String): Boolean? = runCatching {
+        val sm = context.getSystemService(android.os.storage.StorageManager::class.java)
+        val volumes = sm.javaClass.getMethod("getVolumes").invoke(sm) as List<*>
+        val volume = volumes.first { it != null && it.javaClass.getMethod("getFsUuid").invoke(it) == uuid }!!
+        val disk = volume.javaClass.getMethod("getDisk").invoke(volume)!!
+        disk.javaClass.getMethod("isUsb").invoke(disk) as Boolean
+    }.getOrNull()
+
     /** Hidden drives (uuid) ejected in Pliko and still plugged in; cleared when a drive is pulled out. */
     val ejected: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 

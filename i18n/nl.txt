@@ -86,7 +86,7 @@ name_too_long|De naam is te lang
 name_exists|Er bestaat al een item met deze naam
 delete_title_one|"%1$s" verwijderen?
 delete_title_many|%1$d items verwijderen?
-delete_message|Dit kan niet ongedaan worden gemaakt.
+delete_message|De items worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
 conflict_title|"%1$s" bestaat al
 conflict_replace|Vervangen
 conflict_keep_both|Beide behouden
@@ -745,3 +745,5 @@ github_token_saved|Token opgeslagen
 github_token_no_connection|Kan geen verbinding maken met GitHub. Probeer het opnieuw
 github_token_no_permissions|De token heeft geen rechten nodig.
 github_token_safe|Hij wordt versleuteld op dit apparaat bewaard en alleen naar GitHub gestuurd.
+saving_archive|Archief opslaan
+archive_add_files|Bestanden toevoegen

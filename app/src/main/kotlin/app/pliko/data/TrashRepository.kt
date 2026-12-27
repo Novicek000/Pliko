@@ -14,18 +14,22 @@ class TrashRepository(context: Context) {
     private val _items = MutableStateFlow<List<TrashItem>>(emptyList())
     val items: StateFlow<List<TrashItem>> = _items
 
-    private fun volumeRoot(path: String): String? =
+    private fun volume(path: String): StorageVolumeInfo? =
         runCatching { storage.volumes() }.getOrDefault(emptyList())
-            .map { it.path }
-            .filter { path == it || path.startsWith("$it/") }
-            .maxByOrNull { it.length }
+            .filter { path == it.path || path.startsWith(it.path + "/") }
+            .maxByOrNull { it.path.length }
+
+    private fun volumeRoot(path: String): String? = volume(path)?.path
+
+    /** Only the phone's memory and memory cards have a trash. What is deleted from a USB drive should free its space at once. */
+    fun accepts(path: String): Boolean = volume(path)?.isUsb == false
 
     /** One at a time: a slower thread (the clean-up at start) must not publish its older list over a newer one. */
     @Synchronized
     fun refresh(): List<TrashItem> = trash.list().also { _items.value = it }
 
-    /** Returns false when the file could not be moved to the trash. */
-    fun moveToTrash(path: String): Boolean = trash.moveToTrash(File(path)).also { refresh() }
+    /** Returns false when the file could not be moved to the trash (or does not belong there, see [accepts]). */
+    fun moveToTrash(path: String): Boolean = accepts(path) && trash.moveToTrash(File(path)).also { refresh() }
 
     fun restore(item: TrashItem): File? = trash.restore(item).also { refresh() }
     fun deleteForever(item: TrashItem) = trash.deleteForever(item).also { refresh() }

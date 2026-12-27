@@ -86,7 +86,7 @@ name_too_long|Il nome è troppo lungo
 name_exists|Esiste già un elemento con questo nome
 delete_title_one|Eliminare «%1$s»?
 delete_title_many|Eliminare %1$d elementi?
-delete_message|Questa operazione non può essere annullata.
+delete_message|Gli elementi verranno eliminati definitivamente. Questa operazione non può essere annullata.
 conflict_title|«%1$s» esiste già
 conflict_replace|Sostituisci
 conflict_keep_both|Mantieni entrambi
@@ -751,3 +751,5 @@ github_token_saved|Token salvato
 github_token_no_connection|Impossibile connettersi a GitHub. Riprova
 github_token_no_permissions|Il token non ha bisogno di autorizzazioni.
 github_token_safe|È salvato in forma cifrata su questo dispositivo e inviato solo a GitHub.
+saving_archive|Salvataggio dell'archivio
+archive_add_files|Aggiungi file

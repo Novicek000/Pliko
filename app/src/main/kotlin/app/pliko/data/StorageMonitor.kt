@@ -27,6 +27,9 @@ class StorageMonitor(private val context: Context, private val repo: StorageRepo
     private val _volumes = MutableStateFlow<List<StorageVolumeInfo>>(emptyList())
     val volumes: StateFlow<List<StorageVolumeInfo>> = _volumes
 
+    /** True for a path on a USB drive: files deleted there do not go to the trash. */
+    fun isOnUsb(path: String): Boolean = _volumes.value.any { it.isUsb && it.sourceId == "local" && it.path.isNotEmpty() && (path == it.path || path.startsWith(it.path + "/")) }
+
     /** Label of a card or drive that was just connected (for a short message). */
     private val _attached = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val attached: SharedFlow<String> = _attached

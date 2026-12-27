@@ -218,7 +218,7 @@ internal class RarReader(file: File, private val password: String?) : ArchiveRea
 /** tar, tar.gz, cpio, ar... read sequentially; opening one entry rescans the stream. */
 internal class StreamingReader(private val file: File, override val format: ArchiveFormat) : ArchiveReader {
 
-    private fun openArchiveStream(): ArchiveInputStream<*> {
+    internal fun openArchiveStream(): ArchiveInputStream<*> {
         val raw = BufferedInputStream(FileInputStream(file), 64 * 1024)
         return try {
             when (format) {

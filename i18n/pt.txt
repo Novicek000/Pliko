@@ -86,7 +86,7 @@ name_too_long|O nome é longo demais
 name_exists|Já existe um item com este nome
 delete_title_one|Excluir "%1$s"?
 delete_title_many|Excluir %1$d itens?
-delete_message|Esta ação não pode ser desfeita.
+delete_message|Os itens serão excluídos permanentemente. Esta ação não pode ser desfeita.
 conflict_title|"%1$s" já existe
 conflict_replace|Substituir
 conflict_keep_both|Manter os dois
@@ -751,3 +751,5 @@ github_token_saved|Token salvo
 github_token_no_connection|Não foi possível conectar ao GitHub. Tente novamente
 github_token_no_permissions|O token não precisa de nenhuma permissão.
 github_token_safe|Ele fica criptografado neste dispositivo e só é enviado ao GitHub.
+saving_archive|Salvando o arquivo compactado
+archive_add_files|Adicionar arquivos

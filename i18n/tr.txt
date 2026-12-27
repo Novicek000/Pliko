@@ -86,7 +86,7 @@ name_too_long|Ad çok uzun
 name_exists|Bu adda bir öğe zaten var
 delete_title_one|"%1$s" silinsin mi?
 delete_title_many|%1$d öğe silinsin mi?
-delete_message|Bu işlem geri alınamaz.
+delete_message|Öğeler kalıcı olarak silinecek. Bu işlem geri alınamaz.
 conflict_title|"%1$s" zaten var
 conflict_replace|Değiştir
 conflict_keep_both|İkisini de tut
@@ -745,3 +745,5 @@ github_token_saved|Belirteç kaydedildi
 github_token_no_connection|GitHub'a bağlanılamadı. Yeniden deneyin
 github_token_no_permissions|Belirtecin hiçbir izne ihtiyacı yoktur.
 github_token_safe|Bu cihazda şifrelenmiş olarak saklanır ve yalnızca GitHub'a gönderilir.
+saving_archive|Arşiv kaydediliyor
+archive_add_files|Dosya ekle

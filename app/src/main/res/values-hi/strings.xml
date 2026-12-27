@@ -89,7 +89,7 @@
     <string name="name_exists">इस नाम का आइटम पहले से मौजूद है</string>
     <string name="delete_title_one">\"%1$s\" मिटाएं?</string>
     <string name="delete_title_many">%1$d आइटम मिटाएं?</string>
-    <string name="delete_message">इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="delete_message">आइटम हमेशा के लिए हटा दिए जाएंगे। इसे पहले जैसा नहीं किया जा सकता।</string>
     <string name="conflict_title">\"%1$s\" पहले से मौजूद है</string>
     <string name="conflict_replace">बदलें</string>
     <string name="conflict_keep_both">दोनों रखें</string>
@@ -760,4 +760,6 @@
     <string name="github_token_no_connection">GitHub से कनेक्ट नहीं हो सका। फिर कोशिश करें</string>
     <string name="github_token_no_permissions">टोकन को किसी अनुमति की ज़रूरत नहीं है।</string>
     <string name="github_token_safe">यह इस डिवाइस पर एन्क्रिप्ट करके रखा जाता है और सिर्फ़ GitHub को भेजा जाता है।</string>
+    <string name="saving_archive">आर्काइव सहेजा जा रहा है</string>
+    <string name="archive_add_files">फ़ाइलें जोड़ें</string>
 </resources>

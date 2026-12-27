@@ -90,7 +90,7 @@
     <string name="name_exists">An item with this name already exists</string>
     <string name="delete_title_one">Delete \"%1$s\"?</string>
     <string name="delete_title_many">Delete %1$d items?</string>
-    <string name="delete_message">This cannot be undone.</string>
+    <string name="delete_message">The items will be deleted permanently. This cannot be undone.</string>
     <string name="conflict_title">\"%1$s\" already exists</string>
     <string name="conflict_replace">Replace</string>
     <string name="conflict_keep_both">Keep both</string>
@@ -761,4 +761,6 @@
     <string name="github_token_no_connection">Could not connect to GitHub. Try again</string>
     <string name="github_token_no_permissions">The token doesn\'t need any permissions.</string>
     <string name="github_token_safe">It is stored encrypted on this device and sent only to GitHub.</string>
+    <string name="saving_archive">Saving the archive</string>
+    <string name="archive_add_files">Add files</string>
 </resources>

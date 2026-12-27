@@ -17,11 +17,12 @@ import net.lingala.zip4j.model.enums.CompressionMethod
 import net.lingala.zip4j.model.enums.EncryptionMethod
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry
 import org.apache.commons.compress.archivers.sevenz.SevenZMethod
+import org.apache.commons.compress.archivers.sevenz.SevenZMethodConfiguration
 import org.apache.commons.compress.archivers.sevenz.SevenZOutputFile
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
 import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream
-import org.apache.commons.compress.compressors.xz.XZCompressorOutputStream
+import org.tukaani.xz.XZOutputStream
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -211,6 +212,19 @@ object ArchiveTools {
         if (found.sorted() != expected) throw ArchiveTestException("sizes differ")
     }
 
+    /** How Pliko packs one entry [path] (relative, without a slash at the end) of a zip. */
+    internal fun zipParameters(path: String, isDirectory: Boolean, lastModified: Long, encrypt: Boolean) = ZipParameters().apply {
+        fileNameInZip = if (isDirectory) "$path/" else path
+        compressionMethod = CompressionMethod.DEFLATE
+        compressionLevel = CompressionLevel.NORMAL
+        lastModifiedFileTime = if (lastModified > 0) lastModified else System.currentTimeMillis()
+        if (encrypt && !isDirectory) {
+            isEncryptFiles = true
+            encryptionMethod = EncryptionMethod.AES
+            aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
+        }
+    }
+
     /** Creates an archive file [output] from [items] of [source]. */
     suspend fun create(
         format: ArchiveFormat,
@@ -235,24 +249,14 @@ object ArchiveTools {
             when (format) {
                 ArchiveFormat.ZIP -> ZipOutputStream(BufferedOutputStream(FileOutputStream(output), 256 * 1024), pw?.toCharArray()).use { zip ->
                     for ((e, rel) in all) {
-                        val params = ZipParameters().apply {
-                            fileNameInZip = if (e.isDirectory) "$rel/" else rel
-                            compressionMethod = CompressionMethod.DEFLATE
-                            compressionLevel = CompressionLevel.NORMAL
-                            lastModifiedFileTime = if (e.lastModified > 0) e.lastModified else System.currentTimeMillis()
-                            if (pw != null && !e.isDirectory) {
-                                isEncryptFiles = true
-                                encryptionMethod = EncryptionMethod.AES
-                                aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
-                            }
-                        }
+                        val params = zipParameters(rel, e.isDirectory, e.lastModified, pw != null)
                         zip.putNextEntry(params)
                         if (!e.isDirectory) source.openInput(e.path).use { copy(it, zip) { n -> progress(e.name, n) } }
                         zip.closeEntry()
                     }
                 }
-                ArchiveFormat.SEVEN_Z -> (if (pw != null) SevenZOutputFile(output, pw.toCharArray()) else SevenZOutputFile(output)).use { sz ->
-                    sz.setContentCompression(SevenZMethod.LZMA2)
+                ArchiveFormat.SEVEN_Z -> LzmaMemory.use { lzma -> (if (pw != null) SevenZOutputFile(output, pw.toCharArray()) else SevenZOutputFile(output)).use { sz ->
+                    sz.setContentMethods(listOf(SevenZMethodConfiguration(SevenZMethod.LZMA2, lzma)))
                     for ((e, rel) in all) {
                         val entry = SevenZArchiveEntry().apply {
                             name = rel
@@ -272,15 +276,10 @@ object ArchiveTools {
                         }
                         sz.closeArchiveEntry()
                     }
-                }
+                } }
                 ArchiveFormat.TAR, ArchiveFormat.TAR_GZ, ArchiveFormat.TAR_XZ -> {
                     val raw: OutputStream = BufferedOutputStream(FileOutputStream(output), 256 * 1024)
-                    val compressed = when (format) {
-                        ArchiveFormat.TAR_GZ -> GzipCompressorOutputStream(raw)
-                        ArchiveFormat.TAR_XZ -> XZCompressorOutputStream(raw)
-                        else -> raw
-                    }
-                    TarArchiveOutputStream(compressed, "UTF-8").use { tar ->
+                    fun write(compressed: OutputStream) = TarArchiveOutputStream(compressed, "UTF-8").use { tar ->
                         tar.setLongFileMode(TarArchiveOutputStream.LONGFILE_POSIX)
                         tar.setBigNumberMode(TarArchiveOutputStream.BIGNUMBER_POSIX)
                         for ((e, rel) in all) {
@@ -291,6 +290,11 @@ object ArchiveTools {
                             if (!e.isDirectory) source.openInput(e.path).use { copy(it, tar) { n -> progress(e.name, n) } }
                             tar.closeArchiveEntry()
                         }
+                    }
+                    when (format) {
+                        ArchiveFormat.TAR_GZ -> write(GzipCompressorOutputStream(raw))
+                        ArchiveFormat.TAR_XZ -> LzmaMemory.use { write(XZOutputStream(raw, it)) }
+                        else -> write(raw)
                     }
                 }
                 ArchiveFormat.ISO -> {

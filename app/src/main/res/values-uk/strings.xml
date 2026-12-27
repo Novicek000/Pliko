@@ -89,7 +89,7 @@
     <string name="name_exists">Елемент із такою назвою вже існує</string>
     <string name="delete_title_one">Видалити «%1$s»?</string>
     <string name="delete_title_many">Видалити елементи (%1$d)?</string>
-    <string name="delete_message">Цю дію не можна скасувати.</string>
+    <string name="delete_message">Елементи буде видалено назавжди. Цю дію не можна скасувати.</string>
     <string name="conflict_title">«%1$s» вже існує</string>
     <string name="conflict_replace">Замінити</string>
     <string name="conflict_keep_both">Залишити обидва</string>
@@ -772,4 +772,6 @@
     <string name="github_token_no_connection">Не вдалося з\'єднатися з GitHub. Спробуйте ще раз</string>
     <string name="github_token_no_permissions">Токену не потрібні жодні дозволи.</string>
     <string name="github_token_safe">Він зберігається на цьому пристрої в зашифрованому вигляді й надсилається лише до GitHub.</string>
+    <string name="saving_archive">Збереження архіву</string>
+    <string name="archive_add_files">Додати файли</string>
 </resources>

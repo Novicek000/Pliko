@@ -154,6 +154,9 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     var menu by remember { mutableStateOf(false) }
     var askSave by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    /** The text being saved, and what follows (null = nothing asked for since saving began). */
+    var savingText by remember { mutableStateOf<String?>(null) }
+    var afterSave by remember { mutableStateOf<(() -> Unit)?>(null) }
     var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
 
@@ -177,21 +180,38 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
 
     fun save(then: () -> Unit = {}) {
         val loaded = ok ?: return
-        if (source == null || saving) return
+        if (source == null) return
+        if (saving) {
+            // Asked again meanwhile (a big archive takes a while): goes on when this one ends.
+            afterSave = then
+            return
+        }
         saving = true
         val text = state.value.text
+        savingText = text
         scope.launch {
             val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    val bytes = TextFiles.encode(text, loaded.decoded)
-                    source.openOutput(screen.path).use { it.write(bytes) }
+                // Saving into an archive writes the whole archive again, also when this screen is left meanwhile.
+                container.sources.holdArchive(source.id)
+                try {
+                    runCatching {
+                        val bytes = TextFiles.encode(text, loaded.decoded)
+                        source.openOutput(screen.path).use { it.write(bytes) }
+                    }
+                } finally {
+                    container.sources.releaseArchive(source.id)
                 }
             }
             saving = false
+            savingText = null
+            val next = afterSave
+            afterSave = null
             if (result.isSuccess) {
+                if (source is app.pliko.core.archive.ArchiveFileSource) app.pliko.ui.browser.FileChanges.bump()
                 state.saved = text
                 MainToast.makeText(context, R.string.editor_saved, Toast.LENGTH_SHORT).show()
-                then()
+                // Changed since then: the new text is saved too.
+                if (next != null && state.value.text != text) save(next) else (next ?: then)()
             } else {
                 MainToast.makeText(context, context.getString(R.string.editor_save_failed, result.exceptionOrNull()?.message ?: ""), Toast.LENGTH_LONG).show()
             }
@@ -199,10 +219,16 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     }
 
     fun leave() {
-        if (dirty) askSave = true else navigator.pop()
+        when {
+            // Compared anew: "dirty" is as old as the last frame, and saving may have just ended.
+            ok == null || state.value.text == state.saved -> navigator.pop()
+            // Just being saved: nothing to ask about.
+            savingText == state.value.text -> save { navigator.pop() }
+            else -> askSave = true
+        }
     }
     BackHandler(enabled = dirty || searchOpen) {
-        if (searchOpen) searchOpen = false else askSave = true
+        if (searchOpen) searchOpen = false else leave()
     }
 
     fun findNext(forward: Boolean) {

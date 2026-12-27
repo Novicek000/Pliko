@@ -89,7 +89,7 @@
     <string name="name_exists">Ein Element mit diesem Namen existiert bereits</string>
     <string name="delete_title_one">„%1$s“ löschen?</string>
     <string name="delete_title_many">%1$d Elemente löschen?</string>
-    <string name="delete_message">Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_message">Die Elemente werden endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="conflict_title">„%1$s“ existiert bereits</string>
     <string name="conflict_replace">Ersetzen</string>
     <string name="conflict_keep_both">Beide behalten</string>
@@ -760,4 +760,6 @@
     <string name="github_token_no_connection">Keine Verbindung zu GitHub. Versuche es erneut</string>
     <string name="github_token_no_permissions">Der Token braucht keine Berechtigungen.</string>
     <string name="github_token_safe">Er wird verschlüsselt auf diesem Gerät gespeichert und nur an GitHub gesendet.</string>
+    <string name="saving_archive">Archiv wird gespeichert</string>
+    <string name="archive_add_files">Dateien hinzufügen</string>
 </resources>

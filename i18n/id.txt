@@ -86,7 +86,7 @@ name_too_long|Nama terlalu panjang
 name_exists|Item dengan nama ini sudah ada
 delete_title_one|Hapus "%1$s"?
 delete_title_many|Hapus %1$d item?
-delete_message|Tindakan ini tidak dapat diurungkan.
+delete_message|Item akan dihapus secara permanen. Tindakan ini tidak dapat diurungkan.
 conflict_title|"%1$s" sudah ada
 conflict_replace|Ganti
 conflict_keep_both|Simpan keduanya
@@ -739,3 +739,5 @@ github_token_saved|Token disimpan
 github_token_no_connection|Tidak dapat terhubung ke GitHub. Coba lagi
 github_token_no_permissions|Token tidak memerlukan izin apa pun.
 github_token_safe|Token disimpan terenkripsi di perangkat ini dan hanya dikirim ke GitHub.
+saving_archive|Menyimpan arsip
+archive_add_files|Tambah file

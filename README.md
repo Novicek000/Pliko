@@ -68,6 +68,7 @@ Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukr
 **Archives**
 - Open and extract ZIP, 7z, RAR, TAR, GZ and ISO, password-protected ones too, right inside Pliko
 - Create ZIP, 7z, TAR, GZ and ISO archives
+- Change ZIP, 7z and TAR archives in place: add, edit, rename, move and delete files without unpacking them
 - Every operation has an animated progress bar. **In background** hides the dialog so you can keep browsing, with progress on a small bar and in a notification
 
 **Network and cloud**

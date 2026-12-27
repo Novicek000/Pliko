@@ -221,7 +221,7 @@ private fun ChoiceRow(
  * "W tle" hides the dialog so the user can keep working; a small bar (and the notification) shows the progress.
  */
 @Composable
-fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
+fun OperationDialog(op: OperationUi, onCancel: () -> Unit, onBackground: () -> Unit = { app.pliko.transfer.Transfers.sendToBackground() }) {
     val colors = Pliko.colors
     androidx.compose.ui.window.Dialog(onDismissRequest = {}, properties = androidx.compose.ui.window.DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
         Column(
@@ -265,7 +265,7 @@ fun OperationDialog(op: OperationUi, onCancel: () -> Unit) {
                     modifier = Modifier.weight(1f).height(48.dp),
                 ) { Text(stringResource(R.string.cancel)) }
                 androidx.compose.material3.Button(
-                    onClick = { app.pliko.transfer.Transfers.sendToBackground() },
+                    onClick = onBackground,
                     shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                     colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent),
                     modifier = Modifier.weight(1f).height(48.dp).testTag("operation_background"),
@@ -299,7 +299,7 @@ fun RemainingText(remainingMs: Long?, modifier: Modifier = Modifier) {
 
 private fun operationIcon(@androidx.annotation.StringRes title: Int) = when (title) {
     R.string.extracting -> androidx.compose.material.icons.Icons.Default.Unarchive
-    R.string.compressing -> androidx.compose.material.icons.Icons.Default.Archive
+    R.string.compressing, R.string.saving_archive -> androidx.compose.material.icons.Icons.Default.Archive
     R.string.testing_archive -> androidx.compose.material.icons.Icons.Default.Verified
     R.string.converting -> androidx.compose.material.icons.Icons.Default.Autorenew
     R.string.changing_permissions -> androidx.compose.material.icons.Icons.Default.Lock
@@ -374,30 +374,44 @@ suspend fun requestFocusSafely(focus: FocusRequester) {
     }
 }
 
-/**
- * Small floating card for an operation sent to the background: comet bar, name, and buttons to
- * bring the full dialog back (cancel lives there); swipe left hides it. Shown over every screen.
- */
+/** Small floating cards of the operations sent to the background, one above the other, over every screen. */
 @Composable
 fun BackgroundOperationBar(modifier: Modifier = Modifier) {
-    val state by app.pliko.transfer.Transfers.state.collectAsState()
-    val background by app.pliko.transfer.Transfers.background.collectAsState()
-    val hidden by app.pliko.transfer.Transfers.hidden.collectAsState()
-    val s = state
-    val visible = background && !hidden && s != null && !s.finished
+    val bars by app.pliko.transfer.Transfers.bars.collectAsState()
+    // A card that is on its way out stays in the list until it has slid away.
+    val shown = remember { androidx.compose.runtime.mutableStateListOf<Long>() }
+    LaunchedEffect(bars.map { it.id }) {
+        bars.forEach { if (it.id !in shown) shown += it.id }
+        if (shown.size > bars.size) {
+            kotlinx.coroutines.delay(1_000)
+            shown.retainAll(bars.map { it.id })
+        }
+    }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (id in shown) androidx.compose.runtime.key(id) { OperationBar(id, bars.firstOrNull { it.id == id }) }
+    }
+}
+
+/**
+ * One operation in the background: comet bar, name; a tap brings the full dialog back (cancel lives
+ * there), a swipe to the left hides it.
+ */
+@Composable
+private fun OperationBar(id: Long, s: app.pliko.transfer.TransferState?) {
+    val visible = remember { androidx.compose.animation.core.MutableTransitionState(false) }
+    visible.targetState = s != null
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val swipe = remember { androidx.compose.animation.core.Animatable(0f) }
     val tv = app.pliko.ui.tv.LocalTv.current
-    androidx.compose.runtime.LaunchedEffect(visible) { if (visible) swipe.snapTo(0f) }
+    LaunchedEffect(s != null) { if (s != null) swipe.snapTo(0f) }
     androidx.compose.animation.AnimatedVisibility(
-        visible = visible,
-        modifier = modifier,
+        visibleState = visible,
         enter = androidx.compose.animation.slideInVertically { it } + androidx.compose.animation.fadeIn(),
         exit = androidx.compose.animation.slideOutVertically { it } + androidx.compose.animation.fadeOut(),
     ) {
         val colors = Pliko.colors
         val shown = remember { mutableStateOf(s) }
-        if (s != null && !s.finished) shown.value = s
+        if (s != null) shown.value = s
         val st = shown.value ?: return@AnimatedVisibility
         Column(
             Modifier.padding(horizontal = 16.dp).widthIn(max = 520.dp).fillMaxWidth()
@@ -413,7 +427,7 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                                 if (swipe.value < -w * 0.3f) {
                                     // Swiped left: out of the way, the notification keeps the progress.
                                     swipe.animateTo(-w * 1.2f, androidx.compose.animation.core.tween(180))
-                                    app.pliko.transfer.Transfers.hide()
+                                    app.pliko.transfer.Transfers.hide(id)
                                 } else {
                                     swipe.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.6f))
                                 }
@@ -427,9 +441,9 @@ fun BackgroundOperationBar(modifier: Modifier = Modifier) {
                     }
                 }
                 .plikoClickable(
-                    onClick = { app.pliko.transfer.Transfers.bringToFront() },
+                    onClick = { app.pliko.transfer.Transfers.bringToFront(id) },
                     // Remote (no swipe): hold OK to put the bar away.
-                    onLongClick = if (tv) ({ app.pliko.transfer.Transfers.hide() }) else null,
+                    onLongClick = if (tv) ({ app.pliko.transfer.Transfers.hide(id) }) else null,
                 )
                 .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp)
                 .testTag("background_operation"),
@@ -474,7 +488,7 @@ fun DropChoiceDialog(drop: FileDrag.Drop, onDismiss: () -> Unit, canMove: Boolea
             )
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                // From an archive (read-only) files can only be copied out: "Przenieś" stays visible but off.
+                // From a read-only archive (RAR, ISO) files can only be copied out: "Przenieś" stays visible but off.
                 DropChoice(androidx.compose.material.icons.Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.act_move), canMove, Modifier.weight(1f).testTag("drop_move"), enabled = canMove) { onChoose(true) }
                 DropChoice(androidx.compose.material.icons.Icons.Default.ContentCopy, stringResource(R.string.act_copy), !canMove, Modifier.weight(1f).testTag("drop_copy")) { onChoose(false) }
             }
@@ -502,19 +516,21 @@ private fun DropChoice(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 }
 
 /**
- * The progress dialog of the running file operation, on whatever screen is open. Hidden while the
- * operation is in the background (small bar) or swiped away (notification only).
+ * The progress dialog of the running file operation, on whatever screen is open, and the questions operations
+ * ask ("already exists", an archive's password). Hidden while the operation is in the background (small bar)
+ * or swiped away (notification only).
  */
 @Composable
 fun TransferDialogHost() {
-    val state by app.pliko.transfer.Transfers.state.collectAsState()
-    val background by app.pliko.transfer.Transfers.background.collectAsState()
-    val hidden by app.pliko.transfer.Transfers.hidden.collectAsState()
+    val front by app.pliko.transfer.Transfers.front.collectAsState()
     val asking by app.pliko.transfer.Transfers.asking.collectAsState()
-    val s = state ?: return
-    if (s.finished || background || hidden || asking) return
+    OperationQuestions.conflict?.let { ConflictDialog(it) }
+    OperationQuestions.password?.let { req -> ArchivePasswordDialog(req) { req.answer.complete(it) } }
+    val s = front ?: return
+    if (asking) return
     OperationDialog(
         OperationUi(if (s.titleRes != 0) s.titleRes else R.string.copying, s.fraction, s.currentName, s.remainingMs, s.bytes),
-        onCancel = { app.pliko.transfer.Transfers.cancel() },
+        onCancel = { app.pliko.transfer.Transfers.cancel(s.id) },
+        onBackground = { app.pliko.transfer.Transfers.sendToBackground(s.id) },
     )
 }
