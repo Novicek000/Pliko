@@ -143,7 +143,7 @@
     <string name="theme_system">Systemowy</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
-    <string name="advanced_access">Dostęp zaawansowany</string>
+    <string name="advanced_access">Dostęp do systemu</string>
     <string name="shizuku">Shizuku</string>
     <string name="shizuku_desc">Dostęp do całego folderu Android (data, obb, media) z edycją</string>
     <string name="root_access">Root</string>
@@ -159,7 +159,7 @@
     <string name="update_every_week">Co tydzień</string>
     <string name="update_every_2w">Co 2 tygodnie</string>
     <string name="version">Wersja</string>
-    <string name="about">Pliko – informacje</string>
+    <string name="about">O aplikacji</string>
     <string name="about_text">Pliko to menedżer plików z dostępem do sieci, chmury i plików systemowych. Kod źródłowy jest na GitHubie. Wygląd i działanie wzorowane na menedżerze plików „Moje pliki” z telefonów OnePlus. Pliko to niezależny projekt, niezwiązany z OnePlus ani OPPO.</string>
     <string name="open_github">Otwórz na GitHubie</string>
     <string name="update_checking">Sprawdzanie…</string>
@@ -216,7 +216,7 @@
     <string name="options">Opcje</string>
     <string name="address">Adres</string>
     <string name="tools">Narzędzia</string>
-    <string name="files_section">Pliki</string>
+    <string name="files_section">Pliki i kosz</string>
     <string name="network_section">Sieć i serwery</string>
     <string name="load_failed">Nie udało się wczytać</string>
     <string name="no_subfolders">Brak podfolderów</string>
@@ -588,7 +588,7 @@
     <string name="drop_title">Przenieść czy skopiować?</string>
     <string name="drop_message">%1$s do folderu „%2$s”</string>
     <string name="web_idle_stopped">Web Access wyłączony po 2 godzinach bez użycia</string>
-    <string name="battery_section">Oszczędzanie baterii</string>
+    <string name="battery_section">Bateria i serwery</string>
     <string name="server_power_saving">Oszczędny Web Access i dysk sieciowy</string>
     <string name="server_power_saving_desc">Pełna moc Wi-Fi tylko podczas przesyłania plików, w przerwach zwykły tryb</string>
     <string name="web_auto_off">Wyłączaj Web Access po 2 godzinach</string>
@@ -686,7 +686,7 @@
     <string name="blur_effect">Rozmycie (blur)</string>
     <string name="blur_effect_desc">Paski, menu i okna rozmywają to, co jest pod nimi</string>
     <string name="blur_strength">Intensywność rozmycia</string>
-    <string name="players_section">Odtwarzanie</string>
+    <string name="players_section">Odtwarzacze</string>
     <string name="players_images">Zdjęcia</string>
     <string name="players_video">Filmy</string>
     <string name="players_audio">Muzyka</string>
@@ -744,4 +744,32 @@
     <string name="glass_wallpaper_title">Tło pod szkłem (test)</string>
     <string name="glass_wallpaper_on">Kolorowe</string>
     <string name="glass_wallpaper_off">Wyłączone</string>
+    <string name="settings_search">Szukaj w ustawieniach</string>
+    <string name="settings_search_empty">Brak opcji pasujących do „%1$s”</string>
+    <string name="clear">Wyczyść</string>
+    <string name="paste">Wklej</string>
+    <string name="settings_appearance_desc">Motyw, kolor, język, rozmycie</string>
+    <string name="settings_animations_desc">Styl, szybkość, animacja przy uruchamianiu</string>
+    <string name="settings_files_desc">Ukryte pliki, kosz, pamięć podręczna</string>
+    <string name="settings_players_desc">Zdjęcia, wideo i muzyka</string>
+    <string name="settings_access_desc">Shizuku, root</string>
+    <string name="settings_battery_desc">Web Access, dysk sieciowy, synchronizacja</string>
+    <string name="settings_updates_desc">Sprawdzanie, token GitHuba</string>
+    <string name="settings_about_desc">Wersja %1$s, co nowego</string>
+    <string name="github_token">Token GitHuba</string>
+    <string name="github_token_desc">Omija błąd 403, gdy z Twojej sieci jest za dużo zapytań do GitHuba</string>
+    <string name="github_token_on">Dodany. Pliko ma własny limit zapytań</string>
+    <string name="github_token_dead">Token wygasł albo został usunięty na GitHubie. Wklej nowy</string>
+    <string name="github_token_help">GitHub ogranicza liczbę zapytań z jednej sieci i czasem odrzuca sprawdzanie aktualizacji (błąd 403). Z własnym tokenem Pliko ma osobny, dużo większy limit.</string>
+    <string name="github_token_limited">GitHub odrzucił sprawdzanie aktualizacji (błąd 403), bo z Twojej sieci było za dużo zapytań. Dodaj własny token albo spróbuj ponownie później.</string>
+    <string name="github_token_field">Token</string>
+    <string name="github_token_create">Utwórz token na GitHubie</string>
+    <string name="github_token_guide">Pomoc: jak utworzyć token</string>
+    <string name="github_token_invalid">GitHub nie przyjął tego tokena. Sprawdź, czy jest skopiowany w całości</string>
+    <string name="github_token_works">Token działa</string>
+    <string name="github_token_left">Zostało %1$d z %2$d zapytań w tej godzinie</string>
+    <string name="github_token_saved">Token zapisany</string>
+    <string name="github_token_no_connection">Nie udało się połączyć z GitHubem. Spróbuj ponownie</string>
+    <string name="github_token_no_permissions">Token nie potrzebuje żadnych uprawnień.</string>
+    <string name="github_token_safe">Jest zapisany w zaszyfrowanej postaci na tym urządzeniu i wysyłany tylko do GitHuba.</string>
 </resources>

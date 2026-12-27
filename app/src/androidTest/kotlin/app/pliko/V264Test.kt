@@ -166,8 +166,8 @@ class V264Test {
 
     @Test
     fun settingsStartWithRoomAboveTheFirstCard() {
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
-        waitText(s(R.string.show_hidden))
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.APPEARANCE)) }
+        waitText(s(R.string.theme_dark))
         shot("v264-7-settings")
         rule.onNodeWithText(s(R.string.theme_dark)).performScrollTo()
         // Equal pills from edge to edge.

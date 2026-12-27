@@ -199,7 +199,7 @@ class V23Test {
             rule.waitUntil(5_000) { rule.onAllNodesWithTag("season_${expected.name.lowercase()}").fetchSemanticsNodes().isNotEmpty() }
         }
         // Settings: 10 taps on the version, hold on the 11th.
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.Settings) }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(app.pliko.ui.Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.ABOUT)) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("settings_version").fetchSemanticsNodes().isNotEmpty() }
         val version = rule.onNodeWithTag("settings_version").performScrollTo()
         repeat(10) { version.performClick() }

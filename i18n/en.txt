@@ -717,3 +717,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Background under the glass (test)
 glass_wallpaper_on|Colourful
 glass_wallpaper_off|Off
+settings_search|Search settings
+settings_search_empty|No options match "%1$s"
+clear|Clear
+paste|Paste
+settings_appearance_desc|Theme, color, language, blur
+settings_animations_desc|Style, speed, startup animation
+settings_files_desc|Hidden files, trash, cache
+settings_players_desc|Photos, video and music
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, network drive, sync
+settings_updates_desc|Checking, GitHub token
+settings_about_desc|Version %1$s, what's new
+github_token|GitHub token
+github_token_desc|Avoids error 403 when your network sends too many requests to GitHub
+github_token_on|Added. Pliko has its own request limit
+github_token_dead|The token has expired or was deleted on GitHub. Paste a new one
+github_token_help|GitHub limits the number of requests from one network and sometimes refuses the update check (error 403). With your own token Pliko gets a separate, much higher limit.
+github_token_limited|GitHub refused the update check (error 403) because your network sent too many requests. Add your own token or try again later.
+github_token_field|Token
+github_token_create|Create a token on GitHub
+github_token_guide|Help: how to create a token
+github_token_invalid|GitHub did not accept this token. Check that you copied all of it
+github_token_works|The token works
+github_token_left|%1$d of %2$d requests left this hour
+github_token_saved|Token saved
+github_token_no_connection|Could not connect to GitHub. Try again
+github_token_no_permissions|The token doesn't need any permissions.
+github_token_safe|It is stored encrypted on this device and sent only to GitHub.

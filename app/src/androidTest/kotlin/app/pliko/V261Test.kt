@@ -90,7 +90,7 @@ class V261Test {
 
     @Test
     fun testMenuTurnsOnLiquidGlass() {
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.ABOUT)) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("settings_version").fetchSemanticsNodes().isNotEmpty() }
         val version = rule.onNodeWithTag("settings_version").performScrollTo()
         repeat(10) { version.performClick() }
@@ -209,7 +209,6 @@ class V261Test {
 
         rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
         waitText(s(R.string.appearance))
-        rule.onNodeWithTag("settings_version").performScrollTo()
         shot("$name-8-settings")
         rule.runOnUiThread { MainActivity.debugNavigator?.popToHome(); MainActivity.debugNavigator?.push(Screen.Browser(DIR.path, DIR.name, split = true)) }
         rule.waitUntil(10_000) { rule.onAllNodesWithTag("pane_home").fetchSemanticsNodes().size == 2 }

@@ -218,9 +218,17 @@ class TvRemoteTest {
         waitText(s(R.string.settings))
         checkReachable("20-home-menu")
         open(s(R.string.settings))
-        waitTag("settings_version")
+        waitTag("settings_section_ABOUT")
         checkReachable("21-settings")
-        // A switch changes with OK.
+        // Every section, and back to the row it was opened from.
+        for (section in app.pliko.ui.settings.SettingsSection.entries) {
+            remote.focusOn(hasTestTag("settings_section_${section.name}"), section.name)
+            remote.ok()
+            waitTag("settings_page_${section.name}")
+            checkReachable("21-settings-${section.name.lowercase()}")
+            remote.back()
+            waitTag("settings_section_${section.name}")
+        }
         remote.back()
         waitText(s(R.string.device_storage))
         assertNoProblems()
@@ -470,8 +478,11 @@ class TvRemoteTest {
         remote.menu()
         waitText(s(R.string.settings))
         open(s(R.string.settings))
-        waitTag("settings_tv")
+        waitTag("settings_section_UPDATES")
         rule.waitUntil(5_000) { remote.focused() != null }
+        remote.focusOn(hasTestTag("settings_section_UPDATES"), "updates section")
+        remote.ok()
+        waitTag("update_interval")
         remote.focusOn(hasTestTag("update_interval"), "update interval slider")
         val hours = runBlocking { TestPrep.container.settings.flow.first() }.updateIntervalHours
         remote.left()
@@ -485,6 +496,11 @@ class TvRemoteTest {
         }
 
         // The TV interface switch: on by itself on a TV, OK on the row turns it off.
+        remote.back()
+        waitTag("settings_section_APPEARANCE")
+        remote.focusOn(hasTestTag("settings_section_APPEARANCE"), "appearance section")
+        remote.ok()
+        waitTag("settings_tv")
         remote.focusOn(hasTestTag("settings_tv"), "TV switch")
         TestPrep.screenshot("tv-95-tv-switch")
         remote.ok()

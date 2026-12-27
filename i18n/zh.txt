@@ -711,3 +711,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|玻璃下的背景（测试）
 glass_wallpaper_on|彩色
 glass_wallpaper_off|关闭
+settings_search|搜索设置
+settings_search_empty|没有与“%1$s”匹配的选项
+clear|清除
+paste|粘贴
+settings_appearance_desc|主题、颜色、语言、模糊
+settings_animations_desc|样式、速度、启动动画
+settings_files_desc|隐藏文件、回收站、缓存
+settings_players_desc|照片、视频和音乐
+settings_access_desc|Shizuku、root
+settings_battery_desc|Web Access、网络驱动器、同步
+settings_updates_desc|检查更新、GitHub 令牌
+settings_about_desc|版本 %1$s、新变化
+github_token|GitHub 令牌
+github_token_desc|当您的网络向 GitHub 发送过多请求时，可避免 403 错误
+github_token_on|已添加。Pliko 拥有自己的请求限额
+github_token_dead|令牌已过期或已在 GitHub 上删除。请粘贴新的令牌
+github_token_help|GitHub 会限制来自同一网络的请求数量，有时会拒绝检查更新（403 错误）。使用您自己的令牌，Pliko 可获得单独且高得多的限额。
+github_token_limited|由于您的网络发送了过多请求，GitHub 拒绝了检查更新（403 错误）。请添加您自己的令牌，或稍后重试。
+github_token_field|令牌
+github_token_create|在 GitHub 上创建令牌
+github_token_guide|帮助：如何创建令牌
+github_token_invalid|GitHub 未接受此令牌。请检查是否已完整复制
+github_token_works|令牌有效
+github_token_left|本小时剩余 %1$d / %2$d 次请求
+github_token_saved|令牌已保存
+github_token_no_connection|无法连接到 GitHub。请重试
+github_token_no_permissions|令牌不需要任何权限。
+github_token_safe|它以加密形式保存在此设备上，并且只会发送给 GitHub。

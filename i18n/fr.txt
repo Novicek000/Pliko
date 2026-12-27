@@ -723,3 +723,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Arrière-plan sous le verre (test)
 glass_wallpaper_on|Coloré
 glass_wallpaper_off|Désactivé
+settings_search|Rechercher dans les paramètres
+settings_search_empty|Aucune option ne correspond à « %1$s »
+clear|Effacer
+paste|Coller
+settings_appearance_desc|Thème, couleur, langue, flou
+settings_animations_desc|Style, vitesse, animation au démarrage
+settings_files_desc|Fichiers cachés, corbeille, cache
+settings_players_desc|Photos, vidéos et musique
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, lecteur réseau, synchronisation
+settings_updates_desc|Recherche, jeton GitHub
+settings_about_desc|Version %1$s, nouveautés
+github_token|Jeton GitHub
+github_token_desc|Évite l'erreur 403 quand votre réseau envoie trop de requêtes à GitHub
+github_token_on|Ajouté. Pliko a sa propre limite de requêtes
+github_token_dead|Le jeton a expiré ou a été supprimé sur GitHub. Collez-en un nouveau
+github_token_help|GitHub limite le nombre de requêtes venant d'un même réseau et refuse parfois la recherche de mises à jour (erreur 403). Avec votre propre jeton, Pliko dispose d'une limite séparée, bien plus élevée.
+github_token_limited|GitHub a refusé la recherche de mises à jour (erreur 403), car votre réseau a envoyé trop de requêtes. Ajoutez votre propre jeton ou réessayez plus tard.
+github_token_field|Jeton
+github_token_create|Créer un jeton sur GitHub
+github_token_guide|Aide : comment créer un jeton
+github_token_invalid|GitHub n'a pas accepté ce jeton. Vérifiez qu'il est copié en entier
+github_token_works|Le jeton fonctionne
+github_token_left|Il reste %1$d requêtes sur %2$d pour cette heure
+github_token_saved|Jeton enregistré
+github_token_no_connection|Impossible de se connecter à GitHub. Réessayez
+github_token_no_permissions|Le jeton n'a besoin d'aucune autorisation.
+github_token_safe|Il est enregistré chiffré sur cet appareil et envoyé uniquement à GitHub.

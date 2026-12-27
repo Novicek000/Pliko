@@ -729,3 +729,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Тло під склом (тест)
 glass_wallpaper_on|Кольорове
 glass_wallpaper_off|Вимкнено
+settings_search|Пошук у налаштуваннях
+settings_search_empty|Немає параметрів за запитом «%1$s»
+clear|Очистити
+paste|Вставити
+settings_appearance_desc|Тема, колір, мова, розмиття
+settings_animations_desc|Стиль, швидкість, анімація під час запуску
+settings_files_desc|Приховані файли, кошик, кеш
+settings_players_desc|Фото, відео та музика
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, мережевий диск, синхронізація
+settings_updates_desc|Перевірка, токен GitHub
+settings_about_desc|Версія %1$s, що нового
+github_token|Токен GitHub
+github_token_desc|Запобігає помилці 403, коли з вашої мережі забагато запитів до GitHub
+github_token_on|Додано. Pliko має власний ліміт запитів
+github_token_dead|Термін дії токена минув або його видалено на GitHub. Вставте новий
+github_token_help|GitHub обмежує кількість запитів з однієї мережі й іноді відхиляє перевірку оновлень (помилка 403). З власним токеном Pliko має окремий, значно більший ліміт.
+github_token_limited|GitHub відхилив перевірку оновлень (помилка 403), бо з вашої мережі було забагато запитів. Додайте власний токен або спробуйте пізніше.
+github_token_field|Токен
+github_token_create|Створити токен на GitHub
+github_token_guide|Довідка: як створити токен
+github_token_invalid|GitHub не прийняв цей токен. Перевірте, чи його скопійовано повністю
+github_token_works|Токен працює
+github_token_left|Залишилося %1$d з %2$d запитів цієї години
+github_token_saved|Токен збережено
+github_token_no_connection|Не вдалося з'єднатися з GitHub. Спробуйте ще раз
+github_token_no_permissions|Токену не потрібні жодні дозволи.
+github_token_safe|Він зберігається на цьому пристрої в зашифрованому вигляді й надсилається лише до GitHub.

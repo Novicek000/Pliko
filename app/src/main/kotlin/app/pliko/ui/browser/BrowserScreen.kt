@@ -514,7 +514,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                 onActivate = { activeIndex = 0 },
             )
             if (activeSource != null && activeSource.id == "local" && container.localSource.needsShizuku(active.path)) {
-                ShizukuHint { navigator.push(Screen.Settings) }
+                ShizukuHint { navigator.push(Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.ACCESS, R.string.shizuku)) }
             }
         }
         },
@@ -756,7 +756,7 @@ fun BrowserScreen(screen: Screen.Browser) {
                     )
                     val src = pane.source
                     if (src != null && src.id == "local" && container.localSource.needsShizuku(pane.path)) {
-                        ShizukuHint { navFor(pane).push(Screen.Settings) }
+                        ShizukuHint { navFor(pane).push(Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.ACCESS, R.string.shizuku)) }
                     }
                 }, content = list)
             }

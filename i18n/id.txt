@@ -711,3 +711,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Latar di bawah kaca (uji)
 glass_wallpaper_on|Berwarna
 glass_wallpaper_off|Mati
+settings_search|Cari di setelan
+settings_search_empty|Tidak ada opsi yang cocok dengan "%1$s"
+clear|Hapus teks
+paste|Tempel
+settings_appearance_desc|Tema, warna, bahasa, blur
+settings_animations_desc|Gaya, kecepatan, animasi saat dibuka
+settings_files_desc|File tersembunyi, sampah, cache
+settings_players_desc|Foto, video, dan musik
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, drive jaringan, sinkronisasi
+settings_updates_desc|Pemeriksaan, token GitHub
+settings_about_desc|Versi %1$s, yang baru
+github_token|Token GitHub
+github_token_desc|Menghindari error 403 saat jaringan Anda mengirim terlalu banyak permintaan ke GitHub
+github_token_on|Ditambahkan. Pliko punya batas permintaan sendiri
+github_token_dead|Token kedaluwarsa atau dihapus di GitHub. Tempel yang baru
+github_token_help|GitHub membatasi jumlah permintaan dari satu jaringan dan kadang menolak pemeriksaan pembaruan (error 403). Dengan token sendiri, Pliko mendapat batas terpisah yang jauh lebih tinggi.
+github_token_limited|GitHub menolak pemeriksaan pembaruan (error 403) karena jaringan Anda mengirim terlalu banyak permintaan. Tambahkan token sendiri atau coba lagi nanti.
+github_token_field|Token
+github_token_create|Buat token di GitHub
+github_token_guide|Bantuan: cara membuat token
+github_token_invalid|GitHub tidak menerima token ini. Pastikan token disalin seluruhnya
+github_token_works|Token berfungsi
+github_token_left|Tersisa %1$d dari %2$d permintaan jam ini
+github_token_saved|Token disimpan
+github_token_no_connection|Tidak dapat terhubung ke GitHub. Coba lagi
+github_token_no_permissions|Token tidak memerlukan izin apa pun.
+github_token_safe|Token disimpan terenkripsi di perangkat ini dan hanya dikirim ke GitHub.

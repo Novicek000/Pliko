@@ -85,7 +85,7 @@ class V212Test {
         rule.onAllNodesWithContentDescription("Więcej").onFirst().performClick()
         waitText("Ustawienia")
         rule.onAllNodesWithText("Ustawienia").onFirst().performClick()
-        waitText("Oszczędzanie baterii")
+        rule.openSettingsSection(app.pliko.ui.settings.SettingsSection.BATTERY)
         rule.onAllNodesWithText("Wyłączaj Web Access po 2 godzinach").onFirst().performScrollTo().performClick()
         rule.waitUntil(5_000) { !container.settings.current.webAutoOff }
         screenshot("95-battery-settings")

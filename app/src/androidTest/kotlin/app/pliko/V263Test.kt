@@ -85,11 +85,11 @@ class V263Test {
     @Test
     fun blurSettings() {
         runBlocking { settings.setTheme(ThemeMode.DARK) }
-        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.Settings) }
+        rule.runOnUiThread { MainActivity.debugNavigator?.push(Screen.SettingsPage(app.pliko.ui.settings.SettingsSection.APPEARANCE)) }
         rule.waitUntil(10_000) { shown("settings_blur") }
         // On by itself, at 50 %.
         assertEquals(null, saved().blur)
-        rule.onNodeWithTag("anim_preview").performScrollTo()
+        rule.onNodeWithTag("blur_preview").performScrollTo()
         rule.onNodeWithTag("blur_preview").assertIsDisplayed()
         shot("v263-1-settings-50")
         for (percent in listOf(10, 100)) {

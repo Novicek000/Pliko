@@ -88,7 +88,8 @@ Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukr
 - Browse system folders, and edit them on a rooted phone
 - Light, dark or system theme, accent color and several animation styles
 - Layout adapted to landscape and tablets
-- Automatic updates with a "What's new" screen
+- Automatic updates with a "What's new" screen; an optional GitHub token avoids error 403 on busy networks
+- Settings in sections, with a search over every option
 
 <p align="center">
   <img src="docs/screenshots/24-archive-browse.png" width="200" alt="Browsing an archive">

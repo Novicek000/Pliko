@@ -717,3 +717,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|Camın altındaki arka plan (test)
 glass_wallpaper_on|Renkli
 glass_wallpaper_off|Kapalı
+settings_search|Ayarlarda ara
+settings_search_empty|"%1$s" ile eşleşen seçenek yok
+clear|Temizle
+paste|Yapıştır
+settings_appearance_desc|Tema, renk, dil, bulanıklık
+settings_animations_desc|Stil, hız, açılış animasyonu
+settings_files_desc|Gizli dosyalar, çöp kutusu, önbellek
+settings_players_desc|Fotoğraf, video ve müzik
+settings_access_desc|Shizuku, root
+settings_battery_desc|Web Access, ağ sürücüsü, eşitleme
+settings_updates_desc|Denetleme, GitHub belirteci
+settings_about_desc|Sürüm %1$s, yenilikler
+github_token|GitHub belirteci (token)
+github_token_desc|Ağınızdan GitHub'a çok fazla istek gittiğinde 403 hatasını önler
+github_token_on|Eklendi. Pliko'nun kendi istek sınırı var
+github_token_dead|Belirtecin süresi dolmuş veya GitHub'da silinmiş. Yenisini yapıştırın
+github_token_help|GitHub tek bir ağdan gelen istek sayısını sınırlar ve bazen güncelleme denetimini reddeder (403 hatası). Kendi belirtecinizle Pliko ayrı ve çok daha yüksek bir sınır alır.
+github_token_limited|Ağınızdan çok fazla istek geldiği için GitHub güncelleme denetimini reddetti (403 hatası). Kendi belirtecinizi ekleyin veya daha sonra yeniden deneyin.
+github_token_field|Belirteç
+github_token_create|GitHub'da belirteç oluştur
+github_token_guide|Yardım: belirteç nasıl oluşturulur
+github_token_invalid|GitHub bu belirteci kabul etmedi. Tamamının kopyalandığını kontrol edin
+github_token_works|Belirteç çalışıyor
+github_token_left|Bu saat için kalan istek: %1$d / %2$d
+github_token_saved|Belirteç kaydedildi
+github_token_no_connection|GitHub'a bağlanılamadı. Yeniden deneyin
+github_token_no_permissions|Belirtecin hiçbir izne ihtiyacı yoktur.
+github_token_safe|Bu cihazda şifrelenmiş olarak saklanır ve yalnızca GitHub'a gönderilir.

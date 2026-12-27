@@ -741,3 +741,31 @@ glass_liquid|Liquid Glass
 glass_wallpaper_title|الخلفية تحت الزجاج (تجربة)
 glass_wallpaper_on|ملوّنة
 glass_wallpaper_off|إيقاف
+settings_search|البحث في الإعدادات
+settings_search_empty|لا توجد خيارات تطابق "%1$s"
+clear|مسح
+paste|لصق
+settings_appearance_desc|المظهر واللون واللغة والتمويه
+settings_animations_desc|النمط والسرعة وحركة بدء التشغيل
+settings_files_desc|الملفات المخفية وسلة المهملات وذاكرة التخزين المؤقت
+settings_players_desc|الصور والفيديو والموسيقى
+settings_access_desc|Shizuku، root
+settings_battery_desc|Web Access ومحرك أقراص الشبكة والمزامنة
+settings_updates_desc|التحقق من التحديثات ورمز GitHub
+settings_about_desc|الإصدار %1$s، ما الجديد
+github_token|رمز GitHub المميز
+github_token_desc|يتجنب الخطأ 403 عندما ترسل شبكتك طلبات كثيرة جدًا إلى GitHub
+github_token_on|تمت الإضافة. لدى Pliko حد طلبات خاص به
+github_token_dead|انتهت صلاحية الرمز أو تم حذفه على GitHub. الصق رمزًا جديدًا
+github_token_help|يحدّ GitHub من عدد الطلبات من شبكة واحدة ويرفض أحيانًا التحقق من التحديثات (الخطأ 403). مع رمزك الخاص يحصل Pliko على حد منفصل وأعلى بكثير.
+github_token_limited|رفض GitHub التحقق من التحديثات (الخطأ 403) لأن شبكتك أرسلت طلبات كثيرة جدًا. أضف رمزك الخاص أو حاول مرة أخرى لاحقًا.
+github_token_field|الرمز المميز
+github_token_create|إنشاء رمز على GitHub
+github_token_guide|مساعدة: كيفية إنشاء رمز
+github_token_invalid|لم يقبل GitHub هذا الرمز. تأكد من نسخه كاملًا
+github_token_works|الرمز يعمل
+github_token_left|بقي %1$d من أصل %2$d طلب في هذه الساعة
+github_token_saved|تم حفظ الرمز
+github_token_no_connection|تعذر الاتصال بـ GitHub. حاول مرة أخرى
+github_token_no_permissions|لا يحتاج الرمز إلى أي أذونات.
+github_token_safe|يُحفظ مشفّرًا على هذا الجهاز ولا يُرسل إلا إلى GitHub.
