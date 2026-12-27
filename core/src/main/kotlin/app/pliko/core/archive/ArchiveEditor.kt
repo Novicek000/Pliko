@@ -5,13 +5,15 @@ import app.pliko.core.fs.Progress
 import net.lingala.zip4j.io.outputstream.ZipOutputStream
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry
 import org.apache.commons.compress.archivers.sevenz.SevenZMethod
+import org.apache.commons.compress.archivers.sevenz.SevenZMethodConfiguration
 import org.apache.commons.compress.archivers.sevenz.SevenZOutputFile
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorOutputStream
 import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream
-import org.apache.commons.compress.compressors.xz.XZCompressorOutputStream
+import org.tukaani.xz.LZMA2Options
+import org.tukaani.xz.XZOutputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -49,8 +51,9 @@ internal object ArchiveEditor {
     fun rewrite(source: File, reader: ArchiveReader, password: String?, plan: ArchivePlan, target: File, onProgress: (Progress) -> Unit) {
         when (reader.format) {
             ArchiveFormat.ZIP -> zip(source, reader, password, plan, target, onProgress)
-            ArchiveFormat.SEVEN_Z -> sevenZ(source, reader, password, plan, target, onProgress)
-            ArchiveFormat.TAR, ArchiveFormat.TAR_GZ, ArchiveFormat.TAR_BZ2, ArchiveFormat.TAR_XZ -> tar(source, reader, plan, target, onProgress)
+            ArchiveFormat.SEVEN_Z -> LzmaMemory.use { sevenZ(source, reader, password, plan, target, it, onProgress) }
+            ArchiveFormat.TAR, ArchiveFormat.TAR_GZ, ArchiveFormat.TAR_BZ2 -> tar(source, reader, plan, target, null, onProgress)
+            ArchiveFormat.TAR_XZ -> LzmaMemory.use { tar(source, reader, plan, target, it, onProgress) }
             else -> throw IOException("${reader.format.extension.uppercase()}: read-only format")
         }
         // Read the list back: better to stop here than to replace a good archive with a broken one.
@@ -196,7 +199,7 @@ internal object ArchiveEditor {
     // ------------------------------------------------------------------ 7z
 
     /** 7z packs files together, so all of them are unpacked and packed again. */
-    private fun sevenZ(source: File, reader: ArchiveReader, password: String?, plan: ArchivePlan, target: File, onProgress: (Progress) -> Unit) {
+    private fun sevenZ(source: File, reader: ArchiveReader, password: String?, plan: ArchivePlan, target: File, lzma: LZMA2Options, onProgress: (Progress) -> Unit) {
         val items = reader.items
         val pw = password?.takeIf { it.isNotEmpty() }
         val namesHidden = pw != null && runCatching { SevenZReader(source, null).close() }.exceptionOrNull() is PasswordRequiredException
@@ -206,7 +209,7 @@ internal object ArchiveEditor {
         )
         val indexOf = IdentityHashMap<ArchiveItem, Int>().apply { items.forEachIndexed { i, item -> put(item, i) } }
         (if (pw != null) SevenZOutputFile(target, pw.toCharArray()) else SevenZOutputFile(target)).use { out ->
-            out.setContentCompression(SevenZMethod.LZMA2)
+            out.setContentMethods(listOf(SevenZMethodConfiguration(SevenZMethod.LZMA2, lzma)))
             var written = 0
             reader.forEach({ indexOf[it] !in plan.removed }) { item, input ->
                 val index = indexOf[item]!!
@@ -246,7 +249,7 @@ internal object ArchiveEditor {
 
     // ------------------------------------------------------------------ tar
 
-    private fun tar(source: File, reader: ArchiveReader, plan: ArchivePlan, target: File, onProgress: (Progress) -> Unit) {
+    private fun tar(source: File, reader: ArchiveReader, plan: ArchivePlan, target: File, lzma: LZMA2Options?, onProgress: (Progress) -> Unit) {
         val items = reader.items
         val counter = Counter(
             items.filterIndexed { i, _ -> i !in plan.removed }.sumOf { it.size.coerceAtLeast(0) } + plan.added.sumOf { it.size.coerceAtLeast(0) },
@@ -258,7 +261,7 @@ internal object ArchiveEditor {
             val packed = when (reader.format) {
                 ArchiveFormat.TAR_GZ -> GzipCompressorOutputStream(raw)
                 ArchiveFormat.TAR_BZ2 -> BZip2CompressorOutputStream(raw)
-                ArchiveFormat.TAR_XZ -> XZCompressorOutputStream(raw)
+                ArchiveFormat.TAR_XZ -> XZOutputStream(raw, lzma ?: LZMA2Options())
                 else -> raw
             }
             val tar = TarArchiveOutputStream(packed, "UTF-8")
@@ -314,7 +317,7 @@ internal object ArchiveEditor {
             when (packed) {
                 is GzipCompressorOutputStream -> packed.finish()
                 is BZip2CompressorOutputStream -> packed.finish()
-                is XZCompressorOutputStream -> packed.finish()
+                is XZOutputStream -> packed.finish()
             }
         }
     }

@@ -98,7 +98,14 @@ class BrowserController(
 
     private fun start(block: suspend Op.() -> Unit) {
         val op = Op()
-        op.job = opScope.launch(Dispatchers.Main.immediate, kotlinx.coroutines.CoroutineStart.LAZY) { op.block() }
+        op.job = opScope.launch(Dispatchers.Main.immediate, kotlinx.coroutines.CoroutineStart.LAZY) {
+            try {
+                op.block()
+            } catch (e: OutOfMemoryError) {
+                // The operation has cleaned up after itself; the app and the other operations go on.
+                toast(R.string.op_failed, e.message ?: "")
+            }
+        }
         op.job.start()
     }
 
