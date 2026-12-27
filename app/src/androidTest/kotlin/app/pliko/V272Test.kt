@@ -157,7 +157,13 @@ class V272Test {
         assertNoHint("pinch")
         assertTrue("picture size changed", surface() == fit)
         assertTrue("controls hidden by a gesture", exists("video_position"))
-        assertTrue("position moved", position() == before)
+        // Still paused, no 10 s jump. The shown time refreshes 5 times a second, so the one read right after
+        // pausing can be a second behind.
+        val label = rule.onNodeWithTag("video_play").fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.ContentDescription) { null }?.joinToString()
+        assertTrue("playing after the gestures: $label", label == "Odtwórz")
+        val after = position()
+        assertTrue("position moved: $before → $after", kotlin.math.abs(after - before) <= 1)
         TestPrep.screenshot("272-01-pion")
         rule.onNodeWithTag("video_player").performTouchInput { click(Offset(width * 0.85f, height * 0.3f)) }
         waitFor("tap hides the controls") { !exists("video_position") }
