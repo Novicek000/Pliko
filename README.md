@@ -53,7 +53,7 @@ Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukr
 
 **Built-in viewer and players**
 - **Photos**: full screen, swipe through the folder, pinch or double tap to zoom. JPG, PNG, WEBP, HEIC, AVIF, animated GIF, SVG, BMP, RAW (DNG) and even TIFF, PSD or TGA
-- **Videos**: playback with a seek bar, 10 s jumps, screen rotation and next/previous video. MP4, MKV, WEBM, AVI, MOV, WMV, FLV, MPG, RMVB and more
+- **Videos**: playback with a seek bar, 10 s jumps, screen rotation and next/previous video. In landscape: double tap to jump, swipe for brightness and volume, pinch to fill the screen. MP4, MKV, WEBM, AVI, MOV, WMV, FLV, MPG, RMVB and more
 - **Music**: a small player card at the bottom of the screen that you can send to the background, with a media notification and lock screen controls. The other songs of the folder play next. MP3, FLAC, M4A, OGG, OPUS, WAV, WMA, APE, AC3, DTS and more
 - Plays straight from FTP, SFTP, SMB, WebDAV and the cloud with a large buffer, so a slow network doesn't interrupt playback
 - Formats the phone can't decode itself are converted on the fly

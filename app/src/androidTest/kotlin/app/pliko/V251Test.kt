@@ -91,6 +91,8 @@ class V251Test {
         waitFor("playing", 30_000) { seconds(textOf("video_position")) >= 1 }
         // Pause so the position only moves through the gestures.
         rule.onNodeWithTag("video_play").performClick()
+        // 2.7.2: the gestures work only sideways.
+        rule.turnVideo(sideways = true)
         SystemClock.sleep(300)
     }
 

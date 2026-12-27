@@ -92,6 +92,8 @@ class V254Test {
         waitFor("playing", 30_000) { seconds(textOf("video_position")) >= 1 }
         // Pause so the position only moves through the gestures.
         rule.onNodeWithTag("video_play").performClick()
+        // 2.7.2: the gestures work only sideways.
+        rule.turnVideo(sideways = true)
         SystemClock.sleep(300)
     }
 
@@ -116,8 +118,8 @@ class V254Test {
     private fun pinch(out: Boolean) {
         rule.onNodeWithTag("video_player").performTouchInput {
             val c = center
-            val near = width * 0.08f
-            val far = width * 0.35f
+            val near = minOf(width, height) * 0.08f
+            val far = minOf(width, height) * 0.35f
             val (a, b) = if (out) near to far else far to near
             pinch(Offset(c.x - a, c.y - a), Offset(c.x - b, c.y - b), Offset(c.x + a, c.y + a), Offset(c.x + b, c.y + b), 400)
         }

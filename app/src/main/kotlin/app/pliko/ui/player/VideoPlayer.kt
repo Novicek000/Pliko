@@ -206,8 +206,19 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
         delay(1200)
         zoomShown = false
     }
+    var boxSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    // Double taps, swipes and the pinch work only with the picture held sideways; upright a tap just shows or
+    // hides the controls. Turning the phone ends whatever a gesture was showing.
+    val gestures = boxSize.width > boxSize.height
+    LaunchedEffect(gestures) {
+        if (gestures) return@LaunchedEffect
+        seekSide = 0
+        seekSeconds = 0
+        levelShown = false
+        zoomShown = false
+    }
     val fillFraction by androidx.compose.animation.core.animateFloatAsState(
-        if (fill) 1f else 0f, androidx.compose.animation.core.tween(220), label = "fill",
+        if (fill && gestures) 1f else 0f, androidx.compose.animation.core.tween(220), label = "fill",
     )
     LaunchedEffect(levelReleased) {
         if (levelReleased == 0) return@LaunchedEffect
@@ -222,7 +233,6 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
     val rootFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val playFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     var playFocused by remember { mutableStateOf(false) }
-    var boxSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     fun togglePlay() {
         when {
             ui.ended -> { player.seekTo(ui.index, 0); player.play() }
@@ -266,7 +276,8 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                 }
                 .focusRequester(rootFocus)
                 .focusable()
-                .pointerInput(Unit) {
+                .pointerInput(gestures) {
+                    if (!gestures) return@pointerInput
                     // Runs before the tap and swipe gestures (initial pass): once two fingers touch, they
                     // belong to the pinch, so no seek, play / pause, brightness or volume change happens.
                     awaitEachGesture {
@@ -295,7 +306,23 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                         } while (event.changes.any { it.pressed })
                     }
                 }
-                .pointerInput(Unit) {
+                .pointerInput(gestures) {
+                    if (!gestures) {
+                        // A plain tap only: moving the finger or adding a second one does nothing.
+                        awaitEachGesture {
+                            val start = awaitFirstDown().position
+                            var tap = true
+                            do {
+                                val event = awaitPointerEvent()
+                                if (event.changes.size > 1 || event.changes.any {
+                                        it.isConsumed || (it.position - start).getDistance() > viewConfiguration.touchSlop
+                                    }
+                                ) tap = false
+                            } while (event.changes.any { it.pressed })
+                            if (tap) chrome = !chrome
+                        }
+                        return@pointerInput
+                    }
                     fun side(o: Offset) = when {
                         o.x < size.width * 0.4f -> -1
                         o.x > size.width * 0.6f -> 1
@@ -317,7 +344,8 @@ fun VideoPlayer(items: List<MediaRef>, startIndex: Int, onClose: () -> Unit) {
                         },
                     )
                 }
-                .pointerInput(levels) {
+                .pointerInput(levels, gestures) {
+                    if (!gestures) return@pointerInput
                     var active: LevelKind? = null
                     detectVerticalDragGestures(
                         onDragStart = { o ->
