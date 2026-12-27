@@ -202,13 +202,14 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
                     container.sources.releaseArchive(source.id)
                 }
             }
+            // Before savingText goes away: in between, leave() would see unsaved changes that nobody is saving.
+            if (result.isSuccess) state.saved = text
             saving = false
             savingText = null
             val next = afterSave
             afterSave = null
             if (result.isSuccess) {
                 if (source is app.pliko.core.archive.ArchiveFileSource) app.pliko.ui.browser.FileChanges.bump()
-                state.saved = text
                 MainToast.makeText(context, R.string.editor_saved, Toast.LENGTH_SHORT).show()
                 // Changed since then: the new text is saved too.
                 if (next != null && state.value.text != text) save(next) else (next ?: then)()
@@ -219,11 +220,13 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
     }
 
     fun leave() {
+        // Read before state.saved, which is set first when saving ends.
+        val beingSaved = savingText
         when {
             // Compared anew: "dirty" is as old as the last frame, and saving may have just ended.
             ok == null || state.value.text == state.saved -> navigator.pop()
             // Just being saved: nothing to ask about.
-            savingText == state.value.text -> save { navigator.pop() }
+            beingSaved == state.value.text -> save { navigator.pop() }
             else -> askSave = true
         }
     }
