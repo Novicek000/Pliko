@@ -220,7 +220,8 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
 
     fun leave() {
         when {
-            !dirty -> navigator.pop()
+            // Compared anew: "dirty" is as old as the last frame, and saving may have just ended.
+            ok == null || state.value.text == state.saved -> navigator.pop()
             // Just being saved: nothing to ask about.
             savingText == state.value.text -> save { navigator.pop() }
             else -> askSave = true
