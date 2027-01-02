@@ -152,6 +152,11 @@
     <string name="check_updates">Periksa pembaruan</string>
     <string name="auto_check_updates">Periksa otomatis</string>
     <string name="update_interval_title">Frekuensi</string>
+    <string name="silent_updates">Perbarui di latar belakang (Shizuku)</string>
+    <string name="silent_updates_desc">Versi baru terpasang sendiri lewat Wi-Fi saat Anda tidak memakai Pliko. Setelah itu muncul notifikasi.</string>
+    <string name="silent_updates_waiting">Shizuku tidak berjalan. Sampai Anda menjalankannya, Pliko akan bertanya soal pembaruan.</string>
+    <string name="updated_title">Pliko telah diperbarui ke versi %1$s</string>
+    <string name="updated_text">Ketuk untuk melihat yang baru</string>
     <string name="update_every_12h">Setiap 12 jam</string>
     <string name="update_every_day">Setiap hari</string>
     <string name="update_every_2d">Setiap 2 hari</string>

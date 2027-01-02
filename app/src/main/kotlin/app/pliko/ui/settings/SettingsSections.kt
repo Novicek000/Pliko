@@ -319,42 +319,53 @@ internal fun PlayersSection(s: Settings) {
     }
 }
 
+/**
+ * A switch that needs Shizuku. Turning it on asks Shizuku for permission (or opens Shizuku when it isn't running);
+ * [set] is called as soon as the permission arrives. Returns whether that is still awaited, and the switch's action.
+ */
+@Composable
+private fun rememberShizukuSwitch(set: suspend (Boolean) -> Unit): Pair<Boolean, (Boolean) -> Unit> {
+    val context = LocalContext.current
+    val shizuku = (context.applicationContext as PlikoApplication).container.shizuku
+    val scope = rememberCoroutineScope()
+    val state by shizuku.state.collectAsState()
+    var pending by remember { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { shizuku.refresh() }
+    LaunchedEffect(state, pending) {
+        if (pending && state == ShizukuState.READY) {
+            set(true)
+            pending = false
+        } else if (pending && state == ShizukuState.NO_PERMISSION) {
+            shizuku.requestPermission()
+        }
+    }
+    return pending to { v ->
+        if (!v) {
+            pending = false
+            scope.launch { set(false) }
+        } else {
+            shizuku.refresh()
+            when (shizuku.state.value) {
+                ShizukuState.READY -> scope.launch { set(true) }
+                ShizukuState.NO_PERMISSION -> { pending = true; shizuku.requestPermission() }
+                ShizukuState.NOT_INSTALLED, ShizukuState.NOT_RUNNING -> {
+                    pending = true
+                    app.pliko.util.MainToast.makeText(context, R.string.shizuku_start_first, android.widget.Toast.LENGTH_LONG).show()
+                    shizuku.openShizukuApp()
+                }
+            }
+        }
+    }
+}
+
 @Composable
 internal fun AccessSection(s: Settings) {
     val context = LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
     val scope = rememberCoroutineScope()
     val shizukuState by container.shizuku.state.collectAsState()
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { container.shizuku.refresh() }
     CardGroup {
-        // Turning the switch on asks Shizuku for permission (or opens Shizuku when it isn't running);
-        // the setting is switched on as soon as the permission arrives.
-        var shizukuPending by remember { mutableStateOf(false) }
-        LaunchedEffect(shizukuState, shizukuPending) {
-            if (shizukuPending && shizukuState == ShizukuState.READY) {
-                shizukuPending = false
-                container.settings.setUseShizuku(true)
-            } else if (shizukuPending && shizukuState == ShizukuState.NO_PERMISSION) {
-                container.shizuku.requestPermission()
-            }
-        }
-        val toggleShizuku: (Boolean) -> Unit = { v ->
-            if (!v) {
-                shizukuPending = false
-                scope.launch { container.settings.setUseShizuku(false) }
-            } else {
-                container.shizuku.refresh()
-                when (container.shizuku.state.value) {
-                    ShizukuState.READY -> scope.launch { container.settings.setUseShizuku(true) }
-                    ShizukuState.NO_PERMISSION -> { shizukuPending = true; container.shizuku.requestPermission() }
-                    ShizukuState.NOT_INSTALLED, ShizukuState.NOT_RUNNING -> {
-                        shizukuPending = true
-                        app.pliko.util.MainToast.makeText(context, R.string.shizuku_start_first, android.widget.Toast.LENGTH_LONG).show()
-                        container.shizuku.openShizukuApp()
-                    }
-                }
-            }
-        }
+        val (shizukuPending, toggleShizuku) = rememberShizukuSwitch { container.settings.setUseShizuku(it) }
         val shizukuOn = (s.useShizuku && shizukuState == ShizukuState.READY) || shizukuPending
         ListRow(
             modifier = Modifier.option(R.string.shizuku),
@@ -511,6 +522,14 @@ internal fun UpdatesSection(s: Settings) {
                         }.testTag("update_interval"),
                 )
             }
+            val shizukuState by container.shizuku.state.collectAsState()
+            val (shizukuPending, toggleSilent) = rememberShizukuSwitch { container.settings.setSilentUpdates(it) }
+            val waiting = s.silentUpdates && shizukuState != ShizukuState.READY
+            SwitchRow(
+                stringResource(R.string.silent_updates), s.silentUpdates || shizukuPending,
+                subtitle = stringResource(R.string.silent_updates_desc) + if (waiting) "\n" + stringResource(R.string.silent_updates_waiting) else "",
+                modifier = Modifier.option(R.string.silent_updates).testTag("silent_updates"), onChange = toggleSilent,
+            )
         }
     }
     Spacer(Modifier.height(12.dp))

@@ -37,6 +37,19 @@ import java.io.File
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Slideshow
+import androidx.compose.material.icons.filled.TableChart
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import app.pliko.core.fs.DocumentKind
 
 /**
  * Greyed-out version of a colour for hidden files and folders: mostly grey, with a hint of the
@@ -75,7 +88,7 @@ fun FileIcon(entry: FileEntry, size: Dp = 48.dp, modifier: Modifier = Modifier, 
             )
         }
         FileKind.APK -> ApkIcon(entry, size, modifier)
-        else -> KindTile(kind, size, modifier, muted = entry.isHidden)
+        else -> KindTile(kind, size, modifier, muted = entry.isHidden, extension = entry.extension)
     }
 }
 
@@ -132,7 +145,12 @@ private fun SmallBadge(icon: androidx.compose.ui.graphics.vector.ImageVector, co
 }
 
 @Composable
-fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier, muted: Boolean = false) {
+fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier, muted: Boolean = false, extension: String = "") {
+    val document = if (kind == FileKind.DOCUMENT) FileTypes.documentKind(extension) else null
+    if (document != null) {
+        DocumentTile(document, extension.lowercase(), size, modifier, muted)
+        return
+    }
     val (icon, color) = when (kind) {
         FileKind.IMAGE -> Icons.Default.Image to CategoryColors.photos
         FileKind.VIDEO -> Icons.Default.Movie to CategoryColors.videos
@@ -145,5 +163,51 @@ fun KindTile(kind: FileKind, size: Dp, modifier: Modifier = Modifier, muted: Boo
     }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         IconTile(icon, if (muted) color.muted() else color, size = size * 0.8f, iconSize = size * 0.46f)
+    }
+}
+
+/** What a document's tile says: one letter for the Office formats, the short format name for the others. */
+internal fun documentLabel(extension: String): String = when (extension) {
+    "doc", "docx", "docm", "dot", "dotx" -> "W"
+    "xls", "xlsx", "xlsm", "xlsb", "xltx" -> "X"
+    "ppt", "pptx", "pptm", "pps", "ppsx" -> "P"
+    "numbers" -> "NUM"
+    else -> extension.take(5).uppercase()
+}
+
+/** A document: the colour tells the sort (red PDF, blue text, green sheet, orange slides, purple book), the label the format. */
+@Composable
+private fun DocumentTile(document: DocumentKind, extension: String, size: Dp, modifier: Modifier, muted: Boolean) {
+    val (icon, color) = when (document) {
+        DocumentKind.PDF -> Icons.Default.Description to Color(0xFFE0312F)
+        DocumentKind.TEXT -> Icons.AutoMirrored.Filled.Article to Color(0xFF2460C8)
+        DocumentKind.SHEET -> Icons.Default.TableChart to Color(0xFF17864A)
+        DocumentKind.SLIDES -> Icons.Default.Slideshow to Color(0xFFD9541E)
+        DocumentKind.BOOK -> Icons.AutoMirrored.Filled.MenuBook to Color(0xFF8242B8)
+    }
+    val label = documentLabel(extension)
+    val tile = size * 0.8f
+    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        Box(
+            // The name next to the icon already says it all to a screen reader.
+            Modifier.size(tile).clip(RoundedCornerShape(tile * 0.28f)).background(if (muted) color.muted() else color)
+                .clearAndSetSemantics { testTag = "document_$label" },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (label.length == 1) TileLabel(label, tile * 0.68f)
+            else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(icon, null, tint = Color.White, modifier = Modifier.size(tile * 0.44f))
+                TileLabel(label, tile * if (label.length <= 3) 0.34f else 0.27f, Modifier.height(tile * 0.34f))
+            }
+        }
+    }
+}
+
+/** White text as tall as the tile needs it, whatever font size is set in the phone. */
+@Composable
+private fun TileLabel(text: String, textSize: Dp, modifier: Modifier = Modifier) {
+    val sp = with(LocalDensity.current) { textSize.toSp() }
+    Box(modifier, contentAlignment = Alignment.Center) {
+        BasicText(text, style = TextStyle(color = Color.White, fontSize = sp, lineHeight = sp, fontWeight = FontWeight.Bold), maxLines = 1, softWrap = false)
     }
 }

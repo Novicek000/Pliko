@@ -241,7 +241,8 @@ private fun App(
     var updateJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     // Silent check once per app launch (not on every return from the background), at most as often as set in Settings.
     LaunchedEffect(Unit) {
-        if (settings.autoCheckUpdates && update == null && updateJob?.isActive != true && container.updates.autoCheckDue(intervalHours = settings.updateIntervalHours)) {
+        if (settings.autoCheckUpdates && update == null && updateJob?.isActive != true &&
+            container.updates.autoCheckDue(intervalHours = settings.updateIntervalHours + app.pliko.update.SilentUpdate.graceHours(container, settings))) {
             updateJob = updateScope.launch {
                 val result = container.updates.check()
                 if (result !is UpdateResult.Error) container.updates.markAutoChecked()

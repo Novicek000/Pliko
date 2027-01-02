@@ -27,6 +27,9 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 }
 
 object SyncRunner {
+    private val running = java.util.concurrent.atomic.AtomicInteger()
+    val busy: Boolean get() = running.get() > 0
+
     /** Runs [job] now and stores the result; returns false on a connection-level failure. */
     suspend fun run(context: Context, job: SyncJob, onProgress: (String) -> Unit = {}): Boolean {
         val container = (context.applicationContext as PlikoApplication).container
@@ -35,6 +38,7 @@ object SyncRunner {
             container.syncJobs.save(job.copy(lastRun = System.currentTimeMillis(), lastResult = "error:source"))
             return true
         }
+        running.incrementAndGet()
         return try {
             val res = SyncEngine().sync(
                 container.localSource, job.localPath, remote, job.remotePath, job.mode,
@@ -50,6 +54,8 @@ object SyncRunner {
         } catch (e: Exception) {
             container.syncJobs.save(job.copy(lastRun = System.currentTimeMillis(), lastResult = "error:" + (e.message ?: "")))
             false
+        } finally {
+            running.decrementAndGet()
         }
     }
 }

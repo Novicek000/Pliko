@@ -149,6 +149,11 @@ updates|Aggiornamenti
 check_updates|Verifica aggiornamenti
 auto_check_updates|Verifica automaticamente
 update_interval_title|Frequenza
+silent_updates|Aggiorna in background (Shizuku)
+silent_updates_desc|La nuova versione si installa da sola tramite Wi-Fi quando non usi Pliko. Poi ricevi una notifica.
+silent_updates_waiting|Shizuku non è in esecuzione. Finché non lo avvii, Pliko chiederà conferma per gli aggiornamenti.
+updated_title|Pliko è stato aggiornato alla versione %1$s
+updated_text|Tocca per vedere le novità
 update_every_12h|Ogni 12 ore
 update_every_day|Ogni giorno
 update_every_2d|Ogni 2 giorni

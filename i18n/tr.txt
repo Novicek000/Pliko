@@ -149,6 +149,11 @@ updates|Güncellemeler
 check_updates|Güncellemeleri denetle
 auto_check_updates|Otomatik denetle
 update_interval_title|Sıklık
+silent_updates|Arka planda güncelle (Shizuku)
+silent_updates_desc|Yeni sürüm, Pliko’yu kullanmadığınızda Wi-Fi üzerinden kendiliğinden yüklenir. Ardından bir bildirim görürsünüz.
+silent_updates_waiting|Shizuku çalışmıyor. Siz başlatana kadar Pliko güncellemeleri soracak.
+updated_title|Pliko %1$s sürümüne güncellendi
+updated_text|Yenilikleri görmek için dokunun
 update_every_12h|12 saatte bir
 update_every_day|Her gün
 update_every_2d|2 günde bir

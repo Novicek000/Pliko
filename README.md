@@ -31,7 +31,7 @@ The latest APK is always under **[Releases](https://github.com/Novicek000/Pliko/
 
 **Android TV / Google TV:** the same `Pliko-x.y.z.apk` works on TVs. On a TV, Pliko switches to its remote-control interface by itself (Settings → Appearance → "TV interface (remote)" turns it on or off by hand): every button can be reached with the arrows, OK opens, holding OK selects files, the Menu key opens the ⋮ menu, and in the players Left/Right jump 10 seconds. Most TVs have no "All files access" screen; Pliko then turns the access on through Shizuku or root, or shows the one ADB command to run from a computer. Until 2.5.5 the TV had a separate app (`app.pliko.tv`); Pliko 2.6 offers to uninstall it.
 
-Pliko checks for new versions by itself and offers to update (each version updates from its own APK).
+Pliko checks for new versions by itself and offers to update (each version updates from its own APK). With Shizuku it can also update itself in the background (Settings → Updates).
 
 ## Languages
 
@@ -90,7 +90,7 @@ Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukr
 - Browse system folders, and edit them on a rooted phone
 - Light, dark or system theme, accent color and several animation styles
 - Layout adapted to landscape and tablets
-- Automatic updates with a "What's new" screen; an optional GitHub token avoids error 403 on busy networks
+- Automatic updates with a "What's new" screen; an optional GitHub token avoids error 403 on busy networks; silent updates in the background through Shizuku
 - Settings in sections, with a search over every option
 
 <p align="center">

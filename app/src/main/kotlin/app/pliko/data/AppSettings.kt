@@ -42,6 +42,8 @@ data class Settings(
     val autoCheckUpdates: Boolean = true,
     /** Minimum hours between automatic update checks (one of UpdateChecker.INTERVAL_HOURS). */
     val updateIntervalHours: Int = UpdateChecker.DEFAULT_INTERVAL_HOURS,
+    /** New versions install themselves through Shizuku while Pliko isn't used. */
+    val silentUpdates: Boolean = false,
     val useShizuku: Boolean = false,
     val rootEnabled: Boolean = false,
     val trashEnabled: Boolean = true,
@@ -109,6 +111,7 @@ class AppSettings(private val context: Context) {
         val sortAsc = booleanPreferencesKey("sort_asc")
         val autoUpdates = booleanPreferencesKey("auto_updates")
         val updateInterval = intPreferencesKey("update_interval_hours")
+        val silentUpdates = booleanPreferencesKey("silent_updates")
         val useShizuku = booleanPreferencesKey("use_shizuku")
         val root = booleanPreferencesKey("root_enabled")
         val trash = booleanPreferencesKey("trash_enabled")
@@ -159,6 +162,7 @@ class AppSettings(private val context: Context) {
                 ascending = p[Keys.sortAsc] ?: true,
             ),
             autoCheckUpdates = p[Keys.autoUpdates] ?: true,
+            silentUpdates = p[Keys.silentUpdates] ?: false,
             updateIntervalHours = p[Keys.updateInterval] ?: UpdateChecker.DEFAULT_INTERVAL_HOURS,
             tvInterface = p[Keys.tvInterface],
             blur = p[Keys.blur],
@@ -217,6 +221,7 @@ class AppSettings(private val context: Context) {
         it[Keys.sortAsc] = order.ascending
     }
     suspend fun setAutoCheckUpdates(v: Boolean) = context.dataStore.edit { it[Keys.autoUpdates] = v }
+    suspend fun setSilentUpdates(v: Boolean) = context.dataStore.edit { it[Keys.silentUpdates] = v }
     suspend fun setUpdateIntervalHours(v: Int) = context.dataStore.edit { it[Keys.updateInterval] = v }
     /** null = automatic again. */
     suspend fun setTvInterface(v: Boolean?) = context.dataStore.edit { if (v == null) it.remove(Keys.tvInterface) else it[Keys.tvInterface] = v }

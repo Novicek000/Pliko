@@ -61,7 +61,7 @@ adb logcat -c
 # If the emulator itself dies, this is the only trace left of what it was doing.
 adb logcat -v time > logcat.txt 2>/dev/null &
 logcat_pid=$!
-adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest -e numShards "${TEST_PARTS:-1}" -e shardIndex "${TEST_PART:-0}" $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
+adb shell am instrument -w -r -e notClass app.pliko.TvRemoteTest,app.pliko.SilentInstallTest -e numShards "${TEST_PARTS:-1}" -e shardIndex "${TEST_PART:-0}" $PKG.test/androidx.test.runner.AndroidJUnitRunner > instrument.log 2>&1
 cat instrument.log >> emulator.log
 grep -E "INSTRUMENTATION_STATUS: (test|class)=|INSTRUMENTATION_STATUS_CODE|OK \(|FAILURES|Tests run" instrument.log | tail -60
 if ! grep -q "^OK (" instrument.log; then
@@ -83,6 +83,27 @@ ls screenshots | tee -a emulator.log
 
 # The checks below are the same for every part of the tests: only the first one runs them.
 if [ "${TEST_PART:-0}" != 0 ]; then log "== Done, status $status"; exit $status; fi
+
+log "== Background update"
+# Pliko installs its own APK again and is killed by it: check from outside that it worked and was announced.
+updated() { adb shell dumpsys package $PKG | grep -m1 lastUpdateTime | tr -d '\r'; }
+before=$(updated)
+adb shell am instrument -w -e class app.pliko.SilentInstallTest $PKG.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tail -15 | tee -a emulator.log
+announced=0
+for _ in $(seq 1 30); do
+  adb shell dumpsys notification --noredact > notifications.log
+  if grep -q "zaktualizowane do wersji" notifications.log; then announced=1; break; fi
+  sleep 1
+done
+log "before: $before, after: $(updated), announced: $announced"
+if [ "$before" = "$(updated)" ] || [ $announced = 0 ]; then
+  log "BACKGROUND UPDATE FAILED"
+  adb logcat -d -s PlikoUpdate PackageManager PackageInstaller AndroidRuntime | tail -60 | tee -a emulator.log
+  status=1
+fi
+adb shell cmd statusbar expand-notifications; sleep 3
+adb shell screencap -p /sdcard/274.png && adb pull /sdcard/274.png screenshots/274-04-powiadomienie.png >/dev/null 2>&1 || true
+adb shell cmd statusbar collapse
 
 log "== Monkey stress test"
 adb shell pm clear $PKG >/dev/null 2>&1 || true

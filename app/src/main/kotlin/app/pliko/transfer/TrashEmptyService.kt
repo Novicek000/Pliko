@@ -32,8 +32,6 @@ class TrashEmptyService : Service() {
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    @Volatile private var running = false
-
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -92,11 +90,15 @@ class TrashEmptyService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        running = false
         super.onDestroy()
     }
 
     companion object {
         const val NOTIFICATION = 12
+        /** Whether the trash is being emptied right now. */
+        @Volatile var running = false
+            private set
 
         fun start(context: Context) {
             runCatching { ContextCompat.startForegroundService(context, Intent(context, TrashEmptyService::class.java)) }

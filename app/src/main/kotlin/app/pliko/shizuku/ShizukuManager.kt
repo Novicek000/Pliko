@@ -8,6 +8,7 @@ import android.os.IBinder
 import app.pliko.BuildConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import rikka.shizuku.Shizuku
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -102,6 +103,12 @@ class ShizukuManager(private val context: Context) {
             latch.countDown()
         }
         return service
+    }
+
+    /** Shizuku hands its binder over a moment after Pliko's process starts: waits up to [ms] for it. */
+    suspend fun awaitReady(ms: Long): Boolean {
+        refresh()
+        return kotlinx.coroutines.withTimeoutOrNull(ms) { state.first { it == ShizukuState.READY } } != null
     }
 
     fun ready(): Boolean = _state.value == ShizukuState.READY
