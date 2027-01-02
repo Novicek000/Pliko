@@ -189,7 +189,8 @@ fun TextEditorScreen(screen: Screen.TextEditor) {
         saving = true
         val text = state.value.text
         savingText = text
-        scope.launch {
+        // On the main thread to the end: leave() must not run while the saved state changes, or Back gets lost.
+        scope.launch(Dispatchers.Main.immediate) {
             val result = withContext(Dispatchers.IO) {
                 // Saving into an archive writes the whole archive again, also when this screen is left meanwhile.
                 container.sources.holdArchive(source.id)
