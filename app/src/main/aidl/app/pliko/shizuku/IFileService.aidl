@@ -17,4 +17,8 @@ interface IFileService {
     int uid() = 11;
     // Runs a shell script; returns "<exit code>\n<output>".
     String exec(String script) = 12;
+    // Starts "pm install" for an APK of this size and returns the pipe to write it to.
+    ParcelFileDescriptor openInstall(long size, int userId) = 13;
+    // Waits for that installation; returns "<exit code>\n<output>".
+    String installResult() = 14;
 }

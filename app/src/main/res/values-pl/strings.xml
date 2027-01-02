@@ -152,6 +152,11 @@
     <string name="check_updates">Sprawdź aktualizacje</string>
     <string name="auto_check_updates">Sprawdzaj automatycznie</string>
     <string name="update_interval_title">Częstotliwość</string>
+    <string name="silent_updates">Aktualizuj w tle (Shizuku)</string>
+    <string name="silent_updates_desc">Nowa wersja instaluje się sama przez Wi-Fi, gdy nie używasz Pliko. Potem zobaczysz powiadomienie.</string>
+    <string name="silent_updates_waiting">Shizuku nie działa. Dopóki go nie uruchomisz, Pliko będzie pytać o aktualizacje.</string>
+    <string name="updated_title">Pliko zostało zaktualizowane do wersji %1$s</string>
+    <string name="updated_text">Dotknij, aby zobaczyć, co nowego</string>
     <string name="update_every_12h">Co 12 godzin</string>
     <string name="update_every_day">Codziennie</string>
     <string name="update_every_2d">Co 2 dni</string>

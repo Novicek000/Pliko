@@ -28,6 +28,7 @@ import app.pliko.data.TrashRepository
 import app.pliko.server.LocalServers
 import app.pliko.shizuku.ShizukuFileSource
 import app.pliko.shizuku.ShizukuManager
+import app.pliko.update.SilentUpdate
 import app.pliko.vault.VaultManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -97,6 +98,9 @@ class AppContainer(private val app: Application) {
                 val before = settings.current
                 settings.current = it
                 if (before.syncOnlyCharging != it.syncOnlyCharging) SyncScheduler.reschedule(app, syncJobs.items.value)
+                if (before.silentUpdates != it.silentUpdates || before.autoCheckUpdates != it.autoCheckUpdates || before.updateIntervalHours != it.updateIntervalHours) {
+                    runCatching { SilentUpdate.schedule(app, it) }
+                }
                 if (before.serverPowerSaving != it.serverPowerSaving && localServers.state.value.anyRunning) {
                     ServerPower.serversRunning(app, it.serverPowerSaving)
                 }

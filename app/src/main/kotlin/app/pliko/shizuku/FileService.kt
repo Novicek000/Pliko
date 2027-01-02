@@ -26,6 +26,32 @@ class FileService : IFileService.Stub() {
         return "$code\n$out"
     }
 
+    @Volatile private var installing: Process? = null
+
+    override fun openInstall(size: Long, userId: Int): ParcelFileDescriptor = startPiped(installCommand(size, userId))
+
+    /** Starts [command] and returns the pipe that feeds its standard input. */
+    internal fun startPiped(command: List<String>): ParcelFileDescriptor {
+        installing?.destroy()
+        val process = ProcessBuilder(command).redirectErrorStream(true).start()
+        installing = process
+        val pipe = ParcelFileDescriptor.createPipe()
+        Thread {
+            runCatching {
+                ParcelFileDescriptor.AutoCloseInputStream(pipe[0]).use { input -> process.outputStream.use { input.copyTo(it, 128 * 1024) } }
+            }
+        }.start()
+        return pipe[1]
+    }
+
+    override fun installResult(): String {
+        val process = installing ?: return "-1\nnot started"
+        val out = process.inputStream.bufferedReader().readText()
+        val code = if (process.waitFor(5, java.util.concurrent.TimeUnit.MINUTES)) process.exitValue() else { process.destroy(); -1 }
+        installing = null
+        return "$code\n$out"
+    }
+
     override fun list(path: String): ParcelFileDescriptor {
         val pipe = ParcelFileDescriptor.createPipe()
         Thread {
@@ -81,4 +107,10 @@ class FileService : IFileService.Stub() {
     override fun rename(from: String, to: String): Boolean = File(from).renameTo(File(to))
 
     override fun setLastModified(path: String, time: Long): Boolean = File(path).setLastModified(time)
+
+    companion object {
+        /** Replaces an installed app, for one user only, with the APK read from standard input. */
+        fun installCommand(size: Long, userId: Int): List<String> =
+            listOf("pm", "install", "-r", "--user", userId.toString(), "-S", size.toString())
+    }
 }

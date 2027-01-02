@@ -152,6 +152,11 @@
     <string name="check_updates">Güncellemeleri denetle</string>
     <string name="auto_check_updates">Otomatik denetle</string>
     <string name="update_interval_title">Sıklık</string>
+    <string name="silent_updates">Arka planda güncelle (Shizuku)</string>
+    <string name="silent_updates_desc">Yeni sürüm, Pliko’yu kullanmadığınızda Wi-Fi üzerinden kendiliğinden yüklenir. Ardından bir bildirim görürsünüz.</string>
+    <string name="silent_updates_waiting">Shizuku çalışmıyor. Siz başlatana kadar Pliko güncellemeleri soracak.</string>
+    <string name="updated_title">Pliko %1$s sürümüne güncellendi</string>
+    <string name="updated_text">Yenilikleri görmek için dokunun</string>
     <string name="update_every_12h">12 saatte bir</string>
     <string name="update_every_day">Her gün</string>
     <string name="update_every_2d">2 günde bir</string>

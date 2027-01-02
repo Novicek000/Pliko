@@ -149,6 +149,11 @@ updates|Pembaruan
 check_updates|Periksa pembaruan
 auto_check_updates|Periksa otomatis
 update_interval_title|Frekuensi
+silent_updates|Perbarui di latar belakang (Shizuku)
+silent_updates_desc|Versi baru terpasang sendiri lewat Wi-Fi saat Anda tidak memakai Pliko. Setelah itu muncul notifikasi.
+silent_updates_waiting|Shizuku tidak berjalan. Sampai Anda menjalankannya, Pliko akan bertanya soal pembaruan.
+updated_title|Pliko telah diperbarui ke versi %1$s
+updated_text|Ketuk untuk melihat yang baru
 update_every_12h|Setiap 12 jam
 update_every_day|Setiap hari
 update_every_2d|Setiap 2 hari

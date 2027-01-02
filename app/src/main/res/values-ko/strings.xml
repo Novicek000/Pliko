@@ -152,6 +152,11 @@
     <string name="check_updates">업데이트 확인</string>
     <string name="auto_check_updates">자동으로 확인</string>
     <string name="update_interval_title">빈도</string>
+    <string name="silent_updates">백그라운드에서 업데이트(Shizuku)</string>
+    <string name="silent_updates_desc">Pliko를 사용하지 않을 때 새 버전이 Wi-Fi로 자동 설치됩니다. 설치 후 알림이 표시됩니다.</string>
+    <string name="silent_updates_waiting">Shizuku가 실행되고 있지 않습니다. 실행할 때까지 Pliko가 업데이트 여부를 묻습니다.</string>
+    <string name="updated_title">Pliko가 버전 %1$s(으)로 업데이트되었습니다</string>
+    <string name="updated_text">탭하여 새로운 기능 보기</string>
     <string name="update_every_12h">12시간마다</string>
     <string name="update_every_day">매일</string>
     <string name="update_every_2d">2일마다</string>

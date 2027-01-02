@@ -152,6 +152,11 @@
     <string name="check_updates">Buscar actualizaciones</string>
     <string name="auto_check_updates">Comprobar automáticamente</string>
     <string name="update_interval_title">Frecuencia</string>
+    <string name="silent_updates">Actualizar en segundo plano (Shizuku)</string>
+    <string name="silent_updates_desc">La nueva versión se instala sola por Wi-Fi cuando no usas Pliko. Después verás una notificación.</string>
+    <string name="silent_updates_waiting">Shizuku no está en marcha. Hasta que lo inicies, Pliko preguntará por las actualizaciones.</string>
+    <string name="updated_title">Pliko se ha actualizado a la versión %1$s</string>
+    <string name="updated_text">Toca para ver las novedades</string>
     <string name="update_every_12h">Cada 12 horas</string>
     <string name="update_every_day">A diario</string>
     <string name="update_every_2d">Cada 2 días</string>

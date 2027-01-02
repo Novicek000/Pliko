@@ -82,8 +82,21 @@ class UpdateChecker(private val context: Context) {
         prefs.edit().putLong(KEY_LAST_AUTO, now).apply()
     }
 
+    /** Version being installed in the background; still there when the new version starts, which then announces itself. */
+    var installing: String?
+        get() = prefs.getString(KEY_INSTALLING, null)
+        // commit: the installation kills the process.
+        set(v) { prefs.edit().putString(KEY_INSTALLING, v).commit() }
+
+    /** Version that could not be installed in the background: the user is asked about it as usual. */
+    var failedTag: String?
+        get() = prefs.getString(KEY_FAILED, null)
+        set(v) { prefs.edit().putString(KEY_FAILED, v).commit() }
+
     companion object {
         private const val KEY_LAST_AUTO = "last_auto_check"
+        private const val KEY_INSTALLING = "silent_installing"
+        private const val KEY_FAILED = "silent_failed"
         private const val HOUR_MS = 60L * 60 * 1000
         /** Choices of the Settings slider, in hours: 12 h, 1, 2, 5, 7 and 14 days. */
         val INTERVAL_HOURS = listOf(12, 24, 48, 120, 168, 336)

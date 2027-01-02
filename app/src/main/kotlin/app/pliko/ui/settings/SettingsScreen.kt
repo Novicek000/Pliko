@@ -150,6 +150,7 @@ enum class SettingsSection(
                 SettingsOption(R.string.check_updates),
                 SettingsOption(R.string.auto_check_updates),
                 SettingsOption(R.string.update_interval_title, row = R.string.auto_check_updates),
+                SettingsOption(R.string.silent_updates, R.string.silent_updates_desc, row = R.string.auto_check_updates),
                 SettingsOption(R.string.github_token, R.string.github_token_desc),
             )
             ABOUT -> listOf(SettingsOption(R.string.version), SettingsOption(R.string.whats_new), SettingsOption(R.string.open_github))

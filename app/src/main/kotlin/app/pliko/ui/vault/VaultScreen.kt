@@ -419,7 +419,8 @@ private fun VaultContent() {
                             .padding(horizontal = 20.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        KindTile(FileTypes.kindOfExtension(item.name.substringAfterLast('.', "")), 44.dp)
+                        val ext = item.name.substringAfterLast('.', "")
+                        KindTile(FileTypes.kindOfExtension(ext), 44.dp, extension = ext)
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(item.name, color = Pliko.colors.text, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)

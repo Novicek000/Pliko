@@ -82,7 +82,7 @@ adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
 # split bar up in portrait, the system folder picker) cannot pass on a TV.
 if [ "${TV_SKIP_SUITE:-0}" = 1 ]; then log "== Phone suite skipped (TV_SKIP_SUITE)"; else
 adb shell wm density 160
-run_tests suite -e notClass app.pliko.TvRemoteTest || log "PHONE SUITE ON TV: some tests failed (informational)"
+run_tests suite -e notClass app.pliko.TvRemoteTest,app.pliko.SilentInstallTest || log "PHONE SUITE ON TV: some tests failed (informational)"
 adb shell wm density reset
 fi
 

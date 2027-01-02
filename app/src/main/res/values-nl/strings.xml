@@ -152,6 +152,11 @@
     <string name="check_updates">Controleren op updates</string>
     <string name="auto_check_updates">Automatisch controleren</string>
     <string name="update_interval_title">Frequentie</string>
+    <string name="silent_updates">Bijwerken op de achtergrond (Shizuku)</string>
+    <string name="silent_updates_desc">Een nieuwe versie installeert zichzelf via wifi wanneer je Pliko niet gebruikt. Daarna krijg je een melding.</string>
+    <string name="silent_updates_waiting">Shizuku is niet actief. Tot je het start, vraagt Pliko om updates te bevestigen.</string>
+    <string name="updated_title">Pliko is bijgewerkt naar versie %1$s</string>
+    <string name="updated_text">Tik om te zien wat er nieuw is</string>
     <string name="update_every_12h">Elke 12 uur</string>
     <string name="update_every_day">Dagelijks</string>
     <string name="update_every_2d">Elke 2 dagen</string>

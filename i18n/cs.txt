@@ -149,6 +149,11 @@ updates|Aktualizace
 check_updates|Zkontrolovat aktualizace
 auto_check_updates|Kontrolovat automaticky
 update_interval_title|Frekvence
+silent_updates|Aktualizovat na pozadí (Shizuku)
+silent_updates_desc|Nová verze se sama nainstaluje přes Wi-Fi, když Pliko nepoužíváte. Poté uvidíte oznámení.
+silent_updates_waiting|Shizuku neběží. Dokud ho nespustíte, Pliko se bude na aktualizace ptát.
+updated_title|Pliko bylo aktualizováno na verzi %1$s
+updated_text|Klepnutím zobrazíte novinky
 update_every_12h|Každých 12 hodin
 update_every_day|Denně
 update_every_2d|Každé 2 dny

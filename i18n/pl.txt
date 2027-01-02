@@ -149,6 +149,11 @@ updates|Aktualizacje
 check_updates|Sprawdź aktualizacje
 auto_check_updates|Sprawdzaj automatycznie
 update_interval_title|Częstotliwość
+silent_updates|Aktualizuj w tle (Shizuku)
+silent_updates_desc|Nowa wersja instaluje się sama przez Wi-Fi, gdy nie używasz Pliko. Potem zobaczysz powiadomienie.
+silent_updates_waiting|Shizuku nie działa. Dopóki go nie uruchomisz, Pliko będzie pytać o aktualizacje.
+updated_title|Pliko zostało zaktualizowane do wersji %1$s
+updated_text|Dotknij, aby zobaczyć, co nowego
 update_every_12h|Co 12 godzin
 update_every_day|Codziennie
 update_every_2d|Co 2 dni
