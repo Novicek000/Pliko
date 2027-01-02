@@ -115,7 +115,7 @@ class UpdateChecker(private val context: Context) {
             var reply = get(path, own)
             if (own != null) {
                 // GitHub refuses a dead token even for public data, so the check goes on without it.
-                token.markRejected(reply.code == 401)
+                token.markRejected(reply.code == 401, own)
                 if (reply.code == 401) reply = get(path, null)
             }
             when (reply.code) {
@@ -153,7 +153,7 @@ class UpdateChecker(private val context: Context) {
     /** Checks the saved token and remembers when GitHub no longer accepts it. */
     suspend fun checkSavedToken(): TokenCheck {
         val saved = withContext(Dispatchers.IO) { token.value() } ?: return TokenCheck.Invalid
-        return checkToken(saved).also { if (it !is TokenCheck.Failed) token.markRejected(it == TokenCheck.Invalid) }
+        return checkToken(saved).also { if (it !is TokenCheck.Failed) withContext(Dispatchers.IO) { token.markRejected(it == TokenCheck.Invalid, saved) } }
     }
 
     /** Saves [value] only if GitHub accepts it. */
