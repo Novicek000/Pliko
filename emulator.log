@@ -1,0 +1,52 @@
+emulator
+Physical size: 1920x1080
+Physical density: 320
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== TV launcher entry
+LEANBACK_LAUNCHER: ok
+== All files access screen on this TV
+No activities found
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented tests: remote
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0,027
+
+OK (0 tests)
+
+
+INSTRUMENTATION_CODE: -1
+== Focus trace (PlikoTv)
+== Phone suite skipped (TV_SKIP_SUITE)
+== Pull screenshots
+== Monkey with the remote (debug)
+    //[calendar_time:2027-01-02 16:52:56.954  system_uptime:200434]
+    // Sending event #2500
+    //[calendar_time:2027-01-02 16:53:03.045  system_uptime:206525]
+    // Sending event #2600
+    //[calendar_time:2027-01-02 16:53:09.140  system_uptime:212619]
+    // Sending event #2700
+    //[calendar_time:2027-01-02 16:53:15.238  system_uptime:218718]
+    // Sending event #2800
+    //[calendar_time:2027-01-02 16:53:21.368  system_uptime:224847]
+    // Sending event #2900
+Events injected: 3000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=187840ms (0ms mobile, 0ms wifi, 187840ms not connected)
+// Monkey finished
+== Release build (minified), started from the TV launcher
+Performing Streamed Install
+Success
+Events injected: 1500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=91982ms (0ms mobile, 0ms wifi, 91982ms not connected)
+// Monkey finished
+== Done, status 0
