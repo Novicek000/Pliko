@@ -1,0 +1,217 @@
+emulator
+Physical size: 1920x1080
+Physical density: 320
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== TV launcher entry
+LEANBACK_LAUNCHER: ok
+== All files access screen on this TV
+No activities found
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented tests: remote
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.pliko.TvRemoteTest:
+INSTRUMENTATION_STATUS: test=homeScreen_everyButtonReachable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=homeScreen_everyButtonReachable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=musicPlayerWithRemote
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=musicPlayerWithRemote
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 107.484
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+== Focus trace (PlikoTv)
+--------- beginning of main
+01-02 16:50:46.056  3040  3113 I PlikoTv : home walk 0: Pamięć urządzenia
+01-02 16:50:47.237  3040  3113 I PlikoTv : home walk 1: SDCARD
+01-02 16:50:48.174  3040  3113 I PlikoTv : home walk 2: Filmy
+01-02 16:50:49.120  3040  3113 I PlikoTv : home walk 3: APK
+01-02 16:50:50.237  3040  3113 I PlikoTv : home walk 4: Pobrane
+01-02 16:50:51.153  3040  3113 I PlikoTv : home walk 5: Prywatny sejf
+01-02 16:50:53.637  3040  3113 I PlikoTv : Ostatnio usunięte --DOWN--> Sieć
+01-02 16:50:54.337  3040  3113 I PlikoTv : Ostatnio usunięte --UP--> Prywatny sejf
+01-02 16:50:55.220  3040  3113 I PlikoTv : Ostatnio usunięte --RIGHT--> Ostatnio usunięte
+01-02 16:50:55.802  3040  3113 I PlikoTv : Ostatnio usunięte --LEFT--> Pliki
+01-02 16:50:56.519  3040  3113 I PlikoTv : Sieć --DOWN--> Chmura
+01-02 16:50:57.153  3040  3113 I PlikoTv : Sieć --UP--> Ostatnio usunięte
+01-02 16:50:57.736  3040  3113 I PlikoTv : Sieć --RIGHT--> Sieć
+01-02 16:50:58.302  3040  3113 I PlikoTv : Sieć --LEFT--> Pliki
+01-02 16:50:58.952  3040  3113 I PlikoTv : Prywatny sejf --DOWN--> Ostatnio usunięte
+01-02 16:50:59.602  3040  3113 I PlikoTv : Prywatny sejf --UP--> Pobrane
+01-02 16:51:00.186  3040  3113 I PlikoTv : Prywatny sejf --RIGHT--> Prywatny sejf
+01-02 16:51:00.736  3040  3113 I PlikoTv : Prywatny sejf --LEFT--> Pliki
+01-02 16:51:01.269  3040  3113 I PlikoTv : Pliki --DOWN--> Ostatnie
+01-02 16:51:01.802  3040  3113 I PlikoTv : Pliki --UP--> Pliki
+01-02 16:51:02.336  3040  3113 I PlikoTv : Pliki --RIGHT--> Prywatny sejf
+01-02 16:51:02.886  3040  3113 I PlikoTv : Pliki --LEFT--> Pliki
+01-02 16:51:03.536  3040  3113 I PlikoTv : Chmura --DOWN--> System
+01-02 16:51:04.186  3040  3113 I PlikoTv : Chmura --UP--> Sieć
+01-02 16:51:04.769  3040  3113 I PlikoTv : Chmura --RIGHT--> Chmura
+01-02 16:51:05.336  3040  3113 I PlikoTv : Chmura --LEFT--> Pliki
+01-02 16:51:19.369  3040  3113 I PlikoTv : Ostatnie --DOWN--> Znacznik
+01-02 16:51:20.015  3040  3113 I PlikoTv : Ostatnie --UP--> Pliki
+01-02 16:51:20.602  3040  3113 I PlikoTv : Ostatnie --RIGHT--> System
+01-02 16:51:21.152  3040  3113 I PlikoTv : Ostatnie --LEFT--> Ostatnie
+01-02 16:51:21.769  3040  3113 I PlikoTv : System --DOWN--> Web Access
+01-02 16:51:22.402  3040  3113 I PlikoTv : System --UP--> Chmura
+01-02 16:51:22.986  3040  3113 I PlikoTv : System --RIGHT--> System
+01-02 16:51:23.536  3040  3113 I PlikoTv : System --LEFT--> Pliki
+01-02 16:51:24.069  3040  3113 I PlikoTv : Znacznik --DOWN--> Znacznik
+01-02 16:51:24.619  3040  3113 I PlikoTv : Znacznik --UP--> Ostatnie
+01-02 16:51:25.185  3040  3113 I PlikoTv : Znacznik --RIGHT--> Analiza pamięci
+01-02 16:51:25.735  3040  3113 I PlikoTv : Znacznik --LEFT--> Znacznik
+01-02 16:51:26.319  3040  3113 I PlikoTv : Web Access --DOWN--> Analiza pamięci
+01-02 16:51:26.919  3040  3113 I PlikoTv : Web Access --UP--> System
+01-02 16:51:27.486  3040  3113 I PlikoTv : Web Access --RIGHT--> Web Access
+01-02 16:51:28.036  3040  3113 I PlikoTv : Web Access --LEFT--> Pliki
+01-02 16:51:28.619  3040  3113 I PlikoTv : Analiza pamięci --DOWN--> Synchronizacja folderów
+01-02 16:51:29.202  3040  3113 I PlikoTv : Analiza pamięci --UP--> Web Access
+01-02 16:51:29.752  3040  3113 I PlikoTv : Analiza pamięci --RIGHT--> Analiza pamięci
+01-02 16:51:30.286  3040  3113 I PlikoTv : Analiza pamięci --LEFT--> Znacznik
+01-02 16:51:30.869  3040  3113 I PlikoTv : Synchronizacja folderów --DOWN--> Telefon jako dysk sieciowy
+01-02 16:51:31.452  3040  3113 I PlikoTv : Synchronizacja folderów --UP--> Analiza pamięci
+01-02 16:51:32.002  3040  3113 I PlikoTv : Synchronizacja folderów --RIGHT--> Synchronizacja folderów
+01-02 16:51:32.569  3040  3113 I PlikoTv : Synchronizacja folderów --LEFT--> Znacznik
+01-02 16:51:33.136  3040  3113 I PlikoTv : Telefon jako dysk sieciowy --DOWN--> Telefon jako dysk sieciowy
+01-02 16:51:33.686  3040  3113 I PlikoTv : Telefon jako dysk sieciowy --UP--> Synchronizacja folderów
+01-02 16:51:34.236  3040  3113 I PlikoTv : Telefon jako dysk sieciowy --RIGHT--> Telefon jako dysk sieciowy
+01-02 16:51:34.785  3040  3113 I PlikoTv : Telefon jako dysk sieciowy --LEFT--> Znacznik
+01-02 16:51:34.852  3040  3113 I PlikoTv : focusOn(Dokumenty): at Znacznik target null key KEYCODE_DPAD_DOWN
+01-02 16:51:35.119  3040  3113 I PlikoTv : focusOn(Dokumenty): at Znacznik target null key KEYCODE_DPAD_DOWN
+01-02 16:51:35.386  3040  3113 I PlikoTv : focusOn(Dokumenty): at Znacznik target null key KEYCODE_DPAD_DOWN
+01-02 16:51:35.652  3040  3113 I PlikoTv : focusOn(Dokumenty): at Znacznik target null key KEYCODE_DPAD_UP
+01-02 16:51:35.936  3040  3113 I PlikoTv : focusOn(Dokumenty): at Ostatnie target null key KEYCODE_DPAD_UP
+01-02 16:51:36.219  3040  3113 I PlikoTv : focusOn(Dokumenty): at Pliki target null key KEYCODE_DPAD_UP
+01-02 16:51:36.486  3040  3113 I PlikoTv : focusOn(Dokumenty): at Pliki target null key KEYCODE_DPAD_UP
+01-02 16:51:36.752  3040  3113 I PlikoTv : focusOn(Dokumenty): at Pliki target null key KEYCODE_DPAD_UP
+01-02 16:51:37.019  3040  3113 I PlikoTv : focusOn(Dokumenty): at Pliki target null key KEYCODE_DPAD_RIGHT
+01-02 16:51:37.302  3040  3113 I PlikoTv : focusOn(Dokumenty): at Web Access target null key KEYCODE_DPAD_DOWN
+01-02 16:51:37.602  3040  3113 I PlikoTv : focusOn(Dokumenty): at Analiza pamięci target null key KEYCODE_DPAD_DOWN
+01-02 16:51:37.902  3040  3113 I PlikoTv : focusOn(Dokumenty): at Synchronizacja folderów target null key KEYCODE_DPAD_DOWN
+01-02 16:51:38.202  3040  3113 I PlikoTv : focusOn(Dokumenty): at Telefon jako dysk sieciowy target null key KEYCODE_DPAD_DOWN
+01-02 16:51:38.471  3040  3113 I PlikoTv : focusOn(Dokumenty): at Telefon jako dysk sieciowy target null key KEYCODE_DPAD_DOWN
+01-02 16:51:38.736  3040  3113 I PlikoTv : focusOn(Dokumenty): at Telefon jako dysk sieciowy target null key KEYCODE_DPAD_DOWN
+01-02 16:51:39.002  3040  3113 I PlikoTv : focusOn(Dokumenty): at Telefon jako dysk sieciowy target null key KEYCODE_DPAD_UP
+01-02 16:51:39.302  3040  3113 I PlikoTv : focusOn(Dokumenty): at Synchronizacja folderów target null key KEYCODE_DPAD_UP
+01-02 16:51:39.602  3040  3113 I PlikoTv : focusOn(Dokumenty): at Analiza pamięci target null key KEYCODE_DPAD_UP
+01-02 16:51:39.902  3040  3113 I PlikoTv : focusOn(Dokumenty): at Web Access target null key KEYCODE_DPAD_UP
+01-02 16:51:40.219  3040  3113 I PlikoTv : focusOn(Dokumenty): at System target null key KEYCODE_DPAD_UP
+01-02 16:51:40.552  3040  3113 I PlikoTv : focusOn(Dokumenty): at Chmura target null key KEYCODE_DPAD_UP
+01-02 16:51:40.886  3040  3113 I PlikoTv : focusOn(Dokumenty): at Sieć target null key KEYCODE_DPAD_UP
+01-02 16:51:41.205  3040  3113 I PlikoTv : focusOn(Dokumenty): at Ostatnio usunięte target null key KEYCODE_DPAD_UP
+01-02 16:51:41.536  3040  3113 I PlikoTv : focusOn(Dokumenty): at Prywatny sejf target Rect.fromLTRB(232.0, 0.0, 758.0, 44.0) key KEYCODE_DPAD_UP
+01-02 16:51:41.852  3040  3113 I PlikoTv : focusOn(Dokumenty): at Pobrane target Rect.fromLTRB(232.0, 0.0, 758.0, 204.0) key KEYCODE_DPAD_UP
+01-02 16:51:42.186  3040  3113 I PlikoTv : focusOn(Dokumenty): at APK target Rect.fromLTRB(232.0, 324.0, 758.0, 564.0) key KEYCODE_DPAD_LEFT
+01-02 16:51:42.469  3040  3113 I PlikoTv : retry "Dokumenty": reached
+01-02 16:51:42.536  3040  3113 I PlikoTv : focusOn(APK): at Dokumenty target Rect.fromLTRB(778.0, 324.0, 1303.0, 564.0) key KEYCODE_DPAD_RIGHT
+01-02 16:51:42.819  3040  3113 I PlikoTv : retry "APK": reached
+01-02 16:51:42.886  3040  3113 I PlikoTv : focusOn(Archiwa): at APK target Rect.fromLTRB(1323.0, 324.0, 1848.0, 564.0) key KEYCODE_DPAD_RIGHT
+01-02 16:51:43.169  3040  3113 I PlikoTv : retry "Archiwa": reached
+01-02 16:51:43.236  3040  3113 I PlikoTv : focusOn(Ostatnie): at Archiwa target Rect.fromLTRB(0.0, 484.0, 160.0, 596.0) key KEYCODE_DPAD_LEFT
+01-02 16:51:43.519  3040  3113 I PlikoTv : focusOn(Ostatnie): at APK target Rect.fromLTRB(0.0, 484.0, 160.0, 596.0) key KEYCODE_DPAD_LEFT
+01-02 16:51:43.819  3040  3113 I PlikoTv : focusOn(Ostatnie): at Dokumenty target Rect.fromLTRB(0.0, 484.0, 160.0, 596.0) key KEYCODE_DPAD_LEFT
+01-02 16:51:44.119  3040  3113 I PlikoTv : focusOn(Ostatnie): at Pliki target Rect.fromLTRB(0.0, 484.0, 160.0, 596.0) key KEYCODE_DPAD_DOWN
+01-02 16:51:46.152  3040  3113 I PlikoTv : Ostatnie --DOWN--> Znacznik
+01-02 16:51:46.719  3040  3113 I PlikoTv : Ostatnie --UP--> Pliki
+01-02 16:51:47.269  3040  3113 I PlikoTv : Ostatnie --RIGHT--> Szukaj
+01-02 16:51:47.836  3040  3113 I PlikoTv : Ostatnie --LEFT--> Ostatnie
+01-02 16:51:48.369  3040  3113 I PlikoTv : Znacznik --DOWN--> Znacznik
+01-02 16:51:48.902  3040  3113 I PlikoTv : Znacznik --UP--> Ostatnie
+01-02 16:51:49.469  3040  3113 I PlikoTv : Znacznik --RIGHT--> Szukaj
+01-02 16:51:50.019  3040  3113 I PlikoTv : Znacznik --LEFT--> Znacznik
+01-02 16:51:50.569  3040  3113 I PlikoTv : Pliki --DOWN--> Ostatnie
+01-02 16:51:51.102  3040  3113 I PlikoTv : Pliki --UP--> Pliki
+01-02 16:51:51.635  3040  3113 I PlikoTv : Pliki --RIGHT--> Szukaj
+01-02 16:51:52.185  3040  3113 I PlikoTv : Pliki --LEFT--> Pliki
+01-02 16:51:52.769  3040  3113 I PlikoTv : Szukaj --DOWN--> Pliki
+01-02 16:51:53.336  3040  3113 I PlikoTv : Szukaj --UP--> Więcej
+01-02 16:51:53.919  3040  3113 I PlikoTv : Szukaj --RIGHT--> Więcej
+01-02 16:51:54.485  3040  3113 I PlikoTv : Szukaj --LEFT--> Pliki
+01-02 16:51:54.552  3040  3113 I PlikoTv : focusOn(Znacznik): at Pliki target Rect.fromLTRB(0.0, 604.0, 160.0, 716.0) key KEYCODE_DPAD_DOWN
+01-02 16:51:54.835  3040  3113 I PlikoTv : focusOn(Znacznik): at Ostatnie target Rect.fromLTRB(0.0, 604.0, 160.0, 716.0) key KEYCODE_DPAD_DOWN
+01-02 16:51:56.835  3040  3113 I PlikoTv : Znacznik --DOWN--> Nowy znacznik
+01-02 16:51:57.402  3040  3113 I PlikoTv : Znacznik --UP--> Ostatnie
+01-02 16:51:57.969  3040  3113 I PlikoTv : Znacznik --RIGHT--> Praca
+01-02 16:51:58.535  3040  3113 I PlikoTv : Znacznik --LEFT--> Znacznik
+01-02 16:51:59.069  3040  3113 I PlikoTv : Nowy znacznik --DOWN--> Nowy znacznik
+01-02 16:51:59.619  3040  3113 I PlikoTv : Nowy znacznik --UP--> Znacznik
+01-02 16:52:00.152  3040  3113 I PlikoTv : Nowy znacznik --RIGHT--> Nowy znacznik
+01-02 16:52:00.685  3040  3113 I PlikoTv : Nowy znacznik --LEFT--> Znacznik
+01-02 16:52:01.235  3040  3113 I PlikoTv : Ostatnie --DOWN--> Znacznik
+01-02 16:52:01.785  3040  3113 I PlikoTv : Ostatnie --UP--> Pliki
+01-02 16:52:02.352  3040  3113 I PlikoTv : Ostatnie --RIGHT--> Praca
+01-02 16:52:02.902  3040  3113 I PlikoTv : Ostatnie --LEFT--> Ostatnie
+01-02 16:52:03.469  3040  3113 I PlikoTv : Praca --DOWN--> Nauka
+01-02 16:52:04.069  3040  3113 I PlikoTv : Praca --UP--> Ważne
+01-02 16:52:04.652  3040  3113 I PlikoTv : Praca --RIGHT--> Praca
+01-02 16:52:05.185  3040  3113 I PlikoTv : Praca --LEFT--> Ostatnie
+01-02 16:52:05.735  3040  3113 I PlikoTv : Pliki --DOWN--> Ostatnie
+01-02 16:52:06.269  3040  3113 I PlikoTv : Pliki --UP--> Pliki
+01-02 16:52:06.835  3040  3113 I PlikoTv : Pliki --RIGHT--> Ważne
+01-02 16:52:07.385  3040  3113 I PlikoTv : Pliki --LEFT--> Pliki
+01-02 16:52:07.952  3040  3113 I PlikoTv : Nauka --DOWN--> Życie prywatne
+01-02 16:52:08.519  3040  3113 I PlikoTv : Nauka --UP--> Praca
+01-02 16:52:09.069  3040  3113 I PlikoTv : Nauka --RIGHT--> Nauka
+01-02 16:52:09.619  3040  3113 I PlikoTv : Nauka --LEFT--> Znacznik
+01-02 16:52:10.202  3040  3113 I PlikoTv : Ważne --DOWN--> Praca
+01-02 16:52:10.819  3040  3113 I PlikoTv : Ważne --UP--> Szukaj
+01-02 16:52:11.402  3040  3113 I PlikoTv : Ważne --RIGHT--> Więcej
+01-02 16:52:11.985  3040  3113 I PlikoTv : Ważne --LEFT--> Pliki
+01-02 16:52:15.953  3040  3113 I PlikoTv : focusOn(melodia.wav): at Filmy target Rect.fromLTRB(0.0, 442.0, 1920.0, 588.0) key KEYCODE_DPAD_DOWN
+01-02 16:52:19.569  3040  3113 I PlikoTv : music_play --DOWN--> music_background | W tle
+01-02 16:52:20.119  3040  3113 I PlikoTv : music_play --UP--> music_play
+01-02 16:52:20.686  3040  3113 I PlikoTv : music_play | Pauza --RIGHT--> music_close | Zamknij
+01-02 16:52:21.235  3040  3113 I PlikoTv : music_play | Pauza --LEFT--> music_play | Pauza
+01-02 16:52:21.785  3040  3113 I PlikoTv : music_background | W tle --DOWN--> music_background | W tle
+01-02 16:52:22.352  3040  3113 I PlikoTv : music_background | W tle --UP--> seek_bar
+01-02 16:52:22.952  3040  3113 I PlikoTv : music_background | W tle --RIGHT--> music_close | Zamknij
+01-02 16:52:23.535  3040  3113 I PlikoTv : music_background | W tle --LEFT--> music_play | Pauza
+01-02 16:52:23.602  3040  3113 I PlikoTv : focusOn(seek_bar): at music_play | Pauza target Rect.fromLTRB(440.0, 852.0, 1480.0, 924.0) key KEYCODE_DPAD_DOWN
+01-02 16:52:24.685  3040  3113 I PlikoTv : focusOn(music_close): at seek_bar target Rect.fromLTRB(1412.0, 710.0, 1492.0, 790.0) key KEYCODE_DPAD_UP
+01-02 16:52:24.985  3040  3113 I PlikoTv : focusOn(music_close): at music_play | Pauza target Rect.fromLTRB(1412.0, 710.0, 1492.0, 790.0) key KEYCODE_DPAD_RIGHT
+== Phone suite skipped (TV_SKIP_SUITE)
+== Pull screenshots
+tv-00-home.png
+tv-00-walk-0.png
+tv-00-walk-1.png
+tv-00-walk-2.png
+tv-00-walk-3.png
+tv-00-walk-4.png
+tv-00-walk-5.png
+tv-01-home.png
+tv-02-recent.png
+tv-03-tags.png
+tv-50-music.png
+tv-51-music-seek.png
+== Done, status 0
