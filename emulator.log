@@ -1,0 +1,130 @@
+emulator
+Physical size: 1920x1080
+Physical density: 320
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== TV launcher entry
+LEANBACK_LAUNCHER: ok
+== All files access screen on this TV
+No activities found
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented tests: remote
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.pliko.TvRemoteTest:
+INSTRUMENTATION_STATUS: test=photoCleanerWithRemote
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=photoCleanerWithRemote
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=v26_remoteFixes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=v26_remoteFixes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 70.755
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+== Focus trace (PlikoTv)
+--------- beginning of main
+01-02 16:52:40.337  2964  3171 I PlikoTv : focusOn(Zdjęcia): at Pamięć urządzenia target Rect.fromLTRB(232.0, 984.0, 758.0, 1080.0) key KEYCODE_DPAD_DOWN
+01-02 16:52:40.820  2964  3171 I PlikoTv : focusOn(Zdjęcia): at SDCARD target Rect.fromLTRB(232.0, 652.0, 758.0, 892.0) key KEYCODE_DPAD_DOWN
+01-02 16:52:41.283  2964  3171 I PlikoTv : focusOn(Zdjęcia): at Filmy target Rect.fromLTRB(232.0, 324.0, 758.0, 564.0) key KEYCODE_DPAD_LEFT
+01-02 16:52:44.549  2964  3171 I PlikoTv : focusOn(Usuń zdjęcia): at zdjecie_38.jpg target Rect.fromLTRB(1641.0, 24.0, 1912.0, 104.0) key KEYCODE_DPAD_UP
+01-02 16:52:44.916  2964  3171 I PlikoTv : focusOn(Usuń zdjęcia): at Wstecz target Rect.fromLTRB(1641.0, 24.0, 1912.0, 104.0) key KEYCODE_DPAD_RIGHT
+01-02 16:52:48.385  2964  2964 D PlikoTv : remoteKeys Key code: 90194313216
+01-02 16:52:51.026  2964  2964 D PlikoTv : remoteKeys Key code: 85899345920
+01-02 16:52:51.297  2964  3171 I PlikoTv : swipe_card --DOWN--> swipe_card
+01-02 16:52:51.553  2964  2964 D PlikoTv : remoteKeys Key code: 81604378624
+01-02 16:52:51.880  2964  3171 I PlikoTv : swipe_card --UP--> Wstecz
+01-02 16:52:52.185  2964  2964 D PlikoTv : remoteKeys Key code: 94489280512
+01-02 16:52:52.616  2964  3171 I PlikoTv : swipe_card --RIGHT--> swipe_card
+01-02 16:52:53.178  2964  2964 D PlikoTv : remoteKeys Key code: 90194313216
+01-02 16:52:53.597  2964  3171 I PlikoTv : swipe_card --LEFT--> swipe_card
+01-02 16:52:54.231  2964  3171 I PlikoTv : Wstecz --DOWN--> swipe_card
+01-02 16:52:54.847  2964  3171 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 16:52:55.430  2964  3171 I PlikoTv : Wstecz --RIGHT--> Zakończ
+01-02 16:52:55.980  2964  3171 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 16:52:56.697  2964  3171 I PlikoTv : Zakończ --DOWN--> USUŃ
+01-02 16:52:57.280  2964  3171 I PlikoTv : Zakończ --UP--> Zakończ
+01-02 16:52:57.814  2964  3171 I PlikoTv : Zakończ --RIGHT--> Zakończ
+01-02 16:52:58.397  2964  3171 I PlikoTv : Zakończ --LEFT--> Wstecz
+01-02 16:52:59.047  2964  3171 I PlikoTv : USUŃ --DOWN--> Cofnij
+01-02 16:52:59.664  2964  3171 I PlikoTv : USUŃ --UP--> Zakończ
+01-02 16:53:00.363  2964  3171 I PlikoTv : USUŃ --RIGHT--> Zakończ
+01-02 16:53:00.983  2964  3171 I PlikoTv : USUŃ --LEFT--> swipe_card
+01-02 16:53:01.630  2964  3171 I PlikoTv : Cofnij --DOWN--> ZOSTAW
+01-02 16:53:02.230  2964  3171 I PlikoTv : Cofnij --UP--> USUŃ
+01-02 16:53:02.813  2964  3171 I PlikoTv : Cofnij --RIGHT--> Cofnij
+01-02 16:53:03.380  2964  3171 I PlikoTv : Cofnij --LEFT--> swipe_card
+01-02 16:53:11.231  2964  3171 I PlikoTv : focusOn(Nowy folder): at Edytuj target Rect.fromLTRB(12.0, 112.0, 239.0, 208.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:18.715  2964  3171 I PlikoTv : focusOn(Ustawienia): at Podziel widok target Rect.fromLTRB(12.0, 112.0, 239.0, 208.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:20.030  2964  3171 I PlikoTv : focusOn(updates section): at settings_section_APPEARANCE | Wygląd target null key KEYCODE_DPAD_DOWN
+01-02 16:53:20.430  2964  3171 I PlikoTv : focusOn(updates section): at settings_section_ANIMATIONS | Animacje target null key KEYCODE_DPAD_DOWN
+01-02 16:53:20.780  2964  3171 I PlikoTv : focusOn(updates section): at settings_section_FILES | Pliki i kosz target Rect.fromLTRB(232.0, 1010.0, 1688.0, 1080.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:21.130  2964  3171 I PlikoTv : focusOn(updates section): at settings_section_PLAYERS | Odtwarzacze target Rect.fromLTRB(232.0, 872.0, 1688.0, 1010.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:21.497  2964  3171 I PlikoTv : focusOn(updates section): at settings_section_ACCESS | Dostęp do systemu target Rect.fromLTRB(232.0, 742.0, 1688.0, 880.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:21.830  2964  3171 I PlikoTv : focusOn(updates section): at settings_section_BATTERY | Bateria i serwery target Rect.fromLTRB(232.0, 742.0, 1688.0, 880.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:22.680  2964  3171 I PlikoTv : focusOn(update interval slider): at check_updates | Sprawdź aktualizacje target Rect.fromLTRB(240.0, 456.0, 1680.0, 544.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:23.014  2964  3171 I PlikoTv : focusOn(update interval slider): at Sprawdzaj automatycznie target Rect.fromLTRB(240.0, 456.0, 1680.0, 544.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:24.913  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_UPDATES | Aktualizacje target null key KEYCODE_DPAD_DOWN
+01-02 16:53:25.247  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_ABOUT | O aplikacji target null key KEYCODE_DPAD_DOWN
+01-02 16:53:25.547  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_ABOUT | O aplikacji target null key KEYCODE_DPAD_DOWN
+01-02 16:53:25.847  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_ABOUT | O aplikacji target null key KEYCODE_DPAD_DOWN
+01-02 16:53:26.147  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_ABOUT | O aplikacji target null key KEYCODE_DPAD_UP
+01-02 16:53:26.480  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_UPDATES | Aktualizacje target null key KEYCODE_DPAD_UP
+01-02 16:53:26.830  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_BATTERY | Bateria i serwery target null key KEYCODE_DPAD_UP
+01-02 16:53:27.147  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_ACCESS | Dostęp do systemu target null key KEYCODE_DPAD_UP
+01-02 16:53:27.518  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_PLAYERS | Odtwarzacze target Rect.fromLTRB(232.0, 128.0, 1688.0, 138.0) key KEYCODE_DPAD_UP
+01-02 16:53:27.881  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_FILES | Pliki i kosz target Rect.fromLTRB(232.0, 138.0, 1688.0, 276.0) key KEYCODE_DPAD_UP
+01-02 16:53:28.247  2964  3171 I PlikoTv : focusOn(appearance section): at settings_section_ANIMATIONS | Animacje target Rect.fromLTRB(232.0, 272.0, 1688.0, 410.0) key KEYCODE_DPAD_UP
+01-02 16:53:29.064  2964  3171 I PlikoTv : focusOn(TV switch): at Systemowy target null key KEYCODE_DPAD_DOWN
+01-02 16:53:29.414  2964  3171 I PlikoTv : focusOn(TV switch): at element#1560(80x80) target Rect.fromLTRB(232.0, 1038.0, 1688.0, 1080.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:29.764  2964  3171 I PlikoTv : focusOn(TV switch): at settings_language | Język target Rect.fromLTRB(232.0, 894.0, 1688.0, 1030.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:30.097  2964  3171 I PlikoTv : focusOn(TV switch): at Motywy okazjonalne target Rect.fromLTRB(232.0, 880.0, 1688.0, 1016.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:30.414  2964  3171 I PlikoTv : focusOn(TV switch): at settings_blur | Rozmycie (blur) target Rect.fromLTRB(232.0, 880.0, 1688.0, 1016.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:33.481  2964  3171 I PlikoTv : focusOn(wideo.mp4): at Filmy target null key KEYCODE_DPAD_DOWN
+01-02 16:53:33.947  2964  3171 I PlikoTv : focusOn(wideo.mp4): at melodia.wav target null key KEYCODE_DPAD_DOWN
+01-02 16:53:34.364  2964  3171 I PlikoTv : focusOn(wideo.mp4): at notatka.txt target null key KEYCODE_DPAD_DOWN
+01-02 16:53:34.915  2964  3171 I PlikoTv : focusOn(wideo.mp4): at obraz_1.jpg target null key KEYCODE_DPAD_DOWN
+01-02 16:53:35.515  2964  3171 I PlikoTv : focusOn(wideo.mp4): at obraz_2.jpg target Rect.fromLTRB(0.0, 969.0, 1920.0, 1080.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:35.870  2964  3171 I PlikoTv : focusOn(wideo.mp4): at obraz_3.jpg target Rect.fromLTRB(0.0, 902.0, 1920.0, 1048.0) key KEYCODE_DPAD_DOWN
+01-02 16:53:36.181  2964  3171 I PlikoTv : focusOn(wideo.mp4): at sciezki.mkv target Rect.fromLTRB(0.0, 902.0, 1920.0, 1048.0) key KEYCODE_DPAD_DOWN
+== Phone suite skipped (TV_SKIP_SUITE)
+== Pull screenshots
+tv-70-cleaner.png
+tv-71-cleaner-after-left.png
+tv-72-cleaner.png
+tv-90-first-item.png
+tv-91-top-button-ring.png
+tv-92-field-no-keyboard.png
+tv-93-field-ok-keyboard.png
+tv-94-slider.png
+tv-95-tv-switch.png
+== Done, status 0
