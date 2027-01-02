@@ -1,0 +1,634 @@
+emulator
+Physical size: 1920x1080
+Physical density: 320
+== Install
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== TV launcher entry
+LEANBACK_LAUNCHER: ok
+== All files access screen on this TV
+No activities found
+private mounted null
+emulated;0 mounted null
+public:253,80 mounted 0000-0000
+== Instrumented tests: remote
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+app.pliko.TvRemoteTest:
+INSTRUMENTATION_STATUS: test=settingsWithMenuKey
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=settingsWithMenuKey
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=browserFolderMenuSelectionAndDialogs
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.pliko.TvRemoteTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=browserFolderMenuSelectionAndDialogs
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 428.725
+
+OK (2 tests)
+
+
+INSTRUMENTATION_CODE: -1
+== Focus trace (PlikoTv)
+--------- beginning of main
+01-02 15:20:44.878  3074  3165 I PlikoTv : Podziel widok --DOWN--> Ustawienia
+01-02 15:20:45.496  3074  3165 I PlikoTv : Podziel widok --UP--> Podziel widok
+01-02 15:20:46.045  3074  3165 I PlikoTv : Podziel widok --RIGHT--> Podziel widok
+01-02 15:20:46.561  3074  3165 I PlikoTv : Podziel widok --LEFT--> Podziel widok
+01-02 15:20:46.630  3074  3165 I PlikoTv : focusOn(Ustawienia): at Podziel widok target Rect.fromLTRB(12.0, 112.0, 239.0, 208.0) key KEYCODE_DPAD_DOWN
+01-02 15:20:49.746  3074  3165 I PlikoTv : settings_section_APPEARANCE | Wygląd --DOWN--> settings_section_ANIMATIONS | Animacje
+01-02 15:20:51.411  3074  3165 I PlikoTv : settings_section_APPEARANCE | Wygląd --UP--> settings_search | Szukaj w ustawieniach | field:
+01-02 15:20:52.878  3074  3165 I PlikoTv : settings_section_APPEARANCE | Wygląd --RIGHT--> settings_section_APPEARANCE | Wygląd
+01-02 15:20:53.462  3074  3165 I PlikoTv : settings_section_APPEARANCE | Wygląd --LEFT--> Wstecz
+01-02 15:20:54.111  3074  3165 I PlikoTv : settings_section_ANIMATIONS | Animacje --DOWN--> settings_section_FILES | Pliki i kosz
+01-02 15:20:54.768  3074  3165 I PlikoTv : settings_section_ANIMATIONS | Animacje --UP--> settings_section_APPEARANCE | Wygląd
+01-02 15:20:56.111  3074  3165 I PlikoTv : settings_section_ANIMATIONS | Animacje --RIGHT--> settings_section_ANIMATIONS | Animacje
+01-02 15:20:56.677  3074  3165 I PlikoTv : settings_section_ANIMATIONS | Animacje --LEFT--> Wstecz
+01-02 15:20:57.578  3074  3165 I PlikoTv : settings_search | Szukaj w ustawieniach | field: --DOWN--> settings_section_APPEARANCE | Wygląd
+01-02 15:20:58.378  3074  3165 I PlikoTv : settings_search | Szukaj w ustawieniach | field: --UP--> Wstecz
+01-02 15:20:59.162  3074  3165 I PlikoTv : settings_search | Szukaj w ustawieniach | field: --RIGHT--> settings_search | Szukaj w ustawieniach | field:
+01-02 15:20:59.811  3074  3165 I PlikoTv : settings_search | Szukaj w ustawieniach | field: --LEFT--> settings_search | Szukaj w ustawieniach | field:
+01-02 15:21:00.577  3074  3165 I PlikoTv : Wstecz --DOWN--> settings_search | Szukaj w ustawieniach | field:
+01-02 15:21:01.177  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:21:01.694  3074  3165 I PlikoTv : Wstecz --RIGHT--> Wstecz
+01-02 15:21:02.211  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:21:02.861  3074  3165 I PlikoTv : settings_section_FILES | Pliki i kosz --DOWN--> settings_section_PLAYERS | Odtwarzacze
+01-02 15:21:03.511  3074  3165 I PlikoTv : settings_section_FILES | Pliki i kosz --UP--> settings_section_ANIMATIONS | Animacje
+01-02 15:21:04.077  3074  3165 I PlikoTv : settings_section_FILES | Pliki i kosz --RIGHT--> settings_section_FILES | Pliki i kosz
+01-02 15:21:04.644  3074  3165 I PlikoTv : settings_section_FILES | Pliki i kosz --LEFT--> Wstecz
+01-02 15:21:05.294  3074  3165 I PlikoTv : settings_section_PLAYERS | Odtwarzacze --DOWN--> settings_section_ACCESS | Dostęp do systemu
+01-02 15:21:05.944  3074  3165 I PlikoTv : settings_section_PLAYERS | Odtwarzacze --UP--> settings_section_FILES | Pliki i kosz
+01-02 15:21:06.527  3074  3165 I PlikoTv : settings_section_PLAYERS | Odtwarzacze --RIGHT--> settings_section_PLAYERS | Odtwarzacze
+01-02 15:21:07.094  3074  3165 I PlikoTv : settings_section_PLAYERS | Odtwarzacze --LEFT--> Wstecz
+01-02 15:21:07.711  3074  3165 I PlikoTv : settings_section_ACCESS | Dostęp do systemu --DOWN--> settings_section_BATTERY | Bateria i serwery
+01-02 15:21:08.311  3074  3165 I PlikoTv : settings_section_ACCESS | Dostęp do systemu --UP--> settings_section_PLAYERS | Odtwarzacze
+01-02 15:21:08.877  3074  3165 I PlikoTv : settings_section_ACCESS | Dostęp do systemu --RIGHT--> settings_section_ACCESS | Dostęp do systemu
+01-02 15:21:09.444  3074  3165 I PlikoTv : settings_section_ACCESS | Dostęp do systemu --LEFT--> Wstecz
+01-02 15:21:10.044  3074  3165 I PlikoTv : settings_section_BATTERY | Bateria i serwery --DOWN--> settings_section_UPDATES | Aktualizacje
+01-02 15:21:10.627  3074  3165 I PlikoTv : settings_section_BATTERY | Bateria i serwery --UP--> settings_section_ACCESS | Dostęp do systemu
+01-02 15:21:11.177  3074  3165 I PlikoTv : settings_section_BATTERY | Bateria i serwery --RIGHT--> settings_section_BATTERY | Bateria i serwery
+01-02 15:21:11.744  3074  3165 I PlikoTv : settings_section_BATTERY | Bateria i serwery --LEFT--> Wstecz
+01-02 15:21:12.344  3074  3165 I PlikoTv : settings_section_UPDATES | Aktualizacje --DOWN--> settings_section_ABOUT | O aplikacji
+01-02 15:21:12.944  3074  3165 I PlikoTv : settings_section_UPDATES | Aktualizacje --UP--> settings_section_BATTERY | Bateria i serwery
+01-02 15:21:13.494  3074  3165 I PlikoTv : settings_section_UPDATES | Aktualizacje --RIGHT--> settings_section_UPDATES | Aktualizacje
+01-02 15:21:14.044  3074  3165 I PlikoTv : settings_section_UPDATES | Aktualizacje --LEFT--> Wstecz
+01-02 15:21:14.111  3074  3165 I PlikoTv : focusOn(APPEARANCE): at Wstecz target Rect.fromLTRB(232.0, 272.0, 1688.0, 410.0) key KEYCODE_DPAD_DOWN
+01-02 15:21:14.494  3074  3165 I PlikoTv : focusOn(APPEARANCE): at settings_search | Szukaj w ustawieniach | field: target Rect.fromLTRB(232.0, 272.0, 1688.0, 410.0) key KEYCODE_DPAD_DOWN
+01-02 15:21:16.594  3074  3165 I PlikoTv : Systemowy --DOWN--> element#363(80x80)
+01-02 15:21:17.194  3074  3165 I PlikoTv : Systemowy --UP--> Wstecz
+01-02 15:21:17.778  3074  3165 I PlikoTv : Systemowy --RIGHT--> Jasny
+01-02 15:21:18.377  3074  3165 I PlikoTv : Systemowy --LEFT--> Wstecz
+01-02 15:21:18.994  3074  3165 I PlikoTv : element#363(80x80) --DOWN--> settings_language | Język
+01-02 15:21:19.627  3074  3165 I PlikoTv : element#363(80x80) --UP--> Systemowy
+01-02 15:21:20.227  3074  3165 I PlikoTv : element#363(80x80) --RIGHT--> element#364(80x80)
+01-02 15:21:20.827  3074  3165 I PlikoTv : element#363(80x80) --LEFT--> element#362(80x80)
+01-02 15:21:21.410  3074  3165 I PlikoTv : Wstecz --DOWN--> Systemowy
+01-02 15:21:21.961  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:21:22.477  3074  3165 I PlikoTv : Wstecz --RIGHT--> Wstecz
+01-02 15:21:22.994  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:21:23.594  3074  3165 I PlikoTv : Jasny --DOWN--> element#366(80x80)
+01-02 15:21:24.194  3074  3165 I PlikoTv : Jasny --UP--> Wstecz
+01-02 15:21:24.794  3074  3165 I PlikoTv : Jasny --RIGHT--> Ciemny
+01-02 15:21:25.394  3074  3165 I PlikoTv : Jasny --LEFT--> Systemowy
+01-02 15:21:26.011  3074  3165 I PlikoTv : settings_language | Język --DOWN--> Motywy okazjonalne
+01-02 15:21:26.627  3074  3165 I PlikoTv : settings_language | Język --UP--> element#366(80x80)
+01-02 15:21:27.194  3074  3165 I PlikoTv : settings_language | Język --RIGHT--> settings_language | Język
+01-02 15:21:27.744  3074  3165 I PlikoTv : settings_language | Język --LEFT--> Wstecz
+01-02 15:21:28.344  3074  3165 I PlikoTv : element#364(80x80) --DOWN--> settings_language | Język
+01-02 15:21:28.977  3074  3165 I PlikoTv : element#364(80x80) --UP--> Systemowy
+01-02 15:21:29.577  3074  3165 I PlikoTv : element#364(80x80) --RIGHT--> element#365(80x80)
+01-02 15:21:30.161  3074  3165 I PlikoTv : element#364(80x80) --LEFT--> element#363(80x80)
+01-02 15:21:30.760  3074  3165 I PlikoTv : element#362(80x80) --DOWN--> settings_language | Język
+01-02 15:21:31.377  3074  3165 I PlikoTv : element#362(80x80) --UP--> Systemowy
+01-02 15:21:31.960  3074  3165 I PlikoTv : element#362(80x80) --RIGHT--> element#363(80x80)
+01-02 15:21:32.527  3074  3165 I PlikoTv : element#362(80x80) --LEFT--> element#360(80x80)
+01-02 15:21:33.127  3074  3165 I PlikoTv : element#366(80x80) --DOWN--> settings_language | Język
+01-02 15:21:33.744  3074  3165 I PlikoTv : element#366(80x80) --UP--> Jasny
+01-02 15:21:34.344  3074  3165 I PlikoTv : element#366(80x80) --RIGHT--> element#367(80x80)
+01-02 15:21:34.911  3074  3165 I PlikoTv : element#366(80x80) --LEFT--> element#365(80x80)
+01-02 15:21:35.511  3074  3165 I PlikoTv : Ciemny --DOWN--> element#370(80x80)
+01-02 15:21:36.110  3074  3165 I PlikoTv : Ciemny --UP--> Wstecz
+01-02 15:21:36.661  3074  3165 I PlikoTv : Ciemny --RIGHT--> Ciemny
+01-02 15:21:37.227  3074  3165 I PlikoTv : Ciemny --LEFT--> Jasny
+01-02 15:21:37.844  3074  3165 I PlikoTv : Motywy okazjonalne --DOWN--> settings_blur | Rozmycie (blur)
+01-02 15:21:38.444  3074  3165 I PlikoTv : Motywy okazjonalne --UP--> settings_language | Język
+01-02 15:21:38.994  3074  3165 I PlikoTv : Motywy okazjonalne --RIGHT--> Motywy okazjonalne
+01-02 15:21:39.628  3074  3165 I PlikoTv : Motywy okazjonalne --LEFT--> Wstecz
+01-02 15:21:40.261  3074  3165 I PlikoTv : element#365(80x80) --DOWN--> settings_language | Język
+01-02 15:21:40.878  3074  3165 I PlikoTv : element#365(80x80) --UP--> Jasny
+01-02 15:21:41.477  3074  3165 I PlikoTv : element#365(80x80) --RIGHT--> element#366(80x80)
+01-02 15:21:42.044  3074  3165 I PlikoTv : element#365(80x80) --LEFT--> element#364(80x80)
+01-02 15:21:42.644  3074  3165 I PlikoTv : element#360(80x80) --DOWN--> settings_language | Język
+01-02 15:21:43.260  3074  3165 I PlikoTv : element#360(80x80) --UP--> Systemowy
+01-02 15:21:43.861  3074  3165 I PlikoTv : element#360(80x80) --RIGHT--> element#362(80x80)
+01-02 15:21:44.444  3074  3165 I PlikoTv : element#360(80x80) --LEFT--> Wstecz
+01-02 15:21:45.060  3074  3165 I PlikoTv : element#367(80x80) --DOWN--> settings_language | Język
+01-02 15:21:45.644  3074  3165 I PlikoTv : element#367(80x80) --UP--> Jasny
+01-02 15:21:46.227  3074  3165 I PlikoTv : element#367(80x80) --RIGHT--> element#368(80x80)
+01-02 15:21:46.794  3074  3165 I PlikoTv : element#367(80x80) --LEFT--> element#366(80x80)
+01-02 15:21:47.394  3074  3165 I PlikoTv : element#370(80x80) --DOWN--> settings_language | Język
+01-02 15:21:48.011  3074  3165 I PlikoTv : element#370(80x80) --UP--> Ciemny
+01-02 15:21:48.611  3074  3165 I PlikoTv : element#370(80x80) --RIGHT--> element#371(80x80)
+01-02 15:21:49.194  3074  3165 I PlikoTv : element#370(80x80) --LEFT--> element#369(80x80)
+01-02 15:21:49.794  3074  3165 I PlikoTv : settings_blur | Rozmycie (blur) --DOWN--> settings_tv | Interfejs TV (pilot)
+01-02 15:21:50.394  3074  3165 I PlikoTv : settings_blur | Rozmycie (blur) --UP--> Motywy okazjonalne
+01-02 15:21:50.944  3074  3165 I PlikoTv : settings_blur | Rozmycie (blur) --RIGHT--> settings_blur | Rozmycie (blur)
+01-02 15:21:51.494  3074  3165 I PlikoTv : settings_blur | Rozmycie (blur) --LEFT--> Wstecz
+01-02 15:21:52.127  3074  3165 I PlikoTv : element#368(80x80) --DOWN--> settings_language | Język
+01-02 15:21:52.744  3074  3165 I PlikoTv : element#368(80x80) --UP--> Jasny
+01-02 15:21:53.344  3074  3165 I PlikoTv : element#368(80x80) --RIGHT--> element#369(80x80)
+01-02 15:21:53.927  3074  3165 I PlikoTv : element#368(80x80) --LEFT--> element#367(80x80)
+01-02 15:21:54.527  3074  3165 I PlikoTv : element#371(80x80) --DOWN--> settings_language | Język
+01-02 15:21:55.127  3074  3165 I PlikoTv : element#371(80x80) --UP--> Ciemny
+01-02 15:21:55.744  3074  3165 I PlikoTv : element#371(80x80) --RIGHT--> element#372(80x80)
+01-02 15:21:56.344  3074  3165 I PlikoTv : element#371(80x80) --LEFT--> element#370(80x80)
+01-02 15:21:56.811  3074  3165 I PlikoTv : focusOn(ANIMATIONS): at settings_section_APPEARANCE | Wygląd target Rect.fromLTRB(232.0, 410.0, 1688.0, 548.0) key KEYCODE_DPAD_DOWN
+01-02 15:21:58.811  3074  3165 I PlikoTv : Animacje --DOWN--> Zoom
+01-02 15:21:59.394  3074  3165 I PlikoTv : Animacje --UP--> Wstecz
+01-02 15:21:59.944  3074  3165 I PlikoTv : Animacje --RIGHT--> Animacje
+01-02 15:22:00.477  3074  3165 I PlikoTv : Animacje --LEFT--> Wstecz
+01-02 15:22:01.078  3074  3165 I PlikoTv : Zoom --DOWN--> anim_preview
+01-02 15:22:01.661  3074  3165 I PlikoTv : Zoom --UP--> Animacje
+01-02 15:22:02.244  3074  3165 I PlikoTv : Zoom --RIGHT--> Lift
+01-02 15:22:02.827  3074  3165 I PlikoTv : Zoom --LEFT--> Slide
+01-02 15:22:03.427  3074  3165 I PlikoTv : Wstecz --DOWN--> Animacje
+01-02 15:22:03.977  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:22:04.494  3074  3165 I PlikoTv : Wstecz --RIGHT--> Wstecz
+01-02 15:22:05.010  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:22:05.627  3074  3165 I PlikoTv : anim_preview --DOWN--> anim_speed
+01-02 15:22:06.244  3074  3165 I PlikoTv : anim_preview --UP--> Zoom
+01-02 15:22:06.794  3074  3165 I PlikoTv : anim_preview --RIGHT--> anim_preview
+01-02 15:22:07.344  3074  3165 I PlikoTv : anim_preview --LEFT--> Wstecz
+01-02 15:22:07.945  3074  3165 I PlikoTv : Lift --DOWN--> anim_preview
+01-02 15:22:08.527  3074  3165 I PlikoTv : Lift --UP--> Animacje
+01-02 15:22:09.127  3074  3165 I PlikoTv : Lift --RIGHT--> Classic
+01-02 15:22:09.727  3074  3165 I PlikoTv : Lift --LEFT--> Zoom
+01-02 15:22:10.327  3074  3165 I PlikoTv : Slide --DOWN--> anim_preview
+01-02 15:22:10.911  3074  3165 I PlikoTv : Slide --UP--> Animacje
+01-02 15:22:11.494  3074  3165 I PlikoTv : Slide --RIGHT--> Zoom
+01-02 15:22:12.077  3074  3165 I PlikoTv : Slide --LEFT--> Flow
+01-02 15:22:12.660  3074  3165 I PlikoTv : anim_speed --DOWN--> Animacja przy uruchamianiu
+01-02 15:22:13.260  3074  3165 I PlikoTv : anim_speed --UP--> anim_preview
+01-02 15:22:13.877  3074  3165 I PlikoTv : anim_speed --RIGHT--> anim_speed
+01-02 15:22:14.477  3074  3165 I PlikoTv : anim_speed --LEFT--> anim_speed
+01-02 15:22:14.927  3074  3165 I PlikoTv : focusOn(FILES): at settings_section_ANIMATIONS | Animacje target Rect.fromLTRB(232.0, 548.0, 1688.0, 686.0) key KEYCODE_DPAD_DOWN
+01-02 15:22:16.944  3074  3165 I PlikoTv : Wyświetlaj pliki ukryte --DOWN--> Pokaż skrót do Prywatnego sejfu
+01-02 15:22:17.544  3074  3165 I PlikoTv : Wyświetlaj pliki ukryte --UP--> Wstecz
+01-02 15:22:18.094  3074  3165 I PlikoTv : Wyświetlaj pliki ukryte --RIGHT--> Wyświetlaj pliki ukryte
+01-02 15:22:18.627  3074  3165 I PlikoTv : Wyświetlaj pliki ukryte --LEFT--> Wstecz
+01-02 15:22:19.227  3074  3165 I PlikoTv : Pokaż skrót do Prywatnego sejfu --DOWN--> Przenoś usunięte pliki do „Ostatnio usunięte”
+01-02 15:22:19.811  3074  3165 I PlikoTv : Pokaż skrót do Prywatnego sejfu --UP--> Wyświetlaj pliki ukryte
+01-02 15:22:20.360  3074  3165 I PlikoTv : Pokaż skrót do Prywatnego sejfu --RIGHT--> Pokaż skrót do Prywatnego sejfu
+01-02 15:22:20.894  3074  3165 I PlikoTv : Pokaż skrót do Prywatnego sejfu --LEFT--> Wstecz
+01-02 15:22:21.444  3074  3165 I PlikoTv : Wstecz --DOWN--> Wyświetlaj pliki ukryte
+01-02 15:22:21.994  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:22:22.511  3074  3165 I PlikoTv : Wstecz --RIGHT--> Wstecz
+01-02 15:22:23.027  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:22:23.611  3074  3165 I PlikoTv : Przenoś usunięte pliki do „Ostatnio usunięte” --DOWN--> trash_days
+01-02 15:22:24.210  3074  3165 I PlikoTv : Przenoś usunięte pliki do „Ostatnio usunięte” --UP--> Pokaż skrót do Prywatnego sejfu
+01-02 15:22:24.760  3074  3165 I PlikoTv : Przenoś usunięte pliki do „Ostatnio usunięte” --RIGHT--> Przenoś usunięte pliki do „Ostatnio usunięte”
+01-02 15:22:25.294  3074  3165 I PlikoTv : Przenoś usunięte pliki do „Ostatnio usunięte” --LEFT--> Wstecz
+01-02 15:22:25.894  3074  3165 I PlikoTv : trash_days --DOWN--> Powiadomienia o operacjach na plikach
+01-02 15:22:26.461  3074  3165 I PlikoTv : trash_days --UP--> Przenoś usunięte pliki do „Ostatnio usunięte”
+01-02 15:22:27.077  3074  3165 I PlikoTv : trash_days --RIGHT--> trash_days
+01-02 15:22:27.660  3074  3165 I PlikoTv : trash_days --LEFT--> trash_days
+01-02 15:22:28.277  3074  3165 I PlikoTv : Powiadomienia o operacjach na plikach --DOWN--> Wyczyść pamięć podręczną
+01-02 15:22:28.844  3074  3165 I PlikoTv : Powiadomienia o operacjach na plikach --UP--> trash_days
+01-02 15:22:29.394  3074  3165 I PlikoTv : Powiadomienia o operacjach na plikach --RIGHT--> Powiadomienia o operacjach na plikach
+01-02 15:22:29.960  3074  3165 I PlikoTv : Powiadomienia o operacjach na plikach --LEFT--> Wstecz
+01-02 15:22:30.394  3074  3165 I PlikoTv : focusOn(PLAYERS): at settings_section_FILES | Pliki i kosz target Rect.fromLTRB(232.0, 552.0, 1688.0, 688.0) key KEYCODE_DPAD_DOWN
+01-02 15:22:32.377  3074  3165 I PlikoTv : player_choice_images_builtin | Wbudowany --DOWN--> player_choice_video_builtin | Wbudowany
+01-02 15:22:32.961  3074  3165 I PlikoTv : player_choice_images_builtin | Wbudowany --UP--> Wstecz
+01-02 15:22:33.560  3074  3165 I PlikoTv : player_choice_images_builtin | Wbudowany --RIGHT--> player_choice_images_external | Inna aplikacja
+01-02 15:22:34.147  3074  3165 I PlikoTv : player_choice_images_builtin | Wbudowany --LEFT--> Wstecz
+01-02 15:22:34.710  3074  3165 I PlikoTv : player_choice_video_builtin | Wbudowany --DOWN--> player_choice_audio_builtin | Wbudowany
+01-02 15:22:35.310  3074  3165 I PlikoTv : player_choice_video_builtin | Wbudowany --UP--> player_choice_images_builtin | Wbudowany
+01-02 15:22:35.877  3074  3165 I PlikoTv : player_choice_video_builtin | Wbudowany --RIGHT--> player_choice_video_external | Inna aplikacja
+01-02 15:22:36.444  3074  3165 I PlikoTv : player_choice_video_builtin | Wbudowany --LEFT--> Wstecz
+01-02 15:22:36.994  3074  3165 I PlikoTv : Wstecz --DOWN--> player_choice_images_builtin | Wbudowany
+01-02 15:22:37.544  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:22:38.060  3074  3165 I PlikoTv : Wstecz --RIGHT--> Wstecz
+01-02 15:22:38.577  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:22:39.161  3074  3165 I PlikoTv : player_choice_images_external | Inna aplikacja --DOWN--> player_choice_video_external | Inna aplikacja
+01-02 15:22:39.761  3074  3165 I PlikoTv : player_choice_images_external | Inna aplikacja --UP--> Wstecz
+01-02 15:22:40.311  3074  3165 I PlikoTv : player_choice_images_external | Inna aplikacja --RIGHT--> player_choice_images_external | Inna aplikacja
+01-02 15:22:40.861  3074  3165 I PlikoTv : player_choice_images_external | Inna aplikacja --LEFT--> player_choice_images_builtin | Wbudowany
+01-02 15:22:41.411  3074  3165 I PlikoTv : player_choice_audio_builtin | Wbudowany --DOWN--> player_choice_audio_builtin | Wbudowany
+01-02 15:22:41.944  3074  3165 I PlikoTv : player_choice_audio_builtin | Wbudowany --UP--> player_choice_video_builtin | Wbudowany
+01-02 15:22:42.527  3074  3165 I PlikoTv : player_choice_audio_builtin | Wbudowany --RIGHT--> player_choice_audio_external | Inna aplikacja
+01-02 15:22:43.094  3074  3165 I PlikoTv : player_choice_audio_builtin | Wbudowany --LEFT--> Wstecz
+01-02 15:22:43.527  3074  3165 I PlikoTv : focusOn(ACCESS): at settings_section_PLAYERS | Odtwarzacze target Rect.fromLTRB(232.0, 574.0, 1688.0, 712.0) key KEYCODE_DPAD_DOWN
+01-02 15:22:45.494  3074  3165 I PlikoTv : Shizuku --DOWN--> Root
+01-02 15:22:46.077  3074  3165 I PlikoTv : Shizuku --UP--> Wstecz
+01-02 15:22:46.627  3074  3165 I PlikoTv : Shizuku --RIGHT--> Shizuku
+01-02 15:22:47.177  3074  3165 I PlikoTv : Shizuku --LEFT--> Wstecz
+01-02 15:22:47.611  3074  3165 I PlikoTv : focusOn(BATTERY): at settings_section_ACCESS | Dostęp do systemu target Rect.fromLTRB(232.0, 582.0, 1688.0, 718.0) key KEYCODE_DPAD_DOWN
+01-02 15:22:49.611  3074  3165 I PlikoTv : Oszczędny Web Access i dysk sieciowy --DOWN--> Wyłączaj Web Access po 2 godzinach
+01-02 15:22:50.177  3074  3165 I PlikoTv : Oszczędny Web Access i dysk sieciowy --UP--> Wstecz
+01-02 15:22:50.727  3074  3165 I PlikoTv : Oszczędny Web Access i dysk sieciowy --RIGHT--> Oszczędny Web Access i dysk sieciowy
+01-02 15:22:51.277  3074  3165 I PlikoTv : Oszczędny Web Access i dysk sieciowy --LEFT--> Wstecz
+01-02 15:22:51.861  3074  3165 I PlikoTv : Wyłączaj Web Access po 2 godzinach --DOWN--> Synchronizuj tylko podczas ładowania
+01-02 15:22:52.444  3074  3165 I PlikoTv : Wyłączaj Web Access po 2 godzinach --UP--> Oszczędny Web Access i dysk sieciowy
+01-02 15:22:52.994  3074  3165 I PlikoTv : Wyłączaj Web Access po 2 godzinach --RIGHT--> Wyłączaj Web Access po 2 godzinach
+01-02 15:22:53.544  3074  3165 I PlikoTv : Wyłączaj Web Access po 2 godzinach --LEFT--> Wstecz
+01-02 15:22:53.977  3074  3165 I PlikoTv : focusOn(UPDATES): at settings_section_BATTERY | Bateria i serwery target Rect.fromLTRB(232.0, 742.0, 1688.0, 880.0) key KEYCODE_DPAD_DOWN
+01-02 15:22:55.944  3074  3165 I PlikoTv : check_updates | Sprawdź aktualizacje --DOWN--> Sprawdzaj automatycznie
+01-02 15:22:56.527  3074  3165 I PlikoTv : check_updates | Sprawdź aktualizacje --UP--> Wstecz
+01-02 15:22:57.077  3074  3165 I PlikoTv : check_updates | Sprawdź aktualizacje --RIGHT--> check_updates | Sprawdź aktualizacje
+01-02 15:22:57.610  3074  3165 I PlikoTv : check_updates | Sprawdź aktualizacje --LEFT--> Wstecz
+01-02 15:22:58.210  3074  3165 I PlikoTv : Sprawdzaj automatycznie --DOWN--> update_interval
+01-02 15:22:58.777  3074  3165 I PlikoTv : Sprawdzaj automatycznie --UP--> check_updates | Sprawdź aktualizacje
+01-02 15:22:59.327  3074  3165 I PlikoTv : Sprawdzaj automatycznie --RIGHT--> Sprawdzaj automatycznie
+01-02 15:22:59.894  3074  3165 I PlikoTv : Sprawdzaj automatycznie --LEFT--> Wstecz
+01-02 15:23:00.460  3074  3165 I PlikoTv : Wstecz --DOWN--> check_updates | Sprawdź aktualizacje
+01-02 15:23:01.012  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:23:01.527  3074  3165 I PlikoTv : Wstecz --RIGHT--> Wstecz
+01-02 15:23:02.044  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:23:02.627  3074  3165 I PlikoTv : update_interval --DOWN--> github_token_row | Token GitHuba
+01-02 15:23:03.211  3074  3165 I PlikoTv : update_interval --UP--> Sprawdzaj automatycznie
+01-02 15:23:03.794  3074  3165 I PlikoTv : update_interval --RIGHT--> update_interval
+01-02 15:23:04.360  3074  3165 I PlikoTv : update_interval --LEFT--> update_interval
+01-02 15:23:04.794  3074  3165 I PlikoTv : focusOn(ABOUT): at settings_section_UPDATES | Aktualizacje target Rect.fromLTRB(232.0, 880.0, 1688.0, 1016.0) key KEYCODE_DPAD_DOWN
+01-02 15:23:06.761  3074  3165 I PlikoTv : settings_version | Wersja --DOWN--> Co nowego
+01-02 15:23:07.327  3074  3165 I PlikoTv : settings_version | Wersja --UP--> Wstecz
+01-02 15:23:07.877  3074  3165 I PlikoTv : settings_version | Wersja --RIGHT--> settings_version | Wersja
+01-02 15:23:08.427  3074  3165 I PlikoTv : settings_version | Wersja --LEFT--> Wstecz
+01-02 15:23:09.011  3074  3165 I PlikoTv : Co nowego --DOWN--> Otwórz na GitHubie
+01-02 15:23:09.594  3074  3165 I PlikoTv : Co nowego --UP--> settings_version | Wersja
+01-02 15:23:10.144  3074  3165 I PlikoTv : Co nowego --RIGHT--> Co nowego
+01-02 15:23:10.711  3074  3165 I PlikoTv : Co nowego --LEFT--> Wstecz
+01-02 15:23:16.327  3074  3165 I PlikoTv : Filmy --DOWN--> melodia.wav
+01-02 15:23:16.910  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:23:17.477  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:23:17.994  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:23:18.628  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:23:19.261  3074  3165 I PlikoTv : melodia.wav --UP--> Filmy
+01-02 15:23:19.831  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:23:20.344  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:23:20.944  3074  3165 I PlikoTv : AAA_PlikoTV --DOWN--> Filmy
+01-02 15:23:21.527  3074  3165 I PlikoTv : AAA_PlikoTV --UP--> browser_home | Ekran główny
+01-02 15:23:22.110  3074  3165 I PlikoTv : AAA_PlikoTV --RIGHT--> Nazwa pliku
+01-02 15:23:22.696  3074  3165 I PlikoTv : AAA_PlikoTV --LEFT--> Pamięć urządzenia
+01-02 15:23:23.577  3074  3165 I PlikoTv : notatka.txt --DOWN--> obraz_1.jpg
+01-02 15:23:24.211  3074  3165 I PlikoTv : notatka.txt --UP--> melodia.wav
+01-02 15:23:24.810  3074  3165 I PlikoTv : notatka.txt --RIGHT--> notatka.txt
+01-02 15:23:25.327  3074  3165 I PlikoTv : notatka.txt --LEFT--> notatka.txt
+01-02 15:23:25.913  3074  3165 I PlikoTv : browser_home | Ekran główny --DOWN--> Pamięć urządzenia
+01-02 15:23:26.461  3074  3165 I PlikoTv : browser_home | Ekran główny --UP--> browser_home | Ekran główny
+01-02 15:23:26.994  3074  3165 I PlikoTv : browser_home | Ekran główny --RIGHT--> view_mode_button | Przełącz na: Kompakt
+01-02 15:23:27.577  3074  3165 I PlikoTv : browser_home | Ekran główny --LEFT--> Wstecz
+01-02 15:23:28.177  3074  3165 I PlikoTv : Nazwa pliku --DOWN--> Filmy
+01-02 15:23:28.761  3074  3165 I PlikoTv : Nazwa pliku --UP--> view_mode_button | Przełącz na: Kompakt
+01-02 15:23:29.360  3074  3165 I PlikoTv : Nazwa pliku --RIGHT--> Więcej
+01-02 15:23:29.927  3074  3165 I PlikoTv : Nazwa pliku --LEFT--> browser_home | Ekran główny
+01-02 15:23:30.510  3074  3165 I PlikoTv : Pamięć urządzenia --DOWN--> Filmy
+01-02 15:23:31.094  3074  3165 I PlikoTv : Pamięć urządzenia --UP--> browser_home | Ekran główny
+01-02 15:23:31.680  3074  3165 I PlikoTv : Pamięć urządzenia --RIGHT--> AAA_PlikoTV
+01-02 15:23:32.260  3074  3165 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+01-02 15:23:32.927  3074  3165 I PlikoTv : obraz_1.jpg --DOWN--> obraz_2.jpg
+01-02 15:23:33.577  3074  3165 I PlikoTv : obraz_1.jpg --UP--> notatka.txt
+01-02 15:23:34.177  3074  3165 I PlikoTv : obraz_1.jpg --RIGHT--> obraz_1.jpg
+01-02 15:23:34.694  3074  3165 I PlikoTv : obraz_1.jpg --LEFT--> obraz_1.jpg
+01-02 15:23:35.277  3074  3165 I PlikoTv : view_mode_button | Przełącz na: Kompakt --DOWN--> Nazwa pliku
+01-02 15:23:35.828  3074  3165 I PlikoTv : view_mode_button | Przełącz na: Kompakt --UP--> view_mode_button | Przełącz na: Kompakt
+01-02 15:23:36.360  3074  3165 I PlikoTv : view_mode_button | Przełącz na: Kompakt --RIGHT--> Szukaj
+01-02 15:23:36.944  3074  3165 I PlikoTv : view_mode_button | Przełącz na: Kompakt --LEFT--> browser_home | Ekran główny
+01-02 15:23:37.527  3074  3165 I PlikoTv : Wstecz --DOWN--> Pamięć urządzenia
+01-02 15:23:38.077  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:23:38.627  3074  3165 I PlikoTv : Wstecz --RIGHT--> browser_home | Ekran główny
+01-02 15:23:39.177  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:23:40.410  3074  3165 I PlikoTv : Filmy --DOWN--> melodia.wav
+01-02 15:23:40.994  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:23:41.544  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:23:42.060  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:23:42.660  3074  3165 I PlikoTv : Więcej --DOWN--> Nazwa pliku
+01-02 15:23:43.210  3074  3165 I PlikoTv : Więcej --UP--> Więcej
+01-02 15:23:43.727  3074  3165 I PlikoTv : Więcej --RIGHT--> Więcej
+01-02 15:23:44.260  3074  3165 I PlikoTv : Więcej --LEFT--> Szukaj
+01-02 15:23:44.894  3074  3165 I PlikoTv : obraz_2.jpg --DOWN--> obraz_3.jpg
+01-02 15:23:45.544  3074  3165 I PlikoTv : obraz_2.jpg --UP--> obraz_1.jpg
+01-02 15:23:46.127  3074  3165 I PlikoTv : obraz_2.jpg --RIGHT--> obraz_2.jpg
+01-02 15:23:46.644  3074  3165 I PlikoTv : obraz_2.jpg --LEFT--> obraz_2.jpg
+01-02 15:23:47.244  3074  3165 I PlikoTv : Szukaj --DOWN--> Nazwa pliku
+01-02 15:23:47.797  3074  3165 I PlikoTv : Szukaj --UP--> Szukaj
+01-02 15:23:48.344  3074  3165 I PlikoTv : Szukaj --RIGHT--> Więcej
+01-02 15:23:48.910  3074  3165 I PlikoTv : Szukaj --LEFT--> view_mode_button | Przełącz na: Kompakt
+01-02 15:23:50.211  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:23:50.810  3074  3165 I PlikoTv : melodia.wav --UP--> Filmy
+01-02 15:23:51.377  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:23:51.894  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:23:52.527  3074  3165 I PlikoTv : Filmy --DOWN--> melodia.wav
+01-02 15:23:53.094  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:23:53.646  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:23:54.161  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:23:54.777  3074  3165 I PlikoTv : obraz_3.jpg --DOWN--> sciezki.mkv
+01-02 15:23:55.394  3074  3165 I PlikoTv : obraz_3.jpg --UP--> obraz_2.jpg
+01-02 15:23:55.944  3074  3165 I PlikoTv : obraz_3.jpg --RIGHT--> obraz_3.jpg
+01-02 15:23:56.460  3074  3165 I PlikoTv : obraz_3.jpg --LEFT--> obraz_3.jpg
+01-02 15:24:05.360  3074  3165 I PlikoTv : Filmy --DOWN--> melodia.wav
+01-02 15:24:05.961  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:24:06.510  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:24:07.044  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:24:07.711  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:24:08.294  3074  3165 I PlikoTv : melodia.wav --UP--> Filmy
+01-02 15:24:08.844  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:24:09.377  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:24:10.661  3074  3165 I PlikoTv : sciezki.mkv --DOWN--> wideo.mp4
+01-02 15:24:11.244  3074  3165 I PlikoTv : sciezki.mkv --UP--> obraz_3.jpg
+01-02 15:24:11.794  3074  3165 I PlikoTv : sciezki.mkv --RIGHT--> sciezki.mkv
+01-02 15:24:12.310  3074  3165 I PlikoTv : sciezki.mkv --LEFT--> sciezki.mkv
+01-02 15:24:14.044  3074  3165 I PlikoTv : Edytuj --DOWN--> Nowy folder
+01-02 15:24:14.577  3074  3165 I PlikoTv : Edytuj --UP--> Edytuj
+01-02 15:24:15.094  3074  3165 I PlikoTv : Edytuj --RIGHT--> Edytuj
+01-02 15:24:15.612  3074  3165 I PlikoTv : Edytuj --LEFT--> Edytuj
+01-02 15:24:16.177  3074  3165 I PlikoTv : Nowy folder --DOWN--> Podziel widok
+01-02 15:24:16.781  3074  3165 I PlikoTv : Nowy folder --UP--> Edytuj
+01-02 15:24:17.310  3074  3165 I PlikoTv : Nowy folder --RIGHT--> Nowy folder
+01-02 15:24:17.828  3074  3165 I PlikoTv : Nowy folder --LEFT--> Nowy folder
+01-02 15:24:18.394  3074  3165 I PlikoTv : Podziel widok --DOWN--> Ustawienia
+01-02 15:24:18.977  3074  3165 I PlikoTv : Podziel widok --UP--> Nowy folder
+01-02 15:24:19.510  3074  3165 I PlikoTv : Podziel widok --RIGHT--> Podziel widok
+01-02 15:24:20.027  3074  3165 I PlikoTv : Podziel widok --LEFT--> Podziel widok
+01-02 15:24:20.094  3074  3165 I PlikoTv : focusOn(Nowy folder): at Podziel widok target Rect.fromLTRB(12.0, 112.0, 239.0, 208.0) key KEYCODE_DPAD_UP
+01-02 15:24:24.011  3074  3165 I PlikoTv : field:Z pilota --DOWN--> Anuluj
+01-02 15:24:24.761  3074  3165 I PlikoTv : field:Z pilota --UP--> field:Z pilota
+01-02 15:24:25.494  3074  3165 I PlikoTv : field:Z pilota --RIGHT--> field:Z pilota
+01-02 15:24:26.194  3074  3165 I PlikoTv : field:Z pilota --LEFT--> field:Z pilota
+01-02 15:24:26.760  3074  3165 I PlikoTv : Anuluj --DOWN--> Anuluj
+01-02 15:24:27.561  3074  3165 I PlikoTv : Anuluj --UP--> field:Z pilota
+01-02 15:24:28.161  3074  3165 I PlikoTv : Anuluj --RIGHT--> Zapisz
+01-02 15:24:28.710  3074  3165 I PlikoTv : Anuluj --LEFT--> Anuluj
+01-02 15:24:28.777  3074  3165 I PlikoTv : focusOn(Zapisz): at Anuluj target Rect.fromLTRB(450.0, 280.0, 836.0, 376.0) key KEYCODE_DPAD_RIGHT
+01-02 15:24:29.661  3074  3165 I PlikoTv : focusOn(notatka.txt): at sciezki.mkv target Rect.fromLTRB(0.0, 296.0, 1920.0, 318.0) key KEYCODE_DPAD_UP
+01-02 15:24:30.194  3074  3165 I PlikoTv : focusOn(notatka.txt): at obraz_3.jpg target Rect.fromLTRB(0.0, 296.0, 1920.0, 318.0) key KEYCODE_DPAD_UP
+01-02 15:24:30.529  3074  3165 I PlikoTv : focusOn(notatka.txt): at obraz_2.jpg target Rect.fromLTRB(0.0, 296.0, 1920.0, 385.0) key KEYCODE_DPAD_UP
+01-02 15:24:30.877  3074  3165 I PlikoTv : focusOn(notatka.txt): at obraz_1.jpg target Rect.fromLTRB(0.0, 385.0, 1920.0, 531.0) key KEYCODE_DPAD_UP
+01-02 15:24:33.877  3074  3165 I PlikoTv : notatka.txt --DOWN--> obraz_1.jpg
+01-02 15:24:34.510  3074  3165 I PlikoTv : notatka.txt --UP--> melodia.wav
+01-02 15:24:35.110  3074  3165 I PlikoTv : notatka.txt --RIGHT--> notatka.txt
+01-02 15:24:35.627  3074  3165 I PlikoTv : notatka.txt --LEFT--> notatka.txt
+01-02 15:24:36.277  3074  3165 I PlikoTv : obraz_1.jpg --DOWN--> obraz_2.jpg
+01-02 15:24:36.927  3074  3165 I PlikoTv : obraz_1.jpg --UP--> notatka.txt
+01-02 15:24:37.544  3074  3165 I PlikoTv : obraz_1.jpg --RIGHT--> obraz_1.jpg
+01-02 15:24:38.060  3074  3165 I PlikoTv : obraz_1.jpg --LEFT--> obraz_1.jpg
+01-02 15:24:38.794  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:24:39.427  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:24:40.027  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:24:40.544  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:24:41.227  3074  3165 I PlikoTv : obraz_2.jpg --DOWN--> obraz_3.jpg
+01-02 15:24:41.877  3074  3165 I PlikoTv : obraz_2.jpg --UP--> obraz_1.jpg
+01-02 15:24:42.461  3074  3165 I PlikoTv : obraz_2.jpg --RIGHT--> obraz_2.jpg
+01-02 15:24:42.977  3074  3165 I PlikoTv : obraz_2.jpg --LEFT--> obraz_2.jpg
+01-02 15:24:52.410  3074  3165 I PlikoTv : Z pilota --DOWN--> melodia.wav
+01-02 15:24:53.010  3074  3165 I PlikoTv : Z pilota --UP--> Filmy
+01-02 15:24:53.560  3074  3165 I PlikoTv : Z pilota --RIGHT--> Z pilota
+01-02 15:24:54.077  3074  3165 I PlikoTv : Z pilota --LEFT--> Z pilota
+01-02 15:24:54.811  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:24:55.427  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:24:56.027  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:24:56.544  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:24:57.527  3074  3165 I PlikoTv : obraz_3.jpg --DOWN--> sciezki.mkv
+01-02 15:24:58.144  3074  3165 I PlikoTv : obraz_3.jpg --UP--> obraz_2.jpg
+01-02 15:24:58.710  3074  3165 I PlikoTv : obraz_3.jpg --RIGHT--> obraz_3.jpg
+01-02 15:24:59.244  3074  3165 I PlikoTv : obraz_3.jpg --LEFT--> obraz_3.jpg
+01-02 15:24:59.927  3074  3165 I PlikoTv : obraz_2.jpg --DOWN--> obraz_3.jpg
+01-02 15:25:00.561  3074  3165 I PlikoTv : obraz_2.jpg --UP--> obraz_1.jpg
+01-02 15:25:01.144  3074  3165 I PlikoTv : obraz_2.jpg --RIGHT--> obraz_2.jpg
+01-02 15:25:01.660  3074  3165 I PlikoTv : obraz_2.jpg --LEFT--> obraz_2.jpg
+01-02 15:25:10.794  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:25:11.427  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:25:12.027  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:25:12.544  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:25:13.194  3074  3165 I PlikoTv : Filmy --DOWN--> Z pilota
+01-02 15:25:13.777  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:25:14.327  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:25:14.844  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:25:15.510  3074  3165 I PlikoTv : Z pilota --DOWN--> melodia.wav
+01-02 15:25:16.077  3074  3165 I PlikoTv : Z pilota --UP--> Filmy
+01-02 15:25:16.627  3074  3165 I PlikoTv : Z pilota --RIGHT--> Z pilota
+01-02 15:25:17.144  3074  3165 I PlikoTv : Z pilota --LEFT--> Z pilota
+01-02 15:25:17.894  3074  3165 I PlikoTv : notatka.txt --DOWN--> obraz_1.jpg
+01-02 15:25:18.527  3074  3165 I PlikoTv : notatka.txt --UP--> melodia.wav
+01-02 15:25:19.127  3074  3165 I PlikoTv : notatka.txt --RIGHT--> notatka.txt
+01-02 15:25:19.644  3074  3165 I PlikoTv : notatka.txt --LEFT--> notatka.txt
+01-02 15:25:20.594  3074  3165 I PlikoTv : sciezki.mkv --DOWN--> wideo.mp4
+01-02 15:25:21.194  3074  3165 I PlikoTv : sciezki.mkv --UP--> obraz_3.jpg
+01-02 15:25:21.744  3074  3165 I PlikoTv : sciezki.mkv --RIGHT--> sciezki.mkv
+01-02 15:25:22.260  3074  3165 I PlikoTv : sciezki.mkv --LEFT--> sciezki.mkv
+01-02 15:25:22.960  3074  3165 I PlikoTv : obraz_2.jpg --DOWN--> obraz_3.jpg
+01-02 15:25:23.610  3074  3165 I PlikoTv : obraz_2.jpg --UP--> obraz_1.jpg
+01-02 15:25:24.194  3074  3165 I PlikoTv : obraz_2.jpg --RIGHT--> obraz_2.jpg
+01-02 15:25:24.710  3074  3165 I PlikoTv : obraz_2.jpg --LEFT--> obraz_2.jpg
+01-02 15:25:25.378  3074  3165 I PlikoTv : obraz_3.jpg --DOWN--> sciezki.mkv
+01-02 15:25:26.027  3074  3165 I PlikoTv : obraz_3.jpg --UP--> obraz_2.jpg
+01-02 15:25:26.594  3074  3165 I PlikoTv : obraz_3.jpg --RIGHT--> obraz_3.jpg
+01-02 15:25:27.110  3074  3165 I PlikoTv : obraz_3.jpg --LEFT--> obraz_3.jpg
+01-02 15:25:35.827  3074  3165 I PlikoTv : notatka.txt --DOWN--> obraz_1.jpg
+01-02 15:25:36.460  3074  3165 I PlikoTv : notatka.txt --UP--> melodia.wav
+01-02 15:25:37.077  3074  3165 I PlikoTv : notatka.txt --RIGHT--> notatka.txt
+01-02 15:25:37.594  3074  3165 I PlikoTv : notatka.txt --LEFT--> notatka.txt
+01-02 15:25:38.277  3074  3165 I PlikoTv : Z pilota --DOWN--> melodia.wav
+01-02 15:25:38.877  3074  3165 I PlikoTv : Z pilota --UP--> Filmy
+01-02 15:25:39.427  3074  3165 I PlikoTv : Z pilota --RIGHT--> Z pilota
+01-02 15:25:39.944  3074  3165 I PlikoTv : Z pilota --LEFT--> Z pilota
+01-02 15:25:40.710  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:25:41.327  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:25:41.927  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:25:42.444  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:25:43.044  3074  3165 I PlikoTv : AAA_PlikoTV --DOWN--> Filmy
+01-02 15:25:43.610  3074  3165 I PlikoTv : AAA_PlikoTV --UP--> Wstecz
+01-02 15:25:44.194  3074  3165 I PlikoTv : AAA_PlikoTV --RIGHT--> Znacznik | Znacznik
+01-02 15:25:44.760  3074  3165 I PlikoTv : AAA_PlikoTV --LEFT--> Pamięć urządzenia
+01-02 15:25:45.394  3074  3165 I PlikoTv : Filmy --DOWN--> Z pilota
+01-02 15:25:45.994  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:25:46.544  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:25:47.061  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:25:49.310  3074  3165 I PlikoTv : wideo.mp4 --DOWN--> Przenieś | Przenieś
+01-02 15:25:49.877  3074  3165 I PlikoTv : wideo.mp4 --UP--> sciezki.mkv
+01-02 15:25:50.444  3074  3165 I PlikoTv : wideo.mp4 --RIGHT--> wideo.mp4
+01-02 15:25:50.960  3074  3165 I PlikoTv : wideo.mp4 --LEFT--> wideo.mp4
+01-02 15:25:51.627  3074  3165 I PlikoTv : obraz_3.jpg --DOWN--> sciezki.mkv
+01-02 15:25:52.244  3074  3165 I PlikoTv : obraz_3.jpg --UP--> obraz_2.jpg
+01-02 15:25:52.827  3074  3165 I PlikoTv : obraz_3.jpg --RIGHT--> obraz_3.jpg
+01-02 15:25:53.344  3074  3165 I PlikoTv : obraz_3.jpg --LEFT--> obraz_3.jpg
+01-02 15:25:53.977  3074  3165 I PlikoTv : sciezki.mkv --DOWN--> wideo.mp4
+01-02 15:25:54.577  3074  3165 I PlikoTv : sciezki.mkv --UP--> obraz_3.jpg
+01-02 15:25:55.127  3074  3165 I PlikoTv : sciezki.mkv --RIGHT--> sciezki.mkv
+01-02 15:25:55.644  3074  3165 I PlikoTv : sciezki.mkv --LEFT--> sciezki.mkv
+01-02 15:25:56.310  3074  3165 I PlikoTv : obraz_2.jpg --DOWN--> obraz_3.jpg
+01-02 15:25:56.927  3074  3165 I PlikoTv : obraz_2.jpg --UP--> obraz_1.jpg
+01-02 15:25:57.511  3074  3165 I PlikoTv : obraz_2.jpg --RIGHT--> obraz_2.jpg
+01-02 15:25:58.027  3074  3165 I PlikoTv : obraz_2.jpg --LEFT--> obraz_2.jpg
+01-02 15:26:07.110  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:26:07.727  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:26:08.327  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:26:08.844  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:26:09.560  3074  3165 I PlikoTv : notatka.txt --DOWN--> obraz_1.jpg
+01-02 15:26:10.194  3074  3165 I PlikoTv : notatka.txt --UP--> melodia.wav
+01-02 15:26:10.810  3074  3165 I PlikoTv : notatka.txt --RIGHT--> notatka.txt
+01-02 15:26:11.327  3074  3165 I PlikoTv : notatka.txt --LEFT--> notatka.txt
+01-02 15:26:21.077  3074  3165 I PlikoTv : Filmy --DOWN--> Z pilota
+01-02 15:26:21.660  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:26:22.210  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:26:22.744  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:26:23.427  3074  3165 I PlikoTv : Z pilota --DOWN--> melodia.wav
+01-02 15:26:24.010  3074  3165 I PlikoTv : Z pilota --UP--> Filmy
+01-02 15:26:24.560  3074  3165 I PlikoTv : Z pilota --RIGHT--> Z pilota
+01-02 15:26:25.077  3074  3165 I PlikoTv : Z pilota --LEFT--> Z pilota
+01-02 15:26:25.694  3074  3165 I PlikoTv : Filmy --DOWN--> Z pilota
+01-02 15:26:26.277  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:26:26.827  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:26:27.344  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:26:27.927  3074  3165 I PlikoTv : Wstecz --DOWN--> Pamięć urządzenia
+01-02 15:26:28.477  3074  3165 I PlikoTv : Wstecz --UP--> Wstecz
+01-02 15:26:29.028  3074  3165 I PlikoTv : Wstecz --RIGHT--> Zaznacz wszystko
+01-02 15:26:29.577  3074  3165 I PlikoTv : Wstecz --LEFT--> Wstecz
+01-02 15:26:30.127  3074  3165 I PlikoTv : Znacznik | Znacznik --DOWN--> Znacznik | Znacznik
+01-02 15:26:30.727  3074  3165 I PlikoTv : Znacznik | Znacznik --UP--> obraz_1.jpg
+01-02 15:26:31.294  3074  3165 I PlikoTv : Znacznik | Znacznik --RIGHT--> Przenieś | Przenieś
+01-02 15:26:31.861  3074  3165 I PlikoTv : Znacznik | Znacznik --LEFT--> Wyślij | Wyślij
+01-02 15:26:32.477  3074  3165 I PlikoTv : Pamięć urządzenia --DOWN--> melodia.wav
+01-02 15:26:33.044  3074  3165 I PlikoTv : Pamięć urządzenia --UP--> Wstecz
+01-02 15:26:33.627  3074  3165 I PlikoTv : Pamięć urządzenia --RIGHT--> AAA_PlikoTV
+01-02 15:26:34.210  3074  3165 I PlikoTv : Pamięć urządzenia --LEFT--> Wstecz
+01-02 15:26:34.760  3074  3165 I PlikoTv : Przenieś | Przenieś --DOWN--> Przenieś | Przenieś
+01-02 15:26:35.377  3074  3165 I PlikoTv : Przenieś | Przenieś --UP--> obraz_1.jpg
+01-02 15:26:35.960  3074  3165 I PlikoTv : Przenieś | Przenieś --RIGHT--> Usuń | Usuń
+01-02 15:26:36.527  3074  3165 I PlikoTv : Przenieś | Przenieś --LEFT--> Znacznik | Znacznik
+01-02 15:26:37.160  3074  3165 I PlikoTv : sciezki.mkv --DOWN--> wideo.mp4
+01-02 15:26:37.762  3074  3165 I PlikoTv : sciezki.mkv --UP--> obraz_3.jpg
+01-02 15:26:38.310  3074  3165 I PlikoTv : sciezki.mkv --RIGHT--> sciezki.mkv
+01-02 15:26:38.827  3074  3165 I PlikoTv : sciezki.mkv --LEFT--> sciezki.mkv
+01-02 15:26:39.460  3074  3165 I PlikoTv : wideo.mp4 --DOWN--> Przenieś | Przenieś
+01-02 15:26:40.027  3074  3165 I PlikoTv : wideo.mp4 --UP--> sciezki.mkv
+01-02 15:26:40.578  3074  3165 I PlikoTv : wideo.mp4 --RIGHT--> wideo.mp4
+01-02 15:26:41.094  3074  3165 I PlikoTv : wideo.mp4 --LEFT--> wideo.mp4
+01-02 15:26:41.782  3074  3165 I PlikoTv : obraz_2.jpg --DOWN--> obraz_3.jpg
+01-02 15:26:42.410  3074  3165 I PlikoTv : obraz_2.jpg --UP--> obraz_1.jpg
+01-02 15:26:42.994  3074  3165 I PlikoTv : obraz_2.jpg --RIGHT--> obraz_2.jpg
+01-02 15:26:43.510  3074  3165 I PlikoTv : obraz_2.jpg --LEFT--> obraz_2.jpg
+01-02 15:26:44.144  3074  3165 I PlikoTv : obraz_3.jpg --DOWN--> sciezki.mkv
+01-02 15:26:44.777  3074  3165 I PlikoTv : obraz_3.jpg --UP--> obraz_2.jpg
+01-02 15:26:45.344  3074  3165 I PlikoTv : obraz_3.jpg --RIGHT--> obraz_3.jpg
+01-02 15:26:45.860  3074  3165 I PlikoTv : obraz_3.jpg --LEFT--> obraz_3.jpg
+01-02 15:26:54.594  3074  3165 I PlikoTv : notatka.txt --DOWN--> obraz_1.jpg
+01-02 15:26:55.227  3074  3165 I PlikoTv : notatka.txt --UP--> melodia.wav
+01-02 15:26:55.827  3074  3165 I PlikoTv : notatka.txt --RIGHT--> notatka.txt
+01-02 15:26:56.344  3074  3165 I PlikoTv : notatka.txt --LEFT--> notatka.txt
+01-02 15:26:57.027  3074  3165 I PlikoTv : Z pilota --DOWN--> melodia.wav
+01-02 15:26:57.627  3074  3165 I PlikoTv : Z pilota --UP--> Filmy
+01-02 15:26:58.177  3074  3165 I PlikoTv : Z pilota --RIGHT--> Z pilota
+01-02 15:26:58.694  3074  3165 I PlikoTv : Z pilota --LEFT--> Z pilota
+01-02 15:26:59.427  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:27:00.044  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:27:00.644  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:27:01.160  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:27:01.844  3074  3165 I PlikoTv : Z pilota --DOWN--> melodia.wav
+01-02 15:27:02.460  3074  3165 I PlikoTv : Z pilota --UP--> Filmy
+01-02 15:27:03.010  3074  3165 I PlikoTv : Z pilota --RIGHT--> Z pilota
+01-02 15:27:03.527  3074  3165 I PlikoTv : Z pilota --LEFT--> Z pilota
+01-02 15:27:04.160  3074  3165 I PlikoTv : Filmy --DOWN--> Z pilota
+01-02 15:27:04.760  3074  3165 I PlikoTv : Filmy --UP--> AAA_PlikoTV
+01-02 15:27:05.310  3074  3165 I PlikoTv : Filmy --RIGHT--> Filmy
+01-02 15:27:05.827  3074  3165 I PlikoTv : Filmy --LEFT--> Filmy
+01-02 15:27:06.560  3074  3165 I PlikoTv : melodia.wav --DOWN--> notatka.txt
+01-02 15:27:07.177  3074  3165 I PlikoTv : melodia.wav --UP--> Z pilota
+01-02 15:27:07.760  3074  3165 I PlikoTv : melodia.wav --RIGHT--> melodia.wav
+01-02 15:27:08.277  3074  3165 I PlikoTv : melodia.wav --LEFT--> melodia.wav
+01-02 15:27:08.844  3074  3165 I PlikoTv : Zaznacz wszystko --DOWN--> Nazwa pliku
+01-02 15:27:09.394  3074  3165 I PlikoTv : Zaznacz wszystko --UP--> Zaznacz wszystko
+01-02 15:27:09.910  3074  3165 I PlikoTv : Zaznacz wszystko --RIGHT--> Zaznacz wszystko
+01-02 15:27:10.460  3074  3165 I PlikoTv : Zaznacz wszystko --LEFT--> Wstecz
+01-02 15:27:11.010  3074  3165 I PlikoTv : Wyślij | Wyślij --DOWN--> Wyślij | Wyślij
+01-02 15:27:11.594  3074  3165 I PlikoTv : Wyślij | Wyślij --UP--> obraz_1.jpg
+01-02 15:27:12.160  3074  3165 I PlikoTv : Wyślij | Wyślij --RIGHT--> Znacznik | Znacznik
+01-02 15:27:12.710  3074  3165 I PlikoTv : Wyślij | Wyślij --LEFT--> Wyślij | Wyślij
+01-02 15:27:13.260  3074  3165 I PlikoTv : Usuń | Usuń --DOWN--> Usuń | Usuń
+01-02 15:27:13.844  3074  3165 I PlikoTv : Usuń | Usuń --UP--> obraz_3.jpg
+01-02 15:27:14.410  3074  3165 I PlikoTv : Usuń | Usuń --RIGHT--> Więcej | Więcej
+01-02 15:27:14.977  3074  3165 I PlikoTv : Usuń | Usuń --LEFT--> Przenieś | Przenieś
+01-02 15:27:16.660  3074  3165 I PlikoTv : Kopiuj --DOWN--> Kompresuj
+01-02 15:27:17.210  3074  3165 I PlikoTv : Kopiuj --UP--> Kopiuj
+01-02 15:27:17.727  3074  3165 I PlikoTv : Kopiuj --RIGHT--> Kopiuj
+01-02 15:27:18.244  3074  3165 I PlikoTv : Kopiuj --LEFT--> Kopiuj
+01-02 15:27:18.810  3074  3165 I PlikoTv : Kompresuj --DOWN--> menu_convert | Konwertuj
+01-02 15:27:19.377  3074  3165 I PlikoTv : Kompresuj --UP--> Kopiuj
+01-02 15:27:19.927  3074  3165 I PlikoTv : Kompresuj --RIGHT--> Kompresuj
+01-02 15:27:20.444  3074  3165 I PlikoTv : Kompresuj --LEFT--> Kompresuj
+01-02 15:27:21.027  3074  3165 I PlikoTv : menu_convert | Konwertuj --DOWN--> Przenieś do sejfu
+01-02 15:27:21.577  3074  3165 I PlikoTv : menu_convert | Konwertuj --UP--> Kompresuj
+01-02 15:27:22.110  3074  3165 I PlikoTv : menu_convert | Konwertuj --RIGHT--> menu_convert | Konwertuj
+01-02 15:27:22.627  3074  3165 I PlikoTv : menu_convert | Konwertuj --LEFT--> menu_convert | Konwertuj
+01-02 15:27:23.210  3074  3165 I PlikoTv : Przenieś do sejfu --DOWN--> Zmień nazwę
+01-02 15:27:23.777  3074  3165 I PlikoTv : Przenieś do sejfu --UP--> menu_convert | Konwertuj
+01-02 15:27:24.310  3074  3165 I PlikoTv : Przenieś do sejfu --RIGHT--> Przenieś do sejfu
+01-02 15:27:24.827  3074  3165 I PlikoTv : Przenieś do sejfu --LEFT--> Przenieś do sejfu
+01-02 15:27:25.410  3074  3165 I PlikoTv : Zmień nazwę --DOWN--> Szczegóły
+01-02 15:27:25.977  3074  3165 I PlikoTv : Zmień nazwę --UP--> Przenieś do sejfu
+01-02 15:27:26.527  3074  3165 I PlikoTv : Zmień nazwę --RIGHT--> Zmień nazwę
+01-02 15:27:27.044  3074  3165 I PlikoTv : Zmień nazwę --LEFT--> Zmień nazwę
+01-02 15:27:27.610  3074  3165 I PlikoTv : Szczegóły --DOWN--> Otwórz za pomocą
+01-02 15:27:28.177  3074  3165 I PlikoTv : Szczegóły --UP--> Zmień nazwę
+01-02 15:27:28.727  3074  3165 I PlikoTv : Szczegóły --RIGHT--> Szczegóły
+01-02 15:27:29.260  3074  3165 I PlikoTv : Szczegóły --LEFT--> Szczegóły
+01-02 15:27:30.227  3074  3165 I PlikoTv : focusOn(view_mode_button): at Pamięć urządzenia target Rect.fromLTRB(1624.0, 16.0, 1720.0, 112.0) key KEYCODE_DPAD_UP
+01-02 15:27:30.694  3074  3165 I PlikoTv : focusOn(view_mode_button): at browser_home | Ekran główny target Rect.fromLTRB(1624.0, 16.0, 1720.0, 112.0) key KEYCODE_DPAD_RIGHT
+01-02 15:27:34.477  3074  3165 I PlikoTv : view_mode_list | Lista --DOWN--> view_size_slider
+01-02 15:27:35.027  3074  3165 I PlikoTv : view_mode_list | Lista --UP--> view_mode_list | Lista
+01-02 15:27:35.577  3074  3165 I PlikoTv : view_mode_list | Lista --RIGHT--> view_mode_compact | Kompakt
+01-02 15:27:36.127  3074  3165 I PlikoTv : view_mode_list | Lista --LEFT--> view_mode_list | Lista
+01-02 15:27:36.677  3074  3165 I PlikoTv : view_size_slider --DOWN--> view_size_slider
+01-02 15:27:37.210  3074  3165 I PlikoTv : view_size_slider --UP--> view_mode_compact | Kompakt
+01-02 15:27:37.827  3074  3165 I PlikoTv : view_size_slider --RIGHT--> view_size_slider
+01-02 15:27:38.444  3074  3165 I PlikoTv : view_size_slider --LEFT--> view_size_slider
+01-02 15:27:39.044  3074  3165 I PlikoTv : view_mode_compact | Kompakt --DOWN--> view_size_slider
+01-02 15:27:39.594  3074  3165 I PlikoTv : view_mode_compact | Kompakt --UP--> view_mode_compact | Kompakt
+01-02 15:27:40.144  3074  3165 I PlikoTv : view_mode_compact | Kompakt --RIGHT--> view_mode_grid | Siatka
+01-02 15:27:40.727  3074  3165 I PlikoTv : view_mode_compact | Kompakt --LEFT--> view_mode_list | Lista
+01-02 15:27:41.310  3074  3165 I PlikoTv : view_mode_grid | Siatka --DOWN--> view_size_slider
+01-02 15:27:41.860  3074  3165 I PlikoTv : view_mode_grid | Siatka --UP--> view_mode_grid | Siatka
+01-02 15:27:42.410  3074  3165 I PlikoTv : view_mode_grid | Siatka --RIGHT--> view_mode_gallery | Galeria
+01-02 15:27:42.994  3074  3165 I PlikoTv : view_mode_grid | Siatka --LEFT--> view_mode_compact | Kompakt
+== Phone suite skipped (TV_SKIP_SUITE)
+== Pull screenshots
+tv-20-home-menu.png
+tv-21-settings-about.png
+tv-21-settings-access.png
+tv-21-settings-animations.png
+tv-21-settings-appearance.png
+tv-21-settings-battery.png
+tv-21-settings-files.png
+tv-21-settings-players.png
+tv-21-settings-updates.png
+tv-21-settings.png
+tv-30-browser.png
+tv-31-browser-menu.png
+tv-32-new-folder-dialog.png
+tv-32-new-folder-keyboard.png
+tv-33-selection.png
+tv-34-selection-more.png
+tv-35-compact.png
+tv-36-view-panel.png
+== Done, status 0
