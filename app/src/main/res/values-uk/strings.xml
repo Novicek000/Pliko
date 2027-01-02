@@ -774,4 +774,6 @@
     <string name="github_token_safe">Він зберігається на цьому пристрої в зашифрованому вигляді й надсилається лише до GitHub.</string>
     <string name="saving_archive">Збереження архіву</string>
     <string name="archive_add_files">Додати файли</string>
+    <string name="save_as">Зберегти як…</string>
+    <string name="save_as_nothing">Ця програма не передала файл, який можна зберегти</string>
 </resources>

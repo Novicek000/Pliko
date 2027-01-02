@@ -768,4 +768,6 @@
     <string name="github_token_safe">Il est enregistré chiffré sur cet appareil et envoyé uniquement à GitHub.</string>
     <string name="saving_archive">Enregistrement de l\'archive</string>
     <string name="archive_add_files">Ajouter des fichiers</string>
+    <string name="save_as">Enregistrer sous…</string>
+    <string name="save_as_nothing">Cette application n\'a partagé aucun fichier à enregistrer</string>
 </resources>

@@ -747,3 +747,5 @@ github_token_no_permissions|Belirtecin hiçbir izne ihtiyacı yoktur.
 github_token_safe|Bu cihazda şifrelenmiş olarak saklanır ve yalnızca GitHub'a gönderilir.
 saving_archive|Arşiv kaydediliyor
 archive_add_files|Dosya ekle
+save_as|Farklı kaydet…
+save_as_nothing|Bu uygulama kaydedilebilecek bir dosya paylaşmadı

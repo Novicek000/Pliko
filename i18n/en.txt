@@ -747,3 +747,5 @@ github_token_no_permissions|The token doesn't need any permissions.
 github_token_safe|It is stored encrypted on this device and sent only to GitHub.
 saving_archive|Saving the archive
 archive_add_files|Add files
+save_as|Save as…
+save_as_nothing|That app did not share a file that can be saved

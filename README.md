@@ -43,6 +43,7 @@ Polish, English, German, French, Spanish, Portuguese, Italian, Dutch, Czech, Ukr
 - Categories: photos, videos, audio, documents, APKs and archives. APK files show their app's icon
 - Recent and Labels tabs, search, sorting, list and grid view
 - Copy, move, rename, share and file details
+- **Save as…** in Android's share window: save a file from Word, a browser or any other app in a folder you choose, on the phone, a network drive or in the cloud
 - **Drag and drop**: selected files follow your finger like a stack of cards. Drop them on another folder or in the other pane and choose whether to move or copy
 - **Split view** with a draggable divider: top/bottom in portrait, side by side in landscape. The second pane starts at the home screen, network and cloud included, and you can also open it from the home screen menu
 - The arrow goes up one folder, the house icon takes you straight home

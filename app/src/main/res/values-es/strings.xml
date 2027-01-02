@@ -768,4 +768,6 @@
     <string name="github_token_safe">Se guarda cifrado en este dispositivo y solo se envía a GitHub.</string>
     <string name="saving_archive">Guardando el archivo comprimido</string>
     <string name="archive_add_files">Añadir archivos</string>
+    <string name="save_as">Guardar como…</string>
+    <string name="save_as_nothing">Esa aplicación no compartió ningún archivo que se pueda guardar</string>
 </resources>

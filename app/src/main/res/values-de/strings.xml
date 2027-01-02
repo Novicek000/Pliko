@@ -762,4 +762,6 @@
     <string name="github_token_safe">Er wird verschlüsselt auf diesem Gerät gespeichert und nur an GitHub gesendet.</string>
     <string name="saving_archive">Archiv wird gespeichert</string>
     <string name="archive_add_files">Dateien hinzufügen</string>
+    <string name="save_as">Speichern unter…</string>
+    <string name="save_as_nothing">Diese App hat keine speicherbare Datei geteilt</string>
 </resources>

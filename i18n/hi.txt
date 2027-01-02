@@ -747,3 +747,5 @@ github_token_no_permissions|टोकन को किसी अनुमति 
 github_token_safe|यह इस डिवाइस पर एन्क्रिप्ट करके रखा जाता है और सिर्फ़ GitHub को भेजा जाता है।
 saving_archive|आर्काइव सहेजा जा रहा है
 archive_add_files|फ़ाइलें जोड़ें
+save_as|इस रूप में सहेजें…
+save_as_nothing|उस ऐप ने सहेजने योग्य कोई फ़ाइल साझा नहीं की

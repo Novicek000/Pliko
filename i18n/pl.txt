@@ -759,3 +759,5 @@ github_token_no_permissions|Token nie potrzebuje żadnych uprawnień.
 github_token_safe|Jest zapisany w zaszyfrowanej postaci na tym urządzeniu i wysyłany tylko do GitHuba.
 saving_archive|Zapisywanie archiwum
 archive_add_files|Dodaj pliki
+save_as|Zapisz jako…
+save_as_nothing|Ta aplikacja nie przekazała pliku, który można zapisać

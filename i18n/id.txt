@@ -741,3 +741,5 @@ github_token_no_permissions|Token tidak memerlukan izin apa pun.
 github_token_safe|Token disimpan terenkripsi di perangkat ini dan hanya dikirim ke GitHub.
 saving_archive|Menyimpan arsip
 archive_add_files|Tambah file
+save_as|Simpan sebagai…
+save_as_nothing|Aplikasi itu tidak membagikan file yang dapat disimpan

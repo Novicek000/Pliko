@@ -762,4 +762,6 @@
     <string name="github_token_safe">Hij wordt versleuteld op dit apparaat bewaard en alleen naar GitHub gestuurd.</string>
     <string name="saving_archive">Archief opslaan</string>
     <string name="archive_add_files">Bestanden toevoegen</string>
+    <string name="save_as">Opslaan als…</string>
+    <string name="save_as_nothing">Die app heeft geen bestand gedeeld dat kan worden opgeslagen</string>
 </resources>

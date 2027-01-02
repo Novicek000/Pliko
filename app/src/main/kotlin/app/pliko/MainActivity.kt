@@ -44,6 +44,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.pliko.data.GithubRelease
 import app.pliko.data.Settings
+import app.pliko.data.SharedItems
 import app.pliko.data.UpdateResult
 import app.pliko.ui.LocalNavigator
 import app.pliko.ui.LocalScreenDepth
@@ -84,6 +85,8 @@ import app.pliko.ui.player.MusicHost
 class MainActivity : FragmentActivity() {
     /** An archive handed to us with "Open with" (VIEW intent), waiting to be opened. */
     private val pendingView = mutableStateOf<Uri?>(null)
+    /** Files handed to us with "Share" → "Zapisz jako…", waiting for a folder. */
+    private val pendingSave = mutableStateOf<SharedItems?>(null)
     /** A screen requested by a notification or the Quick Settings tile. */
     private val pendingScreen = mutableStateOf<Screen?>(null)
 
@@ -106,6 +109,11 @@ class MainActivity : FragmentActivity() {
                 val tile = intent.getParcelableExtra<android.content.ComponentName>(Intent.EXTRA_COMPONENT_NAME)
                 pendingScreen.value = if (tile?.className?.endsWith("NetworkDriveTileService") == true) Screen.NetworkDrive else Screen.WebAccess
             }
+        }
+        if (intent != null && SharedItems.isShare(intent)) {
+            // Opened again from the recent apps list: that share is long over.
+            if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) pendingSave.value = SharedItems.from(intent)
+            return
         }
         val data = intent?.data ?: return
         if (intent.action == Intent.ACTION_VIEW && data.scheme != "pliko") pendingView.value = data
@@ -142,7 +150,7 @@ class MainActivity : FragmentActivity() {
                     enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                     onDispose {}
                 }
-                Startup(s, freshStart) { App(s, pendingView, pendingScreen) }
+                Startup(s, freshStart) { App(s, pendingView, pendingScreen, pendingSave) }
             }
         }
     }
@@ -220,6 +228,7 @@ private fun App(
     settings: Settings,
     pendingView: androidx.compose.runtime.MutableState<Uri?>,
     pendingScreen: androidx.compose.runtime.MutableState<Screen?>,
+    pendingSave: androidx.compose.runtime.MutableState<SharedItems?>,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val container = (context.applicationContext as PlikoApplication).container
@@ -277,15 +286,19 @@ private fun App(
         val viewUri = pendingView.value
         LaunchedEffect(viewUri) {
             val uri = viewUri ?: return@LaunchedEffect
-            pendingView.value = null
-            val file = withContext(Dispatchers.IO) { ViewIntents.localFile(context, uri) }
-            if (file == null) {
-                app.pliko.util.MainToast.makeText(context, R.string.archive_error_open, android.widget.Toast.LENGTH_LONG).show()
-            } else {
-                val dir = file.parentFile?.absolutePath ?: "/"
-                navigator.push(Screen.Browser(dir, file.parentFile?.name ?: "/", autoOpen = file.absolutePath))
+            // Not in this effect: clearing the request ends it, before a big archive is copied.
+            updateScope.launch(Dispatchers.Main.immediate) {
+                val file = withContext(Dispatchers.IO) { ViewIntents.localFile(context, uri) }
+                if (file == null) {
+                    app.pliko.util.MainToast.makeText(context, R.string.archive_error_open, android.widget.Toast.LENGTH_LONG).show()
+                } else {
+                    val dir = file.parentFile?.absolutePath ?: "/"
+                    navigator.push(Screen.Browser(dir, file.parentFile?.name ?: "/", autoOpen = file.absolutePath))
+                }
             }
+            pendingView.value = null
         }
+        app.pliko.ui.picker.SaveAsHost(pendingSave, navigator)
         // Glass menus, dialogs and floating bars show the app's content behind them.
         val appBackdrop = app.pliko.ui.theme.rememberBackdrop()
         val glass = app.pliko.ui.theme.LocalGlass.current != app.pliko.ui.theme.GlassMode.OFF

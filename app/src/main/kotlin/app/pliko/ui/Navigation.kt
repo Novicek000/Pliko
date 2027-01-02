@@ -49,7 +49,8 @@ sealed interface Screen {
     data object Sync : Screen
     data class SyncEdit(val id: String?) : Screen
     data object StorageAnalysis : Screen
-    data class FolderPicker(val title: String, val requestId: Long) : Screen
+    /** [save] is set for "Zapisz jako…": the file to save, shown with its name. */
+    data class FolderPicker(val title: String, val requestId: Long, val save: app.pliko.ui.picker.SaveTarget? = null) : Screen
     data class TextEditor(val sourceId: String, val path: String, val name: String) : Screen
     data object WhatsNew : Screen
     /** The hidden mini game (20 taps on the home logo). */
@@ -117,10 +118,10 @@ open class Navigator {
     private val pickCallbacks = HashMap<Long, (Location) -> Unit>()
     private var nextRequest = 1L
 
-    fun pickFolder(title: String, onPicked: (Location) -> Unit) {
+    fun pickFolder(title: String, save: app.pliko.ui.picker.SaveTarget? = null, onPicked: (Location) -> Unit) {
         val id = nextRequest++
         pickCallbacks[id] = onPicked
-        push(Screen.FolderPicker(title, id))
+        push(Screen.FolderPicker(title, id, save))
     }
 
     // ---- A split-view pane choosing Sieć / Chmura: the server picked there opens in that pane.

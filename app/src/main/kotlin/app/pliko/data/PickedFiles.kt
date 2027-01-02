@@ -11,9 +11,17 @@ import app.pliko.core.fs.PathUtils
 import java.io.InputStream
 import java.io.OutputStream
 
-/** Files chosen in the system's file picker, as one folder that can be copied from. */
-class PickedFiles(private val context: Context, uris: List<Uri>) : FileSource {
+/** Files chosen in the system's file picker or shared by another app, as one folder that can be copied from. */
+class PickedFiles(
+    private val context: Context,
+    uris: List<Uri>,
+    /** A shared text, as a file: its name and contents. */
+    text: Pair<String, String>? = null,
+    fixName: (String, Uri) -> String = { name, _ -> name },
+) : FileSource {
     override val id: String = "picked"
+
+    private val textFile = text?.let { (name, content) -> FileEntry(name, "/$name", false, content.encodeToByteArray().size.toLong(), System.currentTimeMillis()) to content.encodeToByteArray() }
 
     private val files: Map<String, Pair<FileEntry, Uri>> by lazy {
         val out = LinkedHashMap<String, Pair<FileEntry, Uri>>()
@@ -28,7 +36,7 @@ class PickedFiles(private val context: Context, uris: List<Uri>) : FileSource {
                     }
                 }
             }
-            val clean = (name ?: uri.lastPathSegment.orEmpty()).substringAfterLast('/').ifBlank { "plik" }
+            val clean = (name ?: uri.lastPathSegment.orEmpty()).substringAfterLast('/').ifBlank { "plik" }.let { fixName(it, uri) }
             // Two files from different folders can share a name.
             val unique = FileNames.uniqueName(clean, false) { "/$it" in out }
             out["/$unique"] = FileEntry(unique, "/$unique", false, size, System.currentTimeMillis()) to uri
@@ -36,9 +44,10 @@ class PickedFiles(private val context: Context, uris: List<Uri>) : FileSource {
         out
     }
 
-    override fun list(path: String): List<FileEntry> = files.values.map { it.first }
-    override fun stat(path: String): FileEntry? = files[PathUtils.normalize(path)]?.first
+    override fun list(path: String): List<FileEntry> = listOfNotNull(textFile?.first) + files.values.map { it.first }
+    override fun stat(path: String): FileEntry? = list("/").firstOrNull { it.path == PathUtils.normalize(path) }
     override fun openInput(path: String): InputStream =
+        textFile?.takeIf { it.first.path == PathUtils.normalize(path) }?.second?.inputStream() ?:
         files[PathUtils.normalize(path)]?.let { context.contentResolver.openInputStream(it.second) } ?: throw FileSourceException("Cannot read $path")
 
     override val readOnly: Boolean get() = true

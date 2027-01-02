@@ -768,4 +768,6 @@
     <string name="github_token_safe">Ele fica criptografado neste dispositivo e só é enviado ao GitHub.</string>
     <string name="saving_archive">Salvando o arquivo compactado</string>
     <string name="archive_add_files">Adicionar arquivos</string>
+    <string name="save_as">Salvar como…</string>
+    <string name="save_as_nothing">Esse app não compartilhou um arquivo que possa ser salvo</string>
 </resources>

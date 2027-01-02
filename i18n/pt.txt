@@ -753,3 +753,5 @@ github_token_no_permissions|O token não precisa de nenhuma permissão.
 github_token_safe|Ele fica criptografado neste dispositivo e só é enviado ao GitHub.
 saving_archive|Salvando o arquivo compactado
 archive_add_files|Adicionar arquivos
+save_as|Salvar como…
+save_as_nothing|Esse app não compartilhou um arquivo que possa ser salvo

@@ -771,3 +771,5 @@ github_token_no_permissions|لا يحتاج الرمز إلى أي أذونات.
 github_token_safe|يُحفظ مشفّرًا على هذا الجهاز ولا يُرسل إلا إلى GitHub.
 saving_archive|جارٍ حفظ الأرشيف
 archive_add_files|إضافة ملفات
+save_as|حفظ باسم…
+save_as_nothing|لم يشارك هذا التطبيق ملفًا يمكن حفظه

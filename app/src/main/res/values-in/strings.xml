@@ -756,4 +756,6 @@
     <string name="github_token_safe">Token disimpan terenkripsi di perangkat ini dan hanya dikirim ke GitHub.</string>
     <string name="saving_archive">Menyimpan arsip</string>
     <string name="archive_add_files">Tambah file</string>
+    <string name="save_as">Simpan sebagai…</string>
+    <string name="save_as_nothing">Aplikasi itu tidak membagikan file yang dapat disimpan</string>
 </resources>

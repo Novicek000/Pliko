@@ -763,4 +763,6 @@
     <string name="github_token_safe">It is stored encrypted on this device and sent only to GitHub.</string>
     <string name="saving_archive">Saving the archive</string>
     <string name="archive_add_files">Add files</string>
+    <string name="save_as">Save as…</string>
+    <string name="save_as_nothing">That app did not share a file that can be saved</string>
 </resources>

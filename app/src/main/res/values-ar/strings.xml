@@ -786,4 +786,6 @@
     <string name="github_token_safe">يُحفظ مشفّرًا على هذا الجهاز ولا يُرسل إلا إلى GitHub.</string>
     <string name="saving_archive">جارٍ حفظ الأرشيف</string>
     <string name="archive_add_files">إضافة ملفات</string>
+    <string name="save_as">حفظ باسم…</string>
+    <string name="save_as_nothing">لم يشارك هذا التطبيق ملفًا يمكن حفظه</string>
 </resources>

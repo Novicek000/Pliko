@@ -94,6 +94,10 @@ object Transfers {
         publish()
     }
 
+    /** True when the operation with this key was sent to the background. */
+    @Synchronized
+    fun inBackground(key: Any): Boolean = ops[key]?.background == true
+
     /** Swiping the small bar away: the operation keeps running, shown only in the notification. */
     @Synchronized
     fun hide(id: Long? = null) {
