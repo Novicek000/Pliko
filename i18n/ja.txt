@@ -741,3 +741,5 @@ github_token_no_permissions|トークンに権限は必要ありません。
 github_token_safe|このデバイスに暗号化して保存され、GitHub にのみ送信されます。
 saving_archive|アーカイブを保存中
 archive_add_files|ファイルを追加
+save_as|名前を付けて保存…
+save_as_nothing|そのアプリから保存できるファイルが共有されませんでした

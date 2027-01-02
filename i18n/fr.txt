@@ -753,3 +753,5 @@ github_token_no_permissions|Le jeton n'a besoin d'aucune autorisation.
 github_token_safe|Il est enregistré chiffré sur cet appareil et envoyé uniquement à GitHub.
 saving_archive|Enregistrement de l'archive
 archive_add_files|Ajouter des fichiers
+save_as|Enregistrer sous…
+save_as_nothing|Cette application n'a partagé aucun fichier à enregistrer

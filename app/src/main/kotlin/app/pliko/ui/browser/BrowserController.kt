@@ -136,6 +136,10 @@ class BrowserController(
         to: FileSource,
         targetDir: String,
         move: Boolean,
+        /** The message at the end, when not "Skopiowano" / "Przeniesiono". */
+        @StringRes done: Int? = null,
+        /** Everything was copied; true = the operation had been sent to the background. */
+        onSuccess: ((background: Boolean) -> Unit)? = null,
         onDone: () -> Unit,
     ) {
         if (items.isEmpty()) return
@@ -145,6 +149,7 @@ class BrowserController(
                 // Names typed in "Zmień nazwę", per source path.
                 val typedNames = java.util.concurrent.ConcurrentHashMap<String, String>()
                 val title = if (move) R.string.moving else R.string.copying
+                var succeeded = false
                 operation = OperationUi(title, 0f, items.first().name)
 
                 suspend fun copy(from: FileSource, to: FileSource, deleteSource: Boolean) = withContext(Dispatchers.IO) {
@@ -205,7 +210,8 @@ class BrowserController(
                         }
                     }
                     if (result.failed.isEmpty()) {
-                        toast(if (move) R.string.done_move else R.string.done_copy)
+                        if (done == null || result.succeeded > 0) toast(done ?: if (move) R.string.done_move else R.string.done_copy)
+                        succeeded = true
                     } else {
                         toast(R.string.op_failed, result.failed.joinToString { it.first })
                     }
@@ -216,8 +222,10 @@ class BrowserController(
                 } catch (e: Exception) {
                     toast(R.string.op_failed, e.message ?: "")
                 } finally {
+                    val background = app.pliko.transfer.Transfers.inBackground(this@start)
                     operation = null
                     finished(onDone)
+                    if (succeeded) onSuccess?.invoke(background)
                 }
             }
         }

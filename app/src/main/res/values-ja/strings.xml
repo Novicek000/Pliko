@@ -756,4 +756,6 @@
     <string name="github_token_safe">このデバイスに暗号化して保存され、GitHub にのみ送信されます。</string>
     <string name="saving_archive">アーカイブを保存中</string>
     <string name="archive_add_files">ファイルを追加</string>
+    <string name="save_as">名前を付けて保存…</string>
+    <string name="save_as_nothing">そのアプリから保存できるファイルが共有されませんでした</string>
 </resources>

@@ -90,6 +90,20 @@
             </intent-filter>
         </activity>
 
+        <!-- "Zapisz jako…" in Android's share window: saves files from other apps in a chosen folder. -->
+        <activity-alias
+            android:name=".SaveAs"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:label="@string/save_as">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity-alias>
+
         <service
             android:name=".server.ServerService"
             android:exported="false"

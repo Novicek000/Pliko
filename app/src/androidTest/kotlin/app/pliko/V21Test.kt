@@ -142,7 +142,10 @@ class V21Test {
                     }
                     if (app.pliko.transfer.Transfers.state.value?.finished == false) {
                         screenshot("94-operation-back")
-                        rule.onNodeWithTag("operation_background").performClick()
+                        // Packing may end while the screenshot is taken; then there is no dialog left to send away.
+                        runCatching { rule.onNodeWithTag("operation_background").performClick() }.onFailure {
+                            if (app.pliko.transfer.Transfers.state.value?.finished == false) throw it
+                        }
                     }
                 }
             }

@@ -762,4 +762,6 @@
     <string name="github_token_safe">Bu cihazda şifrelenmiş olarak saklanır ve yalnızca GitHub\'a gönderilir.</string>
     <string name="saving_archive">Arşiv kaydediliyor</string>
     <string name="archive_add_files">Dosya ekle</string>
+    <string name="save_as">Farklı kaydet…</string>
+    <string name="save_as_nothing">Bu uygulama kaydedilebilecek bir dosya paylaşmadı</string>
 </resources>

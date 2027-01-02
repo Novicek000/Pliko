@@ -31,17 +31,22 @@ class GithubToken(private val prefs: SharedPreferences) {
         return plain.ifEmpty { null }
     }
 
+    @Synchronized
     fun save(token: String) {
         prefs.edit().putString(KEY, SecretBox.encrypt(token)).remove(KEY_REJECTED).apply()
         _state.value = read()
     }
 
-    fun markRejected(rejected: Boolean) {
+    /** What GitHub said about [checked]. Ignored when another token was saved meanwhile. Uses Android Keystore like [value]. */
+    @Synchronized
+    fun markRejected(rejected: Boolean, checked: String) {
+        if (value() != checked) return
         if (prefs.getString(KEY, null) == null || prefs.getBoolean(KEY_REJECTED, false) == rejected) return
         prefs.edit().putBoolean(KEY_REJECTED, rejected).apply()
         _state.value = read()
     }
 
+    @Synchronized
     fun remove() {
         prefs.edit().remove(KEY).remove(KEY_REJECTED).apply()
         _state.value = read()

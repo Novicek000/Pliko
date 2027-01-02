@@ -79,6 +79,11 @@ object FileIntents {
         }
     }
 
+    /** Android's share window, without Pliko's own "Zapisz jako…": these files are in Pliko already. */
+    private fun shareWindow(context: Context, intent: Intent): Intent = Intent.createChooser(intent, null)
+        .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(app.pliko.data.SharedItems.component(context)))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
     fun shareFiles(context: Context, files: List<File>) {
         if (files.isEmpty()) return
         val uris = ArrayList(files.map { uriFor(context, it) })
@@ -88,7 +93,7 @@ object FileIntents {
         intent.type = if (types.size == 1) types.first() else "*/*"
         intent.clipData = ClipData.newRawUri(null, uris.first()).also { clip -> uris.drop(1).forEach { clip.addItem(ClipData.Item(it)) } }
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(shareWindow(context, intent))
     }
 
     fun share(context: Context, entries: List<FileEntry>) {
@@ -105,7 +110,7 @@ object FileIntents {
         intent.type = type
         intent.clipData = ClipData.newRawUri(null, uris.first()).also { clip -> uris.drop(1).forEach { clip.addItem(ClipData.Item(it)) } }
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        context.startActivity(Intent.createChooser(intent, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(shareWindow(context, intent))
     }
 
     fun installApk(context: Context, file: File) {

@@ -759,3 +759,5 @@ github_token_no_permissions|Token nepotřebuje žádná oprávnění.
 github_token_safe|Je uložen zašifrovaně v tomto zařízení a odesílá se pouze na GitHub.
 saving_archive|Ukládání archivu
 archive_add_files|Přidat soubory
+save_as|Uložit jako…
+save_as_nothing|Tato aplikace nesdílela soubor, který lze uložit

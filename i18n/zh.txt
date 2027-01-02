@@ -741,3 +741,5 @@ github_token_no_permissions|令牌不需要任何权限。
 github_token_safe|它以加密形式保存在此设备上，并且只会发送给 GitHub。
 saving_archive|正在保存压缩包
 archive_add_files|添加文件
+save_as|另存为…
+save_as_nothing|该应用没有分享可保存的文件

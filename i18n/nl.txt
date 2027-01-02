@@ -747,3 +747,5 @@ github_token_no_permissions|De token heeft geen rechten nodig.
 github_token_safe|Hij wordt versleuteld op dit apparaat bewaard en alleen naar GitHub gestuurd.
 saving_archive|Archief opslaan
 archive_add_files|Bestanden toevoegen
+save_as|Opslaan als…
+save_as_nothing|Die app heeft geen bestand gedeeld dat kan worden opgeslagen

@@ -759,3 +759,5 @@ github_token_no_permissions|Токену не потрібні жодні доз
 github_token_safe|Він зберігається на цьому пристрої в зашифрованому вигляді й надсилається лише до GitHub.
 saving_archive|Збереження архіву
 archive_add_files|Додати файли
+save_as|Зберегти як…
+save_as_nothing|Ця програма не передала файл, який можна зберегти

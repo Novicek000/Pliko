@@ -747,3 +747,5 @@ github_token_no_permissions|Der Token braucht keine Berechtigungen.
 github_token_safe|Er wird verschlüsselt auf diesem Gerät gespeichert und nur an GitHub gesendet.
 saving_archive|Archiv wird gespeichert
 archive_add_files|Dateien hinzufügen
+save_as|Speichern unter…
+save_as_nothing|Diese App hat keine speicherbare Datei geteilt

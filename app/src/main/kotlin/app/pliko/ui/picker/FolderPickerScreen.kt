@@ -102,15 +102,21 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
         state.path = PathUtils.parent(state.path) ?: l.rootPath
         return true
     }
-    BackHandler { if (!up()) navigator.pop() }
+    fun back() {
+        if (up()) return
+        navigator.pop()
+        screen.save?.onCancel?.invoke()
+    }
+    BackHandler { back() }
 
     GlassScaffold(
         top = {
-        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { if (!up()) navigator.pop() }, screen.title) {
+        TopRow(Icons.AutoMirrored.Filled.ArrowBack, { back() }, screen.title) {
             if (src != null && !src.readOnly) {
                 PlikoIconButton(onClick = { newFolder = true }) { Icon(Icons.Default.CreateNewFolder, stringResource(R.string.menu_new_folder), tint = Pliko.colors.text) }
             }
         }
+        screen.save?.let { SaveNameRow(it) }
         if (loc != null && src != null) {
             // Breadcrumb
             Row(
@@ -127,12 +133,12 @@ fun FolderPickerScreen(screen: Screen.FolderPicker) {
         },
         bottom = if (loc == null || src == null) null else ({
             Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp)) {
-                PrimaryButton(stringResource(R.string.pick_this_folder), {
+                PrimaryButton(stringResource(if (screen.save != null) R.string.save else R.string.pick_this_folder), {
                     navigator.deliverPick(screen.requestId, loc.copy(startPath = state.path))
                 })
             }
         }),
-        topEstimate = if (loc == null) 64.dp else 102.dp,
+        topEstimate = (if (loc == null) 64.dp else 102.dp) + if (screen.save != null) 72.dp else 0.dp,
     ) { insets ->
         if (loc == null || src == null) {
             LocationsList(onPick = { l ->
